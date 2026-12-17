@@ -25,8 +25,8 @@ import split_gen as SPG
 SPLIT = {'yongjia', 'linji', 'erzu', 'yunmen', 'daoxin', 'shaoshi', 'caoshan', 'zuishang', 'dongshan', 'baizhang', 'mazu',
          'chuanxin', 'wanling', 'dunwu', 'fofa'}
 # 样站（Claude artifact）一个版本最多 512 个文件，全拆放不下。用户 12-16 定：仍一讲一页，样站先拆最重的几份，
-# 下面这些暂时整本一页（带原文附录）；搬到没有文件数上限的正式网站时清空这一行
-SAMPLE_WHOLE = {'baizhang', 'zuishang', 'daoxin', 'chuanxin', 'wanling', 'dunwu', 'erzu', 'mazu'}
+# 下面这些暂时整本一页（带原文附录）；正式网站（make.py 不带 --sample）全拆
+SAMPLE_WHOLE = {'baizhang', 'zuishang', 'daoxin', 'chuanxin', 'wanling', 'dunwu', 'erzu', 'mazu'} if '--sample' in sys.argv else set()
 SPLIT -= SAMPLE_WHOLE
 OWN_YW = {'yongjia'}  # 讲义里自带全书原文，不另配 foss 原文
 SPLIT_MAP = {}  # slug → 锚点表，别的讲义链到 yongjia.html#l05 这类地方时改到对应分页
@@ -825,12 +825,21 @@ def main():
     for rel in rels:
         if slugs[rel] in SPLIT:
             raw = open(os.path.join(H, rel), encoding='utf-8').read()
+            if splitter(slugs[rel], raw) is not SP and not any(
+                    os.path.exists(os.path.join(F, it['f'])) for it in pair(H, F, rel)):
+                print(f'{slugs[rel]}: 原文没进仓库，不拆页，整本一页')  # 这类拆法要把原文单独成页
+                SPLIT.discard(slugs[rel])
+                continue
             SPLIT_MAP[slugs[rel]] = splitter(slugs[rel], raw).idmap(raw, slugs[rel])
     rows = []
     for rel in rels:
         slug, k, title, g, sort = metas[rel]
         s = open(os.path.join(H, rel), encoding='utf-8', errors='replace').read()
         items = [] if slug in OWN_YW else pair(H, F, rel)  # 永嘉集讲义自带全书原文，单独成页，不另附
+        miss = [it['f'] for it in items if not os.path.exists(os.path.join(F, it['f']))]
+        if miss:  # 按上架清单没拷进仓库的原文（如佛法要领）：讲义照出，不附这些原文
+            print(f'{slug}: 找不到 {len(miss)} 篇原文，不附：{miss[0]}' + (' 等' if len(miss) > 1 else ''))
+            items = [it for it in items if it['f'] not in miss]
         c = COLOR[g]
         pcs, total, cut = [], 0, False
         apx_ids = {}

@@ -22,11 +22,12 @@ def run(script, *a):
 
 
 run('mosaic.py', OUT)          # 页头、色块的马赛克图 → img/
+run('md2html.py', F, OUT)      # 现代阅读页 r/
+run('build.py', H, F, OUT, *(['--sample'] if SAMPLE else []))  # 讲义页 a/（拆页、入口页、原文页）
+# 讲义、阅读页先生成，首页和目录页才知道哪些页有（按上架清单没进仓库的不列）
 run('gen_index.py', OUT)       # 首页 + site.css
 run('gen_sub.py', OUT)         # 五时、论、宗门、旁通各页（要 site.css）
 run('gen_prompts.py', OUT)     # 提示词页
-run('md2html.py', F, OUT)      # 现代阅读页 r/
-run('build.py', H, F, OUT)     # 讲义页 a/（拆页、入口页、原文页）
 run('gen_updates.py', OUT)     # 数字数，更新记录页，首页"本周更新"
 run('inline_img.py' if SAMPLE else 'localize.py', OUT)
 n = sum(len(fs) for _, _, fs in os.walk(OUT))

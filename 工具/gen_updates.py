@@ -37,7 +37,12 @@ def dot(d):
     return d.replace("-", ".")
 
 STATUS = ["AI 初稿", "已整理", "问题+解答"]
-for u in UPDATES:
+for u in UPDATES:  # 按上架清单没进仓库的篇目（南师讲义等）不列
+    gone = [it[0] for it in u["items"] if not os.path.exists(os.path.join(OUT, it[0]))]
+    if gone:
+        print(f'{u.get("date", "")}：{len(gone)} 篇这次没生成，不列：{gone[0]}' + (' 等' if len(gone) > 1 else ''))
+    u["items"] = [it for it in u["items"] if it[0] not in gone]
+    u["changed"] = [c for c in u.get("changed", []) if os.path.exists(os.path.join(OUT, c[0]))]
     u["rows"] = [dict(href=it[0], t=it[1], v=it[2], g=it[3], k=it[4], s=it[5], set=it[6] if len(it) > 6 else None,
                       n=count(it[0])) for it in u["items"]]
     u["chg"] = [dict(href=h, t=t, v=v, g=g, a=a, b=b) for h, t, v, g, a, b in u.get("changed", [])]

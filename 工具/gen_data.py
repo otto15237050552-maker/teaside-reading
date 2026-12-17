@@ -169,3 +169,33 @@ def zen_works():
     for nd in [NANYUE, QINGYUAN] + PANG_ZEN + OTHER:
         walk(nd)
     return out
+
+
+# ---------- 正式网站：没生成的页不列 ----------
+# 按上架清单没进仓库的讲义（南师讲义、般若正观等）不生成页面，目录和谱系里也不列，免得坏链接。
+# make.py 先跑 md2html.py、build.py，再跑首页和各目录页，所以这里能看到哪些页已经生成；
+# 单独跑（输出目录里还没有 a/）时不动。
+def _gone(h):
+    return (bool(h) and not h.startswith(("http", "#")) and os.path.isdir(os.path.join(OUT, "a"))
+            and not os.path.exists(os.path.join(OUT, h.split("#")[0])))
+
+def _prune(x):
+    if isinstance(x, dict):
+        if set(x) == {"t", "by", "n", "k", "href", "lect", "note", "copy", "vols"}:  # 目录条目 I()
+            if _gone(x["href"]): x["href"] = None
+            if _gone(x["lect"]):
+                x["lect"] = None
+                x["k"][:] = [k for k in x["k"] if k != JY]
+            return
+        if set(x) == {"n", "g", "w", "s", "c"}:  # 谱系节点 N()
+            x["w"][:] = [w for w in x["w"] if not (w[2] == "j" and _gone(w[1]))]
+        for v in x.values(): _prune(v)
+    elif isinstance(x, (list, tuple)):
+        for v in x: _prune(v)
+        if isinstance(x, list):  # 只剩讲义、讲义又没生成的条目，以及什么都不剩的专题节点，整条拿掉
+            x[:] = [v for v in x if not (isinstance(v, dict) and (
+                (set(v) >= {"t", "lect", "k"} and not v["k"] and not v["href"]) or
+                (set(v) == {"n", "g", "w", "s", "c"} and v["g"] == 0 and not v["w"] and not v["c"] and not v["s"])))]
+
+for _x in (HY, FH, WUSHI, LUN, ZONG, PANG, TRUNK, NANYUE, QINGYUAN, PANG_ZEN, OTHER):
+    _prune(_x)
