@@ -1,0 +1,5 @@
+# 生成网站要的（python3 -m pip install -r requirements.txt）
+markdown>=3.5
+pillow>=10
+numpy>=1.26
+# 只有从 CBETA XML 转原文（cbeta2md.py）才要：opencc-python-reimplemented

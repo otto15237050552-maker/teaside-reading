@@ -1,0 +1,6 @@
+# 生成的网站不进仓库（make.py 的输出目录）
+site/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

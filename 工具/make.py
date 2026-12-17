@@ -1,0 +1,33 @@
+# 一条命令生成整站：python3 make.py <讲义根> <foss根> <输出目录> [--sample]
+#   正式网站（默认）：字体放在本站 fonts/（localize.py），马赛克图留在 img/ 单独文件。
+#     生成完双击 <输出目录>/index.html 就能离线看，页面之间都是相对链接；要公开时整个目录原样上传。
+#   --sample：照旧给 Claude 样站用（字体走 Google，图片写进页面，省文件数，样站一个版本最多 512 个文件）。
+# 需要：Python 3.10+，pip install -r requirements.txt（markdown、opencc、pillow、numpy）。
+import os, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+if len(args) != 3:
+    sys.exit(__doc__ or '用法：python3 make.py <讲义根> <foss根> <输出目录> [--sample]')
+H, F, OUT = args
+SAMPLE = '--sample' in sys.argv
+os.makedirs(os.path.join(OUT, 'img'), exist_ok=True)
+
+
+def run(script, *a):
+    t = time.time()
+    print(f'== {script}', flush=True)
+    subprocess.run([sys.executable, '-I', os.path.join(HERE, script), *a], check=True)
+    print(f'   {time.time() - t:.0f} 秒', flush=True)
+
+
+run('mosaic.py', OUT)          # 页头、色块的马赛克图 → img/
+run('gen_index.py', OUT)       # 首页 + site.css
+run('gen_sub.py', OUT)         # 五时、论、宗门、旁通各页（要 site.css）
+run('gen_prompts.py', OUT)     # 提示词页
+run('md2html.py', F, OUT)      # 现代阅读页 r/
+run('build.py', H, F, OUT)     # 讲义页 a/（拆页、入口页、原文页）
+run('gen_updates.py', OUT)     # 数字数，更新记录页，首页"本周更新"
+run('inline_img.py' if SAMPLE else 'localize.py', OUT)
+n = sum(len(fs) for _, _, fs in os.walk(OUT))
+print(f'完成：{OUT}，共 {n} 个文件')
