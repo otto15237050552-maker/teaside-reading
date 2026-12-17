@@ -1,0 +1,2752 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>宛陵录带读</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a teacher reading 黄檗 with you over tea, calm and warm
+   IDEA a Tang sutra scroll on paper dyed with 黄檗 bark (入潢), seventeen characters a column, with the teacher's vermilion 圈点 beside the words that matter
+   PICTURE the opening of the 宛陵录 laid out as that scroll: vertical columns, 乌丝栏 rules, a wooden roller at the end, 朱 circles on 即心是佛无心是道
+   COLOUR 檗黄 as the field, 潢纸 paper under every 原文, 墨 ink, 朱砂 as the one sharp accent; at night the same scroll on an umber table
+   TYPE Ma Shan Zheng brush for titles and the scroll, Noto Serif SC for 原文, Noto Sans SC for the teacher's talk
+   LAYOUT laptop: title and lead across the top of a yellow band, the scroll full width beneath; plan as rows with true-scale bars; then a sticky contents rail beside one 720px reading column; phone: same order, the scroll shows its first columns, contents become chips */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#14120d);
+--ink:light-dark(#1c1914,#ebe4d2);
+--soft:light-dark(#625a48,#a79e88);
+--line:light-dark(#e8dfc6,#363022);
+--bo:light-dark(#eabb36,#2b2410);
+--boink:light-dark(#1c1914,#f1d27a);
+--bosoft:light-dark(#4a3c12,#cdbb8c);
+--paper:light-dark(#fbf2d6,#231e12);
+--edge:light-dark(#b38a26,#7c6324);
+--scroll:light-dark(#f9e9b3,#e3cf96);
+--zhu:light-dark(#c0341d,#f07a5e);
+--q:light-dark(#6a4c0a,#e7c56b);
+--tint:light-dark(#fcf5e1,#1b1810);
+--bar:light-dark(#d9a722,#caa244);
+--now:light-dark(#f7e6ad,#2a2412);
+--hl:light-dark(rgba(234,187,54,.5),rgba(234,187,54,.24));
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--bo);color:var(--boink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:30px}
+.hero h1{font:400 clamp(60px,8vw,92px)/1 "Ma Shan Zheng","STKaiti","KaiTi",serif;margin:0;letter-spacing:.06em}
+.by{font:600 17px/1.6 "Noto Serif SC","Songti SC",serif;margin:12px 0 0;color:var(--bosoft)}
+.lead{margin:0;max-width:36em;font-size:17px;line-height:1.9}
+.scroll{position:relative;padding-left:20px;margin-bottom:24px}
+.roller{position:absolute;left:0;top:-12px;bottom:-12px;width:24px;border-radius:12px;background:linear-gradient(90deg,#4e3110,#b07a3c 42%,#6b4517 78%,#4e3110);box-shadow:0 10px 0 -3px rgba(0,0,0,.2)}
+.juan{writing-mode:vertical-rl;width:100%;height:calc(20.4em + 2px);overflow:hidden;font:400 clamp(17px,1.55vw,21px)/2.15 "Ma Shan Zheng","STKaiti","KaiTi",serif;background:var(--scroll);color:#1c1914;padding:1.4em 0;box-shadow:0 12px 0 -4px rgba(0,0,0,.16)}
+.juan p{margin:0;inline-size:17.6em;white-space:nowrap;border-top:1px solid rgba(60,40,10,.45);border-bottom:1px solid rgba(60,40,10,.45);border-left:1px solid rgba(60,40,10,.4)}
+.juan p.ti{display:flex;justify-content:space-between;align-items:center;border-right:1px solid rgba(60,40,10,.4)}
+.juan em{font-style:normal;-webkit-text-emphasis:open circle #c0341d;text-emphasis:open circle #c0341d;-webkit-text-emphasis-position:over right;text-emphasis-position:over right}
+.juan em.d{-webkit-text-emphasis:filled dot #c0341d;text-emphasis:filled dot #c0341d}
+.seal{font:600 .6em/1.25 "Noto Serif SC","Songti SC",serif;background:#c0341d;color:#fbefcf;padding:.4em .3em;border-radius:2px;letter-spacing:.1em}
+.cap{margin:0;max-width:54em;font-size:14px;line-height:1.8;color:var(--bosoft)}
+.plan{background:var(--tint)}
+.plan h2{font:400 clamp(28px,4vw,44px)/1.15 "Ma Shan Zheng","KaiTi",serif;margin:0 0 10px}
+.plan .intro{margin:0 0 26px;max-width:46em;color:var(--soft)}
+.route{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.route li{display:grid;grid-template-columns:2.6em minmax(0,1.35fr) minmax(0,1fr);gap:6px 24px;align-items:center;padding:16px 12px;border-bottom:1px solid var(--line)}
+.route li.now{background:var(--now)}
+.route .n{font:400 30px/1 "Ma Shan Zheng","KaiTi",serif;color:var(--q);text-align:center}
+.route .t b{font:700 17px/1.5 "Noto Serif SC","Songti SC",serif}
+.route .t b a{text-decoration:none;border-bottom:1px solid var(--zhu)}
+.route .st{font:700 13px/1 "Noto Sans SC",sans-serif;color:var(--zhu);margin-left:10px;white-space:nowrap}
+.route .cv{display:block;font-size:14px;line-height:1.7;color:var(--soft)}
+.route .kd{display:block;font-size:14.5px;line-height:1.75;margin-top:3px}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) 4.4em;gap:10px;align-items:center}
+.bar{display:flex;gap:2px;height:16px}
+.bar i{display:block;height:100%;background:var(--bar)}
+.bar i.x{background:repeating-linear-gradient(135deg,var(--bar) 0 3px,transparent 3px 7px);box-shadow:inset 0 0 0 1px var(--bar)}
+.meter span{font-size:14px;color:var(--soft);white-space:nowrap;text-align:right}
+.lecture{padding-top:clamp(36px,5vw,72px)}
+.lec{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0 56px}
+.toc{font-size:14.5px;line-height:1.6}
+.toc b{display:block;font:400 22px/1.2 "Ma Shan Zheng","KaiTi",serif;margin-bottom:12px}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--line);text-decoration:none;color:var(--soft)}
+.toc a.on{border-left-color:var(--zhu);color:var(--ink)}
+.read{width:100%;max-width:720px;margin:0 auto}
+.lec-head{padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.lec-head h2{font:400 clamp(36px,5vw,54px)/1.15 "Ma Shan Zheng","KaiTi",serif;margin:0 0 12px}
+.lec-head p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.8}
+.read p{margin:0 0 1.1em}
+.read h3{font:700 clamp(25px,3vw,30px)/1.4 "Noto Serif SC","Songti SC",serif;margin:80px 0 8px;scroll-margin-top:24px}
+.read h3 .no{font:400 1.08em/1 "Ma Shan Zheng","KaiTi",serif;color:var(--zhu);margin-right:.45em}
+.read h4{font:700 19.5px/1.5 "Noto Serif SC","Songti SC",serif;margin:44px 0 10px}
+q.o{quotes:"「" "」";font-family:"Noto Serif SC","Songti SC",serif;font-weight:600;color:var(--q)}
+.read strong{font-weight:700;background:linear-gradient(transparent 58%,var(--hl) 58%)}
+.yw{position:relative;background:var(--paper);color:var(--ink);font:400 18.5px/2.05 "Noto Serif SC","Songti SC","SimSun",serif;padding:32px 28px 20px;margin:28px 0 32px;border:2px solid var(--edge);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--edge)}
+.yw::before{content:attr(data-l);position:absolute;top:-14px;left:20px;background:var(--zhu);color:#fff;font:700 13px/1 "Noto Sans SC",sans-serif;padding:7px 10px;letter-spacing:.2em;border-radius:2px}
+.yw p{margin:0 0 .65em}
+.yw p:last-child{margin:0}
+.yw .ask{color:var(--q);font-weight:600}
+.yw.sm{font-size:16.5px;line-height:1.95}
+.yw em,.read em.e{font-style:normal;-webkit-text-emphasis:open circle var(--zhu);text-emphasis:open circle var(--zhu);-webkit-text-emphasis-position:under;text-emphasis-position:under right}
+.yw em.d{-webkit-text-emphasis:filled dot var(--zhu);text-emphasis:filled dot var(--zhu)}
+.five{margin:20px 0 30px;border-top:2px solid var(--ink);font-size:15.5px;line-height:1.75}
+.five>div{position:relative;display:grid;grid-template-columns:5.2em minmax(0,1fr) minmax(0,1fr);gap:4px 18px;padding:12px 0 12px 16px;border-bottom:1px solid var(--line)}
+.five>div::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:var(--w,0);background:var(--zhu)}
+.five .hd{font-size:13.5px;color:var(--soft);padding-block:8px}
+.five .r0{background:var(--tint)}
+.five .r1{--w:7px}.five .r2{--w:5px}.five .r3{--w:3px}.five .r4{--w:1.5px}
+.five b{font:700 17px/1.6 "Noto Serif SC","Songti SC",serif}
+.five span+span{color:var(--soft)}
+.five .note{display:block;font-size:13.5px;color:var(--soft);padding:8px 0 0;border:0}
+.pts{list-style:none;margin:16px 0 24px;padding:0}
+.pts li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:0 8px;margin-bottom:10px}
+.pts .k{font:400 21px/1.75 "Ma Shan Zheng","KaiTi",serif;color:var(--zhu)}
+.pts b{font-family:"Noto Serif SC","Songti SC",serif}
+.cha{margin:52px 0 0;padding:24px 0 0;border-top:3px double var(--edge)}
+.cha h5{font:700 17px/1.4 "Noto Serif SC","Songti SC",serif;margin:26px 0 10px}
+.cha h5:first-child{margin-top:0}
+.xian{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.8}
+.xian li{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:0 12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.xian .to{font:600 14px/1.95 "Noto Serif SC","Songti SC",serif;color:var(--zhu);white-space:nowrap}
+.wu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15.5px;line-height:1.8;align-items:start}
+.wu .w,.wu .z{font:700 13px/1 "Noto Serif SC","Songti SC",serif;padding:5px 6px;border-radius:2px;margin-top:5px}
+.wu .w{background:var(--zhu);color:#fff}
+.wu .z{background:var(--ink);color:var(--bg)}
+.wu p{margin:0}
+.wu p.zz{margin-bottom:16px}
+.daily{background:var(--tint);border-radius:4px;padding:16px 20px;font-size:16px;line-height:1.85}
+.daily p{margin:0 0 .75em}
+.daily p:last-child{margin:0}
+.end{background:var(--bo);color:var(--boink)}
+.end .in{max-width:720px;margin:0 auto}
+.end h3{font:400 clamp(30px,4vw,40px)/1.2 "Ma Shan Zheng","KaiTi",serif;margin:0 0 14px}
+.end .one{font:600 19px/1.8 "Noto Serif SC","Songti SC",serif;margin:0 0 18px}
+.end ol{margin:0;padding-left:1.4em}
+.end li{margin-bottom:9px}
+.end h4{font:700 18px/1.5 "Noto Serif SC","Songti SC",serif;margin:32px 0 8px}
+.end ul{margin:0;padding-left:1.2em}
+.next{margin-top:32px;padding:22px 24px;background:var(--bg);color:var(--ink);border-radius:4px}
+.next h4{margin:0 0 4px}
+.next .cv{font-size:14.5px;color:var(--soft);margin:0 0 12px}
+.next p{margin:0 0 .8em}
+.next p:last-child{margin:0}
+.go{font-weight:700;color:var(--zhu)}
+.scroll-x{overflow-x:auto;margin:18px 0 24px;background:var(--paper);border:2px solid var(--edge);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--edge);padding:10px 14px}
+.yao{border-collapse:collapse;width:100%;font:600 17px/1.4 "Noto Serif SC","Songti SC",serif}
+.yao th{font:400 22px/1 "Ma Shan Zheng","KaiTi",serif;color:var(--zhu);padding:10px 10px 10px 2px;text-align:left;width:2em}
+.yao td{text-align:center;padding:10px 6px;white-space:nowrap}
+.yao tr:first-child td{color:var(--soft);font-weight:400;border-bottom:1px dashed var(--edge)}
+.route .st.done{color:var(--soft)}
+.foot{font-size:14px;line-height:1.85;color:var(--soft)}
+.foot .in{max-width:720px;margin:0 auto}
+.foot p{margin:0 0 .6em}
+.yw[id]{scroll-margin-top:34px}.fig{margin:26px 0 30px}.fig svg{display:block;width:100%;height:auto}.fig figcaption{font-size:14px;line-height:1.75;color:var(--soft);margin-top:10px;text-align:center}.tw{--mt:light-dark(#8a6a1c,#6f5820);--pit:light-dark(#2a2416,#050403)}.tw .sky{fill:var(--tint);stroke:var(--line)}.tw .sun{fill:var(--bar)}.tw .ray{stroke:var(--bar);stroke-width:3;stroke-linecap:round}.tw .ray.cut{stroke-dasharray:3 7}.tw .mt{fill:var(--mt)}.tw .pit{fill:var(--pit)}.tw .gd{stroke:var(--edge);stroke-width:2}.tw text{font-family:"Noto Serif SC","Songti SC",serif}.tw .lb{font-size:26px;font-weight:700;fill:#fff8e6}.tw .lc{font-size:22px;fill:#f3e3b8}.tw .pt{font-size:22px;fill:#e7c56b}
+.lu{list-style:none;margin:20px 0 28px;padding:0;position:relative}
+.lu::before{content:"";position:absolute;left:calc(1.05em - 1px);top:.6em;bottom:.6em;width:2px;background:var(--line)}
+.lu li{display:grid;grid-template-columns:2.1em minmax(0,1fr);gap:0 14px;margin-bottom:16px;position:relative}
+.lu .z{font:400 26px/1.3 "Ma Shan Zheng","KaiTi",serif;color:var(--zhu);background:var(--bg);text-align:center;position:relative;z-index:1;align-self:start;padding:2px 0}
+.lu b{font:700 16px/1.6 "Noto Serif SC","Songti SC",serif;display:block}
+.lu p{margin:2px 0 0;font-size:15.5px;line-height:1.75}
+.lu i{font-style:normal;font-size:12.5px;color:var(--bg);background:var(--q);border-radius:2px;padding:1px 5px;margin-right:6px}
+.lu i.a{background:var(--zhu)}
+.liu{list-style:none;margin:18px 0 26px;padding:0;border-top:2px solid var(--ink)}
+.liu li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.liu .k{font:400 22px/1.4 "Ma Shan Zheng","KaiTi",serif;color:var(--zhu);white-space:nowrap}
+.liu p{margin:0;font-size:15.5px;line-height:1.8}
+.liu .t{display:block;font-size:13px;line-height:1.6;color:var(--soft);letter-spacing:.05em}
+.dui{margin:20px 0 28px;border-top:2px solid var(--ink);font:15.5px/1.75 "Noto Serif SC","Songti SC",serif}
+.dui>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px;padding:11px 0;border-bottom:1px solid var(--line)}
+.dui>.hd{font:700 13.5px/1.5 "Noto Sans SC",sans-serif;color:var(--soft);padding:9px 0}
+.dui b{color:var(--zhu);font-weight:700}
+.tw .arc{fill:none;stroke:var(--zhu);stroke-width:3;stroke-dasharray:9 7;stroke-linecap:round}
+.tw .ah{fill:var(--zhu)}.tw .sk{font-size:22px;fill:var(--soft)}.tw .sk2{font-size:26px;font-weight:700;fill:var(--q)}
+@media(max-width:480px){.dui{font-size:14.5px}.dui>div{gap:4px 12px}}
+@media(min-width:1120px){.lec{grid-template-columns:minmax(0,1fr) minmax(0,720px) minmax(0,1fr)}.toc{grid-column:1;justify-self:end;width:min(100%,220px);position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start}.read{grid-column:2}}
+@media(max-width:1119px){.toc{max-width:720px;width:100%;margin:0 auto 26px}.toc b{display:none}.toc nav{display:flex;flex-wrap:wrap;gap:8px}.toc a{border:1px solid var(--line);border-radius:999px;padding:3px 12px}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.route li{grid-template-columns:2.4em minmax(0,1fr);padding-inline:6px}.meter{grid-column:2}.five>div{grid-template-columns:minmax(0,1fr)}.five .hd{display:none}}
+@media(max-width:480px){body{font-size:16.5px}.yw{padding:30px 16px 16px;font-size:17.5px}.daily{padding:14px 16px}.next{padding:18px 16px}.xian li{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band hero">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>宛陵录</h1>
+<p class="by">黄檗断际禅师　喝茶带读</p>
+</div>
+<p class="lead">黄檗希运禅师晚年住在宛陵（今安徽宣城）开元寺，宰相裴休早晚来问法，回去记下来，就是这卷四千五百来字的《宛陵录》。它翻来覆去只讲一件事：你的心本来就是佛，只要别在这颗心上另起一个心。咱们分八讲慢慢读，原文印在黄纸上，我的话写在旁边。</p>
+</div>
+<div class="scroll" role="img" aria-label="《宛陵录》开篇，排成唐人写经卷子的样子，竖行每行十七字，朱笔圈出“即心是佛，无心是道”">
+<span class="roller"></span>
+<div class="juan"><p class="ti"><span>黄檗断际禅师宛陵录</span><span class="seal">断际</span></p><p>裴相公问师曰山中四五百人几人得和尚</p><p>法师云得者莫测其数何故<em class="d">道</em><em class="d">在</em><em class="d">心</em><em class="d">悟</em><em class="d">岂</em><em class="d">在</em></p><p><em class="d">言</em><em class="d">说</em>言说只是化童蒙耳问如何是佛师云</p><p><em>即</em><em>心</em><em>是</em><em>佛</em><em>无</em><em>心</em><em>是</em><em>道</em>但无生心动念有无长</p><p>短彼我能所等心心本是佛佛本是心心如</p><p>虚空所以云佛真法身犹若虚空不用别求</p><p><em class="d">有</em><em class="d">求</em><em class="d">皆</em><em class="d">苦</em>设使恒沙劫行六度万行得佛菩</p><p>提亦非究竟何以故为属因缘造作故因缘</p><p>若尽还归无常所以云报化非真佛亦非说</p><p>法者但识自心无我无人本来是佛问圣人</p><p>无心即是佛凡夫无心莫沈空寂否师云法</p><p>无凡圣亦无沈寂法本不有莫作无见法本</p><p>不无莫作有见有之与无尽是情见犹如幻</p><p>翳所以云见闻如幻翳知觉乃众生祖师门</p><p>中只论<em class="d">息</em><em class="d">机</em><em class="d">忘</em><em class="d">见</em>所以忘机则佛道隆分别</p><p>则魔军炽问心既本来是佛还修六度万行</p><p>否师云悟在于心非关六度万行六度万行</p><p>尽是化门接物度生边事设使菩提真如实</p><p>际解脱法身直至十地四果圣位尽是度门</p><p>非关佛心心即是佛所以一切诸度门中佛</p><p>心第一但无生死烦恼等心即不用菩提等</p><p>法所以道佛说一切法度我一切心我无一</p><p>切心何用一切法从佛至祖并不论别事唯</p><p>论一心亦云一乘所以十方谛求更无余乘</p><p>此众无枝叶唯有诸贞实所以此意难信达</p><p>摩来此土至梁魏二国秖有可大师一人密</p><p>信自心言下便会即心是佛身心俱无是名</p><p>大道大道本来平等所以深信含生同一真</p><p>性心性不异即性即心心不异性名之为祖</p></div>
+</div>
+<p class="cap">唐人写经，纸要先用黄檗树皮熬的汁染过，叫“入潢”，防虫蛀，也染出这一层暖黄；每行十七字，不加标点。禅师的名字，本来就是经卷的颜色。字旁的朱圈朱点，是我替你圈的。</p>
+</div>
+</header>
+
+<section class="band plan" id="plan">
+<div class="wrap">
+<h2>学习规划：八讲读完一卷</h2>
+<p class="intro">全卷十节：前八节是问答，后两节是上堂开示。下面每一行是一讲，横条按原文字数画，条越长，那一讲要啃的原文越多。最后一条画成斜纹，是提醒你那段多半是后人添的，第八讲专门讲。八讲已经全部讲完，都在这一页上；点每一行的题目，就能跳到那一讲。第八讲末尾有全卷总复习。</p>
+<ol class="route">
+<li><span class="n">一</span><div class="t"><b><a href="#l1">即心是佛，无心是道</a></b><span class="st done">已讲</span><span class="cv">导读：黄檗、裴休与这卷书 · 第一节 道在心悟 · 第二节 即心是佛，无心是道</span><span class="kd">先认人、认书；再读全卷的总纲，弄清“无心”为什么不是脑子一片空白。</span></div><div class="meter"><div class="bar" style="width:33.7%"><i style="flex:44"></i><i style="flex:215"></i></div><span>259 字</span></div></li>
+<li><span class="n">二</span><div class="t"><b><a href="#l2">谁度谁</a></b><span class="st done">已讲</span><span class="cv">第三节 六度万行与一心 · 第四节 佛与众生不可得</span><span class="kd">心本来是佛，还修不修六度？佛到底度没度众生，三十二相又算什么？</span></div><div class="meter"><div class="bar" style="width:100%"><i style="flex:247"></i><i style="flex:521"></i></div><span>768 字</span></div></li>
+<li><span class="n">三</span><div class="t"><b><a href="#l3">一切见都放下</a></b><span class="st done">已讲</span><span class="cv">第五节 无边身与无所求 · 第六节 说法与无一法可得</span><span class="kd">六个“不作”；文殊为什么被贬到铁围山；“本来无一物”是不是标准答案。</span></div><div class="meter"><div class="bar" style="width:85.8%"><i style="flex:511"></i><i style="flex:148"></i></div><span>659 字</span></div></li>
+<li><span class="n">四</span><div class="t"><b><a href="#l4">妄念起时，佛在哪里</a></b><span class="st done">已讲</span><span class="cv">第七节 心佛不异与发菩提心</span><span class="kd">妄念正起的时候佛在哪？黄檗答：觉正是佛。还有“山是山，水是水”。</span></div><div class="meter"><div class="bar" style="width:97.9%"><i style="flex:752"></i></div><span>752 字</span></div></li>
+<li><span class="n">五</span><div class="t"><b><a href="#l5">一团水银</a></b><span class="st done">已讲</span><span class="cv">第八节 六道、慈悲、精进与出三界 · 问答部分回头看</span><span class="kd">一团水银，颗颗皆圆；无缘大慈；歌利王和忍辱仙人。读完把八段问答串成一条线。</span></div><div class="meter"><div class="bar" style="width:54.4%"><i style="flex:418"></i></div><span>418 字</span></div></li>
+<li><span class="n">六</span><div class="t"><b><a href="#l6">识取自心</a></b><span class="st done">已讲</span><span class="cv">第九节 上堂（上）：从“即心是佛”到“枉服大乘法药”</span><span class="kd">“即如今言语者，正是汝心”；心怎么造出六道；为什么要“唯置一床，寝疾而卧”。</span></div><div class="meter"><div class="bar" style="width:68.2%"><i style="flex:524"></i></div><span>524 字</span></div></li>
+<li><span class="n">七</span><div class="t"><b><a href="#l7">如痴人相似</a></b><span class="st done">已讲</span><span class="cv">第九节 上堂（下）：从“如今但一切时中”到“真佛无口”</span><span class="kd">终日任运腾腾，如痴人相似；黄叶止啼；扬眉动目、机锋对答算不算悟。</span></div><div class="meter"><div class="bar" style="width:76.2%"><i style="flex:585"></i></div><span>585 字</span></div></li>
+<li class="now"><span class="n">八</span><div class="t"><b><a href="#l8">寒彻骨，梅花香</a></b><span class="st">最新</span><span class="cv">第十节 上堂“闲时办得下，忙时得用” · 全卷总复习</span><span class="kd">看赵州“无”字、“不是一翻寒彻骨”为什么多半不是黄檗原话，它和“无心”怎么相处。</span></div><div class="meter"><div class="bar" style="width:73%"><i class="x" style="flex:561"></i></div><span>561 字</span></div></li>
+</ol>
+</div>
+</section>
+
+<section class="band lecture" id="l1">
+<div class="lec">
+<aside class="toc"><b>第一讲</b><nav>
+<a href="#l1-intro">开讲前：两个人，一卷书</a>
+<a href="#l1-s1">第一节　道在心悟</a>
+<a href="#l1-s2">第二节　即心是佛，无心是道</a>
+<a href="#l1-end">小结与下一讲</a>
+</nav></aside>
+<article class="read">
+<div class="lec-head">
+<h2>第一讲　即心是佛，无心是道</h2>
+<p>这一讲读：开讲前的导读，第一节“道在心悟”，第二节“即心是佛，无心是道”。</p>
+</div>
+
+<p>茶倒上了，咱们开讲。</p>
+<p>这一讲读的原文很短，两节加起来才两百多字，可分量最重：第二节开头那八个字，是整卷《宛陵录》的总纲，后面七讲，说到底都在给它作注。所以今天我讲得慢一点。</p>
+<p>开讲前，我想先花点工夫，带你认识两个人、一卷书。语录跟论著不一样，它是活人对活人说的话。不知道说话的是谁、问话的人心里揣着什么，很多妙处就从指缝里漏过去了。</p>
+
+<h3 id="l1-intro"><span class="no">导读</span>开讲前：两个人，一卷书</h3>
+
+<h4>说话的人：黄檗希运</h4>
+<p>黄檗希运，福建福州人，小时候在家乡的黄檗山出了家。黄檗是一种树，树皮里层是鲜亮的黄色，能入药，也能染色。后来他到江西高安的鹫峰山住持，因为念着老家，就把这座山也叫作黄檗山，大家便称他黄檗禅师。</p>
+<p>古书里说他身高七尺，额头正中隆起一块，像颗肉珠子；说话声音清朗，性情淡泊。这是个让人见一面就忘不了的人。</p>
+<p>他的老师是百丈怀海，百丈的老师是马祖道一。有个故事很能看出黄檗的分量。一天，百丈跟他讲起当年参马祖的事，说马祖冲他大喝一声，他耳朵聋了整整三天。黄檗听了，不觉吐了吐舌头。百丈问：你往后是不是打算嗣马祖去？黄檗说：不。今天听老师一说，我才见识了马祖的大机大用，可我并不认识马祖；要是嗣马祖，往后会断了我的儿孙。百丈于是说了一句后来很有名的话：<q class="o">见与师齐，减师半德；见过于师，方堪传授。</q>见地只跟老师一般齐，德行就只剩老师的一半；见地超过了老师，才配接这个法。</p>
+<p>黄檗门下最有名的学生，是后来开出临济宗的临济义玄。临济在黄檗那里三年，三次去问“什么是佛法的大意”，三次都挨了打。他灰了心要走，黄檗指他去见大愚和尚。大愚听他说完，骂道：黄檗这么老婆心切，为你累得半死，你还跑到我这儿来问自己有错没错！临济当下大悟，冲口而出：<q class="o">元来黄檗佛法无多子！</q>原来黄檗的佛法，没多少东西。</p>
+<p>这句“无多子”，你读《宛陵录》时可以常想着。黄檗翻来覆去，确实就那么一点东西；可就这一点，得你自己撞上。</p>
+<p>他去世以后，朝廷赐谥号“断际禅师”。“际”是边际、两头，断际，就是把两头截断。读完今天这一讲你再回头看这个谥号，会觉得起得真准。</p>
+
+<h4>问话的人：裴休</h4>
+<p>问话的人叫裴休，唐宣宗时的宰相，也是有名的书法家，他写的《圭峰禅师碑》到今天还是练楷书的人常临的帖。</p>
+<p>裴休信佛信得极深，而且是读书人的那种信，爱刨根问底。遇见黄檗之前，他的老师是圭峰宗密。宗密是华严宗的大师，又是禅门荷泽神会一系的传人，学问极大。裴休跟他学了多年，宗密好几部书的序，都是裴休写的。</p>
+<p>这里有个特别有意思的背景。裴休曾经写信问宗密：禅门这么多家，各家到底主张什么？宗密回了一封长信，后来题作《中华传心地禅门师资承袭图》。信里，宗密对马祖这一系，也就是黄檗所在的洪州宗，有一段很不客气的话。大意是说：洪州宗认为起心动念、扬眉动目、所作所为，全是佛性的作用，连贪嗔烦恼也是佛性。宗密在书里还把洪州宗的路数概括成一句话：<q class="o">触类是道而任心。</q>碰到什么都是道，只管任心自在。他担心的是，这么讲下去，人会把烦恼也认作佛性，失了分寸。</p>
+<p>宗密在会昌元年（841年）去世。第二年，裴休到洪州做官，就把黄檗请进了城，早晚问道。</p>
+<p>你想想这个画面：一个被老师提醒过“洪州宗容易流于任心”的学生，转过身来拜了洪州宗的大师。他心里会揣着什么问题？他会盯着哪里问？我不敢说黄檗今天这两句是专门冲着宗密说的，可你把这段背景放在心里，等会儿读到黄檗说完“即心是佛”，紧跟着补一句“无心是道”，还当场点明“但无生心动念”，你就知道这一句补得有多要紧。</p>
+
+<h4>这卷书是怎么来的</h4>
+<p>裴休自己写过一篇序，交代得很清楚。这篇序收在《传心法要》的卷首，你在另一边读《传心法要》时也会碰到：</p>
+<div class="yw sm" data-l="裴休序">
+<p>予会昌二年，廉于钟陵，自山迎至州，憩龙兴寺，旦夕问道。大中二年，廉于宛陵，复去礼迎，至所部，安居开元寺，旦夕受法。退而纪之，十得一二，佩为心印，不敢发扬。</p>
+</div>
+<p>会昌二年（842年），他在钟陵（今江西南昌）做官，把黄檗从山里请到城中的龙兴寺；大中二年（848年），他调任宛陵（今安徽宣城），又把黄檗请去，住在开元寺。两回都是“旦夕”，早早晚晚地问。每次回去就把听到的记下来，他自己说“十得一二”，十句里只记得下一两句。这些笔记他贴身藏着，当作心印，不敢拿出来。一直到大中十一年（857年），他才把稿子交给黄檗门下的两位僧人，带回山里，请长老们核对：跟大家平日亲耳听到的，有没有出入。</p>
+<p>后来流传的黄檗语录分成两部分，《传心法要》和《宛陵录》。《宛陵录》，顾名思义，大体就是宛陵那段日子的记录。所以你读它，心里可以摆这么一个场景：宣城开元寺的一间屋子，一位地方大员处理完公事过来，坐下就问，一问就是半夜。</p>
+<p>顺便说个小细节。开头称裴休为“裴相公”，相公是对宰相的尊称。可他848年在宛陵时还不是宰相，过了几年才拜相。可见我们手里这个本子，是后来整理时才用上的称呼。语录都是这样一层层记录、整理、传抄下来的，这一点到第八讲会很要紧。</p>
+
+<h4>这卷书长什么样，怎么读</h4>
+<p>全卷四千五百来字，分十节。前八节是问答，一问一答，往来很快。第一问点了裴休的名，后面的问话没写是谁，多半还是裴休，也可能有在座的僧人。后两节是“上堂”，就是黄檗登上法座，对全体大众开示。</p>
+<p>最后一节有点特别。里面教人“看赵州无字”，结尾还有那首人人会背的“不是一翻寒彻骨，争得梅花扑鼻香”。这段话的口气、用词、用功的方法，都是宋代以后“看话禅”的路数，学界一般认为是后人添进来的，不是黄檗原话。有意思的是，明代的云栖袾宏把这段话收进《禅关策进》，放在全书第一篇，还加了一句评语：<q class="o">此后代提公案看话头之始也。</q>他把它当成看话头的源头；今天的学者多半认为方向正好相反，是看话禅成熟以后，这段话被归到了黄檗名下。我们不回避它，第八讲专门讲：它为什么会被添进来，它跟“无心”的宗风有什么张力，又有哪些地方能互相成全。</p>
+<p>读语录有个窍门：别把它当论文读，当成看两个人过招。每一问，先停一下，想想问的人卡在哪里，他心里默认了什么；再看黄檗怎么一拨，把那个默认拨掉。很多时候黄檗不是在回答问题，是在拆问题。问题拆掉了，答案也就用不着了。</p>
+<p>好，人认识了，书也认识了，咱们翻开第一页。</p>
+
+<h3 id="l1-s1"><span class="no">第一节</span>道在心悟</h3>
+<div class="yw" data-l="原文">
+<p><span class="ask">裴相公问师曰：“山中四五百人，几人得和尚法？”</span></p>
+<p>师云：得者莫测其数。何故？<em>道在心悟，岂在言说</em>？言说只是化童蒙耳。</p>
+</div>
+
+<h4>一个宰相式的问题</h4>
+<p>开卷第一问就很有味道。裴休没问“什么是佛”，也没问“怎么修”，他问的是：<q class="o">山中四五百人，几人得和尚法？</q></p>
+<p>你品品这个问题。一个做官的人，习惯的是什么？名册、数字、考核。一个衙门多少人，几个能干，几个混日子，心里得有本账。他看黄檗山上四五百个和尚，很自然地就问：这里头，有几个是真得了您的法？</p>
+<p>这一问底下，其实还压着一层更私人的心思。一个人问“有几个人得了”，心里多半也在问：我算不算一个？我离那个“得”还有多远？这是所有学东西的人都会有的心思：想知道终点在哪儿，想知道自己排第几。</p>
+
+<h4>莫测其数：三层意思</h4>
+<p>黄檗怎么答？<q class="o">得者莫测其数。</q>得了的，数不清。</p>
+<p>注意，他没说“很多”，也没说“没几个”，他说“莫测”，量不出来。紧接着给了原因：<q class="o">何故？道在心悟，岂在言说？</q></p>
+<p><strong>第一层，最浅的一层：数不清，是因为没法从外面数。</strong>在禅院里，老师看学生得没得，常常靠问答、靠机锋，看他说出来的话对不对路。裴休大概也这么想：问一问，答得好的就是得了。黄檗一句话把这把尺子收了：悟在心里，不挂在嘴上。会说的未必得了，不会说的未必没得。既然从外面看不出来，又怎么数？</p>
+<p><strong>第二层，往深里走一步：“得”这个字本身就经不起推敲。</strong>得，是本来没有、后来有了，好比口袋里本来没钱，发了工资，“得”了。可往后读你会看到，黄檗一而再、再而三地说：实无一法可得（第三讲），菩提无所得（第四讲）。如果法本来就不是一样能“得”的东西，那问“几人得”，就有点像问“这屋里有几个人得到了空气”。说一个也没有吧，人人都在喘气；说都得了吧，空气也不是谁领回家的。只好说：莫测其数。</p>
+<p><strong>第三层，最深的一层，要读完全卷才回味得出来：本来是佛，人人具足。</strong>在这个意义上，不光山上四五百人，连问话的裴休、连今天读书的你，都在那个“莫测其数”里头，差别只在认没认出来。这一层我只点一下，你先揣着。</p>
+
+<h4>言说只是化童蒙</h4>
+<p>最后半句：<q class="o">言说只是化童蒙耳。</q>说出来的话，只是用来教化童蒙的。</p>
+<p>“童蒙”这个词，裴休一听就懂，它出自《易经》的蒙卦：“匪我求童蒙，童蒙求我。”童蒙，就是蒙昧未开的孩子，引申为还没开眼的人。“化”是教化、引导。</p>
+<p>这话初听有点刺耳，好像在说讲经说法都是哄小孩。其实它不是贬低言说，是给言说定位：言说是给还没看见的人指路用的。佛经里有个老比方，用手指指月亮。没有那根手指，你不知道往哪儿看；可你要是盯着手指头不放，把手指当成了月亮，那就坏了。《楞严经》说，这样的人不但没看见月亮，连手指也认错了，因为他把手指当成了它不是的东西。</p>
+<p>所以黄檗在全卷第一段，先给后面四千多字打了一针预防针：我下面说的，全是言说，是指月的手指。等会儿你读到“即心是佛”，别把这四个字揣进兜里，当成得了个宝贝；它是手指，你顺着它看过去。</p>
+<p>《传心法要》里还有个更狠的说法。黄檗说，有人不在心上悟，只在教法上悟，<q class="o">遂成逐块，忘于本心</q>。“逐块”是个典故：你朝狗扔一块土，狗追着土块跑；你朝狮子扔一块土，狮子直扑扔土的人。古话叫“狮子咬人，韩卢逐块”。言说，就是那块土。</p>
+<p>到了全卷后面的上堂里（第七讲），黄檗会把这个意思说得更直白：<q class="o">如来所说，皆是化人，犹如黄叶为金，权止小儿啼。</q>拿片黄叶子当金子，哄住哭闹的孩子。开头“化童蒙”，后头“黄叶止啼”，前后是一条线，你可以先记下。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第四讲</span><span>“这个法，岂是汝于言句上解得他？……此意唯是默契得。”同一个意思，到第七节说得更细。</span></li>
+<li><span class="to">第三讲</span><span>“汝若见有法可说，即是以音声求我。”黄檗自己正在说法，却不许你把他的话当成“法”。</span></li>
+<li><span class="to">第七讲</span><span>“如来所说，皆是化人，犹如黄叶为金，权止小儿啼。”“化童蒙”的回声。</span></li>
+<li><span class="to">第三、四讲</span><span>“实无一法可得，名坐道场”；“菩提无所得”。回头看裴休那个“得”字。</span></li>
+<li><span class="to">传心法要</span><span>裴休序：“说之者，不立义解，不立宗主，不开户牖，直下便是，动念即乖。”</span></li>
+</ul>
+<h5>容易想岔</h5>
+<div class="wu">
+<span class="w">误</span><p>道不在言说，那读书听法都没用，干脆不读了。</p>
+<span class="z">正</span><p class="zz">黄檗自己说了一整卷。言说是指月的手指，童蒙正用得着；毛病不在用言说，在把言说当成了道。《金刚经》的筏喻说得好：过河要用筏，过了河别扛着筏走。</p>
+<span class="w">误</span><p>“得者莫测其数”是在夸自己徒弟多。</p>
+<span class="z">正</span><p class="zz">恰恰相反，他是拒绝报数。一报数，就把“得”当成了可以清点的东西。</p>
+<span class="w">误</span><p>那修行就没法判断进退了。</p>
+<span class="z">正</span><p>不是没法判断，是别拿嘴上的功夫当尺子。真有长进，在心上：被一句话刺到的时候，那根刺扎得没那么深了；想要的东西，攥得没那么紧了。这种变化，自己往往最清楚，也最说不出来。</p>
+</div>
+<h5>放到日子里</h5>
+<div class="daily">
+<p>我们这个时代特别爱“数”：读了几本书，打卡多少天，坐了多少小时，听了几门课。数本身不坏，可它很容易悄悄变成裴休那一问：我算不算得了？下回发现自己在给修行记账、给领悟打分，笑一笑，想起“莫测其数”。</p>
+<p>还有个小练习：读这份讲义，每读完一段，别急着往下，停一口气的工夫，看看此刻，在这些字之前，是什么在读。不用找答案，看一眼就行。</p>
+</div>
+</aside>
+
+<h3 id="l1-s2"><span class="no">第二节</span>即心是佛，无心是道</h3>
+<p>这一节分两段。前一段裴休问“如何是佛”，黄檗给出总纲；后一段裴休追问一个很实在的担心。先看前一段。</p>
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“如何是佛？”</span></p>
+<p>师云：<em>即心是佛，无心是道</em>。但无生心动念、有无、长短、彼我、能所等心，心本是佛，佛本是心，心如虚空。所以云：“佛真法身，犹若虚空。”<em class="d">不用别求，有求皆苦</em>。设使恒沙劫行六度万行得佛菩提，亦非究竟。何以故？为属因缘造作故。因缘若尽，还归无常。所以云：“报化非真佛，亦非说法者。”<em class="d">但识自心，无我无人，本来是佛</em>。</p>
+</div>
+
+<h4>“如何是佛”：禅门里被问得最多的一句</h4>
+<p>如何是佛？这一问在禅宗史上被问过成千上万遍，答案五花八门。后来的禅师有答“麻三斤”的，有答“干屎橛”的，也有一棒子打过去的。那些答法，是要把问的人从概念里一把拽出来。</p>
+<p>黄檗对裴休不这样，他给的是正面的、讲道理的回答。这正是《传心法要》和《宛陵录》难得的地方：马祖这一系以棒喝机锋出名，难得有一位大禅师肯坐下来，把道理一层一层讲给你听。为什么？大概因为对面坐的是裴休。对一个饱读经论、习惯讲道理的读书人，先用他听得懂的话把路铺好，再一步一步把路拆掉。</p>
+
+<h4>两句话：一句说“本来是什么”，一句说“道上什么样”</h4>
+<p>黄檗答：<q class="o">即心是佛，无心是道。</q></p>
+<p>这两句四字对四字，是整卷的总纲。我建议你写在一张纸上，压在茶杯底下，后面读到哪段卡住了，就回到这张纸上来。</p>
+<p>先说前一句。“即心是佛”不是黄檗发明的，是他师爷马祖的招牌话。马祖那里有个故事，你一定得听听。</p>
+<p>有个和尚叫法常，问马祖：如何是佛？马祖说：即心是佛。法常当下就悟了，后来到浙江的大梅山住下，一住多年。马祖想试试他，派个和尚去问：你在马大师那里得了什么，就跑到这山里住着？法常说：马师跟我说“即心是佛”，我就在这儿住下了。来人说：马大师最近佛法又变了，又说“非心非佛”了。法常说：这老汉没完没了地惑乱人！任他非心非佛，我只管即心即佛。来人回去一说，马祖对大众讲了一句：<q class="o">梅子熟也。</q>梅子熟了。</p>
+<p>这个故事说明什么？“即心是佛”不是一个要你记住的观点，是一个要你认出来的事实。认出来了，别人说“非心非佛”也动不了你；没认出来，你今天信“即心是佛”，明天听人说“非心非佛”，又跟着转了。</p>
+<p>马祖自己还说过，他说“即心即佛”，是<q class="o">为止小儿啼</q>。小孩哭着到处找佛，先告诉他：佛就在你心里，哭就止住了。哭止住了呢？那就“非心非佛”，连这句话也不必抱着了。你看，这跟第一节的“言说只是化童蒙”是一个意思。</p>
+
+<h4>为什么非补一句“无心是道”不可</h4>
+<p>好，即心是佛。可问题马上就来了：这个“心”，是哪个心？</p>
+<p>要是理解成“我脑子里转的念头、我的情绪、我的想法就是佛”，那就麻烦了：我生气，生气是佛；我贪，贪也是佛；那还修什么？这正是前面说的宗密那层担心，“触类是道而任心”。说实话，这个担心不是多余的。历史上把“即心是佛”理解歪了、拿来给自己放纵当借口的，从来没断过。</p>
+<p>所以黄檗紧跟着补上第二句：无心是道。这一句像个保险栓。心是佛，没错；可走在道上的样子，是“无心”。</p>
+<p>那什么是无心？这是今天最要紧的地方。注意，黄檗没让你自己去猜，他当场就下了定义：</p>
+<p><q class="o">但无生心动念、有无、长短、彼我、能所等心，心本是佛，佛本是心。</q></p>
+<p>他说的“无心”，不是没有心，是没有这几样心。“生心动念”是总的说法：在本来无事的地方，起一个心、动一个念，要抓点什么。后面四对，是这一“起”最常见的四种样子，从粗到细排着。我列在下面：</p>
+<div class="five">
+<div class="hd"><span>要“无”掉的</span><span>是什么</span><span>日常里长这样</span></div>
+<div class="r0"><b>生心动念</b><span>总的那一“起”：本来清清楚楚、无事，忽然起一个“要怎样”。</span><span>安安静静喝着茶，忽然冒出一句：“我得趁这会儿好好观照一下。”</span></div>
+<div class="r1"><b>有无</b><span>最粗的一刀，把一切切成“有”和“没有”。</span><span>这事成没成？我得没得？我刚才有没有妄念？</span></div>
+<div class="r2"><b>长短</b><span>比较、衡量：长短、高低、好坏、快慢。</span><span>他比我修得好；今天比昨天坐得好。</span></div>
+<div class="r3"><b>彼我</b><span>把“我”和“别人”劈开。</span><span>我的看法，他的看法；我对，他错。</span></div>
+<div class="r4"><b>能所</b><span>最细的一层：能看的和被看的，能想的和被想的。</span><span>哪怕在“观照自己的心”，只要有一个“我在照”、一个“被照的心”，就已经劈成两半了。</span></div>
+<span class="note">左边的红线越粗，那一层分别越粗、越好认；越往下越细，越难察觉。</span>
+</div>
+<p>到了“能所”这一层，你会发现一件有点吓人的事：连“我要做到无心”这个念头本身，也是一对能所，一个“我”，要去达成一个“无心”。所以无心不是一种你能“做到”的状态。这一点先放着，等会儿裴休追问的时候，黄檗会把它说透。</p>
+
+<h4>心如虚空</h4>
+<p>去掉这些，剩下什么？黄檗说：<q class="o">心本是佛，佛本是心，心如虚空。</q></p>
+<p>“虚空”是黄檗最爱打的比方，《传心法要》里用得更多。为什么偏偏是虚空？我给你数四点：</p>
+<ol class="pts">
+<li><span class="k">一</span><span><b>没有形状。</b>你没法说天空是方的圆的。心也是，没法指着说心长这样。</span></li>
+<li><span class="k">二</span><span><b>没有边。</b>你找不到天空在哪儿到头。心也找不到边。</span></li>
+<li><span class="k">三</span><span><b>不会被弄脏。</b>云来了，雷来了，沙尘暴来了，天空本身被染黑了吗？没有。云一散，它还是那片天。心里来了念头、来了烦恼，心本身也没被染上。</span></li>
+<li><span class="k">四</span><span><b>什么都容得下。</b>太阳月亮、飞鸟炊烟，都在里面，它一样也不推开。</span></li>
+</ol>
+<p>这四点合起来，你就明白为什么“无心”不是空白：天空并不是没有云的时候才是天空，有云的时候它也是天空，只是它不抓着任何一朵云。</p>
+<p>《传心法要》里黄檗打过一个更动人的比方：太阳升起来，明亮遍满天下，可虚空并没有因此变亮；太阳落下去，黑暗遍满天下，虚空也没有因此变暗。<q class="o">明暗之境，自相陵夺；虚空之性，廓然不变。</q>明和暗自己在那儿你争我夺，虚空始终是那个虚空。</p>
+<p>不过，比喻总有比不到的地方。虚空是没有知觉的，心却是明明白白的。黄檗自己清楚这一点，后面上堂时他会说，心体如虚空，可<q class="o">亦不一向是无，有而不可见</q>（第六讲）。《传心法要》里说得更细：本心不属见闻觉知，亦不离见闻觉知。所以用这个比喻时，取它的无形、无边、不染、能容，别取它的死寂。</p>
+
+<h4>佛真法身，犹若虚空</h4>
+<p>接着黄檗引了一句经：<q class="o">佛真法身，犹若虚空。</q>这句出自《金光明经》，原文后面还有两句：“应物现形，如水中月。”佛真正的身体，也就是法身，像虚空一样；它随着众生的需要现出种种形相，就像水里映出的月亮。</p>
+<p>后两句黄檗没引，但你最好知道，因为它把下文串了起来：我们平常想到的佛，三十二相，金光闪闪，端坐莲台，那是“水中月”，是应众生的需要映出来的；真正的佛，是那片虚空。等会儿的“报化非真佛”，下一讲里关于三十二相的争论，都在这条线上。</p>
+
+<h4>不用别求，有求皆苦</h4>
+<p>然后是一句很重、也很温柔的话：<q class="o">不用别求，有求皆苦。</q></p>
+<p>“别求”，就是另外去求、到别处去求。“有求皆苦”这四个字，也不是黄檗头一个说的。达摩祖师的《二入四行论》讲“无所求行”，就引过经上的话：“有求皆苦，无求乃乐。”黄檗在这里接上的，是达摩的血脉。</p>
+<p>为什么一求就苦？我给你拆三层。</p>
+<p><strong>第一，求，就意味着你先认定自己缺。</strong>不缺你求什么？认定自己缺，这本身就是苦的开头。</p>
+<p><strong>第二，求，就意味着你认定要的东西在别处：</strong>在前面，在将来，在某个更高的地方。于是心永远朝外、朝前，没法在此地安住。</p>
+<p><strong>第三层最微妙：求这个动作本身，就是“生心动念”。</strong>刚才说了，无心就是不生心动念。那么“求无心”，就是拿一个最典型的“有心”，去追一个“无心”，方向一开头就是反的。</p>
+<p>《楞严经》里有个故事，说的就是这个。有个人叫演若达多，一天早上照镜子，看见镜子里那人眉目清楚，很是喜欢；回过头来，恼自己的头怎么看不见脸面，认定是妖怪作祟，于是发了狂，满城乱跑。佛说：他的头丢了吗？从来没丢。他要做的不是去找头，只是停下来，不再狂。经里说：<q class="o">狂性自歇，歇即菩提。</q></p>
+<p>南朝的宝志和尚说得更俏皮：<q class="o">不解即心即佛，真似骑驴觅驴。</q>骑着驴找驴，你说他找得着吗？永远找不着，因为他眼睛朝外，驴在他身子底下。黄檗很喜欢宝志，后面上堂时还会两次引他的话。</p>
+<p>《传心法要》开篇，黄檗也说过一模一样的意思：<q class="o">使佛觅佛，将心捉心，穷劫尽形，终不能得。</q>拿佛去找佛，拿心去抓心，找一辈子也找不着。紧接着一句：<q class="o">不知息念忘虑，佛自现前。</q>“息”和“忘”这两个字，你记住，这一讲最后还会回来。</p>
+
+<h4>恒沙劫修六度万行，也不究竟</h4>
+<p>下面这几句，是全节最惊人的：</p>
+<p><q class="o">设使恒沙劫行六度万行得佛菩提，亦非究竟。</q></p>
+<p>“恒沙劫”，恒河里沙子那么多的劫，一劫已经是长得没法想象的时间。“六度”是大乘菩萨的六种修行：布施、持戒、忍辱、精进、禅定、般若。“万行”是一切修行。合起来是说：假如你用恒河沙数那么多的劫，修尽一切菩萨行，最后“得”了佛的菩提，黄檗说，这也不究竟。</p>
+<p>这话放在任何一个老实修行的人面前，都像兜头一盆冷水。他凭什么这么说？马上给了理由：<q class="o">何以故？为属因缘造作故。因缘若尽，还归无常。</q></p>
+<p>道理其实很朴素。凡是靠因缘“造作”出来的东西，都是有为法；有为法都是无常的，条件凑齐就有，条件散了就没。你修出来的境界、攒下的功德、练出的定力，再大再好，也是“做”出来的；做出来的，就会坏。</p>
+<p>永嘉玄觉禅师的《证道歌》里有几句，正好给这段作注：<q class="o">住相布施生天福，犹如仰箭射虚空。势力尽，箭还坠，招得来生不如意。</q>朝天上射一支箭，射得再高，劲儿用完了，还是要掉下来。黄檗后面上堂时也用了这个比方：<q class="o">犹如箭射于空，力尽还堕。</q>（第六讲）</p>
+<p>那什么不是造作的？就是你本来的这颗心。它不是修出来的，所以也不会因为修行停了就没了。打个比方：你在一块空地上盖一座宫殿，金碧辉煌，这是功德；可宫殿里头那片空间，不是你盖出来的。宫殿塌了，空间还在那儿，一分没少。修行人最容易犯的错，就是把盖宫殿当成了得到空间。</p>
+<p>《传心法要》里这层意思说得更彻底：就算你三大阿僧祇劫精进修行，历尽种种果位，到一念证悟的那一刻，<q class="o">秖证元来自佛，向上更不添得一物</q>，证到的只是本来那个佛，一样东西也没多出来；回头再看历劫的功夫，<q class="o">总是梦中妄为</q>。</p>
+<p>达摩见梁武帝的故事你大概听过。梁武帝说：我即位以来，造寺、写经、度僧，数都数不过来，有什么功德？达摩说：并无功德。武帝问为什么，达摩说：这只是人天小果、有漏之因，<q class="o">如影随形，虽有非实</q>。跟黄檗这段话是一个意思。巧的是，下一讲的第三节，黄檗正好也要说起达摩到梁、魏两国的事。</p>
+<p>这里我得多说一句，免得你误会：黄檗不是说六度万行没用，不是叫你别布施、别持戒。下一讲一开头，裴休马上就会问：那还修不修六度？黄檗的回答很精彩，留到下一讲。今天你只记住一点：<strong>问题不在“行”，在“得”。</strong>用一个“要得到”的心去修，修出来的就是造作；没有那个“要得”，布施还是布施，持戒还是持戒，它就不再是射向天空的那支箭了。</p>
+
+<h4>报化非真佛，亦非说法者</h4>
+<p>接着又引一句：<q class="o">报化非真佛，亦非说法者。</q></p>
+<p>这句出自天亲菩萨的《金刚经论》，原文作“应化非真佛”，禅门里常引作“报化非真佛”。要读懂它，得知道佛教讲佛有“三身”：</p>
+<ol class="pts">
+<li><span class="k">法</span><span><b>法身</b>，就是刚才说的那片虚空，佛的真实本体，无形无相。</span></li>
+<li><span class="k">报</span><span><b>报身</b>，是修行功德圆满之后感得的庄严身相。经里描写的那种光明无量、相好庄严的佛，就是报身。</span></li>
+<li><span class="k">化</span><span><b>化身</b>，是为了度众生在世间示现的身体，比如两千五百年前在印度出生、出家、成道、涅槃的释迦牟尼。</span></li>
+</ol>
+<p>黄檗为什么在这儿引这句？你接上前文就明白了：恒沙劫修六度万行“得”来的那个佛，是什么佛？是报身佛。修来的，属于因缘造作，所以“非真佛”。</p>
+<p>后半句更妙：<q class="o">亦非说法者。</q>连那位在世间开口说法的佛，也不是真正的说法者。这话先放在这里。第三讲“说法与无一法可得”，第七讲全卷压轴那句“真佛无口，不解说法”，都会回到这儿。</p>
+
+<h4>但识自心，无我无人，本来是佛</h4>
+<p>这一段收在：<q class="o">但识自心，无我无人，本来是佛。</q></p>
+<p>注意动词，是“识”。不是修，不是造，不是求，是识，认识、认出来。就像在人群里认出一个老朋友：朋友不是你认出来以后才有的，他一直在那儿，你只是终于认出了他。</p>
+<p>“无我无人”是《金刚经》的话。为什么放在这儿？因为前面说过，“彼我”是要“无”掉的心。真认出自心的时候，并没有一个“我”在认、另一个“心”被认，没有两边。</p>
+<p>“本来是佛”，“本来”两个字是整段的落脚处：不是修成了才是，是本来就是。</p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“圣人无心即是佛，凡夫无心，莫沈空寂否？”</span></p>
+<p>师云：法无凡圣，亦无沈寂。<em>法本不有，莫作无见；法本不无，莫作有见</em>。有之与无，尽是情见，犹如幻翳。所以云：“见闻如幻翳，知觉乃众生。”祖师门中，只论<em class="d">息机忘见</em>。所以忘机则佛道隆，分别则魔军炽。</p>
+</div>
+
+<h4>一个太真实的担心</h4>
+<p>听到这里，裴休问出了一个几乎每个认真修行的人都会有的担心：<q class="o">圣人无心即是佛，凡夫无心，莫沈空寂否？</q>（“沈”就是“沉”。）圣人无心，那是佛的境界；我们凡夫要是也“无心”，会不会沉到一片空空荡荡、死气沉沉里去？</p>
+<p>别笑这个问题，它太真实了。很多人一听“无心”“放下”“空”，心里就发怵：我要是什么都不想、什么都不要了，那不成了一块木头、一潭死水？人活着还有什么意思？也有人真去试：坐在那儿使劲把念头往下压，压到脑子一片空白，心想，这就是无心了吧？结果越坐越昏沉，越坐越闷，下了坐，脾气反倒更坏。</p>
+<p>《传心法要》里黄檗描写过这种人，说得很传神：<q class="o">趋者不敢入此法，恐落空无栖泊处故，望崖而退，例皆广求知见。</q>想走这条路的人，走到边上不敢进去，怕掉进空里没个落脚的地方，望着悬崖就退了回来，结果都去“广求知见”，多学些道理，手里攥点东西，心里才踏实。他还加了一句扎心的：<q class="o">求知见者如毛，悟道者如角。</q>求知见的人像牛毛那么多，悟道的人像牛角那么少。</p>
+<p>这个担心在禅宗史上还会一次次冒出来。几百年后的宋代，大慧宗杲批评有些人死守一片空寂，是在“黑山下鬼窟里作活计”；这层担心，也成了后来“看话头”兴起的一个缘由。到第八讲读最后那段上堂时，你会发现，它跟裴休这一问，是一根藤上结的两个瓜。</p>
+
+<h4>黄檗先拆问题</h4>
+<p>黄檗怎么答？第一句不是安慰，是拆：<q class="o">法无凡圣，亦无沈寂。</q></p>
+<p>裴休的问题里，压着两个他自己没察觉的假定。</p>
+<p><strong>第一个假定：圣人的心和凡夫的心是两样心。</strong>圣人那颗心“无”了就是佛，凡夫这颗心“无”了就要出事。黄檗说：法无凡圣。心就这一颗，没有圣人版和凡夫版。《传心法要》里有段对话几乎一样：有人问“即心是佛”，是即凡心是佛，还是即圣心是佛？黄檗反问：<q class="o">尔有几个心？</q>你有几颗心哪？又问：<q class="o">尔何处有凡圣心耶？</q>你哪儿来的凡心圣心？</p>
+<p><strong>第二个假定藏得更深：“空寂”是一个地方，一个坑，人会掉进去。</strong>黄檗说：亦无沈寂，没有这么个坑。“沉入空寂”要能发生，得先有一片“空寂”摆在那里当作对象、当作境界，再有一个“我”沉进去。可这么一来，空寂成了一个“有”，成了一个境界；沉进去的那个，正是有心，不是无心。</p>
+<p>《传心法要》里有八个字，把这层窗户纸捅破了：<q class="o">将心无心，心却成有。</q>拿心去“无心”，这个心反倒成了“有”。你使劲压念头造出来的那片空白，是你“做”出来的，是一个很用力的有心，不是无心。所以你才会昏沉、憋闷、下了坐脾气更坏。不是无心出了毛病，是你根本没在无心。</p>
+<p>大珠慧海在《顿悟入道要门论》里也被问过几乎同样的问题：<q class="o">心住空时，不是着空否？</q>大珠答：<q class="o">若作空想，即名着空。</q>你起一个“空”的念头守着它，这才叫着空。两位老人家，说的是一回事。</p>
+
+<h4>法本不有，莫作无见；法本不无，莫作有见</h4>
+<p>接下来四句，是这一段的心脏：</p>
+<p><q class="o">法本不有，莫作无见；法本不无，莫作有见。</q></p>
+<p>这四句的结构很特别，你要放慢了读。照一般人的逻辑：“法本不有”，那就是“无”了呗？黄檗说：别作无见。“法本不无”，那就是“有”了呗？黄檗说：别作有见。每一回你刚要从一头跳到另一头，他就把你拦下来。</p>
+<p>举个例子就明白了。水里的月亮，你说它有吗？伸手一捞，什么也没有，它不是能捞起来的东西，这叫“本不有”。你说它无吗？它明明亮亮就在那儿，看得清清楚楚，这叫“本不无”。那水中月到底是有是无？你会发现，这一问本身就问岔了：“有”和“无”两个框子，都装不下它。</p>
+<p>再举个更切身的：做梦。梦里一只老虎扑过来，你吓出一身冷汗。那老虎有吗？醒来一看，没有。那老虎无吗？你那身汗可是真的。对梦里的老虎，说有说无都不对，唯一对的是醒过来。醒了以后，你既不用承认老虎“有”，也不用费劲证明老虎“无”，这个问题自己就没了。</p>
+<p>回到裴休的担心：“会不会沉入空寂？”这份担心本身，就是在有和无两个框子里打转：嫌“有”（念头纷飞）不好，又怕“无”（空空荡荡）不好。黄檗说的不是“别怕，你沉不下去的”，他说的是：两个框子都放下。</p>
+
+<h4>有之与无，尽是情见，犹如幻翳</h4>
+<p>所以接着说：<q class="o">有之与无，尽是情见，犹如幻翳。</q></p>
+<p>“情见”，是从情识里生出来的见解，带着好恶、带着执着的看法。“翳”是眼睛里长的翳膜，白内障一类的眼病。佛经里常打这个比方：眼睛有病的人，看天上会看见一朵一朵的花，叫“空花”。那花有吗？没有，天上本来什么也没有。</p>
+<p>对一个看见空花的人，怎么办才对？跟他争论天上有没有花？没用，他明明看见了。拿根竹竿去打那些花？更没用。唯一的办法是治眼睛。眼睛好了，花自然就没了。而且你注意：眼睛好了以后，他也没有“得到”一片没有花的天空，天空本来就是那样。</p>
+<p>有和无，就是心眼上的翳。担心“沉入空寂”，就是对着空花发愁。</p>
+
+<h4>见闻如幻翳，知觉乃众生</h4>
+<p>然后引经：<q class="o">见闻如幻翳，知觉乃众生。</q>这两句都出自《楞严经》，原本不挨着，是黄檗把它们捏到了一起，捏得极妙。</p>
+<p>前一句好懂：我们的见闻，就像带翳的眼睛看东西。</p>
+<p>后一句，<q class="o">知觉乃众生</q>，我觉得是这一节里最深的一句。我们平常以为“众生”是一类生命：人、狗、蚂蚁。这句却说：知觉，就是众生。什么意思？心一动，分出一个“能知”和一个“所知”，分出一个“我在觉”和一个“被觉到的东西”，就在那一刹那，“众生”出现了。</p>
+<p>换句话说，<strong>众生不是一个名词，是一个动词。</strong>不是“有个众生在那儿起分别”，是“一起分别，就成了众生”。反过来，不起分别的那一刹那，众生在哪里？</p>
+<p>这么回头看裴休的问题，“凡夫无心，会不会沉入空寂？”那个担心“会不会沉”的，正是“知觉”，正是那颗在分能所、分有无的心。也就是说，正是这份担心本身，在制造“凡夫”。</p>
+
+<h4>祖师门中，只论息机忘见</h4>
+<p>最后，黄檗亮出禅门的态度：<q class="o">祖师门中，只论息机忘见。</q></p>
+<p>“祖师门中”就是禅宗。经教里有许多关于修行次第、境界高下的讨论；禅门不论这些，只论两件事：息机，忘见。</p>
+<p>“机”这个字，本义是弩上的扳机，弓弩上一扣就发射的机关。后来引申为心机、机巧，就是心里那个一碰就发动、一发动就追出去的东西。“息机”，就是让扳机歇着，手指从扳机上挪开。不是把弩砸了，弩还在，只是不扣。</p>
+<p>“忘见”，忘掉见解。注意，不是“破见”“灭见”“斗见”，是“忘”。你用不着跟见解打仗，打仗本身又是一个有心。你只是不再攥着它，就像一样东西搁在桌上，你转身做别的事去了，把它忘了。</p>
+<p>你看“息”和“忘”这两个动词，都不是“做什么”，都是“不做什么”。<strong>这就是对“会不会沉入空寂”最根本的回答：沉入空寂，是“做”出来的；息机忘见，什么也不做，也就没有东西可以“沉”。</strong></p>
+<p>还记得前面让你记住的《传心法要》那四个字吗？息念忘虑。现在你看，息机忘见，息念忘虑，用的是同样两个动词。这就是黄檗的家风。</p>
+
+<h4>忘机则佛道隆，分别则魔军炽</h4>
+<p>最后两句收尾：<q class="o">忘机则佛道隆，分别则魔军炽。</q>忘了机心，佛道就兴盛；一起分别，魔军就猖狂。</p>
+<p>你也许知道，佛陀在菩提树下成道之前，有魔王率魔军来扰乱，佛传里叫“降魔”。黄檗这里说的魔军，不在外头。分别，就是魔军。心里一起“这个好、那个坏，这是我、那是你，我得了、我还没得”，魔军就来了，而且越分别越旺。“炽”，就是火烧得正旺的样子。</p>
+<p>这两句，后面上堂时还会换个说法再出现一次：<q class="o">忘机是佛道，分别是魔境。</q>（第七讲）一个意思说两遍，可见黄檗有多看重。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第二讲</span><span>“心既本来是佛，还修六度万行否？”今天“恒沙劫行六度万行，亦非究竟”留下的尾巴，下一讲开头就接上。</span></li>
+<li><span class="to">第三讲</span><span>“权以虚空为喻，圆同太虚，无欠无余。”“不着佛求，不着法求，不着众求，应无所求。”</span></li>
+<li><span class="to">第四讲</span><span>“尔今但发无所得心”；“任尔三秖劫修，亦秖得个报化佛”。“有求皆苦”和“报化非真佛”的下文。</span></li>
+<li><span class="to">第六讲</span><span>“心体如虚空相似……亦不一向是无，有而不可见”；“如今但学无心，顿息诸缘”；“犹如箭射于空，力尽还堕”。</span></li>
+<li><span class="to">第七讲</span><span>“终日任运腾腾，如痴人相似”“心如顽石头”：听着比“沉空”还像沉空，其实正相反。还有“忘机是佛道，分别是魔境”“真佛无口，不解说法”。</span></li>
+<li><span class="to">第八讲</span><span>“有般外道，才见人说做工夫，他便冷笑”：裴休“莫沈空寂否”这层担心，几百年后长成了另一种宗风。</span></li>
+<li><span class="to">传心法要</span><span>“唯此一心”（使佛觅佛，将心捉心）、“无心道人与菩萨所表”（望崖而退）、“认取本法”（将心无心，心却成有）、“十月八日”（凡人多不肯空心，恐落于空，不知自心本空）、“凡心、圣心与即心是佛”（尔有几个心）。</span></li>
+<li><span class="to">顿悟要门</span><span>“住无住处”：若作空想，即名着空。“无念为宗”：念有念无，即名邪念。</span></li>
+</ul>
+<h5>容易想岔</h5>
+<div class="wu">
+<span class="w">误</span><p>即心是佛，所以我的念头、情绪都是佛，想怎样就怎样。</p>
+<span class="z">正</span><p class="zz">是佛的，是那颗本心，不是念头。所以黄檗紧跟着说“无心是道”。把念头认作佛，古人叫“认贼作子”。</p>
+<span class="w">误</span><p>无心就是脑子一片空白，越空越好。</p>
+<span class="z">正</span><p class="zz">无心是不起有无、长短、彼我、能所那些分别，不是没有知觉。硬压出来的空白，正是“将心无心，心却成有”。</p>
+<span class="w">误</span><p>既然修六度也不究竟，那就别布施、别持戒了。</p>
+<span class="z">正</span><p class="zz">黄檗破的是“求得”的心，不是行。问题不在行，在得。下一讲专门讲。</p>
+<span class="w">误</span><p>本来是佛，所以什么都不用做。</p>
+<span class="z">正</span><p class="zz">“本来是”不等于“已经认得”。黄檗后面还会说“如今但学无心”（第六讲），“学”字还在。</p>
+<span class="w">误</span><p>法本不有也不无，那我就站在“不有不无”的中间。</p>
+<span class="z">正</span><p>中间也是一个见。黄檗说的是“忘见”，连中道这个见也不抱着。</p>
+</div>
+<h5>放到日子里</h5>
+<div class="daily">
+<p><b>看看“求”的样子。</b>想要什么的时候，留意一下肩膀、胸口、呼吸是什么感觉。不是要你掐掉它，只是看见它。看见的那一下，手指就从扳机上挪开了一点。</p>
+<p><b>认一认最好认的那根扳机。</b>争论的时候，“我对他错”这根扳机最好认。下回它要扣下去时，试试不扣：话照说，事照办，只是不扣那一下。看看会怎样。</p>
+<p><b>分清“无心”和“走神”。</b>洗碗、走路的时候，走神是心跑了，连自己在洗碗都不知道；无心是清清楚楚在洗，只是没有“我正在用心洗碗”那段旁白。前者是昏，后者是明。</p>
+<p><b>别造空白。</b>静坐时如果发现自己在使劲“造”一片空，憋着、绷着，就松开。黄檗不要你造任何东西，包括空。</p>
+</div>
+</aside>
+</article>
+</div>
+</section>
+
+<section class="band end" id="l1-end">
+<div class="in">
+<h3>第一讲小结</h3>
+<p class="one">今天两节，其实只说了一件事：你本来的心就是佛；走在道上的样子，是不在这颗心上另起一个心。</p>
+<ol>
+<li><b>先认人。</b>黄檗是马祖的法孙，“即心是佛”是家传；裴休是宗密的学生，揣着“洪州宗会不会流于任心”的疑问来。</li>
+<li><b>道在心悟，岂在言说。</b>得法没法从外面数，“得”字本身也经不起推敲；全卷的话，都是指月的手指。</li>
+<li><b>即心是佛，无心是道。</b>前一句说本来是什么，后一句说道上什么样。无心，是没有生心动念、有无、长短、彼我、能所等心。</li>
+<li><b>有求皆苦。</b>求，预设了缺，预设了在别处，而且求本身就是有心。修来的都是造作，因缘若尽，还归无常。问题不在行，在得。</li>
+<li><b>无心不会沉空。</b>沉空是“将心无心”造出来的。有无都是情见；禅门只论息机忘见。</li>
+</ol>
+<h4>喝茶时想想（不是作业）</h4>
+<ul>
+<li>你心里那个“佛”长什么样？它是不是一轮“水中月”？</li>
+<li>这一周，你最常“求”的是什么？它跟“有求皆苦”是什么关系？</li>
+<li>你有没有过那么一刻，没有“我在做”的旁白，只是在做？那一刻，是空白吗？</li>
+</ul>
+<div class="next">
+<h4>下一讲：谁度谁</h4>
+<p class="cv">第三节 六度万行与一心 · 第四节 佛与众生不可得</p>
+<p>今天黄檗说，恒沙劫修六度万行都不究竟，裴休肯定憋着一口气。下一讲一开头他就问出来了：<q class="o">心既本来是佛，还修六度万行否？</q>黄檗会说六度是“度门”，是渡船，还会搬出那首“佛说一切法，度我一切心”。接着第四节问得更尖：佛到底度不度众生？三十二相明明白白摆在那儿，凭什么说没有？</p>
+<p>今天留下的两个尾巴，“报化非真佛”到底在破什么，“彼我”这一刀要切多深，下一讲都会接上。<span class="go">第二讲就接在下面。</span></p>
+</div>
+</div>
+</section>
+
+<section class="band lecture" id="l2">
+<div class="lec">
+<aside class="toc"><b>第二讲</b><nav>
+<a href="#l2">开讲：一个“度”字</a>
+<a href="#l2-s3">第三节　六度万行与一心</a>
+<a href="#l2-s4">第四节　佛与众生不可得</a>
+<a href="#l2-end">小结与下一讲</a>
+</nav></aside>
+<article class="read">
+<div class="lec-head">
+<h2>第二讲　谁度谁</h2>
+<p>这一讲读：第三节“六度万行与一心”，第四节“佛与众生不可得”。</p>
+</div>
+
+<p>上一讲读完了总纲：即心是佛，无心是道。黄檗还撂下一句重话：就算恒沙劫修六度万行，得了佛菩提，也不究竟。</p>
+<p>今天这一讲，有一个字从头贯到尾，你留意一下：<strong>度</strong>。六度、度门、度生，“佛说一切法，度我一切心”，“佛度众生否”，“实无众生如来度者”。度，古时候跟“渡”相通，就是坐船过河。佛教讲“度”，是从此岸，生死烦恼这一边，渡到彼岸，涅槃解脱那一边。六度的“度”，梵文叫“波罗蜜多”，意思就是“到彼岸”。</p>
+<p>所以今天这两节，你可以当成一个问题来读：谁，把谁，从哪儿渡到哪儿？问到最后你会发现，黄檗的答案很惊人：没有河，没有要渡的人，也没有摆渡的人。可船，照样天天在开，而且开得很勤。</p>
+
+<h3 id="l2-s3"><span class="no">第三节</span>六度万行与一心</h3>
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“心既本来是佛，还修六度万行否？”</span></p>
+<p>师云：<em>悟在于心，非关六度万行</em>。六度万行，尽是化门接物度生边事。设使菩提、真如、实际、解脱、法身，直至十地、四果圣位，尽是度门，非关佛心。心即是佛，所以一切诸度门中，佛心第一。但无生死烦恼等心，即不用菩提等法。所以道：</p>
+<p>佛说一切法，度我一切心。<br><em class="d">我无一切心，何用一切法</em>？</p>
+<p>从佛至祖，并不论别事，唯论一心，亦云一乘。所以“十方谛求，更无余乘”，“此众无枝叶，唯有诸贞实”。所以此意难信。达摩来此土，至梁魏二国，秖有可大师一人，密信自心，言下便会。即心是佛，身心俱无，是名大道。大道本来平等，所以深信含生同一真性。心性不异，即性即心，心不异性，名之为祖。所以云：“认得心性时，可说不思议。”</p>
+</div>
+
+<h4>裴休憋着的那口气</h4>
+<p>上一讲黄檗说完“恒沙劫行六度万行……亦非究竟”，裴休接着就问：<q class="o">心既本来是佛，还修六度万行否？</q></p>
+<p>你得知道裴休是什么样的人，才听得出这一问的分量。《旧唐书》说他家里世代奉佛，他自己中年以后不吃荤腥，常年斋戒，书房里香炉经卷不离身。他的日子，就是一桩桩“六度”垒起来的。黄檗一句“亦非究竟”，等于说：你这些年做的这些，不是那回事。这一问里，有疑惑，大概也有点委屈：那我这么多年的布施、持戒，算什么？还要不要接着做？</p>
+
+<h4>悟在于心，非关六度万行</h4>
+<p>黄檗答：<q class="o">悟在于心，非关六度万行。</q></p>
+<p>你仔细看这句的主语，是“悟”。他没说“别修六度”，他说的是：“悟”这件事，跟六度万行不挂钩。</p>
+<p>上一讲打过一个做梦的比方，这里接着用。一个人在梦里做了很多好事，救人、施舍、修桥补路。梦里的好事是不是好事？是，梦里的他也因此过得舒坦些。可是他做多少好事，能让他醒过来吗？不能。醒，是另一个方向上的事，跟梦里做了什么不在一条线上。《传心法要》里黄檗就是这么说的：等你一念证悟，回头再看历劫的功夫，<q class="o">总是梦中妄为</q>。</p>
+<p>所以“非关”二字，不是贬低六度，是说别指望六度攒够了，就能把你攒醒。</p>
+
+<h4>六度是“接物度生”那一边的事</h4>
+<p>接着他给六度万行重新安了个位置：<q class="o">六度万行，尽是化门接物度生边事。</q></p>
+<p>“化门”，是教化的门路；“接物”，是接引众生、跟人打交道；“度生”，是度化众生；“边事”，那一边的事。合起来说：六度万行，属于“跟众生打交道、帮众生过河”那一边。</p>
+<p>注意，黄檗没有扔掉六度，他是给六度挪了个地方：从“我用来换开悟的本钱”，挪到“我跟这个世界打交道的样子”。</p>
+<p>这一挪，意思全变了。前者，布施是为了攒功德，是向上求；后者，布施就是看见别人缺，顺手给出去，是向外应。《传心法要》里黄檗有八个字说得极好：<q class="o">遇缘即施，缘息即寂。</q>碰上了因缘，就布施；因缘过去了，心就安安静静的，不留一本“我布施过”的账。</p>
+<p>你在另一边读大珠和尚的《顿悟要门》，他讲布施讲得更绝：布施什么？<q class="o">布施却二性</q>，把善恶、有无、爱憎这些两头，统统施舍出去；而且<q class="o">亦不得作念有施想</q>，连“我在布施”这个念头也不能有。两位老人家，都是把六度从“往里攒”翻成了“往外放”。</p>
+
+<h4>连菩提、真如、法身，也只是“度门”</h4>
+<p>然后更狠的来了：<q class="o">设使菩提、真如、实际、解脱、法身，直至十地、四果圣位，尽是度门，非关佛心。</q></p>
+<p>你看他点的这一串名字：菩提、真如、实际、解脱、法身，全是佛教里最高、最庄严的词。“十地”是菩萨修行的十个阶位；“四果”是声闻修行的四个果位，最高是阿罗汉。黄檗说：这些统统是“度门”，是渡口，不是佛心本身。</p>
+<p>这话怎么理解？想想路牌。你开车去杭州，路上看见一块牌子“杭州 120公里”，有用吗？太有用了，没它你可能就走岔了。可路牌是杭州吗？不是。你要是把车停在路牌底下，抱着它说“我到杭州了”，那就闹笑话了。菩提、真如、法身，都是路牌，上面写的是同一个地名。</p>
+<p>《传心法要》里有一段说得更形象，用的是《法华经》“化城”的典故：一队人去远方取宝，半路累得想放弃，领路的人就变出一座城，让大家进去歇脚；歇够了再告诉他们：这城是变出来的，宝所还在前头。黄檗说，二乘、十地、等觉、妙觉，<q class="o">皆是权立接引之教，并为化城</q>。连等觉、妙觉都是化城！那宝所在哪？<q class="o">乃真心本佛、自性之宝</q>，而且<q class="o">宝所不可指，指即有方所，非真宝所也</q>。一指，就有了方位，就不是真宝所了。</p>
+
+<h4>佛心第一</h4>
+<p><q class="o">心即是佛，所以一切诸度门中，佛心第一。</q></p>
+<p>这句有点绕：前面刚说一切度门“非关佛心”，这里又把佛心排进度门里，还说它第一？</p>
+<p>我的理解是这样：你要是非要把所有法门排个队，那“直接认取这颗心”这一门排第一，因为别的门都通向它，它就是所有路牌上写的那个地名。换句话说，禅门不想做众多法门里的又一个法门，它指的是所有法门的落脚处。裴休在序里说黄檗<q class="o">独佩最上乘离文字之印，唯传一心，更无别法</q>，说的就是这个“第一”。</p>
+
+<h4>没有病，就不用药</h4>
+<p><q class="o">但无生死烦恼等心，即不用菩提等法。</q>只要没有生死、烦恼这些心，也就用不着菩提这些法。</p>
+<p>这句初听吓人：连菩提都不用了？你把佛法想成药，就一点也不吓人了。佛法里的名相，大多是成对出现的，一个是病，一个是药：</p>
+<div class="scroll-x"><table class="yao">
+<tr><th>病</th><td>烦恼</td><td>生死</td><td>束缚</td><td>迷</td><td>妄</td><td>凡</td></tr>
+<tr><th>药</th><td>菩提</td><td>涅槃</td><td>解脱</td><td>悟</td><td>真</td><td>圣</td></tr>
+</table></div>
+<p>药是对着病开的。发烧了吃退烧药，烧退了，你还天天吃退烧药吗？不吃了，再吃反倒吃出病来。“菩提”这个名字，是对着“烦恼”这个病开的方子；烦恼的心没了，菩提这味药也就完成了它的差事。这不是说菩提不好，是说药不能当饭吃。</p>
+<p>然后黄檗引了一首在禅门流传很广的偈子：</p>
+<p><q class="o">佛说一切法，度我一切心。我无一切心，何用一切法？</q></p>
+<p>佛说了八万四千法门，是为了度我八万四千种心病。我要是没有这一切心病，要这一切法门做什么？</p>
+<p>这四句太痛快了，所以也最容易被人拿去当口头禅。你注意它的条件：<strong>“我无一切心”</strong>。真没有了，才谈得上“何用”。一身病还没好，就说“我不用药”，那不是洒脱，是讳疾忌医。第八讲那段后人添的上堂，就狠狠骂过这种人：<q class="o">平日只学口头三昧，说禅说道，喝佛骂祖，到遮里都用不着。</q></p>
+
+<h4>唯论一心，亦云一乘</h4>
+<p><q class="o">从佛至祖，并不论别事，唯论一心，亦云一乘。</q>从佛陀到历代祖师，没讲过别的，只讲一心，也叫一乘。</p>
+<p>“一乘”是《法华经》的大题目。佛前面说了很多年“三乘”：声闻乘、缘觉乘、菩萨乘，好像三辆不同的车，各走各的道。到了《法华经》，佛才说破：其实只有一辆车，就是佛乘；三乘是方便说法。黄檗在这里把“一乘”和“一心”画了等号：那唯一的一辆车，就是这颗心。</p>
+<p>接着引了《法华经》两句。<q class="o">十方谛求，更无余乘</q>：十方仔仔细细地找，再没有第二辆车。<q class="o">此众无枝叶，唯有诸贞实</q>：这个会上，没有枝叶了，只剩下结实的。</p>
+<p>第二句有个故事。《法华经》开讲之前，佛答应要说最深的法，会上忽然有五千人起身，礼了佛，退席走了。经里说他们“未得谓得，未证谓证”，觉得自己已经到了，用不着再听。佛没有拦。等他们走了，佛说：现在这个会上，没有枝叶了，纯是贞实。</p>
+
+<h4>所以此意难信</h4>
+<p>黄檗把这两句引出来，落脚在四个字上：<q class="o">所以此意难信。</q></p>
+<p>为什么难信？不是因为太深奥，恰恰是因为太简单。你修了一辈子，读了一屋子经，有人告诉你“本来就是，用不着”，你信吗？那五千人退席，不是因为听不懂，是因为“未得谓得”，觉得自己手里已经有东西了。手里攥着东西的人，最难信“本来具足”。还记得临济那句“黄檗佛法无多子”吗？无多子，所以难信。</p>
+<p>这一节里有三个“信”字，你可以圈出来：<em class="e">此意难信</em>，<em class="e">密信自心</em>，<em class="e">深信含生同一真性</em>。禅门讲顿悟，可顿悟的门槛不是聪明，是信。《传心法要》里黄檗也说：<q class="o">若不决定信此是佛，而欲着相修行，以求功用，皆是妄想，与道相乖。</q></p>
+
+<h4>达摩到梁魏两国，只有一个慧可</h4>
+<p><q class="o">达摩来此土，至梁魏二国，秖有可大师一人，密信自心，言下便会。</q></p>
+<p>达摩从印度来，先到南方的梁，见了梁武帝。上一讲说过那段对话：武帝问造寺度僧有什么功德，达摩说“并无功德”。武帝又问：什么是圣谛第一义？达摩说：<q class="o">廓然无圣。</q>武帝问：那对着朕的是谁？达摩说：<q class="o">不识。</q>话不投机，达摩渡江北上，到了北魏，在嵩山少林寺面壁九年。</p>
+<p>两个国家，一个皇帝，满朝文武，满寺僧众，黄檗说：只有可大师一人。</p>
+<p>可大师就是二祖慧可。他来求法，在雪地里站了一夜，断臂表示决心。达摩问他求什么，慧可说：我的心不安，请师父给我安心。达摩说：<q class="o">将心来，与汝安。</q>把心拿来，我给你安。慧可找了半天，说：<q class="o">觅心了不可得。</q>找心，找不着。达摩说：<q class="o">我与汝安心竟。</q>我已经给你安好了。</p>
+<p>你看这个“言下便会”：不是修了多少年，是一句话之下，当场就会了。会了什么？会了那颗“不安的心”根本找不着。找不着的心，还有什么可安的？这跟上一讲“但识自心”是一个意思：不是造一颗安定的心，是认出那颗心本来找不着、本来无事。</p>
+<p>“密信”这个词也好。不是当众宣布“我信了”，是心底里一下子落了地，跟谁也不必说。</p>
+
+<h4>身心俱无，是名大道</h4>
+<p><q class="o">即心是佛，身心俱无，是名大道。</q></p>
+<p>“身心俱无”，又是一个容易吓着人的说法。别理解成把身体、念头都消灭掉。接着慧可的故事看：心，找不着；身，是地水火风凑在一起，里面也找不着一个“我”。不把身心攥成一个实实在在的“我”，这叫身心俱无。身体照样吃饭走路，心照样明明白白，只是那只攥紧的拳头松开了。</p>
+
+<h4>大道平等，含生同一真性</h4>
+<p><q class="o">大道本来平等，所以深信含生同一真性。</q>“含生”，就是一切含有生命的，所有众生。大道本来平等，所以要深信：一切众生，同一个真性。</p>
+<p>这话放在唐代，是有分量的。当时佛教里有一派，就是玄奘、窥基传下来的法相宗，主张“五性各别”，认为众生根性不同，有一类人天生没有成佛的种子。黄檗说“深信含生同一真性”，站的是另一边：没有谁是例外，蚂蚁和佛，同一个真性。这个问题到第四节结尾，裴休还会换个问法再问一次。</p>
+
+<h4>心性不异，名之为祖</h4>
+<p><q class="o">心性不异，即性即心，心不异性，名之为祖。</q></p>
+<p>“心”和“性”，经教里常分开讲：心，是起起落落、能知能觉的那个；性，是不生不灭、不变的那个本质。好比波浪和水：波浪起伏是“心”，水的湿性不变是“性”。教下的大师们，往往把二者分得很细。</p>
+<p>黄檗说：心性不异，就是性，就是心。波浪就是水，水就是波浪，并没有一个离开波浪的水藏在别处。谁真看见了这一点，谁就叫“祖”。</p>
+<p>你注意，“祖”在这里不是头衔，不是排辈分，是一种见地。不是祖师才有这个见地，是有这个见地的才叫祖师。第四讲黄檗还会说一遍：<q class="o">心心不异，故名为祖。</q></p>
+
+<h4>认得心性时，可说不思议</h4>
+<p>这一节收在一句偈：<q class="o">认得心性时，可说不思议。</q>这是禅门所传西天第二十三祖鹤勒那尊者的传法偈，全偈四句：</p>
+<p><q class="o">认得心性时，可说不思议。了了无可得，得时不说知。</q></p>
+<p>黄檗只引了前两句，后两句你也该知道：了了分明，却没有一样东西可得；真得了的时候，并不说“我知道了”。这跟第一节“得者莫测其数”正好呼应：真得的人不报数，也不报自己。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第一讲</span><span>“设使恒沙劫行六度万行得佛菩提，亦非究竟。”今天这一问，就是冲这句来的。</span></li>
+<li><span class="to">本讲</span><span>第四节“如是一心中，方便勤庄严”。“还修不修六度”的另一半答案在那儿，别漏了。</span></li>
+<li><span class="to">第四讲</span><span>“祖师西来，唯传心佛……心心不异，故名为祖。”</span></li>
+<li><span class="to">第七讲</span><span>“如来所说，皆是化人，犹如黄叶为金，权止小儿啼。”药与病的另一种说法。</span></li>
+<li><span class="to">第八讲</span><span>“平日只学口头三昧，说禅说道，喝佛骂祖，到遮里都用不着。”给“何用一切法”的一记警钟。</span></li>
+<li><span class="to">传心法要</span><span>“唯此一心”：遇缘即施，缘息即寂；若不决定信此是佛……与道相乖。“十月八日：化城与宝所”。裴休序：独佩最上乘离文字之印。</span></li>
+<li><span class="to">顿悟要门</span><span>“檀波罗蜜与六度”：布施却二性，亦不得作念有施想。</span></li>
+</ul>
+<h5>容易想岔</h5>
+<div class="wu">
+<span class="w">误</span><p>悟不关六度，所以修行人不必布施持戒。</p>
+<span class="z">正</span><p class="zz">他说的是“悟”不是用六度换来的。六度被挪到“接物度生”那一边，照样要做；第四节还说“方便勤庄严”，是勤。</p>
+<span class="w">误</span><p>菩提、真如这些都是假的，不用理会。</p>
+<span class="z">正</span><p class="zz">是“度门”，是路牌，不是假的。路牌有用，只是别把路牌当成地方。</p>
+<span class="w">误</span><p>“我无一切心，何用一切法”，我看破了，不用学了。</p>
+<span class="z">正</span><p class="zz">前提是真的“无一切心”。一身病说不用药，是讳疾忌医。</p>
+<span class="w">误</span><p>“身心俱无”，就是要把身体、念头都灭掉。</p>
+<span class="z">正</span><p class="zz">是不把身心攥成一个实在的“我”。慧可说“觅心了不可得”的时候，心还在明明白白地找呢。</p>
+<span class="w">误</span><p>“此意难信”，是因为道理太深。</p>
+<span class="z">正</span><p>是因为太简单。手里攥着东西的人，信不过“本来具足”。</p>
+</div>
+<h5>放到日子里</h5>
+<div class="daily">
+<p><b>合上账本。</b>下回做一件好事，让座、捐款、帮人搬东西，留心事后心里有没有一个小账本：“我又积了一点德。”不用压它，看见它，然后合上。遇缘即施，缘息即寂。</p>
+<p><b>认一认手里的路牌。</b>挑一个你最常说的佛学词，“放下”“空”“正念”都行，问问自己：此刻我是在用它，还是在抱着它？路牌是用来看的，不是用来抱的。</p>
+<p><b>学慧可找一次心。</b>心里不安的时候，认真找一找：那颗不安的心在哪儿？胸口？脑子里？别急着要答案，就老老实实地找。</p>
+</div>
+</aside>
+
+<h3 id="l2-s4"><span class="no">第四节</span>佛与众生不可得</h3>
+<p>上一节说六度是“接物度生”的事，裴休顺着“度生”两个字往下问：佛到底度不度众生？这一节篇幅不短，裴休连着追问了三回，一回比一回实在。我们一段一段来。</p>
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“佛度众生否？”</span></p>
+<p>师云：<em>实无众生如来度者</em>。我尚不可得，非我何可得？佛与众生，皆不可得。</p>
+<p><span class="ask">云：“现有三十二相及度众生，何得言无？”</span></p>
+<p>师云：凡所有相，皆是虚妄。若见诸相非相，即见如来。佛与众生，尽是汝作妄见。只为不识本心，谩作见解。<em class="d">才作佛见，便被佛障</em>；作众生见，被众生障；作凡、作圣、作净、作秽等见，尽成其障。障汝心故，总成轮转。犹如猕猴，放一捉一，无有歇期。</p>
+</div>
+
+<h4>实无众生如来度者</h4>
+<p><q class="o">佛度众生否？</q>这个问题，在大乘佛教里本来不成问题：佛当然度众生，菩萨四弘誓愿的头一条就是“众生无边誓愿度”。</p>
+<p>黄檗却答：<q class="o">实无众生如来度者。</q>这是《金刚经》的原话。《金刚经》里还有一段说得更完整：菩萨发心，要让一切众生都入涅槃，<q class="o">如是灭度无量无数无边众生，实无众生得灭度者</q>。度了无量无数的众生，实际上没有一个众生被度。为什么？经里说，菩萨要是有我相、人相、众生相、寿者相，就不是菩萨。</p>
+<p>你品品这个矛盾：发愿度尽一切众生，同时知道没有一个众生被度。这不是自相矛盾，这恰恰就是菩萨。心里要是真有“我在度众生”，就有了一个“我”（度人的）和一个“他”（被度的），这就是上一讲说的“彼我”那一刀。有了这一刀，度人就变成了施恩；施恩就有了期待；期待落了空，就有了怨。很多做公益、当义工的人最后累垮了、寒了心，往往不是累在事上，是累在这一刀上。</p>
+
+<h4>我尚不可得，非我何可得</h4>
+<p><q class="o">我尚不可得，非我何可得？</q>“我”尚且找不着，“非我”又上哪儿找去？</p>
+<p>这句的逻辑很漂亮。“众生”对佛来说，就是“非我”，是我以外的别人。可“别人”这个概念，是靠“我”撑起来的：有了“我”，才有“我以外”。就像“左”靠“右”撑着，没有右，也就无所谓左。慧可找心找不着，“我”就落了空；“我”一落空，“非我”也跟着落空。</p>
+<p>所以：<q class="o">佛与众生，皆不可得。</q></p>
+
+<h4>可三十二相明明摆着</h4>
+<p>裴休不服，这很好，他拿出了“证据”：<q class="o">现有三十二相及度众生，何得言无？</q></p>
+<p>三十二相，是经里说的佛身上三十二种殊胜的特征，比如头顶有肉髻、眉间有白毫、身放金光。佛又确确实实在世间说了几十年法，度了无数弟子。你说没有佛、没有众生，那这些是什么？</p>
+<p>黄檗用《金刚经》最有名的四句来回答：<q class="o">凡所有相，皆是虚妄。若见诸相非相，即见如来。</q></p>
+<p>注意第二句，不是“若见无相”，是“若见诸相非相”。相照样在，三十二相照样在，你也照样看得见；只是你看见它的同时，知道它不是如来本身。还记得上一讲的“水中月”吗？月亮的影子明明在水里，你看得清清楚楚，只要别伸手去捞，别把影子当月亮。三十二相，就是水中月。</p>
+
+<h4>佛见也是障</h4>
+<p>接着黄檗说了一段非常要紧的话：<q class="o">佛与众生，尽是汝作妄见。只为不识本心，谩作见解。</q>“佛”和“众生”，都是你自己造出来的妄见；只因为不认识本心，就随随便便生出种种见解。“谩”，就是漫。</p>
+<p>然后：<q class="o">才作佛见，便被佛障；作众生见，被众生障；作凡、作圣、作净、作秽等见，尽成其障。</q></p>
+<p>这一段最值得细嚼的，是“佛见”也算障。“众生见”是障，好理解：老觉得自己是个可怜的凡夫，业障深重，这当然是包袱。可“佛见”怎么也成了障？想着佛、念着佛、向往佛，不是好事吗？</p>
+<p>马祖门下有位兴善惟宽禅师，算起来是黄檗的师叔。白居易问过他：心里的脏东西不可以念着，那干净的念头总可以吧？惟宽说：<q class="o">如人眼睛上，一物不可住。金屑虽珍宝，在眼亦为病。</q>眼睛里什么也不能进。金末子再珍贵，进了眼睛，一样是病。</p>
+<p>上一讲说“有无”是眼里的翳。今天你看，“佛见”是金子做的翳。翳是金子做的，照样挡着你。</p>
+
+<h4>猕猴放一捉一</h4>
+<p><q class="o">障汝心故，总成轮转。犹如猕猴，放一捉一，无有歇期。</q></p>
+<p>这个比方画得太好了。猴子在树上，放开一根树枝，马上抓住另一根，一刻也不停。</p>
+<p>修行人最容易变成这只猴子：放下了世俗的名利，抓住了修行的成就；放下了“凡夫”的自卑，抓住了“圣人”的向往；放下了“脏”，抓住了“净”；放下了“众生”，抓住了“佛”。看上去一路往上爬，其实手一直没空过。手没空过，就叫“轮转”，就是轮回。</p>
+<p>黄檗要的不是让你抓一根更好的树枝，是让手松开。还是上一讲那个词：息机。第六讲他还会引《维摩经》说：<q class="o">难化之人，心如猿猴。</q></p>
+
+<div class="yw" data-l="原文">
+<p>一等是学，直须无学。无凡无圣，无净无垢，无大无小，无漏无为。<em>如是一心中，方便勤庄严</em>。听汝学得三乘十二分教，一切见解总须舍却。所以除去所有，唯置一床，寝疾而卧。秖是不起诸见，无一法可得，不被法障，透脱三界凡圣境域，始得名为出世佛。所以云：“稽首如空无所依，出过外道。”</p>
+</div>
+
+<h4>一等是学，直须无学</h4>
+<p><q class="o">一等是学，直须无学。</q>“一等”是唐宋时的口语，意思是“同样是”“反正都是”。整句是说：反正都是学，那就干脆学“无学”。</p>
+<p>“无学”本来是个佛教名词，指阿罗汉，修到了头，不用再学了。黄檗借这个词翻出一层新意：你要学的，不是往心里再装东西，而是学会不装。上一节说“佛说一切法，度我一切心”，你学法，是为了把心病去掉，不是为了攒一屋子法。</p>
+
+<h4>如是一心中，方便勤庄严</h4>
+<p><q class="o">无凡无圣，无净无垢，无大无小，无漏无为。</q>前三对，凡圣、净垢、大小，都是要放下的两头，就是刚才那只猴子手里的树枝。最后的“无漏无为”有点不一样，它不是又一对要去掉的东西，而是在说这颗心本来的样子：无漏，没有缺漏；无为，不是造作出来的。上一讲说“因缘造作”的都会坏，这颗心恰恰是“无为”的，不是造的。</p>
+<p>然后是这一节里我最想让你记住的一句：<q class="o">如是一心中，方便勤庄严。</q></p>
+<p>就在这样一颗心里，善巧方便地、勤勤恳恳地去庄严。“庄严”在佛教里是个动词，用功德、用修行去装点、去成就，比如“庄严佛土”。</p>
+<p>你听，<strong>“勤”</strong>！黄檗没说“无为，所以什么都别做”，他说“勤庄严”。这就把上一节的问题彻底答完了：还修不修六度？修，而且要勤。只是换了个地方修：不是在“我要得到”的心里修，是在“无凡无圣、本来无为”的一心里修。前者是射向天空的箭，力气总有用完的时候；后者像山里的泉，流出去多少，泉眼也不会少。</p>
+<p>你也许会问：这两种修，从外面看有什么不同？从外面看，可能一模一样，都是布施、持戒、做事、帮人。不同在里头：一种越做越累、越做账越厚；一种做完就完，像水流过去，不留痕迹。</p>
+
+<h4>学得再多，见解总须舍却</h4>
+<p><q class="o">听汝学得三乘十二分教，一切见解总须舍却。</q>“听”在这里是“任凭”“哪怕”的意思。哪怕你把三乘的教法、十二部经全学会了，这些见解，最后都要舍掉。</p>
+<p>这不是反对学习。裴休就是学问极好的人，黄檗也没叫他把书烧了。学来的见解，像登楼的梯子；上了楼，你不会扛着梯子在屋里走来走去。</p>
+
+<h4>唯置一床，寝疾而卧</h4>
+<p><q class="o">所以除去所有，唯置一床，寝疾而卧。</q>这是《维摩经》里的一个场景。维摩诘居士病了，佛派文殊菩萨带着大众去探病。维摩诘事先用神通把屋里的东西全搬空了，侍者也遣走了，只留一张床，自己躺在上面养病。</p>
+<p>黄檗用这个画面来比心：把心里的陈设全搬空，种种见解、学问、境界，统统搬走，只剩一张床，躺着。为什么是“病着”躺着？病人不出门、不应酬、不张罗，就是不攀缘。第六讲黄檗会把这个画面讲透：<q class="o">如今卧疾，攀缘都息，妄想歇灭，即是菩提。</q></p>
+<p>我很喜欢这个画面，因为它一点也不悲壮。不是苦行，不是闭关，就是一间空屋子、一张床、一个不去张罗的人。你看这多轻松。</p>
+
+<h4>出世佛：出的是见解的地界</h4>
+<p><q class="o">秖是不起诸见，无一法可得，不被法障，透脱三界凡圣境域，始得名为出世佛。</q>只要不起种种见，没有一法可得，不被法障住，透过三界、透过凡圣的种种地界，这才叫“出世佛”。</p>
+<p>“出世”两个字，别理解成离开人间、躲进深山。出的是“三界凡圣境域”，是见解画出来的地界。人还在世间吃饭做事，心不被这些地界框住，就是出世。</p>
+<p>最后一句引的是《维摩经》开篇，长者子宝积赞佛的偈子：<q class="o">稽首如空无所依。</q>向那像虚空一样无所依靠的佛顶礼。后面“出过外道”，是说这就超出了一切外道。外道，说到底就是“有所依”：依一个神，依一个我，依一个见。下一讲黄檗会给外道下个定义：<q class="o">外道者，乐于诸见。</q></p>
+
+<div class="yw" data-l="原文">
+<p>心既不异，法亦不异；心既无为，法亦无为。万法尽由心变，所以我心空故诸法空，千品万类悉皆同。尽十方空界，同一心体。心本不异，法亦不异，秖为汝见解不同，所以差别。<em class="d">譬如诸天共宝器食，随其福德，饭色有异</em>。十方诸佛实无少法可得，名为阿耨菩提。秖是一心，实无异相，<em>亦无光彩，亦无胜负</em>。无胜故无佛相，无负故无众生相。</p>
+</div>
+
+<h4>万法尽由心变</h4>
+<p><q class="o">心既不异，法亦不异；心既无为，法亦无为。万法尽由心变，所以我心空故诸法空，千品万类悉皆同。</q></p>
+<p>这一段从“心”推到“法”：心没有分别，法也就没有分别；心是无为的，法也就是无为的。万法都是心变现的，所以我的心空，一切法就空；千品万类，都是一样的。</p>
+<p>这里要防一个误会：“万法尽由心变”，不是说桌子是我想出来的，我一闭眼世界就没了。它说的是：你经验到的那个千差万别的世界，有高有低、有好有坏、有佛有众生，那些“差别”，是在心上起的。黄檗紧接着点明：<q class="o">心本不异，法亦不异，秖为汝见解不同，所以差别。</q>差别从哪来？从见解来。</p>
+
+<h4>同一钵饭，颜色不同</h4>
+<p>然后又是《维摩经》的一个故事，我特别喜欢：<q class="o">譬如诸天共宝器食，随其福德，饭色有异。</q></p>
+<p>《维摩经》第一品里，舍利弗心里犯嘀咕：佛的心那么清净，为什么佛住的这个世界，满是山丘坑坎、荆棘沙砾、污秽不净？这时一位螺髻梵王说：别这么想，我看这佛土清净得很，就像自在天的宫殿。舍利弗说：我看见的就是坑坑洼洼。梵王说：那是您心有高下。</p>
+<p>然后佛用脚趾按了一下地，整个世界顿时变得珍宝庄严，大家都看呆了。佛说：我这佛土一直就是这么清净，只是为了度化根器下劣的人，才显出这些不净来。<q class="o">譬如诸天共宝器食，随其福德，饭色有异。</q>天人们围着同一个宝器吃饭，饭是同一钵饭，可每个人看到、吃到的颜色不一样，看各自的福德。</p>
+<p>同一钵饭，不同颜色；同一个世界，佛看是净土，凡夫看是秽土。差别不在饭里，在吃饭的人。你在另一边读大珠和尚的《顿悟要门》，第二节“顿悟与修行根本”就引了这一品的另一句：“欲得净土，当净其心。随其心净，即佛土净。”两边可以对着看。</p>
+
+<h4>一心：没有光彩，没有胜负</h4>
+<p><q class="o">十方诸佛实无少法可得，名为阿耨菩提。</q>十方诸佛，实际上没有得到一丁点儿法，这才叫无上正等正觉（“阿耨菩提”是“阿耨多罗三藐三菩提”的简称）。这又是《金刚经》的意思，佛说：我在无上正等正觉上，乃至没有一点点法可得。</p>
+<p><q class="o">秖是一心，实无异相，亦无光彩。</q>只是一颗心，没有特别的样子，也没有光彩。</p>
+<p>“亦无光彩”这四个字，你要多看两眼。我们想象开悟，总想象成光：一片光明，金光万丈，像电影里那样。黄檗说：没有光彩。不是说它黑，是说它不发光给你看，没有一个特别的景象可以拿来炫耀、拿来确认。你要是在等一道光，你等的就是一个“相”。《传心法要》里黄檗说得更直：要是把佛观成清净光明解脱的样子，把众生观成垢浊暗昧生死的样子，<q class="o">作此解者，历河沙劫，终不得菩提，为着相故</q>。</p>
+<p><q class="o">亦无胜负。无胜故无佛相，无负故无众生相。</q>这句更妙。佛在经里常被称作“胜者”，是战胜了魔军、战胜了烦恼的那一位；众生呢，自然就成了败下阵来的那一方。黄檗把记分牌也撤了：没有胜，所以没有“佛”这个相；没有负，所以没有“众生”这个相。</p>
+<p>我们这个时代太习惯输赢了，连修行都要比：谁坐得久，谁悟得早，谁境界高。“亦无胜负”这四个字，值得抄下来。</p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">云：“心既无相，岂得全无三十二相、八十种好，化度众生耶？”</span></p>
+<p>师云：三十二相属相，凡所有相皆是虚妄。八十种好属色，<em class="d">若以色见我，是人行邪道，不能见如来</em>。</p>
+</div>
+
+<h4>裴休第三回追问：佛总得有个样子吧</h4>
+<p>裴休还不放，换了个角度问：<q class="o">心既无相，岂得全无三十二相、八十种好，化度众生耶？</q>心没有相，那佛总不能连三十二相、八十种好都没有吧？没有这些，拿什么去教化众生？</p>
+<p>“八十种好”，是比三十二相更细的八十种特征。裴休的意思是：佛总得有个样子，众生才看得见、信得过、跟得上啊。这个问题很实在。宗教需要形象，需要佛像，需要庄严；没有形象，很多人连门都进不来。</p>
+<p>黄檗答：<q class="o">三十二相属相，凡所有相皆是虚妄。八十种好属色，若以色见我，是人行邪道，不能见如来。</q>三十二相属于“相”，凡是相都是虚妄；八十种好属于“色”，看得见的形色。《金刚经》说：拿形色来见我，是走了邪路，见不到如来。</p>
+<p>这首《金刚经》的偈子，全文其实是：<q class="o">若以色见我，以音声求我，是人行邪道，不能见如来。</q>黄檗这里只引了“色”，把“音声”那半句留着。下一讲他就会用上，拿来说“说法”这件事。</p>
+<p>那裴休的担心怎么办？黄檗不是说佛像没用、庄严没用。三十二相是“化度众生”的方便，它的用处是把人引进门；可进了门，你要见的是如来，不是那三十二个特征。就像去见一位老朋友，你认得他的脸，靠这张脸在人群里找到了他；可你心里的那个朋友，不是那张脸。</p>
+<p>大珠和尚在《顿悟要门》里被问过“云何是见佛真身”，他答：<q class="o">不见有无，即是见佛真身。</q>跟黄檗是一个路数。</p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“佛性与众生性，为同为别？”</span></p>
+<p>师云：<em>性无同异</em>。若约三乘教，即说有佛性、有众生性，遂有三乘因果，即有同异。若约佛乘及祖师相传，即不说如是事。唯有一心，非同非异，非因非果。所以云：“唯此一乘道，无二亦无三，除佛方便说。”</p>
+</div>
+
+<h4>佛性与众生性，是同是别</h4>
+<p>最后一问，裴休换成了一个更像学者的问题：<q class="o">佛性与众生性，为同为别？</q></p>
+<p>这是唐代佛教里争了很久的大题目。前面说过法相宗主张“五性各别”，天台、华严又各有精细的讲法。裴休读过那么多经论，这一问是带着整个教理的背景来的。</p>
+<p>黄檗答：<q class="o">性无同异。</q>然后把话分成两头说。<q class="o">若约三乘教，即说有佛性、有众生性，遂有三乘因果，即有同异。</q>按三乘的教法讲，就有佛性、有众生性，于是有三乘的因和果：修什么因，得什么果；有了因果，就有了同和异。<q class="o">若约佛乘及祖师相传，即不说如是事。</q>按佛乘、按祖师一代代传下来的，就不说这些。</p>
+<p><q class="o">唯有一心，非同非异，非因非果。</q></p>
+<p>为什么连“同”也不对？你想，说“同”，得先有两样东西摆在那儿，才能比一比，说它们一样。说“波浪和水是同一个东西”，这句话已经先把波浪和水分成了两个，再把它们捏回一起。黄檗说的一心，是根本没分开过，所以连“同”都不必说。</p>
+<p>“非因非果”也要紧。三乘的路，是“以佛性为因，修成佛果”，这还是上一讲那个“因缘造作”的框架。黄檗说，一心不在因果的链子上：它不是种子，也不是果实。</p>
+<p>最后又引《法华经》：<q class="o">唯此一乘道，无二亦无三，除佛方便说。</q>只有这一乘，没有二乘，也没有三乘，除非是佛为了方便才那样说。今本《法华经》字句略有不同，作“十方佛土中，唯有一乘法”，意思一样。上一节是“亦云一乘”，这一节又落在“一乘”上，首尾扣上了。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第一讲</span><span>“彼我”“能所”（我尚不可得，非我何可得）；“幻翳”（金屑在眼）；“水中月”（三十二相）；“报化非真佛”（三十二相正是报化之相）。</span></li>
+<li><span class="to">第三讲</span><span>“不作佛见，不落佛边；不作众生见，不落众生边……”今天“才作佛见，便被佛障”的展开。还有文殊“暂起二见，贬向二铁围山”。</span></li>
+<li><span class="to">第三讲</span><span>“汝若见有法可说，即是以音声求我。”今天留着没引的那半句偈。</span></li>
+<li><span class="to">第四讲</span><span>“菩提无是处。佛亦不得菩提，众生亦不失菩提。”“十方诸佛实无少法可得”的下文。</span></li>
+<li><span class="to">第五讲</span><span>“慈者，不见有佛可成；悲者，不见有众生可度。”“实无众生如来度者”的另一面：无缘大慈。</span></li>
+<li><span class="to">第六讲</span><span>“难化之人，心如猿猴”；“如今卧疾，攀缘都息，妄想歇灭，即是菩提”。</span></li>
+<li><span class="to">传心法要</span><span>“唯此一心”：若观佛作清净光明解脱之相……为着相故。“凡心、圣心与即心是佛”：尔有几个心。</span></li>
+<li><span class="to">顿悟要门</span><span>“见佛真身”：不见有无，即是见佛真身。“顿悟与修行根本”：欲得净土，当净其心。</span></li>
+</ul>
+<h5>容易想岔</h5>
+<div class="wu">
+<span class="w">误</span><p>“实无众生如来度者”，所以帮不帮人都无所谓。</p>
+<span class="z">正</span><p class="zz">恰恰相反：菩萨发愿度尽众生，同时不见有众生被度。不见，才度得没有怨、没有累。第五讲“无缘大慈”会细说。</p>
+<span class="w">误</span><p>佛见也是障，那就别念佛、别礼佛了。</p>
+<span class="z">正</span><p class="zz">障的是“见”，不是念佛礼佛这件事。黄檗自己就礼佛，下一讲有一段他礼佛时的公案。</p>
+<span class="w">误</span><p>“万法尽由心变”，就是世界是我想出来的。</p>
+<span class="z">正</span><p class="zz">说的是“差别”由心上起，“饭色有异”；饭还是那一钵饭。</p>
+<span class="w">误</span><p>开悟会有大光明、大境界。</p>
+<span class="z">正</span><p class="zz">“亦无光彩”。等一道光，就是在等一个相。</p>
+<span class="w">误</span><p>性无同异，佛和众生一样，那我就是佛，不用学了。</p>
+<span class="z">正</span><p>说“一样”也是一个见，黄檗说的是“非同非异”；而且同一段里刚说过“方便勤庄严”。</p>
+</div>
+<h5>放到日子里</h5>
+<div class="daily">
+<p><b>看那一句“他该谢我”。</b>帮完人，留意心里有没有冒出一句“他应该感谢我”。那一句，就是“有众生可度”。看见它，它就松一点，帮人也就不那么累。</p>
+<p><b>认清手里攥的是哪根树枝。</b>留意你给自己贴的修行标签：“我是个修行人”“我比以前强多了”“我还差得远”。每一个都是一根树枝。不用急着松手，先看清攥的是哪一根。</p>
+<p><b>撤掉记分牌。</b>跟人暗暗比较谁更有修养、谁更通透的时候，想起这四个字：亦无胜负。</p>
+<p><b>看佛像的另一种看法。</b>看得清清楚楚，同时知道这是水中月。礼拜照礼，只是别把那张脸当成如来。</p>
+</div>
+</aside>
+</article>
+</div>
+</section>
+
+<section class="band end" id="l2-end">
+<div class="in">
+<h3>第二讲小结</h3>
+<p class="one">谁度谁？没有河，没有被渡的人，也没有摆渡的人；可就在这一心里，船照样勤勤恳恳地开。</p>
+<ol>
+<li><b>悟在于心，非关六度。</b>六度不扔，挪到“接物度生”那一边：遇缘即施，缘息即寂。</li>
+<li><b>菩提、真如、法身都是“度门”。</b>是路牌，不是地方；药对着病开，无病不用药；可“何用一切法”的前提，是真的“无一切心”。</li>
+<li><b>唯论一心，亦云一乘。</b>此意难信，因为太简单。三个“信”：难信，密信，深信。慧可一句“觅心了不可得”，言下便会。</li>
+<li><b>实无众生如来度者。</b>我尚不可得，非我何可得。佛见、圣见、净见也是障，金屑在眼亦为病；别做那只放一捉一的猕猴。</li>
+<li><b>一等是学，直须无学；如是一心中，方便勤庄严。</b>还修不修六度？修，而且勤，只是换在一心里修。</li>
+<li><b>同一钵饭，饭色有异。</b>一心无光彩、无胜负；性无同异，非因非果。</li>
+</ol>
+<h4>喝茶时想想（不是作业）</h4>
+<ul>
+<li>你做过的哪件好事，心里还记着账？</li>
+<li>你手里此刻攥着的那根“更好的树枝”是什么？</li>
+<li>如果开悟没有光彩，你还想要吗？</li>
+</ul>
+<div class="next">
+<h4>下一讲：一切见都放下</h4>
+<p class="cv">第五节 无边身与无所求 · 第六节 说法与无一法可得</p>
+<p>今天黄檗说“佛见”也是障。下一讲他把这句话推到底：六个“不作”，不作佛见、不作众生见、不作有见、不作无见、不作凡见、不作圣见；还会讲一个吓人的故事：文殊菩萨只因为暂时起了二见，就被贬到了二铁围山。然后裴休抓住一个破绽：和尚您现在明明在说法，怎么说无法无僧？黄檗就用今天留着的那半句“以音声求我”回他。最后一问：“本来无一物”是不是标准答案？黄檗说：无亦不是。</p>
+<p>还有那个打了未来皇帝两巴掌的故事，也在下一讲。<span class="go">第三讲就接在下面。</span></p>
+</div>
+</div>
+</section>
+
+<section class="band lecture" id="l3">
+<div class="lec">
+<aside class="toc"><b>第三讲</b><nav>
+<a href="#l3">开讲：一个“见”字</a>
+<a href="#l3-s5">第五节　无边身与无所求</a>
+<a href="#l3-s6">第六节　说法与无一法可得</a>
+<a href="#l3-end">小结与下一讲</a>
+</nav></aside>
+<article class="read">
+<div class="lec-head">
+<h2>第三讲　一切见都放下</h2>
+<p>这一讲读：第五节“无边身与无所求”，第六节“说法与无一法可得”。</p>
+</div>
+
+<p>上一讲收尾的时候，黄檗说了一句让人心里一紧的话：<q class="o">才作佛见，便被佛障。</q>连“佛”这个见，也是障。惟宽禅师那句话你还记得吧：金屑虽珍宝，在眼亦为病。</p>
+<p>今天这两节，就是把这句话推到底。上一讲我让你留意一个“度”字；今天换一个字：<strong>见</strong>。这两节加起来不到七百字，我数了数，“见”字出现了三十五回。跟它配对的，还有一个“边”字，光第五节就有十个。</p>
+<p>先把这个“见”说清楚。佛经里的“见”，不是眼睛看见，是“见解”“看法”，而且专指那种认定了、攥住了的看法。眼睛看见一朵花，不算起见；心里来一句“这盆比那盆强”“我就喜欢这种”，一个见就立起来了。</p>
+<p>再说“边”。你要“看”，总得站在一个地方看。站定了，就有了立场；有了立场，就有了对面；你站的那头，就成了“一边”。佛教里正好有个现成的词，叫<q class="o">边见</q>，专指执着“常”或者“断”两头的见解。所以今天你会读到的“不作某某见，不落某某边”，见和边说的是一回事：起一个见，就是站到一条边上去。</p>
+<p>带着一个问题读吧：有没有一种“看”，不站在任何地方？</p>
+
+<h3 id="l3-s5"><span class="no">第五节</span>无边身与无所求</h3>
+<p>这一节只有一问，可黄檗这一答很长，从一位菩萨的身量，一路说到文殊被贬、三宝都没了。我分四段来读。</p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“无边身菩萨，为什么不见如来顶相？”</span></p>
+<p>师云：<em>实无可见</em>。何以故？无边身菩萨便是如来，不应更见。秖教尔：<br>不作佛见，不落佛边；<br>不作众生见，不落众生边；<br>不作有见，不落有边；<br>不作无见，不落无边；<br>不作凡见，不落凡边；<br>不作圣见，不落圣边。</p>
+<p><em class="d">但无诸见，即是无边身</em>。若有见处，即名外道。外道者，乐于诸见；<em>菩萨于诸见而不动</em>。如来者，即诸法如义。所以云：“弥勒亦如也，众圣贤亦如也。”如即无生，如即无灭，如即无见，如即无闻。如来顶即是圆见，亦无圆见故，不落圆边。所以佛身无为，不堕诸数。权以虚空为喻，圆同太虚，无欠无余。</p>
+</div>
+
+<h4>一道“谁比谁大”的题</h4>
+<p>先说这一问从哪儿来。《涅槃经》开头讲，佛要入涅槃了，十方的菩萨都赶来。东方来了一位，名叫无边身，经里说他的身子大得没有边际，像虚空一样。</p>
+<p>“如来顶相”，说的是佛头顶上的肉髻。经里讲佛有三十二种殊胜的身相，头顶隆起的肉髻是其中一种；经论里还有个说法，叫<q class="o">无见顶相</q>：佛的头顶，天上人间，谁也看不到顶。</p>
+<p>两样一碰，就成了一道题：一位身子大到没边的菩萨，总该看得到佛的头顶了吧？怎么还是看不见？</p>
+<p>你听出来没有，这是一道“比大小”的题。好比问：世上最高的巨人，为什么够不着那座塔的塔尖？问的人心里已经摆好了两样东西，一位很大的菩萨，一个更高的佛顶，然后拿尺子去量。</p>
+
+<h4>实无可见</h4>
+<p>黄檗不接这把尺子。他说：<q class="o">实无可见。</q>根本就没有可看的。</p>
+<p>这四个字要细品。“看不见”有两种。一种是东西在那儿，太远、太高、太小，你够不着，比如看不见月亮的背面；还有一种，是那儿压根儿没有一样东西等着被看。黄檗说的是后一种。</p>
+<p>为什么？<q class="o">无边身菩萨便是如来，不应更见。</q>无边身菩萨就是如来，用不着再去看。“更”，是“另外再”。</p>
+<p>你想想眼睛。眼睛能看见万物，唯独看不见它自己；你要看自己的眼睛，得借一面镜子，可镜子里那个，已经是个影子了。又好比一个人站在山顶上，四面八方看得清清楚楚，唯独看不见山顶，因为他就站在山顶上。</p>
+<p>所以这一问本身就有个漏洞：它把“如来”放到了对面。一放到对面，就有了距离，有了高低，有了够得着够不着。下一讲黄檗会说得更不客气：<q class="o">不可更头上安头。</q></p>
+
+<h4>“无边”两个字，黄檗另有读法</h4>
+<p>说完这句，黄檗就不谈那位东方的菩萨了。他转过身来对裴休说：<q class="o">秖教尔</q>，只教你一件事。然后一口气六个“不作”。</p>
+<p>六个“不作”，其实是三对：佛和众生，有和无，凡和圣。你细看会发现，这三对差不多把人心里能摆的“两头”都摆全了：一对是修行上的（我是众生，我要成佛），一对是道理上的（到底是有还是没有），一对是身份上的（凡夫还是圣人）。</p>
+<p>这三对还有一个共同的脾气：抓住一头，另一头不请自来。</p>
+
+<div class="five">
+<div class="hd"><span>一对</span><span>抓住这一头</span><span>那一头就跟着立起来</span></div>
+<div><b>佛／众生</b><span>“我要成佛。”</span><span>“那我现在还只是个众生。”一下子矮了一截。</span></div>
+<div><b>有／无</b><span>“我心里有妄念。”</span><span>“我得让它没有。”从此天天跟妄念打仗。</span></div>
+<div><b>凡／圣</b><span>“我是个修行人。”</span><span>“他们是俗人。”一道墙就砌起来了。</span></div>
+<span class="note">起一头，另一头就来。这一节后面，黄檗自己用一句话把这张表说穿了：才有佛见，便作众生见。</span>
+</div>
+
+<p>然后才是点题的一句：<q class="o">但无诸见，即是无边身。</q></p>
+<p>你看这一下转得多妙。“无边身”本来是一位菩萨的名字，说他身量大得没边。黄檗把这个“边”字，读成了“不落某边”的边：不站在任何一条边上，就是无边身。不落佛边、众生边、有边、无边、凡边、圣边，这样的人，身子就没有边了。</p>
+<p>这样一来，无边身菩萨就不在遥远的东方了。谁此刻不起诸见，谁就是无边身。裴休问的是一位远方的大菩萨，黄檗答的是裴休自己。</p>
+
+<h4>外道的定义</h4>
+<p><q class="o">若有见处，即名外道。外道者，乐于诸见；菩萨于诸见而不动。</q></p>
+<p>上一讲末尾说过，外道说到底就是“有所依”。今天黄檗正式下定义：有个“见处”，有个站着看的地方，就叫外道。</p>
+<p>这个定义，不按你信什么教来划。佛经里归纳过古印度外道的见解，有六十二种之多；黄檗不去一一驳，他只看一件事：你手里有没有攥着一个见。照这个标准，一个佛教徒攥着一套佛法的见解，跟人争得面红耳赤，他也是外道。《传心法要》里黄檗说得更干脆：<q class="o">一念起诸见，即落外道。</q></p>
+<p>“乐于诸见”四个字，写得很准。人是真喜欢有见的：有一套看法，心里就踏实，就有话说，就能跟人辩，辩赢了还痛快。“这事我看明白了”的那种滋味，比吃糖还甜。</p>
+<p>那菩萨呢？<q class="o">菩萨于诸见而不动。</q>注意，不是“菩萨没有见”，是“于诸见而不动”。见照样在身边来来去去，他不跟着动。这话有来历。《维摩经》里，舍利弗在树下静坐，维摩诘走过来，说真正的宴坐不一定是这样坐着，接着数了好几条，其中一条是：<q class="o">于诸见不动，而修行三十七品，是为宴坐。</q></p>
+<p>你看后半句：三十七道品照修。不动，不是什么也不干，是该修的修，该做的做，只是不被那些见牵着鼻子走。好比走过一条热闹的菜市场，每个摊子都冲你喊“来我这儿”，你听得清清楚楚，该买的菜照买，可你不会被每一声吆喝拽到摊子跟前去。</p>
+
+<h4>如来者，即诸法如义</h4>
+<p>接着黄檗解释“如来”这个名号：<q class="o">如来者，即诸法如义。</q>这是《金刚经》的原话。“如”，就是本来的样子，不添一分，不减一分；一切法本来的样子，就叫如来。《金刚经》后面还有一句，正好跟今天的题目对得上：<q class="o">如来者，无所从来，亦无所去，故名如来。</q>没处来，也没处去，你上哪儿找个地方站着看他？</p>
+<p>然后引《维摩经》：<q class="o">弥勒亦如也，众圣贤亦如也。</q>这里有个故事。弥勒菩萨是佛亲口授记的未来佛，“一生补处”，这一生过完就成佛。有一回他正在兜率天给天人讲法，维摩诘来了，说：一切众生都是如，一切法也是如，众圣贤也是如，弥勒你也是如；你要是得了授记，一切众生也都该得授记，因为<q class="o">夫如者，不二不异</q>。</p>
+<p>这话等于把弥勒从高台上请了下来。“如”，不是弥勒手里多一份、你手里少一份的东西。上一讲说<q class="o">深信含生同一真性</q>，说的也是这个。</p>
+<p><q class="o">如即无生，如即无灭，如即无见，如即无闻。</q>“无见无闻”，不是说如是个瞎子聋子，是说如不是一个被看、被听的对象。你回头再看那一问：如来顶为什么看不见？如来就是如，如本来就“无见”。</p>
+
+<h4>连“圆”也是一条边</h4>
+<p>下面这句是全节最细的地方：<q class="o">如来顶即是圆见，亦无圆见故，不落圆边。</q></p>
+<p>如来的头顶，就是“圆见”，圆满的见，什么都看全了、看透了的那种见；可是连这个圆见也没有，所以不落“圆边”。</p>
+<p>你拿张纸画个圆。圆是最完满的形状，没有棱角，没有起点终点。可你细看，圆也有一条边，就是你画的那条线。线里是圆内，线外是圆外。</p>
+<p>修行人到了一定地步，最容易起的就是这个“圆见”：“我看透了，一切都是一，一切本来圆满，没有什么对立。”这话听着已经很高了，可只要你把它当成一个见攥着，它就是一个圈：圈里是“我这个圆满的见地”，圈外是“那些还在分别的人”。<strong>圆见一立，就是圆边。</strong></p>
+<p>这也是佛顶为什么“无见”：那最高的地方，不是一个更高的看台，站上去能看得更全；它根本就不是看台。</p>
+<p>大珠和尚在《顿悟要门》里有一段，对着读很有意思。有人问他什么是中道，他答：<q class="o">边义是。</q>人家问，我问中道，你怎么答边？他说：<q class="o">边因中立，中因边生。本若无边，中从何有？</q>你以为站到中间就不落两边了，可“中间”也是两边量出来的，照样是一个位置。黄檗的“圆边”，比“中”又往里推了一步。</p>
+
+<h4>佛身无为，不堕诸数</h4>
+<p><q class="o">所以佛身无为，不堕诸数。</q>“数”，就是数量、类别，一切可以量、可以算的东西：大小、高低、一个两个。佛身不落在这些里头。所以那道“谁比谁大”的题，一开口就已经“堕诸数”了。</p>
+<p>这句也出自《维摩经》，背后的故事特别可爱，我一定要讲给你听。有一回佛身上有点小病，要用牛奶。阿难拿着钵，到一个婆罗门家门口去讨奶。维摩诘正好过来，问他一大早拿着钵站在这儿干什么。阿难说世尊有点小病，来讨点牛奶。维摩诘说：快别这么说！如来是金刚之体，哪来的病？<q class="o">佛身无漏，诸漏已尽；佛身无为，不堕诸数。</q>别让外人听了笑话。</p>
+<p>阿难给说得满脸通红，心想：难道我天天跟在佛身边，还听错了？这时空中有个声音说：<q class="o">阿难！如居士言。但为佛出五浊恶世，现行斯法，度脱众生。行矣，阿难！取乳勿惭。</q>居士说得对；可佛出在这个五浊恶世，就要示现这些，来度众生。去吧，阿难，去讨奶，不用难为情。</p>
+<p>这个故事，正好是“不落两边”的活样子。佛身无为，是真的；佛要喝牛奶，阿难该去讨，也是真的。只抓前一句，就成了只会说高话的人；只抓后一句，就把佛当成了一个会生病的老人。两头都不落，奶照讨。</p>
+
+<h4>虚空也只是个比方</h4>
+<p><q class="o">权以虚空为喻，圆同太虚，无欠无余。</q>“圆同太虚，无欠无余”，出自相传是三祖僧璨作的《信心铭》：圆满得像太虚空，一点不欠，一点不多。</p>
+<p>注意前面那个“权”字：<strong>权且</strong>拿虚空打个比方。第一讲说过，虚空是黄檗最爱打的比方，可比方总有比不到的地方。黄檗自己在这儿提了个醒：虚空只是个比方，别又把“虚空”当成一个见攥着。</p>
+<p>《信心铭》这两句后面，还跟着两句，黄檗没引，我却觉得正是这一节的钥匙：<q class="o">良由取舍，所以不如。</q>就是因为有取有舍，所以“不如”。这个“不如”，既是“比不上”，也是“不在如里”。刚刚才讲完“如来者，诸法如义”，你看，我们为什么不“如”？就因为取舍，因为起见。</p>
+
+<div class="yw" data-l="原文">
+<p>等闲无事，莫强辩他境，<em class="d">辩着便成识</em>。所以云：“圆成沈识海，流转若飘蓬。”秖道我知也、学得也、契悟也、解脱也、有道理也。强处即如意，弱处即不如意，似者个见解，有什么用处？我向汝道：等闲无事，莫谩用心。<em>不用求真，唯须息见</em>。所以内见、外见俱错，佛道、魔道俱恶。</p>
+</div>
+
+<h4>莫强辩他境</h4>
+<p><q class="o">等闲无事，莫强辩他境，辩着便成识。</q></p>
+<p>“等闲”，就是平平常常；“等闲无事”，平平常常、本来无事的时候。“他境”，是别处的境界：别人的境界，佛菩萨的境界，你还没到的境界。“辩”，是分辨、琢磨、较量。“识”，在这里不是“知识”，是那个分别心，把东西切开来认的那颗心。</p>
+<p>你回头看裴休这一问，问的是什么？东方一位大菩萨的身量，佛头顶的高低。这就是标准的“他境”。黄檗这句话，是很温和地把裴休拉回家：别人家的事，你琢磨它干什么？一琢磨，本来好好的东西，就成了“识”的材料。</p>
+<p>现在的修行圈子里也常见：某某师父开悟了没有？开到哪一地了？入定是什么滋味？人家打坐看见光了，我怎么没有？这些都是他境，越琢磨，心越忙。</p>
+
+<h4>圆成沈识海，流转若飘蓬</h4>
+<p>接着黄檗引了两句：<q class="o">圆成沈识海，流转若飘蓬。</q>这两句出自哪里，我没查到可靠的出处，咱们只看意思。</p>
+<p>“圆成”，本来圆满、现成的那个，唯识学里管它叫“圆成实性”。一“辩”，它就沉进了“识”的大海；人呢，就跟着流转，像一棵飘蓬。</p>
+<p>飘蓬是古诗里常见的东西。蓬草秋天枯了，根一断，风一吹，满地乱滚，滚到哪儿算哪儿。李白送朋友，写<q class="o">此地一为别，孤蓬万里征</q>，就是拿它比漂泊不定的人。</p>
+<p>注意黄檗用的是“沈”，沉下去，不是“失”。圆成的东西没有丢，只是沉到了水底；上面风浪太大，你看不见它，自己也被浪推着走。这一讲后面还会出现一个跟“飘蓬”遥遥相对的词，你先记着。</p>
+
+<h4>五句自许</h4>
+<p>然后黄檗学着那些学禅的人说话，一口气五句：</p>
+<ol class="pts">
+<li><span class="k">一</span><span><b>我知也。</b>我知道了。</span></li>
+<li><span class="k">二</span><span><b>学得也。</b>我学会了。</span></li>
+<li><span class="k">三</span><span><b>契悟也。</b>我悟了，对上了。</span></li>
+<li><span class="k">四</span><span><b>解脱也。</b>我解脱了，放下了。</span></li>
+<li><span class="k">五</span><span><b>有道理也。</b>我有一套道理了，说起来头头是道。</span></li>
+</ol>
+<p>你听这五句，每一句中间都坐着一个“我”，每一句末尾都是一个“也”：完成了，到手了。第五讲黄檗还会挖苦一回同样的口气：<q class="o">我从善知识言下领得，会也，悟也。</q></p>
+<p>然后是一句很扎心的话：<q class="o">强处即如意，弱处即不如意，似者个见解，有什么用处？</q></p>
+<p>“强处”，是你状态好的时候：身体好，事情顺，刚打完坐，刚听完一场好开示。这时候那套道理特别灵，什么都看得开。“弱处”，是你累了、病了、被人当面顶撞了、事情一件接一件砸下来的时候。这时候那套道理不见了，该着急照样着急，该生气照样生气。</p>
+<p>只在顺日子里管用的东西，黄檗管它叫“见解”。见解是一件东西，你得拿着它；人一累，手一软，它就掉了。</p>
+<p>顺便说一句，这里的“如意”，跟刚才那个“如”，可不是一回事。刚才的“如”，是本来的样子；这里的“如意”，是如我的意。顺我的意，就觉得自己悟了；不顺我的意，悟就没了。这样的悟，是跟着“我的意”走的。</p>
+<p>第八讲那段上堂，把这句话演成了一个活生生的场面：有的人看见别人生了点小病，就劝人家“你只管放下”；轮到自己病了，<q class="o">又却理会不下，手忙脚乱</q>。那段上堂的题目，就叫“闲时办得下，忙时得用”。</p>
+
+<h4>不用求真，唯须息见</h4>
+<p><q class="o">我向汝道：等闲无事，莫谩用心。不用求真，唯须息见。</q></p>
+<p>“莫谩用心”，别瞎使劲，别白白地用心。“不用求真，唯须息见”，又是《信心铭》的句子：不用去找真的，只要把见歇下来。《信心铭》接下去两句是：<q class="o">二见不住，慎勿追寻。才有是非，纷然失心。</q>跟黄檗的“才有佛见，便作众生见”，是一个调子。</p>
+<p>这八个字，我觉得是这一讲的心。打个比方。一盆水，你拿根棍子在里面搅，搅浑了，然后满世界去找清水。清水不用找。你把棍子放下，等一会儿，泥沙自己就沉下去了，盆里本来就是清水。</p>
+<p>“息”字也选得好。息，是休息的息，也是呼吸的息。不是“灭见”：灭见，是又拿起一根更大的棍子去打那根棍子。是“息”，歇下来，像柴不再添，火自己就小了。大珠和尚在《顿悟要门》里引过《楞严经》两句，正好给这八个字做注：<q class="o">知见立知，即无明本；知见无见，斯即涅槃。</q>知见里立起一个“知”，就是无明的根；知见里没有“见”，就是涅槃。</p>
+
+<h4>佛道、魔道俱恶</h4>
+<p><q class="o">所以内见、外见俱错，佛道、魔道俱恶。</q></p>
+<p>“内见”，是往里找的见：“真心在我里面”“我要回光返照，向内求”。“外见”，是往外找的见：“佛在西天”“道在经书里”“法在那位大师身上”。黄檗说，两样都错。心哪有里外？一说里外，又是两条边。</p>
+<p>后半句更惊人：佛道、魔道，都坏。</p>
+<p>你可能会想起第一讲。那时黄檗说的是：<q class="o">忘机则佛道隆，分别则魔军炽。</q>那时佛道是好的，魔军是坏的；怎么今天佛道也成了坏的？</p>
+<p>其实不矛盾。第一讲说的是结果：放下机心，佛道自然兴旺；起了分别，魔军就烧起来了。今天说的是：你要是把“佛道”和“魔道”摆成两条路，自己站在路口挑，“我选佛道，我拒魔道”，这一挑，就是分别，就是第一讲那个“魔军炽”。佛道一旦被当成“我要的那一边”，它就跟魔道一样坏了。《传心法要》里黄檗也说：<q class="o">方知佛道魔道俱错。</q></p>
+
+<div class="yw" data-l="原文">
+<p>所以文殊暂起二见，贬向二铁围山。文殊即实智，普贤即权智。权实相对治，究竟亦无权实，唯是一心。心且不佛不众生，无有异见。<em>才有佛见，便作众生见</em>。有见、无见、常见、断见，便成二铁围山，<em class="d">被见障故</em>。</p>
+</div>
+
+<h4>文殊被贬</h4>
+<p>然后黄檗讲了一个吓人的故事：<q class="o">文殊暂起二见，贬向二铁围山。</q></p>
+<p>文殊是谁？大智文殊师利菩萨，智慧第一，人称“七佛之师”。就是这么一位，只因为<strong>暂时</strong>起了二见，就被贬到了二铁围山。下一讲黄檗还会再提一次，说得更具体：<q class="o">如文殊才起佛见，便贬向二铁围山。</q>起的是“佛见”，不是什么坏念头。</p>
+<p>这个故事在禅门里流传很广，可它出自哪部经，我没查到确凿的经文，你就当它是禅门里讲了一代又一代的一则公案来听。</p>
+<p>铁围山是什么地方？佛经讲世界的样子：中间是须弥山，四周是大海和四大洲，最外面有一圈山围着，就是铁围山。经里还说，那里有两重山，两重山中间黑漆漆的，太阳月亮的光照不进去，地狱就在那一带。</p>
+
+<figure class="fig">
+<svg class="tw" viewBox="0 0 640 300" role="img" aria-label="两重铁围山之间，日月的光照不进去。左边的山写着有见、常见，右边的山写着无见、断见，中间的深沟里写着被见障故。">
+<rect class="sky" x="1" y="1" width="638" height="298" rx="4"/>
+<line class="ray" x1="298" y1="54" x2="154" y2="132"/>
+<line class="ray" x1="342" y1="54" x2="486" y2="132"/>
+<line class="ray" x1="304" y1="64" x2="238" y2="100"/>
+<line class="ray" x1="336" y1="64" x2="402" y2="100"/>
+<line class="ray cut" x1="320" y1="74" x2="320" y2="128"/>
+<circle class="sun" cx="320" cy="48" r="20"/>
+<rect class="pit" x="248" y="140" width="144" height="146"/>
+<polygon class="mt" points="96,286 150,160 184,184 226,92 262,150 276,286"/>
+<polygon class="mt" points="364,286 378,150 414,92 456,184 490,160 544,286"/>
+<line class="gd" x1="40" y1="286" x2="600" y2="286"/>
+<text class="lb" x="196" y="234" text-anchor="middle">有见</text>
+<text class="lc" x="196" y="264" text-anchor="middle">常见</text>
+<text class="lb" x="444" y="234" text-anchor="middle">无见</text>
+<text class="lc" x="444" y="264" text-anchor="middle">断见</text>
+<text class="pt" x="320" y="172" text-anchor="middle">被</text>
+<text class="pt" x="320" y="200" text-anchor="middle">见</text>
+<text class="pt" x="320" y="228" text-anchor="middle">障</text>
+<text class="pt" x="320" y="256" text-anchor="middle">故</text>
+</svg>
+<figcaption>两重山中间，日月的光照不进去。黄檗把这两重山，换成了两个见。</figcaption>
+</figure>
+
+<h4>没有人贬他</h4>
+<p>文殊这么大的菩萨，起一个“佛见”，就落到日月不照的地方去，是不是罚得太重了？谁罚的他？</p>
+<p>黄檗这一段的最后一句，把谜底揭了：<q class="o">有见、无见、常见、断见，便成二铁围山，被见障故。</q></p>
+<p>原来没有谁来罚他。两重铁围山，就是两个见筑起来的。有见是一重山，无见是一重山；常见是一重山，断见是一重山。“常见”，是认定有个永远不变的东西，比如一个不死的灵魂；“断见”，是认定人一死，一切就断了，什么也不剩。佛法说这两样都是“边见”，开头说的那个“边”，就是从这儿来的。</p>
+<p>你一起见，一重山就立起来；它的对面，另一重山跟着立起来；你就夹在两山中间，日月的光照不进来。“贬”，是自己走进去的。</p>
+<p>还有一个字别放过：<strong>暂</strong>。文殊只是“暂起”，一下子。这不是要吓唬你“一念之差，永堕地狱”，是要你看清：见这个东西，不论大小、不论长短，一起来就是一重山。智慧第一的文殊起个“佛见”，照样被围住；你我起一个“我已经想通了”，也不会例外。</p>
+
+<h4>文殊和普贤，一个人的两只手</h4>
+<p><q class="o">文殊即实智，普贤即权智。权实相对治，究竟亦无权实，唯是一心。</q></p>
+<p>寺里常见“华严三圣”：中间是毗卢遮那佛，一边是骑狮子的文殊，一边是骑白象的普贤。黄檗在这里给两位菩萨各配了一种智：文殊是“实智”，如实看见本来面目的智慧；普贤是“权智”，应机说法、随缘度人的方便智慧。《传心法要》里他换了个说法：<q class="o">文殊当理，普贤当行。</q></p>
+<p>为什么讲完文殊被贬，马上搬出普贤？因为文殊这回的毛病，恰恰是在“实”这一边起了见。光有实智，容易落到“一切皆空，什么都不必做”那条边上；光有权智，又容易落到“方法越多越好、事情越做越忙”那条边上。两样“相对治”，互相纠偏。</p>
+<p>可最后一句才是落脚：<q class="o">究竟亦无权实，唯是一心。</q>你可以把它们想成一个人的左手和右手。左手累了右手帮，右手乱了左手扶；可说到底，并没有一个叫“左手”的人和一个叫“右手”的人在那儿打商量，只有一个人。</p>
+
+<h4>才有佛见，便作众生见</h4>
+<p><q class="o">心且不佛不众生，无有异见。才有佛见，便作众生见。</q></p>
+<p>这颗心，本来不是佛，也不是众生，没有两样的见。刚一起“佛”这个见，“众生”这个见就同时立起来了。</p>
+<p>这句话，就是前面那张表的注脚。你说“我要成佛”，同一口气里，你已经把自己定成了一个“还不是佛”的众生。佛见和众生见，是一枚硬币的两面，不可能只要一面。</p>
+<p>所以黄檗不是要你把佛见换成众生见，也不是要你在两头中间找个平衡点，是两样都不作。不作，也不是咬着牙不许想，还是前面那四个字：唯须息见。</p>
+
+<div class="yw" data-l="原文">
+<p>祖师直指一切众生本心，本体本来是佛，<em class="d">不假修成，不属渐次</em>。不是明暗，不是明故无明，不是暗故无暗。所以无无明，亦无无明尽。入我此宗门，切须在意如此。见得，名之为法；见法故，名之为佛；佛法俱无，名之为僧，唤作无为僧，亦名一体三宝。夫求法者，<em>不着佛求，不着法求，不着众求，应无所求</em>。不着佛求故无佛，不着法求故无法，不着众求故无僧。</p>
+</div>
+
+<h4>不假修成，不属渐次</h4>
+<p><q class="o">祖师直指一切众生本心，本体本来是佛，不假修成，不属渐次。</q></p>
+<p>“直指”，就是不绕弯子，直接指给你看。指的是什么？一切众生的本心，它的本体本来就是佛。“不假修成”，不是靠修造出来的；“不属渐次”，不在一级一级往上爬的台阶上。上一讲说十地、四果都是“度门”，就是这个意思：台阶是给走路的人用的，本心不在台阶上。</p>
+<p>还是那句老提醒：不是说不用修，是说本心不是修出来的。修，是在“如是一心中，方便勤庄严”。</p>
+
+<h4>不是明，也不是暗</h4>
+<p><q class="o">不是明暗，不是明故无明，不是暗故无暗。所以无无明，亦无无明尽。</q></p>
+<p>这几句读着绕，其实就隔一层窗户纸。本心不是“明”，也不是“暗”：因为它不是明，所以谈不上有明；因为它不是暗，所以也谈不上有暗。</p>
+<p>这里黄檗在玩一个字眼。“无明”，在佛教里是愚痴、根本迷惑的意思，可字面上就是“没有光”。我们平常就是这么想的：我现在心里黑着，被无明盖着；修行就是点灯，把无明照亮，最后“无明尽”，黑暗没了。</p>
+<p>黄檗说：心本来就不是明暗这回事。第一讲引过《传心法要》那个比方：太阳出来，天下大亮，虚空并没有变亮；太阳落山，天下黑了，虚空也没有变暗。<q class="o">明暗之境，自相陵夺；虚空之性，廓然不变。</q></p>
+<p>所以他引《心经》：<q class="o">无无明，亦无无明尽。</q>没有无明，也没有无明的灭尽。十二因缘的头一支就是无明；声闻缘觉修行，是一支一支往回灭，“无明灭则行灭”，一路灭到老死。《心经》说：没有那条链子，也没有链子的断。黄檗借这句告诉你：你不必跟一块叫“无明”的黑布搏斗，因为它不是一块实在的布；你也不用等一个叫“无明尽”的大天亮，因为天从来没黑过。</p>
+<p>然后他少见地加重了语气：<q class="o">入我此宗门，切须在意如此。</q>进我这个门，千万要在意这一点。为什么这么郑重？因为人最容易落进的一条边，就是“我现在是暗的，我要变成亮的”。这条边一落，后面所有的修行，都成了在两重铁围山中间打转。</p>
+
+<h4>一体三宝：僧，排在最后</h4>
+<p>接下来是一段很别致的三宝说：<q class="o">见得，名之为法；见法故，名之为佛；佛法俱无，名之为僧，唤作无为僧，亦名一体三宝。</q></p>
+<p>平常说三宝：佛、法、僧。到寺里看得见的三宝，是佛像、经书、出家师父。《坛经》里惠能讲“自性三宝”：<q class="o">佛者觉也，法者正也，僧者净也。</q>三宝都在自己心里。黄檗这一说，又往前走了一步。摆在一起看：</p>
+<div class="scroll-x"><table class="yao">
+<tr><td></td><td>佛</td><td>法</td><td>僧</td></tr>
+<tr><th>寺里</th><td>佛像</td><td>经书</td><td>出家人</td></tr>
+<tr><th>坛经</th><td>觉</td><td>正</td><td>净</td></tr>
+<tr><th>黄檗</th><td>见法故</td><td>见得</td><td>佛法俱无</td></tr>
+</table></div>
+<p>你注意黄檗的次序：先说法，再说佛，最后说僧。见得了，这叫法；因为见了法，这叫佛；到了佛也没有、法也没有，这才叫僧。</p>
+<p>僧排在最后，而且是最“空”的一个。为什么“佛法俱无”叫僧？我说一个自己的读法，你参考：“僧”是“僧伽”的简称，意思是“和合众”，一群人和和睦睦在一处。什么时候最和合？心里连“佛”和“法”都不再分作两样，没有一边可站，也就没有一处可争，这才是彻底的和合。</p>
+<p>“无为僧”这个词也有意思。黄檗的学生临济义玄后来说：<q class="o">赤肉团上有一无位真人。</q>一个“无为僧”，一个“无位真人”，师徒俩的口气，你品一品。</p>
+
+<h4>求法的人，不着佛求</h4>
+<p><q class="o">夫求法者，不着佛求，不着法求，不着众求，应无所求。</q></p>
+<p>这句出自《维摩经》，也有个很好玩的场面。维摩诘病了，佛派文殊带着一大群菩萨、弟子去探病。上一讲说过，维摩诘事先把屋子搬空了，只留一张床。大家进了屋，舍利弗心里嘀咕：这么多人，坐哪儿呢？</p>
+<p>维摩诘一眼看穿，问他：<q class="o">为法来耶？求床座耶？</q>你是为法来的，还是为椅子来的？舍利弗说，当然是为法来的。维摩诘就说了一长串“夫求法者”：求法的人，连性命都不贪，何况椅子？其中就有这一句：<q class="o">夫求法者，不着佛求，不着法求，不着众求。</q></p>
+<p>你看，舍利弗是个求法求得最认真的人，他操心的却是椅子。我们操心的，常常也是椅子：一个好位置，一个好名分，一个好境界。</p>
+<p>黄檗把这句往下推了一步：<q class="o">不着佛求故无佛，不着法求故无法，不着众求故无僧。</q>不执着地向佛求，所以没有佛；不执着地向法求，所以没有法；不执着地向僧众求，所以没有僧。</p>
+<p>三宝，就在一句话里全没了。这话太险，下一节裴休就要抓住它不放。不过在那之前，我先给你讲个故事，正是这一句话惹出来的。</p>
+
+<h4>未来皇帝挨的两巴掌</h4>
+<p>《碧岩录》第十一则的评唱里讲：黄檗早年在盐官齐安禅师那里住过。寺里有个年轻的沙弥，就是后来的唐宣宗。</p>
+<p>一天，黄檗在佛殿里礼佛，沙弥走过来，拿的正是今天这句话将他的军：<q class="o">不着佛求，不着法求，不着众求，长老礼拜，当何所求？</q>经上说不向佛求、不向法求、不向僧求，那长老您磕头，求的是什么？</p>
+<p>黄檗说：不着佛求，不着法求，不着众求，<q class="o">常礼如是</q>。我一向就这么礼。</p>
+<p>沙弥说：<q class="o">用礼何为？</q>那还礼它干什么？</p>
+<p>黄檗抬手就是一巴掌。</p>
+<p>沙弥说：<q class="o">太粗生！</q>太粗鲁了吧！</p>
+<p>黄檗说：<q class="o">这里是什么所在，说粗说细！</q>这是什么地方，还说粗说细！又是一巴掌。</p>
+<p>后来这个沙弥当了皇帝，还记着这两巴掌，赐了黄檗一个称号，叫“粗行沙门”，粗鲁的和尚。那时裴休在朝中，后来奏请改赐，就是“断际禅师”。我们这卷书的全名，《黄檗断际禅师宛陵录》，里面就藏着这两巴掌。</p>
+<p>宣宗到底当没当过和尚，正史里没有记载，史家多半当它是传说。可禅门爱讲这个故事，因为它讲得太准了。你看沙弥每开一次口，手里都攥着一对两头：先是“求”和“不求”，你说不求，礼拜不就是求吗？再是“有用”和“没用”，既然不求，那礼它干什么？挨了打，又是“粗”和“细”。他每立起一对，黄檗就一巴掌打在两头中间。</p>
+<p>上一讲我说过，佛见是障，可这不等于不礼佛，黄檗自己就礼佛。现在你看到了：“不着佛求”，不是不礼，是礼而无求。“常礼如是”，这个“如是”，跟前面那个“如”，是一个“如”。磕头就是磕头，不拿它换什么，就像阿难讨奶就是讨奶。</p>
+<p>还有个巧处。“断际”的“际”，就是边际的际；断际，把边际截断。这个称号，跟这一讲的“不落诸边”，倒像是商量好的。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第一讲</span><span>“法本不有，莫作无见；法本不无，莫作有见。”今天的六个“不作”，是这一句铺开了说。“忘机则佛道隆，分别则魔军炽”，对着今天的“佛道、魔道俱恶”读。</span></li>
+<li><span class="to">第二讲</span><span>“才作佛见，便被佛障”；“稽首如空无所依，出过外道”。今天给外道下了定义。上一讲说“黄檗自己就礼佛”，故事今天讲了。</span></li>
+<li><span class="to">第四讲</span><span>“如文殊才起佛见，便贬向二铁围山”再出场一回；“不可更头上安头”，对着今天的“不应更见”。</span></li>
+<li><span class="to">第五讲</span><span>“我从善知识言下领得，会也，悟也。”跟今天的“我知也、学得也、契悟也”，是一路口气。</span></li>
+<li><span class="to">第八讲</span><span>“才见人有些少病，便与他人说：尔只放下着。及至他有病，又却理会不下。”就是“强处如意，弱处不如意”。</span></li>
+<li><span class="to">传心法要</span><span>“一念起诸见，即落外道”；“方知佛道魔道俱错”；“文殊当理，普贤当行”；大日轮与虚空：明暗之境，自相陵夺。</span></li>
+<li><span class="to">顿悟要门</span><span>“无为法与中道”：边因中立，中因边生。“不见有无与见闻之性”：知见立知，即无明本。“见佛真身”：但离此二见，即是见佛真身。</span></li>
+</ul>
+<h5>容易想岔</h5>
+<div class="wu">
+<span class="w">误</span><p>“不作诸见”，就是脑子里不许有任何看法，开会不发言，问路不指路。</p>
+<span class="z">正</span><p class="zz">是“于诸见而不动”。看法照常有、照常用，用完不攥着。维摩诘说的是“于诸见不动，而修行三十七品”，该做的一样不少。</p>
+<span class="w">误</span><p>外道，就是信别的宗教的人。</p>
+<span class="z">正</span><p class="zz">黄檗的标准是“有见处”。攥着一套佛法跟人争输赢，照这个标准也是外道。</p>
+<span class="w">误</span><p>不偏不倚站在中间，就是不落两边。</p>
+<span class="z">正</span><p class="zz">“中”也是两边量出来的一个位置。黄檗连“圆见”都不立。</p>
+<span class="w">误</span><p>文殊被贬，说明起了佛见要受罚，所以得战战兢兢，不敢起念。</p>
+<span class="z">正</span><p class="zz">没有谁罚谁，“被见障故”，见本身就是那两重山。战战兢兢地防着起见，又是一个见。</p>
+<span class="w">误</span><p>“无无明，亦无无明尽”，那我本来就没有无明，用不着用功了。</p>
+<span class="z">正</span><p class="zz">说的是无明不是一块实在的黑布，不是说你此刻不糊涂。黄檗紧跟着就是一句：切须在意如此。</p>
+<span class="w">误</span><p>不着佛求、不着法求，那就不该礼佛、不该求法。</p>
+<span class="z">正</span><p>黄檗照样礼佛：“常礼如是。”礼而无求，就像阿难照样去讨奶。</p>
+</div>
+<h5>放到日子里</h5>
+<div class="daily">
+<p><b>数一数“我认为”。</b>挑一天，留意自己说了几回“我认为”“我觉得”“说白了就是”。不用改，只看一眼：我站在了哪一边？那一边的对面，站着谁？</p>
+<p><b>在坏日子里查一查自己的道理。</b>下回累了、病了、被人顶撞了，看看平时那套通透的道理还在不在。不在，也别沮丧：知道它是“见解”，你就少骗了自己一回。</p>
+<p><b>放下棍子。</b>心里乱的时候，先别急着找“清净”。看看手里是不是正拿着一根棍子在搅：一个“应该”，一个“凭什么”。把棍子放下，等一会儿。</p>
+<p><b>礼一次不求什么的礼。</b>鞠躬、合十，或者只是进门跟家里人说声“我回来了”，试一回不带任何“求”：不求好感，不求福报，就是礼。常礼如是。</p>
+</div>
+</aside>
+
+<h3 id="l3-s6"><span class="no">第六节</span>说法与无一法可得</h3>
+<p>上一节最后，黄檗说：无佛，无法，无僧。裴休是个精明人，马上抓住了一个破绽。</p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“和尚见今说法，何得言无僧亦无法？”</span></p>
+<p>师云：<em>汝若见有法可说，即是以音声求我</em>。若见有我，即是处所。法亦无法，<em class="d">法即是心</em>。所以祖师云：</p>
+<p>付此心法时，法法何曾法？<br>无法无本心，始解心心法。</p>
+</div>
+
+<h4>裴休抓的破绽</h4>
+<p><q class="o">和尚见今说法，何得言无僧亦无法？</q>“见今”，就是现今、眼下。和尚您眼下正在说法，怎么能说无僧也无法呢？</p>
+<p>这一问问得漂亮。你是个僧，坐在我对面；你嘴里说的，是法。一边说法，一边说没有法，这不就像一个人大声说“我没在说话”吗？</p>
+
+<h4>以音声求我</h4>
+<p>黄檗答：<q class="o">汝若见有法可说，即是以音声求我。</q></p>
+<p>这是上一讲留着没引的那半句。上一讲讲三十二相，引的是《金刚经》“若以色见我”；整首偈子是这样的：</p>
+<p><q class="o">若以色见我，以音声求我，是人行邪道，不能见如来。</q></p>
+<p>拿形相找我，拿声音求我，这人走的是邪路，见不到如来。上一讲破的是“色”，佛的金身相好；今天破的是“音声”，佛和祖师说出来的话。</p>
+<p>黄檗的意思是：你要是觉得我嘴里有一样叫“法”的东西，正一句一句递进你的耳朵，那你就是在“以音声求我”。</p>
+<p>那黄檗这些话算什么？我借《礼记·学记》里一个比方：<q class="o">善待问者如撞钟，叩之以小者则小鸣，叩之以大者则大鸣。</q>会回答问题的人像一口钟，你轻轻敲，它小小地响；你重重敲，它大大地响。裴休问一句，黄檗答一句，就是钟在响。可钟声是事先装在钟里头的吗？你把钟剖开，里面一个声音也找不着。</p>
+<p>这就是《金刚经》说的“无法可说，是名说法”。《传心法要》里黄檗讲过：法身说法，<q class="o">不可以言语、音声、形相、文字而求，无所说，无所证</q>。大珠在《顿悟要门》里说得更周全：般若之体清净，<q class="o">无有一物可得，是名无法可说</q>；就在这空寂的体里，<q class="o">具恒沙之用，即无事不知，是名说法</q>。没有一样东西可说，这是体；有问必答，这是用。两句话，说的是同一口钟。</p>
+
+<h4>若见有我，即是处所</h4>
+<p><q class="o">若见有我，即是处所。</q>你要是见有一个“我”，一个正在说法的黄檗，那就是给法安了一个处所。</p>
+<p>什么叫给法安处所？就是觉得：法在黄檗山上，法在这位老和尚嘴里，法在那本经里，我得上那儿去取。上一讲引过黄檗一句话：<q class="o">宝所不可指，指即有方所。</q>一指，就有了方向，有了地方，就不是了。</p>
+<p>我们现在也常这样：觉得道在某位名师身上，在某个禅修营里，在某本书里。去听、去学、去读，都没错；错在心里认定“它在那儿，不在这儿”。</p>
+
+<h4>法即是心</h4>
+<p><q class="o">法亦无法，法即是心。</q>法，也不是一样东西；法就是心。</p>
+<p>谁的心？就是此刻正听着黄檗说话的这颗心。第六讲黄檗上堂时会说：<q class="o">即如今言语者，正是汝心。</q>正在说话的这个，就是你的心。照这个意思推下去，正在听的这个，也是。钟声没有从钟里搬进你的耳朵；听见，是你自己的事。</p>
+<p>第五讲还有一句，跟这里正好对上：<q class="o">其所说法，无说无示；其听法者，无闻无得。譬如幻士，为幻人说法。</q>说的人没在给，听的人也没在拿，像变戏法的人，给他变出来的人说法。</p>
+
+<h4>付此心法时，法法何曾法</h4>
+<p>然后黄檗引了一首“祖师”的偈：</p>
+<p><q class="o">付此心法时，法法何曾法？无法无本心，始解心心法。</q></p>
+<p>先说字面：交付这个心法的时候，哪一法曾经是个法？没有法，也没有一个叫“本心”的东西，这才懂得什么叫心心相传的法。</p>
+<p>禅门传下来一套西天祖师的传法偈，每位祖师把法传给下一位，都留一首偈子。《景德传灯录》记的头一首，是释迦佛付法给迦叶，后两句是：<q class="o">今付无法时，法法何曾法？</q>黄檗在《传心法要》里讲六祖传衣，把这首整个引过。往下传了几代，另一位祖师的偈子里有：<q class="o">若了心非心，始解心心法。</q>黄檗引的这四句，像是把这些句子揉在了一起，凭记忆说出来的。这些传法偈，学者多半认为是中国禅门后来编的，托名西天祖师；可它们说的意思，禅门里是当真的。</p>
+<p>“以心传心”，传的是什么？一样东西也没有。《维摩经》里有个“无尽灯”的比方：<q class="o">譬如一灯燃百千灯，冥者皆明，明终不尽。</q>一盏灯点亮一百盏、一千盏，自己一点也没少；那被点亮的灯，烧的是自己的油。禅宗的灯录叫“传灯录”，名字就是这么来的。师父什么也没给出去，徒弟什么也没拿到，可灯亮了。</p>
+<p>回想上一讲的达摩和慧可：<q class="o">将心来，与汝安。</q>慧可找了半天，<q class="o">觅心了不可得</q>。达摩说：<q class="o">我与汝安心竟。</q>这一场“传心”，也是什么都没递过去。</p>
+
+<div class="yw" data-l="原文">
+<p><em>实无一法可得，名坐道场</em>。道场者，秖是不起诸见。悟法本空，唤作空如来藏。本来无一物，何处有尘埃？若得此中意，逍遥何所论？</p>
+</div>
+
+<h4>实无一法可得，名坐道场</h4>
+<p>“道场”，本来指佛陀成道的地方，菩提树下那方金刚座。“坐道场”，就是成佛。</p>
+<p>黄檗说：<q class="o">实无一法可得，名坐道场。</q>实实在在一法也得不到，这就叫坐道场。《金刚经》里佛也说：<q class="o">我于阿耨多罗三藐三菩提，乃至无有少法可得，是名阿耨多罗三藐三菩提。</q>成了无上正等正觉，没有得到一丁点东西。</p>
+<p>你还记得这卷书的第一问吗？裴休问：<q class="o">山中四五百人，几人得和尚法？</q>几个人得了您的法？黄檗那时只答了一句：得者莫测其数。读到这里，你才看见那句话的底：<strong>本来就“实无一法可得”，所以得的人数也数不出来。</strong>没有一样东西被拿走，你怎么清点拿到的人？第一节那一问，到这里才算答完。</p>
+<p><q class="o">道场者，秖是不起诸见。</q>道场是什么？只是不起种种见。今天我们说“去道场”，指的是寺院、禅堂；黄檗说，不起诸见的地方，就是道场。《维摩经》里光严童子问维摩诘从哪儿来，维摩诘说“吾从道场来”，接着说了一大串“直心是道场”“深心是道场”，最后说一个人<q class="o">举足下足，当知皆从道场来</q>：抬脚放脚，都是从道场来。《传心法要》里黄檗也说：<q class="o">不即不离，不住不着，纵横自在，无非道场。</q></p>
+
+<h4>空如来藏：一间空屋子</h4>
+<p><q class="o">悟法本空，唤作空如来藏。</q></p>
+<p>“如来藏”，就是众生心里本有的佛性，“藏”是宝藏、库藏。《胜鬘经》说如来藏有两面：一面叫“空如来藏”，空掉的是一切烦恼；一面叫“不空如来藏”，不空的是恒河沙数那么多的佛的功德。黄檗这里只提“空如来藏”：悟到法本来是空的，就叫空如来藏。《传心法要》里他说得更彻底：<q class="o">如来藏者，更无纤尘可有。</q></p>
+<p>一个宝库，里头空空的，宝贝在哪儿？老子说过：<q class="o">凿户牖以为室，当其无，有室之用。</q>开门开窗盖一间屋，屋子能住人，正因为里面是空的；你把屋子塞满了，屋子也就没用了。心的宝贝，就在这个“空”上：什么都能来，什么都能走，什么也不留。</p>
+
+<h4>本来无一物，何处有尘埃</h4>
+<p>然后黄檗引了禅宗里最有名的一句：<q class="o">本来无一物，何处有尘埃？</q></p>
+<p>这句的故事你多半听过。五祖弘忍要传衣钵，叫弟子们各写一首偈子。神秀上座写的是：<q class="o">身是菩提树，心如明镜台，时时勤拂拭，勿使惹尘埃。</q>还在碓房里舂米的惠能，请人在墙上替他写了一首，我们熟悉的版本是：<q class="o">菩提本无树，明镜亦非台，本来无一物，何处惹尘埃。</q></p>
+<p>有个小知识可以告诉你。敦煌出土的早期《坛经》写本里，惠能那首偈子的第三句是<q class="o">佛性常清净</q>，末句是“何处有尘埃”；“本来无一物”，是后来通行本里的样子。黄檗这里引的，第三句已经是“本来无一物”，末句却还是“何处有尘埃”，正好夹在两个本子中间。不过《宛陵录》流传到今天，经过了宋人的编刻，这一句是不是黄檗当年的原话，也不好说死，咱们知道有这么回事就行。</p>
+<p>神秀的偈子，是“时时勤拂拭”：心是一面镜子，要天天擦。惠能的偈子，是根本没有镜子，灰往哪儿落？放在今天这一讲里，你一看就明白：神秀那面镜子，就是一个“见”。有镜子，就有灰，就有擦和不擦，就是两重山。</p>
+
+<h4>飘蓬和逍遥</h4>
+<p><q class="o">若得此中意，逍遥何所论？</q>要是领会了这里的意思，那份逍遥自在，还用说吗？</p>
+<p>还记得前面让你记着的那个词吗？“流转若飘蓬”。现在，跟它遥遥相对的词来了：<strong>逍遥</strong>。</p>
+<p>“逍遥”是庄子的词，《庄子》开篇就叫《逍遥游》。庄子说，列子能驾着风走，飘飘然，已经很潇洒了；可庄子说他<q class="o">犹有所待</q>，还得靠风。真正的逍遥，是无所待，什么也不靠。</p>
+<p>你把两个词摆在一起看：飘蓬和逍遥，都没有固定的落脚处，都在到处走。可飘蓬是被风吹着走，根断了，身不由己；逍遥是什么都不靠，所以去哪儿都自在。一个是“辩着便成识”的下场，一个是“不起诸见”的样子。同样是没有落脚处，一个是苦，一个是乐。</p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“本来无一物，无物便是否？”</span></p>
+<p>师云：<em>无亦不是</em>。菩提无是处，<em class="d">亦无无知解</em>。</p>
+</div>
+
+<h4>无物便是否</h4>
+<p>“本来无一物”的话音刚落，就有人接口：<q class="o">无物便是否？</q>那“无物”，就是了吧？</p>
+<p>你看，人心就是这么快。刚刚把一切都拿掉，马上就把“拿掉以后的那个空”攥在手里，当成了答案。这跟第一讲裴休那一问是一个心思：<q class="o">凡夫无心，莫沈空寂否？</q>那时怕“无”，现在抓“无”。怕和抓，是同一只手的两个动作。</p>
+
+<h4>无亦不是</h4>
+<p>黄檗一句话堵死：<q class="o">无亦不是。</q></p>
+<p>打个比方。你把一间屋子清空了，空得干干净净，然后在门口挂了块牌子：“此屋空空”。这块牌子，就是一件新东西。“无物”这个见，就是那块牌子。第一讲黄檗说过：<q class="o">法本不有，莫作无见；法本不无，莫作有见。</q>到这里，算是又说了一遍。</p>
+<p>大珠和尚那边，也有一模一样的问答。有人问他：<q class="o">正见无物时，见中有无物否？</q>正看见“没有东西”的时候，这个“见”里头，有没有一个“无物”？大珠说：<q class="o">见中不立无物。</q>见里头，不立一个“无物”。还有人问他：心住在空里，不就是着空吗？他说：<q class="o">若作空想即名着空。</q>你起一个“空”的想法，那才叫着空。</p>
+
+<h4>菩提无是处，亦无无知解</h4>
+<p>最后两句：<q class="o">菩提无是处，亦无无知解。</q></p>
+<p>“菩提无是处”，菩提没有一个“就是这儿”的地方。你指着哪儿说“这就是菩提”，都不是。下一讲黄檗会接着说：<q class="o">菩提无是处。佛亦不得菩提，众生亦不失菩提。</q></p>
+<p>“亦无无知解”，连“没有知解”也没有。这一句是专门堵另一条后路的。有的人学禅学聪明了：既然说什么都不对，那我就什么都不说，“说不得，说不得”，或者摆出一副“我什么都不知道”的样子。黄檗说，“无知解”也不是。把“不知道”当成一个高明的姿态攥着，它就又是一个见。</p>
+<p>你看这一路下来：佛见放下，众生见放下；有见放下，无见放下；圆见放下；“无物”放下；连“不知道”也放下。放到这里，你可能觉得，手里真是什么也不剩了。那就对了。可也别把“什么也不剩”再拿起来，对吧？</p>
+<p>这一问一答，统共二十几个字，却是第五、六两节的收口：一切见都放下，包括“放下一切见”这个见。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第一讲</span><span>“几人得和尚法？”“得者莫测其数。”今天的“实无一法可得”，是它的底。“凡夫无心，莫沈空寂否？”对着今天的“无物便是否？”读：一个怕无，一个抓无。</span></li>
+<li><span class="to">第二讲</span><span>“若以色见我”，今天补上了“以音声求我”；“宝所不可指，指即有方所”，对着“若见有我，即是处所”；达摩、慧可：觅心了不可得。</span></li>
+<li><span class="to">第四讲</span><span>“终日说，何曾说？终日闻，何曾闻？所以释迦四十九年说，未尝说着一字。”“菩提无是处”的下文也在那儿。</span></li>
+<li><span class="to">第五讲</span><span>“其所说法，无说无示；其听法者，无闻无得。譬如幻士，为幻人说法。”</span></li>
+<li><span class="to">第六讲</span><span>“即如今言语者，正是汝心”；“心体如虚空相似……亦不一向是无，有而不可见”，是“无亦不是”的另一面。</span></li>
+<li><span class="to">第七讲</span><span>“真佛无口，不解说法；真听无耳，其谁闻乎？”整段上堂收在这一句。</span></li>
+<li><span class="to">第八讲</span><span>那段上堂要人“看个无字”。今天黄檗刚说过“无亦不是”，到时候把两句放在一起看。</span></li>
+<li><span class="to">传心法要</span><span>“法身说法……无法可说，是名说法”；“如来藏者，更无纤尘可有”；“不即不离，不住不着，纵横自在，无非道场”。</span></li>
+<li><span class="to">顿悟要门</span><span>“说法、业障与如来五眼”：无有一物可得，是名无法可说；具恒沙之用，是名说法。“不见有无与见闻之性”：见中不立无物。“住无住处”：若作空想即名着空。</span></li>
+</ul>
+<h5>容易想岔</h5>
+<div class="wu">
+<span class="w">误</span><p>“无法可说”，那黄檗这些话都是废话，听不听都一样。</p>
+<span class="z">正</span><p class="zz">钟不敲不响，敲了才响；钟里没藏着声音，可钟声你得听。错在把话当成法本身，不在听话。</p>
+<span class="w">误</span><p>“法即是心”，那我心里怎么想，怎么就是法。</p>
+<span class="z">正</span><p class="zz">这个“心”，是不起诸见的心，不是念头。“我怎么想都对”，正好是一个见。</p>
+<span class="w">误</span><p>“本来无一物”是禅宗的标准答案，记住了就对了。</p>
+<span class="z">正</span><p class="zz">黄檗当场就说：无亦不是。一句话记牢了，就是挂在门口的那块牌子。</p>
+<span class="w">误</span><p>说什么都不对，那就什么都不说，“我什么都不知道”最高明。</p>
+<span class="z">正</span><p class="zz">“亦无无知解”。把“不知道”当成一种姿态，又是一个见。</p>
+<span class="w">误</span><p>道场就是寺院、禅堂，得去那儿才修得成。</p>
+<span class="z">正</span><p>“道场者，秖是不起诸见。”举足下足，皆从道场来。去寺院很好，只是别以为道场只在那儿。</p>
+</div>
+<h5>放到日子里</h5>
+<div class="daily">
+<p><b>听讲时，留意那个“我学到了”。</b>读这份讲义、听一场开示的时候，留意心里冒出来的“这个我记住了”。记住无妨，只是看见它：它是一法，用得上，别往心里存。</p>
+<p><b>查一查门口的牌子。</b>哪天你觉得“我放下了”“我看空了”，问自己一句：这是不是又挂了一块“此屋空空”的牌子？</p>
+<p><b>挑一个日常的道场。</b>厨房、地铁、工位都行。不是要在那儿打坐，是在那儿有那么一刻，什么见也不起：洗碗就是洗碗，等车就是等车。</p>
+</div>
+</aside>
+</article>
+</div>
+</section>
+
+<section class="band end" id="l3-end">
+<div class="in">
+<h3>第三讲小结</h3>
+<p class="one">一切见都放下：佛见、众生见、有见、无见、圆见，连“无”和“不知道”也放下。放下了，照样礼佛，照样说法。</p>
+<ol>
+<li><b>实无可见。</b>无边身菩萨便是如来，不应更见；眼睛看不见眼睛，站在山顶的人看不见山顶。</li>
+<li><b>但无诸见，即是无边身。</b>六个“不作”是三对两头，抓一头，另一头就来；若有见处，即名外道；菩萨于诸见而不动。</li>
+<li><b>如来者，诸法如义。</b>弥勒亦如，众生亦如；连“圆见”也是一条边；佛身无为，不堕诸数，阿难照样去讨奶。</li>
+<li><b>不用求真，唯须息见。</b>莫强辩他境，辩着便成识；强处如意、弱处不如意的，是见解；佛道、魔道俱恶。</li>
+<li><b>二铁围山是两个见筑的。</b>有见无见、常见断见；文殊暂起也被围住。文殊实智，普贤权智，究竟唯是一心。</li>
+<li><b>不明不暗，一体三宝，应无所求。</b>无无明，亦无无明尽；佛法俱无，名为无为僧；不着佛求，黄檗照样礼佛：常礼如是。</li>
+<li><b>说法像钟声。</b>见有法可说，就是以音声求我；法即是心；付法之时，法法何曾法。</li>
+<li><b>实无一法可得，名坐道场。</b>本来无一物，可“无亦不是”；飘蓬和逍遥，差的就是一个“见”。</li>
+</ol>
+<h4>喝茶时想想（不是作业）</h4>
+<ul>
+<li>你最舍不得放下的那个见是什么？是“我还不行”，还是“我已经想通了”？</li>
+<li>你的哪一条道理，只在顺日子里管用？</li>
+<li>如果连“无”也不是，此刻你手里还剩什么？还需要剩点什么吗？</li>
+</ul>
+<div class="next">
+<h4>下一讲：妄念起时，佛在哪里</h4>
+<p class="cv">第七节 心佛不异与发菩提心</p>
+<p>下一讲只读一节，却是全卷问答最长的一段：裴休一口气追问了八回，从“何者是佛”一直问到“如何发菩提心”。最尖的一问是：<q class="o">今正妄念起时，佛在何处？</q>妄念正冒出来的这一刻，佛在哪儿？黄檗的回答我先透一半：<q class="o">汝今觉妄起时，觉正是佛。</q>另一半更叫人吃惊：<q class="o">可中若无妄念，佛亦无。</q></p>
+<p>还有“心如木石，始有学道分”，“山是山，水是水”，“释迦四十九年说，未尝说着一字”；文殊和二铁围山，也会再出场一回。<span class="go">第四讲就接在下面。</span></p>
+</div>
+</div>
+</section>
+
+<section class="band lecture" id="l4">
+<div class="lec">
+<aside class="toc"><b>第四讲</b><nav>
+<a href="#l4">开讲：一个“处”字</a>
+<a href="#l4-s7">第七节　心佛不异与发菩提心</a>
+<a href="#l4-q4">第四问起：妄念与佛</a>
+<a href="#l4-q6">第六问起：山是山，水是水</a>
+<a href="#l4-q7">第七、八问：菩提与发心</a>
+<a href="#l4-end">小结与下一讲</a>
+</nav></aside>
+<article class="read">
+<div class="lec-head">
+<h2>第四讲　妄念起时，佛在哪里</h2>
+<p>这一讲读：第七节“心佛不异与发菩提心”。</p>
+</div>
+
+<p>上一讲一路放下来，放到最后，黄檗说“无亦不是”，手里真是什么也不剩了。</p>
+<p>可你合上书，喝口茶，脑子里马上又冒出一串念头：明天的事，刚才那句话，这茶有点凉了。一切见都放下，说着容易，念头可一个也没少。</p>
+<p>裴休也一样。今天这一节，是全卷问答最长的一段，他一口气追问了八回。我先把八问八答排在这儿，你看一眼全貌：</p>
+<ol class="pts">
+<li><span class="k">一</span><span><b>何者是佛？</b>汝心是佛。离了心，别处没有佛。</span></li>
+<li><span class="k">二</span><span><b>祖师西来，如何传授？</b>唯传心佛：直指你的心本来是佛。</span></li>
+<li><span class="k">三</span><span><b>诸佛出世，说的什么法？</b>秖共说一心法，唯是默契得。</span></li>
+<li><span class="k">四</span><span><b>我明明有妄念，怎么说无？</b>妄本无体，别再起心去认它。</span></li>
+<li><span class="k">五</span><span><b>妄念正起时，佛在哪里？</b>觉正是佛；若无妄念，佛亦无。</span></li>
+<li><span class="k">六</span><span><b>正悟的时候，佛在哪里？</b>不可头上安头。山是山，水是水。</span></li>
+<li><span class="k">七</span><span><b>哪里是菩提？</b>菩提无是处。</span></li>
+<li><span class="k">八</span><span><b>怎么发菩提心？</b>发无所得心。</span></li>
+</ol>
+<p>前两讲各有一个字贯穿：“度”，“见”。今天这个字，看裴休的问法就知道了：<strong>处</strong>。“佛在何处”问了两回，“何处是菩提”又问一回；这一节七百多字，“处”字出现了九次。裴休一直在找一个地方，黄檗一回也不给他地方。为什么不给，给了会怎样，就是今天要说透的。</p>
+
+<h3 id="l4-s7"><span class="no">第七节</span>心佛不异与发菩提心</h3>
+<p>八问八答，我分六段来读。</p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“何者是佛？”</span></p>
+<p>师云：<em>汝心是佛，佛即是心</em>，心佛不异，故云即心是佛。若离于心，别更无佛。</p>
+<p><span class="ask">云：“若自心是佛，祖师西来，如何传授？”</span></p>
+<p>师云：祖师西来，唯传心佛，直指汝等心本来是佛。<em class="d">心心不异，故名为祖</em>。若直下见此意，即顿超三乘一切诸位。本来是佛，不假修成。</p>
+</div>
+
+<h4>又问了一遍“何者是佛”</h4>
+<p>第一问，你会觉得耳熟：<q class="o">何者是佛？</q>第一讲第二节，问的就是“如何是佛”，答的就是“即心是佛”。读到第七节，裴休又问了一遍。</p>
+<p>别笑他。这个问题，禅门里被问了成千上万遍，问的人大都早就“知道”答案。知道，跟落了地，是两回事。孩子在车上问“到了没有”，问十遍，不是没听见你回答，是心里还没到。</p>
+<p>黄檗也不嫌烦，答得比第一讲还平实：<q class="o">汝心是佛，佛即是心，心佛不异，故云即心是佛。若离于心，别更无佛。</q>你的心就是佛，佛就是心，不是两样东西；离了心，别处再没有佛。</p>
+<p>大珠和尚在《顿悟要门》里引过一句话，正好配这一问：<q class="o">圣人求心不求佛，愚人求佛不求心。</q></p>
+
+<h4>祖师传的，是一“指”</h4>
+<p>裴休接着问：<q class="o">若自心是佛，祖师西来，如何传授？</q>这一问很讲道理：要是我自己的心就是佛，那达摩大老远从印度来，传的是什么？我本来就有的东西，还用得着传吗？</p>
+<p>黄檗说：<q class="o">祖师西来，唯传心佛，直指汝等心本来是佛。</q></p>
+<p>你注意“传”和“指”这两个字。黄檗说的“传”，落实下来就是“指”：指给你看，你的心本来是佛。</p>
+<p>打个比方。一个人满屋子找眼镜，抽屉翻遍了，沙发缝摸遍了，急得团团转；眼镜就架在他额头上。家里人看他一眼，指一指：在你头上。这一指，给了他什么？什么也没给。可这一指之后，他就不找了。</p>
+<p>达摩传法，就是这一指。所以上一讲那首偈子说：<q class="o">付此心法时，法法何曾法？</q></p>
+
+<h4>心心不异，故名为祖</h4>
+<p><q class="o">心心不异，故名为祖。</q>这句第二讲预告过。那时是“心性不异，名之为祖”；这里换成“心心不异”：师父的心，徒弟的心，一样，没有两样，这叫祖。</p>
+<p>《传心法要》里黄檗打过一个比方，叫“以心印心”：像盖印章，印上是什么纹，纸上就是什么纹，一模一样。可他紧跟着就把这个比方也拆了：<q class="o">印着空，即印不成文；印着物，即印不成法。</q>印在虚空上，印不出花纹；印在东西上，那又不是法。所以“心心不异”，不是师父把一个花纹拓到徒弟心上，是两颗心本来就没有不同，那一指只是让你认出来。</p>
+
+<h4>顿超，是醒，不是爬</h4>
+<p><q class="o">若直下见此意，即顿超三乘一切诸位。本来是佛，不假修成。</q></p>
+<p>“三乘一切诸位”，就是第二讲说的十地、四果那些阶位。“顿超”，一下子越过去。</p>
+<p>这个“超”容易想岔，以为是坐上电梯，一口气升到顶楼。不是的。你想一个人在梦里爬楼，一层一层，累得满头大汗。他醒过来，是到了顶楼吗？不是，是根本没有那栋楼。顿超，是醒，不是爬得快。上一讲说“不假修成，不属渐次”，这里又说了一遍：<q class="o">本来是佛，不假修成。</q></p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">云：“若如此，十方诸佛出世，说于何法？”</span></p>
+<p>师云：十方诸佛出世，秖共说一心法。所以佛密付与摩诃大迦叶，此一心法体，尽虚空、遍法界，名为诸佛理论。这个法，岂是汝于言句上解得他？亦不是于一机一境上见得他。<em>此意唯是默契得</em>，这一门名为无为法门。若欲会得，但知无心，<em class="d">忽悟即得</em>。若用心拟学取，即转远去。若无岐路心、一切取舍心，心如木石，始有学道分。</p>
+</div>
+
+<h4>诸佛说的，只有一样</h4>
+<p>第三问更进一步：<q class="o">若如此，十方诸佛出世，说于何法？</q>心本来是佛，用不着传，那十方诸佛出世，说了那么多经，说的是什么？</p>
+<p>黄檗说：<q class="o">十方诸佛出世，秖共说一心法。</q>只说了一样：一心。三藏十二部，说来说去，是同一件事。第二讲“唯论一心，亦云一乘”，就是这个意思。</p>
+
+<h4>密付迦叶</h4>
+<p><q class="o">所以佛密付与摩诃大迦叶。</q>“摩诃”就是“大”，摩诃迦叶就是大迦叶，“摩诃大迦叶”算是叠了一层，表敬重。</p>
+<p>说起佛付法给迦叶，禅门后来最有名的讲法是“拈花微笑”：佛在灵山会上，拈起一枝花给大家看，大家都不明白，只有迦叶破颜一笑。佛说：<q class="o">吾有正法眼藏，涅槃妙心……付嘱摩诃迦叶。</q>不过黄檗这里只说“密付”，没讲拈花。全卷要到第十节那段后人添的上堂，才出现“世尊拈花”四个字。</p>
+<p>黄檗自己讲“密付”，讲的是另一个故事，在《传心法要》里。阿难给佛当了多年侍者，号称多闻第一。他问迦叶：<q class="o">世尊传金襕外，别传何物？</q>佛除了传给你那件金襕袈裟，还传了什么？迦叶叫了一声：“阿难！”阿难应：“在！”迦叶说：<q class="o">倒却门前刹竿着。</q>把门前那根幡竿放倒吧。</p>
+<p>古时寺门前竖幡竿，表示这里有人说法；把它放倒，一般理解成：法说完了，没别的了。你看，传的是什么？一声叫，一声应。叫的人在，应的人在，就在那一叫一应之间。“密”，不是藏着掖着，是这东西本来就没法摆出来给人看。</p>
+
+<h4>“诸佛理论”不是理论</h4>
+<p><q class="o">此一心法体，尽虚空、遍法界，名为诸佛理论。</q>这一心的体，满虚空、遍法界，这叫“诸佛理论”。</p>
+<p>这个“理论”，跟今天说的“理论”不是一回事。今天的理论，是一套解释、一套学说；这里是“诸佛所论的那个理”。黄檗马上就说，这个理不能当学说来学。</p>
+
+<h4>不在言句，不在一机一境</h4>
+<p><q class="o">这个法，岂是汝于言句上解得他？亦不是于一机一境上见得他。</q></p>
+<p>两条路都给堵了。一条是“言句”：经文、开示、讲解，也包括你此刻读的这份讲义。言句能指路，可你在言句上“解”出来的，是一个解，不是那个法。</p>
+<p>另一条是“一机一境”。“机”，是禅师接人的手段，一个动作、一声喝、一棒子；“境”，是一个场面、一种境界，比如打坐时忽然身心轻安，眼前一片光明。很多人以为，开悟就是碰上这么一个特别的“机”或“境”。黄檗说，也不在那儿。第七讲他还会挖苦那些<q class="o">或作一机一境，扬眉动目</q>，就说自己契会了的人。</p>
+
+<h4>唯是默契得</h4>
+<p>那在哪儿？<q class="o">此意唯是默契得，这一门名为无为法门。</q></p>
+<p>“默契”，就是不用说，心里对上了。《传心法要》里有个现成的例子。惠能得了五祖的衣钵，连夜南逃，有个叫惠明的追上来，在大庾岭上要夺衣钵。惠能问他：你是为衣来，还是为法来？惠明说为法来。惠能说：<q class="o">不思善，不思恶，正当与么时，还我明上座父母未生时面目来。</q>惠明言下<q class="o">忽然默契</q>，礼拜说：<q class="o">如人饮水，冷暖自知。</q></p>
+<p>“如人饮水，冷暖自知”，这八个字就是默契的样子。水凉不凉，你喝一口就知道，用不着别人讲；别人讲了，你也只是“知道”，不是“喝到”。</p>
+
+<h4>忽悟即得，拟学即远</h4>
+<p><q class="o">若欲会得，但知无心，忽悟即得。若用心拟学取，即转远去。</q></p>
+<p>你留意那个“忽”字。不是“渐渐悟到”，也不是“使劲悟到”，是忽然。</p>
+<p>这种事你一定碰到过：一个人名就在嘴边，怎么也想不起来，越使劲越想不起来。你干脆不想了，去倒杯水，走到半路，那个名字自己冒了出来。“用心拟学取，即转远去”，就是那个越使劲越想不起来；“忽悟即得”，就是倒水路上冒出来的那一下。“拟”，是打算、瞄准。你一瞄准，它就躲开了。《传心法要》里黄檗说得更短：<q class="o">默契而已，拟心即差。</q></p>
+<p>失眠的人也都知道：越想“我得赶紧睡着”，越睡不着。睡着不是一件你能“做到”的事，是你不再“做”的时候，它自己来的。</p>
+
+<h4>心如木石</h4>
+<p>这一段最吓人的一句在最后：<q class="o">若无岐路心、一切取舍心，心如木石，始有学道分。</q></p>
+<p>“岐路心”，是站在岔路口的心：往左还是往右，这个好还是那个好，老在挑。古人有杨朱见了岔路就哭的故事，因为岔路口一步走偏，就差出千里去。“取舍心”，是这个要、那个不要。没有这两种心，心像木头石头一样，这才算有了学道的份儿。</p>
+<p>心像木头石头，那不成了傻子？别急，黄檗在《传心法要》里自己解释过：<q class="o">内如木石，不动不摇；外如虚空，不塞不碍。</q>取的是木石“不动不摇”的那一点：风吹过来，石头不跟着跑；雨落下来，木头不挑这滴那滴。不是取它没有知觉。</p>
+<p>黄檗的师父百丈禅师，讲入道的法门，用的也是这个比方：先把种种因缘歇下，善与不善都不去记挂，<q class="o">心如木石，无所辨别</q>，然后<q class="o">心地若空，慧日自现，如云开日出相似</q>。你看，木石后面跟着的，是太阳出来，不是一片死寂。</p>
+<p>还有一个字别漏了：<strong>始</strong>。心如木石，才“开始”有学道的份儿。这是起跑线，不是终点。</p>
+
+<div class="yw" data-l="原文" id="l4-q4">
+<p><span class="ask">云：“如今现有种种妄念，何以言无？”</span></p>
+<p>师云：<em>妄本无体</em>，即是汝心所起。汝若识心是佛，心本无妄，<em class="d">那得起心更认于妄</em>？汝若不生心动念，自然无妄。所以云：“心生则种种法生，心灭则种种法灭。”</p>
+</div>
+
+<h4>我明明有妄念</h4>
+<p>第四问，是这一节里最老实的一问：<q class="o">如今现有种种妄念，何以言无？</q>我现在心里明明有一大堆妄念，您怎么能说没有？</p>
+<p>我很喜欢裴休这一问，因为它是我们每个人都想问的。前面说了半天“心本是佛”“本来无一物”，可我坐下来五分钟，心里就开了锅。这总不是假的吧？</p>
+
+<h4>妄本无体</h4>
+<p>黄檗答：<q class="o">妄本无体，即是汝心所起。</q>妄念本来没有实体，就是你心里起的。</p>
+<p>“无体”怎么讲？古人有个现成的比方。黄昏走夜路，看见地上盘着一条蛇，吓出一身冷汗；拿灯一照，是一根草绳。那条蛇有没有？吓是真吓着了，蛇可从来没有过，它的“体”，从头到尾就是那根绳子。妄念也是这样：来势汹汹，你一照，没有一个实实在在的东西在那儿。</p>
+<p>《传心法要》里黄檗说得更直白：<q class="o">妄本无根，秖因分别而有。</q></p>
+
+<h4>毛病出在“认”</h4>
+<p>然后是这一问里最要紧的一句：<q class="o">汝若识心是佛，心本无妄，那得起心更认于妄？</q></p>
+<p>你要是认得心是佛，心本来没有妄，哪里还会再起一个心，去认那个妄？</p>
+<p>关键在“更认”两个字。妄念起来，本身没多大事，像天上飘过一朵云。麻烦的是后面紧跟着的那一串：打坐时走了个神，马上来一句“糟了，又走神了”；接着“我怎么老是这样”；再接着“我是不是根本不适合修行”。第一个念头早飘走了，后面这一串，全是你“起心更认”出来的。</p>
+<p>《传心法要》里还有一句：<q class="o">起妄遣妄，亦成妄。</q>起一个念头去赶走一个妄念，赶的这个也是妄。所以黄檗不教你跟妄念打仗：<q class="o">汝若不生心动念，自然无妄。</q>不再起心去认它、去赶它，它自己就没了。</p>
+
+<h4>心生则种种法生</h4>
+<p>最后引一句：<q class="o">心生则种种法生，心灭则种种法灭。</q>这话《大乘起信论》里有，禅门也常说它出自《楞伽经》，大珠在《顿悟要门》里就是这么引的。</p>
+<p>说到这句话，有个故事我特别喜欢。新罗有位元晓法师，跟师弟义湘结伴，要来唐朝求法。半路遇雨，天黑了，两人钻进路边一个土洞里过夜，睡得挺安稳。天亮一看，那是一座古墓，周围还有骸骨。雨还在下，第二夜只好接着住；这回知道是坟，一夜里鬼影幢幢，怎么也睡不安。</p>
+<p>元晓就醒悟了：同一个地方，头一夜当它是土洞，就安安稳稳；第二夜知道是坟，就闹鬼。心一起，种种就跟着起；心一灭，土洞和坟墓原来没有两样。<q class="o">心外无法</q>，还往外求什么？于是他不去唐朝了，回了新罗。这件事记在《宋高僧传》义湘的传里。后来流传更广的一个版本，说他夜里口渴，摸黑喝了一瓢水，甘甜无比，天亮一看是骷髅里的积水，当场就吐了。那是后人添的戏，意思倒是一样。</p>
+<p>“心外无法”这四个字，等会儿黄檗自己也要说，后面还跟着一句很美的话。</p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">云：“今正妄念起时，佛在何处？”</span></p>
+<p>师云：<em>汝今觉妄起时，觉正是佛</em>。可中若无妄念，佛亦无。何故如此？为汝起心作佛见，便谓有佛可成；作众生见，便谓有众生可度。起心动念，总是汝见处。<em class="d">若无一切见，佛有何处所</em>？如文殊才起佛见，便贬向二铁围山。</p>
+</div>
+
+<h4>最尖的一问</h4>
+<p>第五问，裴休把问题逼到了眼前这一刻：<q class="o">今正妄念起时，佛在何处？</q></p>
+<p>注意“今正”两个字：不是问道理上怎么说，是问现在，正在这一刻。妄念正冒出来，乱糟糟的，佛在哪儿？是被妄念盖住了，躲到哪儿去了，还是根本不在？</p>
+
+<h4>觉正是佛</h4>
+<p>黄檗答：<q class="o">汝今觉妄起时，觉正是佛。</q></p>
+<p>你此刻觉察到妄念起来了，这个觉察，正是佛。</p>
+<p>“佛”这个字，本来就是梵文“佛陀”的音译，意思是“觉者”，醒过来的人。黄檗在这里一点也不绕：佛不在妄念散了以后，不在别的地方，就在“知道妄念起了”的这一下。</p>
+<p>你可以试试。下回着急、生气的时候，如果忽然“知道”自己在生气，就在那一下，停一停，看一看：那个“知道”，它自己在生气吗？气还在往上冒，可那个知道，是不冒气的。</p>
+<p>《坛经》里惠能说：<q class="o">前念迷即凡夫，后念悟即佛。</q>迷和悟，就隔着一个念头。</p>
+<p>不过这里又有一个坑，等会儿黄檗自己会说破：别把“觉”当成一件新差事，天天守着它，“我要时时保持觉照”。那又是起心作佛见了。</p>
+
+<h4>若无妄念，佛亦无</h4>
+<p>接着是更让人吃惊的一句：<q class="o">可中若无妄念，佛亦无。</q>“可中”，是唐代口语，“要是”“假如”的意思。要是没有妄念，佛也没有。</p>
+<p>这话怎么说？你想想“醒”。人为什么会说“我醒了”？因为刚才在做梦。要是从来没做过梦，“醒”这个字也就用不上了。佛和妄，是一对名字：因为有迷，才叫出一个“觉”来。</p>
+<p>可别反过来理解成：那我得留着妄念，好让佛有个着落。黄檗的意思，是佛不是一样站在妄念旁边、跟妄念并排摆着的东西。他马上解释：<q class="o">何故如此？为汝起心作佛见，便谓有佛可成；作众生见，便谓有众生可度。起心动念，总是汝见处。</q></p>
+<p>你起心作个“佛见”，就以为有个佛可以成；作个“众生见”，就以为有众生可以度。起心动念，都是你的“见处”，你站着看的地方。上一讲那张“抓一头，另一头就来”的表，又回来了。</p>
+
+<h4>佛有何处所</h4>
+<p><q class="o">若无一切见，佛有何处所？</q>要是一切见都没有，佛还有什么处所？</p>
+<p>这就是今天那个“处”字的第一个答案。裴休问“佛在何处”，黄檗说：你要给佛找个地方，先得有个站着看的地方；见都没了，“地方”也就没了。不是佛不在了，是佛本来就不在“一个地方”。</p>
+<p>然后文殊又出场了：<q class="o">如文殊才起佛见，便贬向二铁围山。</q>上一讲说文殊“暂起二见”，这里说得更清楚，起的是“佛见”。连“佛”这个见，也是一重山。</p>
+
+<div class="yw" data-l="原文" id="l4-q6">
+<p><span class="ask">云：“今正悟时，佛在何处？”</span></p>
+<p>师云：问从何来？觉从何起？语默动静，一切声色，尽是佛事，何处觅佛？<em class="d">不可更头上安头，嘴上加嘴</em>。但莫生异见。<em>山是山，水是水，僧是僧，俗是俗</em>。山河大地、日月星辰，总不出汝心。三千世界，都来是汝个自己，何处有许多般？心外无法，满目青山。虚空世界皎皎地，无丝发许与汝作见解。</p>
+</div>
+
+<h4>问从何来</h4>
+<p>第六问，裴休换了个方向：<q class="o">今正悟时，佛在何处？</q>那反过来，正开悟的时候，佛在哪儿？</p>
+<p>你看他还是那个心思：妄念起的时候找不着佛，那悟的时候总该找着了吧？他心里还摆着一个“佛”，等着它在某个时刻、某个地方现身。</p>
+<p>黄檗不答，反问：<q class="o">问从何来？觉从何起？</q>你这一问，从哪儿来的？这个觉，从哪儿起的？</p>
+<p>这是禅师常用的一招：把箭头掉过来，对准射箭的人。你在找佛，那个正在找的，是谁？裴休要是真回头看一眼，问从何来，他会发现找不到一个“来处”。上一讲那位无边身菩萨看不见如来顶，也是这个道理。</p>
+
+<h4>语默动静，尽是佛事</h4>
+<p><q class="o">语默动静，一切声色，尽是佛事，何处觅佛？</q></p>
+<p>说话、沉默、走动、静坐，一切声音颜色，全是佛事，你还上哪儿找佛？</p>
+<p>“佛事”这个词很有意思。今天我们说“做佛事”，一般指法会、超度、诵经。黄檗把它放大到了“语默动静”：你说话是佛事，你闭嘴是佛事，你走路是佛事，你坐着发呆也是佛事。</p>
+
+<h4>头上安头</h4>
+<p><q class="o">不可更头上安头，嘴上加嘴。</q>不要在头上再安一个头，嘴上再加一张嘴。</p>
+<p>《楞严经》里有个故事，讲的正是找头的人。室罗城里有个人叫演若达多，一天早上照镜子，看见镜子里那个头眉目清清楚楚，很喜欢；回过头来，又恼自己的头看不见自己的脸，以为自己的头没了，是妖怪作祟，吓得满城狂奔，到处找头。</p>
+<p>他的头丢了吗？一直长在脖子上。我们找佛，常常就是这个样子：本来一直在用着，还要另外去找一个“佛”，安在自己头顶上。上一讲“不应更见”，这一讲“不可更头上安头”，一个“更”字，说的是一回事。</p>
+
+<h4>山是山，水是水</h4>
+<p>然后是这一节最有名的几句：<q class="o">但莫生异见。山是山，水是水，僧是僧，俗是俗。</q></p>
+<p>“异见”，就是在平常之外另生出来的特别见解：觉得开悟以后，山不再是山，水不再是水，眼前应该另有一番奇特景象。黄檗说：别生这种见。山是山，水是水。</p>
+<p>说到“山是山，水是水”，你多半听过宋代青原惟信禅师那段话：没参禅时，见山是山，见水是水；后来有个入处，见山不是山，见水不是水；如今得个休歇处，<q class="o">依前见山只是山，见水只是水</q>。那是三段，后来讲得很热闹。黄檗比他早两百多年，没那么多层次，就一句：莫生异见，山是山，水是水。</p>
+<p>还有你别漏了后半句：<q class="o">僧是僧，俗是俗。</q>很多人以为讲“不二”，就是一切都一样：出家在家没分别，好人坏人没分别。黄檗说：僧是僧，俗是俗。差别照样在，清清楚楚，只是不在差别上另起一个“见”。第二讲那一钵饭，“饭色有异”，饭还是那钵饭，说的也是这个。</p>
+<p>马祖说过一句很有名的话：<q class="o">平常心是道。</q>什么叫平常心？他自己解释：<q class="o">无造作，无是非，无取舍，无断常，无凡无圣。</q>你拿这一串，对一对上一讲的六个“不作”，几乎是同一张单子。</p>
+
+<h4>三千世界，都来是汝个自己</h4>
+<p><q class="o">山河大地、日月星辰，总不出汝心。三千世界，都来是汝个自己，何处有许多般？</q></p>
+<p>山河大地、日月星辰，都不出你的心；三千大千世界，统统是你自己，哪里有那么多样？</p>
+<p>这话要小心听。它不是说山河是你脑子里想出来的，你闭上眼，山就没了。它是说：你从来没有在“心”的外面碰到过一座山。你见到的山，就在你这个“见”里头；而这个见，没有边。上一讲那个“无边身”，在这儿露了面：三千世界，都是你个自己，这个身子，哪里有边？</p>
+
+<h4>心外无法，满目青山</h4>
+<p>然后就是我前面说的那句很美的话：<q class="o">心外无法，满目青山。</q></p>
+<p>你看黄檗怎么接的。说到“心外无法”，一般人以为下一句该是“所以山河都是空的、假的”。黄檗接的是：满目青山。满眼都是青山，一座也没少，比什么时候都清楚。</p>
+<p>这八个字，把“唯心”从虚无里救了出来。心外无法，不是外面什么都没有，是青山就在眼前，中间没有一个“我”隔着另作文章。元晓在坟里悟到“心外无法”，第二天一早走出来，看见的也该是满目青山。</p>
+<p><q class="o">虚空世界皎皎地，无丝发许与汝作见解。</q>虚空世界明明亮亮的，没有一丝一毫给你拿去作见解。“皎皎”，是月光那样的白亮。一切都摆在那儿，明明白白，就是没有一根头发丝的地方，留给你插一个见进去。</p>
+
+<div class="yw" data-l="原文">
+<p>所以一切声色，是佛之慧目。法不孤起，仗境方生。为物之故，有其多智。<em>终日说，何曾说？终日闻，何曾闻</em>？所以释迦四十九年说，未尝说着一字。</p>
+</div>
+
+<h4>一切声色，是佛之慧目</h4>
+<p><q class="o">所以一切声色，是佛之慧目。</q></p>
+<p>平常我们觉得声色是障碍，修行要“收摄六根”，少看少听。黄檗反过来说：一切声音颜色，正是佛的智慧之眼。</p>
+<p>苏东坡游庐山，在东林寺跟常总禅师夜谈，听了一夜溪水，写了一首诗：<q class="o">溪声便是广长舌，山色岂非清净身。</q>溪水的声音，就是佛的广长舌在说法；山的颜色，不就是佛的清净法身吗？这两句，可以给“一切声色，是佛之慧目”做个注脚。</p>
+
+<h4>法不孤起，仗境方生</h4>
+<p><q class="o">法不孤起，仗境方生。为物之故，有其多智。</q></p>
+<p>法不会孤零零地自己生起来，要靠着境才生；为了众生的缘故，才有种种智慧。</p>
+<p>这又是上一讲那口钟：不敲不响，敲了才响。大珠在《顿悟要门》里打过一个镜子的比方：<q class="o">鉴中虽无像，而能现万像。</q>镜子里本来没有像，可什么来了它都照得出来。心也是这样，平时一样也不存，事情来了，种种智慧才现出来；事情过了，又什么也不留。“为物之故，有其多智”，就是上一讲普贤那只手：权智。</p>
+
+<h4>四十九年，未尝说着一字</h4>
+<p><q class="o">终日说，何曾说？终日闻，何曾闻？所以释迦四十九年说，未尝说着一字。</q></p>
+<p>整天在说，何曾说过？整天在听，何曾听过？所以释迦牟尼说法四十九年，没说着一个字。</p>
+<p>《楞伽经》里佛自己就这么说过：从成道那一夜，到入涅槃那一夜，中间没说过一个字。上一讲裴休质问“和尚见今说法，何得言无法”，黄檗用“以音声求我”回他；这里把话说到了头：说法四十九年，一字未说。钟响了四十九年，钟里一个声音也没有。</p>
+
+<div class="yw" data-l="原文" id="l4-q7">
+<p><span class="ask">云：“若如此，何处是菩提？”</span></p>
+<p>师云：<em>菩提无是处</em>。佛亦不得菩提，众生亦不失菩提。不可以身得，不可以心求，一切众生即菩提相。</p>
+<p><span class="ask">云：“如何发菩提心？”</span></p>
+<p>师云：菩提无所得。<em>尔今但发无所得心</em>，决定不得一法，即菩提心。菩提无住处，是故无有得者。故云：“我于然灯佛所，无有少法可得，佛即与我授记。”明知一切众生本是菩提，<em class="d">不应更得菩提</em>。尔今闻发菩提心，将谓一个心学取佛去，唯拟作佛。任尔三秖劫修，亦秖得个报化佛，与尔本源真性佛有何交涉？故云：“外求有相佛，与汝不相似。”</p>
+</div>
+
+<h4>何处是菩提</h4>
+<p>第七问，裴休还在找地方：<q class="o">若如此，何处是菩提？</q>那菩提在哪儿？</p>
+<p>黄檗答：<q class="o">菩提无是处。</q>这四个字上一讲已经露过面：菩提没有一个“就是这儿”的地方。这是今天“处”字的第二个答案。</p>
+<p><q class="o">佛亦不得菩提，众生亦不失菩提。</q>佛没有多得一点菩提，众生也没有少了一点菩提。上一讲“弥勒亦如也”，就是这个意思。</p>
+<p><q class="o">不可以身得，不可以心求，一切众生即菩提相。</q>前两句化自《维摩经》，维摩诘对弥勒说：<q class="o">菩提者，不可以身得，不可以心得。</q>用身子得不到，用心也求不到。可是，一切众生，正是菩提的样子。</p>
+<p>你看黄檗多不肯给人留后路：不给地方，不给“得”，最后却把每一个众生都指成了菩提。没有一处是菩提，所以众生个个都是菩提相。</p>
+
+<h4>发无所得心</h4>
+<p>第八问：<q class="o">如何发菩提心？</q></p>
+<p>“发菩提心”，是大乘佛教的头一步：发愿成佛，度一切众生。修行人入门，先发这个心。裴休问得很规矩：那我该怎么发？</p>
+<p>黄檗答：<q class="o">菩提无所得。尔今但发无所得心，决定不得一法，即菩提心。</q>菩提没有可得的。你只要发一个“无所得”的心，决定不得一法，这就是菩提心。</p>
+<p>大珠在《顿悟要门》里给“顿悟”下定义，用的也是这几个字：<q class="o">顿者，顿除妄念。悟者，悟无所得。</q></p>
+<p><q class="o">菩提无住处，是故无有得者。</q>菩提没有住处，所以没有得到它的人。这是“处”字的第三个答案：无住处。</p>
+
+<h4>然灯佛的授记</h4>
+<p>黄檗接着引《金刚经》：<q class="o">我于然灯佛所，无有少法可得，佛即与我授记。</q></p>
+<p>这里有个故事。很久很久以前，释迦牟尼佛还是一个年轻的修行人，遇见然灯佛，献上五枝莲花，又把自己的头发铺在泥地上，让然灯佛踩着走过去。然灯佛就给他授记：你将来会成佛，名叫释迦牟尼。</p>
+<p>《金刚经》说的妙处在这儿：然灯佛给他授记，恰恰是因为他在然灯佛那里“无有少法可得”。要是他觉得自己得了什么，然灯佛就不给他授记了。</p>
+<p><q class="o">明知一切众生本是菩提，不应更得菩提。</q>你又看见那个“更”字了：不应更见，不可更头上安头，不应更得菩提。本来就是，再去“得”，就是头上安头。</p>
+
+<h4>三秖劫修，只得个报化佛</h4>
+<p>最后黄檗说了一段很重的话：<q class="o">尔今闻发菩提心，将谓一个心学取佛去，唯拟作佛。任尔三秖劫修，亦秖得个报化佛，与尔本源真性佛有何交涉？</q></p>
+<p>你一听“发菩提心”，就以为是拿一个心去学个佛来，一门心思打算作佛。任你修上三大阿僧祇劫，也只得个报身佛、化身佛，跟你本来的真性佛有什么相干？</p>
+<p>“三秖劫”，就是三大阿僧祇劫，经里说菩萨成佛要经历的那段长得数不清的时间。黄檗说：就算你真熬过了这么长的时间，修成的也只是“报化佛”。第一讲引过：<q class="o">报化非真佛，亦非说法者。</q>造出来的佛，是因缘造作的；因缘造作的，总有散的一天。</p>
+<p>然后两句收尾：<q class="o">外求有相佛，与汝不相似。</q>向外去求一个有形有相的佛，那佛跟你一点也不像。</p>
+<p>你回头看，这一节从“汝心是佛”开头，到“外求有相佛，与汝不相似”结尾，首尾扣得严严实实。中间裴休三回问“何处”：佛在何处，佛在何处，何处是菩提。黄檗一回也不给地方：佛有何处所，何处觅佛，菩提无是处；最后还添一句，菩提无住处。</p>
+<p>不给地方，是因为没有一处不是。语默动静，尽是佛事；满目青山，一切声色，都是佛的眼睛。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第一讲</span><span>第二节“如何是佛？即心是佛”，今天又问一遍；“报化非真佛”，对着今天的“三秖劫修，亦秖得个报化佛”。</span></li>
+<li><span class="to">第二讲</span><span>“心性不异，名之为祖”，今天成了“心心不异，故名为祖”；“唯论一心，亦云一乘”，对着“秖共说一心法”；“同一钵饭，饭色有异”，对着“僧是僧，俗是俗”。</span></li>
+<li><span class="to">第三讲</span><span>“不应更见”，今天是“不可更头上安头”“不应更得菩提”；文殊再被贬一回；“以音声求我”到今天说尽：四十九年，未尝说着一字。</span></li>
+<li><span class="to">第五讲</span><span>“慈者，不见有佛可成；悲者，不见有众生可度”，正好是今天“作佛见，便谓有佛可成”的反面；“无心便是行此道”。</span></li>
+<li><span class="to">第六讲</span><span>“心生种种法生，心灭种种法灭”再出现一次；“难化之人，心如猿猴”。</span></li>
+<li><span class="to">第七讲</span><span>“或作一机一境，扬眉动目……便道契会也”；“心如顽石头，都无缝罅”，跟今天的“心如木石”对着读。</span></li>
+<li><span class="to">第八讲</span><span>“世尊拈花，一场败缺”：全卷唯一提到拈花的地方，在那段后人添的上堂里。</span></li>
+<li><span class="to">传心法要</span><span>“无心道人与菩萨所表”：内如木石，外如虚空。“法身与虚空”：不可以心更求于心，默契而已，拟心即差。“以心印心与三身说法”：印着空即印不成文。“遣妄与传心”：起妄遣妄，亦成妄。“六祖传衣与见性成佛”：惠明“如人饮水，冷暖自知”；迦叶“倒却门前刹竿着”。</span></li>
+<li><span class="to">顿悟要门</span><span>“顿悟与修行根本”：顿者顿除妄念，悟者悟无所得；心生即种种法生；圣人求心不求佛。“无念为宗”：菩提不可得，只个无念，是名真念。“无念与顿悟”：鉴中虽无像，而能现万像。</span></li>
+</ul>
+<h5>容易想岔</h5>
+<div class="wu">
+<span class="w">误</span><p>“汝心是佛”，那我此刻这个想东想西、患得患失的念头，就是佛。</p>
+<span class="z">正</span><p class="zz">黄檗说“心本无妄”，又说“觉妄起时，觉正是佛”。不是哪个念头是佛，是那一觉。</p>
+<span class="w">误</span><p>“心如木石”，就是变得麻木、冷淡，不思考，不动感情。</p>
+<span class="z">正</span><p class="zz">“内如木石，不动不摇；外如虚空，不塞不碍。”百丈说木石之后是“慧日自现”。取的是不被拽着跑，不是没知觉。</p>
+<span class="w">误</span><p>有了妄念，就得赶紧压下去、赶出去。</p>
+<span class="z">正</span><p class="zz">“起妄遣妄，亦成妄。”毛病出在“更认”。不认它，它自己就过去了。</p>
+<span class="w">误</span><p>“若无妄念，佛亦无”，所以得留着妄念，佛才有着落。</p>
+<span class="z">正</span><p class="zz">说的是佛不是一样摆在妄念旁边的东西。佛和妄是一对名字，见没了，这对名字也就用不着了。</p>
+<span class="w">误</span><p>“山是山，水是水”，就是什么都不用变，混日子就好。</p>
+<span class="z">正</span><p class="zz">是“莫生异见”，不是不做事。僧是僧，俗是俗，该分的照分，该做的照做。</p>
+<span class="w">误</span><p>“三千世界都是汝个自己”，所以世界是我想出来的。</p>
+<span class="z">正</span><p class="zz">“心外无法，满目青山。”青山满眼，一座不少，只是中间没有一个“我”隔着。</p>
+<span class="w">误</span><p>黄檗不让人发菩提心。</p>
+<span class="z">正</span><p>他让人发“无所得心”：决定不得一法，即菩提心。然灯佛授记，正因为“无有少法可得”。</p>
+</div>
+<h5>放到日子里</h5>
+<div class="daily">
+<p><b>抓一次“觉”。</b>着急、生气的当下，要是忽然知道“我在生气”，停一秒，看看那个“知道”本身是不是也在生气。看一眼就行，别去守着它。</p>
+<p><b>不认第二个念头。</b>走神了，留意紧跟着来的那句“糟了，又走神了”。第一个念头已经走了，别让第二个把它坐实。</p>
+<p><b>想不起名字的那一下。</b>下回话到嘴边想不起来，别使劲，去干点别的；等它“忽然”冒出来的时候，体会一下什么叫“忽悟即得”“拟学即远”。</p>
+<p><b>满目青山。</b>出门看一眼树、一座楼、一片天。只看，不加“真好看”“真难看”“跟昨天一样”。山是山，水是水。</p>
+</div>
+</aside>
+</article>
+</div>
+</section>
+
+<section class="band end" id="l4-end">
+<div class="in">
+<h3>第四讲小结</h3>
+<p class="one">佛在哪里？没有一个地方。所以语默动静，处处都是佛事。</p>
+<ol>
+<li><b>汝心是佛，若离于心，别更无佛。</b>祖师西来，唯传心佛；传，就是那一指。</li>
+<li><b>心心不异，故名为祖。</b>直下见此意，顿超三乘一切诸位：是醒过来，不是爬得快。</li>
+<li><b>诸佛秖共说一心法。</b>不在言句，不在一机一境，唯是默契得；但知无心，忽悟即得，拟学即远；无岐路心、取舍心，心如木石，始有学道分。</li>
+<li><b>妄本无体。</b>毛病不在妄起，在“起心更认于妄”；起妄遣妄，亦成妄；心生则种种法生。</li>
+<li><b>觉妄起时，觉正是佛；可中若无妄念，佛亦无。</b>佛不是一样站在妄念旁边的东西；若无一切见，佛有何处所。</li>
+<li><b>不可头上安头。</b>莫生异见：山是山，水是水，僧是僧，俗是俗；心外无法，满目青山；一切声色，是佛之慧目。</li>
+<li><b>终日说，何曾说。</b>法不孤起，仗境方生；释迦四十九年说，未尝说着一字。</li>
+<li><b>菩提无是处，发无所得心。</b>决定不得一法，即菩提心；不应更得菩提；三秖劫修，也只得个报化佛。</li>
+</ol>
+<h4>喝茶时想想（不是作业）</h4>
+<ul>
+<li>你上一次“忽然想起来”是什么时候？那一下，你使了什么劲？</li>
+<li>此刻念头起了，你知道它起了。那个“知道”，在哪儿？</li>
+<li>你最常给自己“头上安头”的是什么？比如：已经在休息了，还要求自己“好好休息”。</li>
+</ul>
+<div class="next">
+<h4>下一讲：一团水银</h4>
+<p class="cv">第八节 六道、慈悲、精进与出三界 · 问答部分回头看</p>
+<p>裴休接着问：本来都是佛，那六道众生、种种形貌，又是怎么回事？黄檗打了全卷最漂亮的一个比方：一团水银，撒到各处，颗颗皆圆；不分的时候，只是一块。然后是一连串实在的问题：佛怎么行大慈悲？<q class="o">慈者，不见有佛可成；悲者，不见有众生可度。</q>什么是精进？<q class="o">身心不起，是名第一牢强精进。</q>还有歌利王和忍辱仙人，和“善恶都莫思量，当处便出三界”。</p>
+<p>读完第八节，前面的问答就全读完了。下一讲末尾，我们把八段问答从头到尾串一遍，再进黄檗的两段上堂。<span class="go">第五讲就接在下面。</span></p>
+</div>
+</div>
+</section>
+
+<section class="band lecture" id="l5">
+<div class="lec">
+<aside class="toc"><b>第五讲</b><nav>
+<a href="#l5">开讲：一个“分”字</a>
+<a href="#l5-s8">第八节　六道、慈悲、精进与出三界</a>
+<a href="#l5-q2">慈悲与精进</a>
+<a href="#l5-q5">出三界：一粒微尘</a>
+<a href="#l5-hui">问答部分回头看</a>
+<a href="#l5-end">小结与下一讲</a>
+</nav></aside>
+<article class="read">
+<div class="lec-head">
+<h2>第五讲　一团水银</h2>
+<p>这一讲读：第八节“六道、慈悲、精进与出三界”；读完，把前八节问答串起来回头看一遍。</p>
+</div>
+
+<p>上一讲收在一句话上：语默动静，处处都是佛事。</p>
+<p>话说到这儿，裴休要往实处落了。今天这一节五问，头一问问的还是道理：都是佛，为什么还有六道众生、千差万别？后四问全落在“怎么过日子”上：慈悲怎么行，精进怎么用功，无心行不行得通，怎么出三界。</p>
+<p>这一讲也有一个字，你留心看：<strong>分</strong>。这一节开头，是一团水银“分散诸处”；结尾，是一粒微尘“破为百分”。都是把一样东西分开，结论却正好相反：水银怎么分，颗颗都是圆的，一点不少；微尘分成一百份，只要剩一份是“有”，就出不去。一个说分不开，一个说要分干净。这两头怎么合在一起，读完你就明白了。</p>
+
+<h3 id="l5-s8"><span class="no">第八节</span>六道、慈悲、精进与出三界</h3>
+<p>五问五答，我分四段来读。</p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“本既是佛，那得更无四生六道，种种形貌不同？”</span></p>
+<p>师云：诸佛体圆，更无增减。流入六道，处处皆圆；万类之中，个个是佛。<em>譬如一团水银，分散诸处，颗颗皆圆；若不分时，秖是一块</em>。此一即一切，一切即一。种种形貌，喻如屋舍。舍驴屋，入人屋；舍人身，至天身；乃至声闻、缘觉、菩萨、佛屋，<em class="d">皆是汝取舍处，所以有别</em>。本源之性，何得有别？</p>
+</div>
+
+<h4>都是佛，怎么还有驴有马</h4>
+<p>裴休问：<q class="o">本既是佛，那得更无四生六道，种种形貌不同？</q></p>
+<p>“那得更无”照字面读有点拗，不过不管怎么断，裴休要问的意思是清楚的：既然本来都是佛，怎么还会有四生六道，种种形貌各不相同？</p>
+<p>“四生”，是佛经按出生方式给众生分的四类：胎生、卵生、湿生、化生。“六道”，是众生轮回的六条路：天、人、阿修罗、畜生、饿鬼、地狱。这一问很实在：说一切众生都是佛，可眼前明明有人有狗，有蚊子有大象，有享福的有受苦的。差别这么大，怎么说都是佛？</p>
+
+<h4>诸佛体圆，更无增减</h4>
+<p>黄檗先立一个底：<q class="o">诸佛体圆，更无增减。流入六道，处处皆圆；万类之中，个个是佛。</q></p>
+<p>佛性的体是圆满的，不增也不减。流进六道里，到哪儿都是圆的；千千万万的种类里，个个是佛。《传心法要》里他说得更细：<q class="o">蠢动含灵，与诸佛菩萨一体不异。</q>连一只小虫子，跟佛菩萨也是一体。</p>
+<p>你可能会想起第三讲：连“圆见”都是一条边，怎么这里又说“圆”了？不矛盾。那里说的是，别把“圆满”当成一个见攥着；这里说的是，它本来就是圆的，用不着你去“见”它圆。水银圆不圆，不靠你承认。</p>
+
+<h4>一团水银</h4>
+<p>然后是全卷最漂亮的一个比方：<q class="o">譬如一团水银，分散诸处，颗颗皆圆；若不分时，秖是一块。此一即一切，一切即一。</q></p>
+<p>小时候打碎过老式体温计的人，大概都见过：水银滚了一地，一颗一颗，大的小的，个个圆溜溜的；拿张纸一拢，几颗碰到一块儿，立刻合成一颗更大的，连条缝都没有。（水银有毒，看过就好，别学。）</p>
+<p>这个比方妙在三处。第一，水银怎么分，每一颗都是完整的水银，不是“一部分”水银，也不是水银的影子。第二，每一颗都是圆的，大颗圆，小颗也圆，不因为小就缺一块。第三，一碰就合，合了以后，看不出原来是几颗。</p>
+<p>拿它对照众生：天人是一颗，人是一颗，驴马是一颗，蚂蚁也是一颗，大小不一，个个是圆的。佛性在蚂蚁那里，没有少一点。</p>
+<p>禅门里另有一个常用的比方，是永嘉大师《证道歌》里的：<q class="o">一月普现一切水，一切水月一月摄。</q>天上一个月亮，照进千江万水，处处都有一个月亮。这个比方也很美，可它有个上下：天上那个是真的，水里那些是影子。黄檗的水银没有这个上下，每一颗都是真水银，没有哪一颗是“本尊”、哪一颗是“影子”。这是我读出来的一点意思，你琢磨琢磨。</p>
+<p>“此一即一切，一切即一”，《信心铭》里也有这两句，后面还跟着两句：<q class="o">但能如是，何虑不毕。</q>要是真能这样看，还愁什么事办不完？</p>
+
+<h4>换的是屋子，住的是同一个人</h4>
+<p>那差别从哪儿来？黄檗换了个比方：<q class="o">种种形貌，喻如屋舍。舍驴屋，入人屋；舍人身，至天身；乃至声闻、缘觉、菩萨、佛屋，皆是汝取舍处，所以有别。</q></p>
+<p>种种形貌，就像一所所房子。离开驴的房子，住进人的房子；舍了人身，到了天身；一直到声闻、缘觉、菩萨，乃至“佛的房子”，都是你取舍的地方，所以才有分别。</p>
+<p>这就好比搬家。你从地下室搬到顶楼，从出租屋搬进自己的房子，房子越换越好，搬家的还是你。房子有大有小、有亮有暗，住的人没变。</p>
+<p>最惊人的是那个“佛屋”。连“佛”都只是一所房子，你搬进去，照样是个“取舍处”。上一讲说“外求有相佛，与汝不相似”，这里说得更不客气：你想搬进去的那个佛，也只是一处房产。</p>
+<p>然后收一句：<q class="o">本源之性，何得有别？</q>本来那个性，哪会有分别？差别全出在“取舍”上。第三讲引过《信心铭》：<q class="o">良由取舍，所以不如。</q>又是这两个字。</p>
+
+<div class="yw" data-l="原文" id="l5-q2">
+<p><span class="ask">问：“诸佛如何行大慈悲，为众生说法？”</span></p>
+<p>师云：<em>佛慈悲者无缘，故名大慈悲</em>。慈者，不见有佛可成；悲者，不见有众生可度。其所说法，无说无示；其听法者，无闻无得。<em class="d">譬如幻士，为幻人说法</em>。这个法，若为道“我从善知识言下领得，会也，悟也”？这个慈悲，若为汝起心动念学得他见解？不是自悟本心，究竟无益。</p>
+</div>
+
+<h4>佛怎么行慈悲</h4>
+<p>第二问：<q class="o">诸佛如何行大慈悲，为众生说法？</q></p>
+<p>这一问是冲着前面几讲来的。第二讲说“实无众生如来度者”，第三讲说“无法可说”，那佛的大慈大悲落在哪里？没有众生可度，慈悲给谁？没有法可说，说的又是什么？</p>
+
+<h4>无缘，所以叫大</h4>
+<p>黄檗答：<q class="o">佛慈悲者无缘，故名大慈悲。</q></p>
+<p>“无缘”，不是“没缘分”，是没有一个“缘”的对象。经论里把慈悲分成三等：对着众生起慈悲，叫众生缘；看清众生只是五蕴和合、并没有一个实在的人，仍起慈悲，叫法缘；最上一等，心里连对象都没有，慈悲照样流出来，叫无缘。佛的慈悲是这一等。禅门常说八个字：<q class="o">无缘大慈，同体大悲。</q></p>
+<p>“同体”两个字最好懂。你的右手被刀划了，左手马上去按住伤口、去找药。左手会想“我在帮助右手”吗？会等右手说谢谢吗？不会，因为是一个身子。它帮得最快、最尽力，也最不累。</p>
+
+<h4>不见有佛可成，不见有众生可度</h4>
+<p>黄檗接着给“慈”和“悲”各下一句：<q class="o">慈者，不见有佛可成；悲者，不见有众生可度。</q></p>
+<p>“慈”是给人快乐，“悲”是拔人痛苦。真正的慈，不见有佛可成；真正的悲，不见有众生可度。</p>
+<p>你把这两句跟上一讲那两句摆在一起：<q class="o">为汝起心作佛见，便谓有佛可成；作众生见，便谓有众生可度。</q>一字一字对着，正好翻了个面。那里说的是“见”，这里说的是“慈悲”。同样是佛和众生这一对，起了见，就是两重铁围山；不起见，就是大慈大悲。</p>
+<p>所以“不见有众生可度”，不是看不见众生受苦，是心里不立一本“我在度他”的账。第二讲留下的那句话，在这儿兑现了：不见，才度得没有怨、没有累。</p>
+
+<h4>幻士为幻人说法</h4>
+<p><q class="o">其所说法，无说无示；其听法者，无闻无得。譬如幻士，为幻人说法。</q></p>
+<p>佛说法，没有在说，也没有在指示；听法的人，没有在听，也没有得到什么。就像变戏法的人，给他自己变出来的人说法。</p>
+<p>这个比方出自《维摩经》。文殊问维摩诘：菩萨怎么看众生？维摩诘说：<q class="o">譬如幻师见所幻人，菩萨观众生为若此。</q>就像幻术师看他变出来的人。文殊马上追问，问的正是裴休这个意思：<q class="o">若菩萨作是观者，云何行慈？</q>菩萨要是这么看众生，还怎么行慈？维摩诘接着说了一长串“真实慈”，大意是：正因为这么看，才行得出真正的慈。</p>
+<p>同一个问题，《维摩经》里文殊问过，这里裴休又问一遍。“幻”不是冷淡，是不沉重：知道是一场戏，戏照样演得认认真真，只是不入戏到要死要活。</p>
+
+<h4>学来的慈悲没有用</h4>
+<p><q class="o">这个法，若为道“我从善知识言下领得，会也，悟也”？这个慈悲，若为汝起心动念学得他见解？不是自悟本心，究竟无益。</q></p>
+<p>“若为”，是“怎么能”。这个法，怎么能说成“我在善知识的话下领会了，会了，悟了”？这个慈悲，怎么能靠你起心动念去学来一套见解？不是自己悟到本心，到底没用。</p>
+<p>第三讲那五句自许，“我知也、学得也、契悟也”，在这里又被点了一回名。慈悲也一样：你可以学一套“怎么对人好”的方法，学得很像，可那是“见解”；人一累、一委屈，它就掉了，跟第三讲说的“强处如意，弱处不如意”一个样。真的慈悲，是从“同体”里流出来的，不是从“方法”里背出来的。</p>
+
+<div class="yw" data-l="原文">
+<p><span class="ask">问：“何者是精进？”</span></p>
+<p>师云：<em>身心不起，是名第一牢强精进</em>。才起心向外求者，名为歌利王，爱游猎去。心不外游，即是忍辱仙人；身心俱无，即是佛道。</p>
+<p><span class="ask">问：“若无心行此道，得否？”</span></p>
+<p>师云：<em>无心便是行此道</em>，更说什么得与不得？且如瞥起一念，便是境；若无一念，便是境忘心自灭，<em class="d">无复可追寻</em>。</p>
+</div>
+
+<h4>身心不起，第一精进</h4>
+<p>第三问：<q class="o">何者是精进？</q></p>
+<p>精进是六度之一，就是勤勉、用功。我们一般理解的精进，是早起晚睡，多念多拜，一刻不懈。</p>
+<p>黄檗答：<q class="o">身心不起，是名第一牢强精进。</q>身心都不起，这才是第一等、最牢固最强健的精进。</p>
+<p>这话乍听像是在教人偷懒。其实你想想人最用力的那一刻：射箭的人把弓拉满、瞄准的时候，全身是静的；走钢丝的人最用功的时候，是那一份稳。手忙脚乱，不是用力，是乱用力。跑步机上跑得满头大汗，人还在原地。</p>
+<p>大珠在《顿悟要门》里引《思益经》，给六度一一重新下了定义，其中“精进”是：<q class="o">于诸法离相，名毗离耶波罗蜜，即是精进。</q>离相，就是精进。跟黄檗的“身心不起”，是一个方向。</p>
+
+<h4>歌利王和忍辱仙人</h4>
+<p>接着黄檗用了一个故事：<q class="o">才起心向外求者，名为歌利王，爱游猎去。心不外游，即是忍辱仙人；身心俱无，即是佛道。</q></p>
+<p>这个故事出自《金刚经》。佛说他过去世做忍辱仙人的时候，被歌利王<q class="o">割截身体</q>，一节一节地割，他心里没有我相、人相，所以不起瞋恨。后来的讲经人讲得更全：歌利王带着宫女进山打猎，累了睡着；宫女们四处游玩，遇见一位仙人在林中静坐，就围着听他说法。国王醒来，见宫女都在仙人身边，大怒，问他是什么人；仙人说，我在修忍辱。国王说：那我倒要试试你能忍到什么地步，就动了刀。</p>
+<p>黄檗把这个故事翻过来，往里讲：那个爱游猎、往外跑的歌利王，就是你“起心向外求”的那颗心；那个坐在林子里、不跟着出去的忍辱仙人，就是“心不外游”。我再补一句我自己的读法：那颗往外跑的心，正是一节一节割截我们的那把刀。今天想要这个，明天怕丢了那个，人就被割得七零八落。</p>
+<p>最后一句：<q class="o">身心俱无，即是佛道。</q>第二讲说过“身心俱无，是名大道”：不是把身心消灭，是不把身心攥成一个实在的“我”。没有一个“我”可割，歌利王的刀落在哪里？大珠在《顿悟要门》里也有一偈：<q class="o">忍辱第一道，先须除我人；事来无所受，即真菩提身。</q></p>
+
+<h4>无心便是行此道</h4>
+<p>第四问：<q class="o">若无心行此道，得否？</q>要是用无心来行这个道，能得吗？</p>
+<p>你听，又是一个“得”字。从第一讲“几人得和尚法”起，这个字就一直跟着裴休。</p>
+<p>黄檗答：<q class="o">无心便是行此道，更说什么得与不得？</q>无心，本身就是在行道，还说什么得不得？</p>
+<p>无心不是一个手段，拿去换一个叫“道”的结果。就像走路：你不会问“我这么迈腿，能得到走路吗”？迈腿就是走路。</p>
+
+<h4>瞥起一念，便是境</h4>
+<p><q class="o">且如瞥起一念，便是境；若无一念，便是境忘心自灭，无复可追寻。</q></p>
+<p>“瞥起”，就是一闪而起，像眼角瞥见了什么。一念刚刚一闪，就已经是“境”了：有了一个被想的东西，也就有了一个在想的人。要是一念不起，境也忘了，心也自己灭了，再没什么可追的。</p>
+<p>注意，黄檗说的是“心自灭”，自己灭，不是你去灭它。《传心法要》里有一段说得很透：<q class="o">凡夫取境，道人取心，心境双忘，乃是真法。忘境犹易，忘心至难。</q>忘掉外面的东西还算容易，连“心”一起忘掉最难；人不敢忘心，怕落进空里没处抓。</p>
+<p>“无复可追寻”，又是《信心铭》的调子：<q class="o">二见不住，慎勿追寻。</q></p>
+
+<div class="yw" data-l="原文" id="l5-q5">
+<p><span class="ask">问：“如何是出三界？”</span></p>
+<p>师云：<em>善恶都莫思量，当处便出三界</em>。如来出世，为破三有。若无一切心，三界亦非有。如一微尘破为百分，九十九分是无，一分是有，摩诃衍不能胜出；<em class="d">百分俱无，摩诃衍始能胜出</em>。</p>
+</div>
+
+<h4>善恶都莫思量</h4>
+<p>第五问：<q class="o">如何是出三界？</q></p>
+<p>“三界”，是欲界、色界、无色界，一切生死轮回的地方，都在这里头。出三界，就是解脱。这大概是一个修行人心里最大的问题。</p>
+<p>黄檗的回答短得叫人吃惊：<q class="o">善恶都莫思量，当处便出三界。</q>善和恶都别去思量，就在这里，就出了三界。</p>
+<p>“善恶都莫思量”这几个字，有来头。上一讲说惠明在大庾岭上追到惠能，我只引了“不思善，不思恶”那一句。黄檗在《传心法要》里讲这段故事，惠能开口先说的是：<q class="o">汝且暂时敛念，善恶都莫思量。</q>惠明照着做了，惠能才问出“不思善，不思恶”那一句。黄檗在这里，拿同一句话来回答“怎么出三界”。</p>
+<p>别理解成“善恶无所谓，干什么都行”。“思量”，是在心里掂量、计较：这件是善，那件是恶，我做了几件善，还欠几件。不思量，不是不做好事，是做的时候心里不立那本账。《传心法要》里有八个字说得好：<q class="o">遇缘即施，缘息即寂。</q>缘来了就做，缘过了就歇。大珠在《顿悟要门》里教人认无住心，说的也是这个：<q class="o">但知心莫思量，一切物、一切善恶都莫思量。</q></p>
+
+<h4>当处</h4>
+<p>还有两个字我要特别指给你：<strong>当处</strong>。</p>
+<p>上一讲裴休三回问“何处”，黄檗一回也不给地方。今天他终于给了一个“处”：当处，就是你此刻站着的这个地方。出三界，不是从这里出发，走到三界外头的某个地方去；就在这里，善恶都莫思量的这一下，就出去了。</p>
+
+<h4>若无一切心，三界亦非有</h4>
+<p><q class="o">如来出世，为破三有。若无一切心，三界亦非有。</q></p>
+<p>“三有”，就是三界的“有”：欲有、色有、无色有。如来出世，就是为了破这三种“有”。怎么破？要是没有一切心，三界本来也就不是“有”。</p>
+<p>上一讲元晓在坟里悟到的，正是这个：同一个地方，心一起，是鬼窟；心一歇，是土洞。三界也是这样，它那个“有”，是心撑起来的。</p>
+
+<h4>一粒微尘，破为百分</h4>
+<p>最后一个比方：<q class="o">如一微尘破为百分，九十九分是无，一分是有，摩诃衍不能胜出；百分俱无，摩诃衍始能胜出。</q></p>
+<p>“摩诃衍”，是梵文“大乘”的音译。一粒微尘分成一百份，九十九份都没了，只剩一份还“有”，大乘也超不出去；一百份都没了，大乘才超得出去。</p>
+<p>你想一条船，用一百根缆绳拴在岸上。你解开了九十九根，还剩一根，船走得了吗？走不了，一根就够拴住它。修行人最容易在这儿安慰自己：我已经放下了九十九样，就剩这一样，没关系。黄檗说：有关系。剩下的那一样，常常还正是最舍不得的那一样，比如“我已经放下了九十九样”这份功劳。</p>
+<p>不过别把“百分俱无”又读成手里捧着一个“无”。第三讲说过：<q class="o">无亦不是。</q>百分俱无，是缆绳全解了，不是在船上供一块“我解开了”的牌位。</p>
+
+<h4>分不开的，和要分干净的</h4>
+<p>现在回到开头那个“分”字。</p>
+<p>这一节以水银开头：怎么分，颗颗都圆，一点不缺。说的是本性：分不开，也用不着去合。</p>
+<p>这一节以微尘结尾：分成一百份，非得份份都空，才出得去。说的是我们心里那点“有”，那点攥着不放的东西：要分干净。</p>
+<p>一个说你本来不缺，一个说你一点也别留。两句话合起来，差不多就是这八节问答的全部：本来是佛，所以无一法可得；无一法可得，所以一丝一毫也不必留。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第一讲</span><span>“几人得和尚法？”那个“得”字，今天又跟到了“若无心行此道，得否”。“即心是佛，无心是道”：无心便是行此道。</span></li>
+<li><span class="to">第二讲</span><span>“实无众生如来度者”，今天落成“悲者，不见有众生可度”；度人变成施恩、施恩生怨的那一刀，今天在“无缘”两个字上解开；“身心俱无，是名大道”。</span></li>
+<li><span class="to">第三讲</span><span>“圆见”与“颗颗皆圆”；“我知也、学得也、契悟也”与“会也，悟也”；“无亦不是”与“百分俱无”；《信心铭》：良由取舍，所以不如；二见不住，慎勿追寻。</span></li>
+<li><span class="to">第四讲</span><span>“作佛见，便谓有佛可成；作众生见，便谓有众生可度”，今天翻成了慈悲；惠明在大庾岭上“不思善，不思恶”；元晓的土洞与坟；裴休找“处”，今天得了个“当处”。</span></li>
+<li><span class="to">第六讲</span><span>“如今但学无心，顿息诸缘……无人无我，无贪瞋，无憎爱，无胜负”；“不作人天业，不作地狱业”在第七讲。</span></li>
+<li><span class="to">传心法要</span><span>“认取本法”：蠢动含灵，与诸佛菩萨一体不异；“法身与虚空”：凡夫取境，道人取心，心境双忘，乃是真法；“六祖传衣与见性成佛”：汝且暂时敛念，善恶都莫思量。“唯此一心”：遇缘即施，缘息即寂。</span></li>
+<li><span class="to">顿悟要门</span><span>“檀波罗蜜与六度”：于诸法离相，即是精进；于诸法无所伤，即是忍辱。“住无住处”：一切善恶都莫思量。“共住与自察”：忍辱第一道，先须除我人。</span></li>
+</ul>
+<h5>容易想岔</h5>
+<div class="wu">
+<span class="w">误</span><p>个个是佛，所以人和畜生、好人和坏人都一样，没有差别。</p>
+<span class="z">正</span><p class="zz">颗颗都是水银，颗颗大小不同；屋子确实不一样，住的人没变。差别在形貌和取舍上，不在本性上。</p>
+<span class="w">误</span><p>“不见有众生可度”，就是对别人的苦视而不见。</p>
+<span class="z">正</span><p class="zz">是不立“我在度他”的账。左手给右手上药，最快、最尽心，也最不累。</p>
+<span class="w">误</span><p>“身心不起”是第一精进，那就什么都不用做，躺着就好。</p>
+<span class="z">正</span><p class="zz">是不往外跑，不是不动。拉满的弓是静的，可那是最用力的时候。</p>
+<span class="w">误</span><p>“善恶都莫思量”，就是善恶无所谓。</p>
+<span class="z">正</span><p class="zz">不思量，是不在心里掂量、记账；好事照做，做完不留。</p>
+<span class="w">误</span><p>我已经放下了大部分，剩一点点不要紧。</p>
+<span class="z">正</span><p>九十九分是无，一分是有，摩诃衍不能胜出。一根缆绳就拴得住船。</p>
+</div>
+<h5>放到日子里</h5>
+<div class="daily">
+<p><b>看一颗水银。</b>下回看见一个你不太看得起的人，心里默念一句：一颗也是圆的。不用说出来，也不用马上喜欢他。</p>
+<p><b>用左手帮右手。</b>帮家里人做件事，试试不等一句谢谢，也不在心里记一笔。做完就像左手放下药瓶。</p>
+<p><b>找出那最后一根缆绳。</b>问问自己：哪一样我说“这个不一样，这个可以留着”？不用马上剪，先认出它。</p>
+<p><b>当处。</b>心里想着“等我把这件事做完，就能清净了”的时候，停一下：清净不在那件事做完以后，在当处。</p>
+</div>
+</aside>
+
+<h3 id="l5-hui"><span class="no">回头看</span>八节问答，一条线</h3>
+<p>读到这里，《宛陵录》前八节问答就读完了。下一讲开始是两段上堂，没人提问了，黄檗自己开口。趁这个空，我们把八节问答从头到尾串一遍。</p>
+<p>你只看裴休问的是什么，就会发现他问的方向，一节一节在变。我给每一节挑了一个字：</p>
+
+<ol class="lu">
+<li><span class="z">得</span><div><b>第一节　道在心悟</b><p><i>问</i>山中四五百人，几人得和尚法？</p><p><i class="a">答</i>得者莫测其数。道在心悟，岂在言说？</p></div></li>
+<li><span class="z">是</span><div><b>第二节　即心是佛，无心是道</b><p><i>问</i>如何是佛？凡夫无心，莫沈空寂否？</p><p><i class="a">答</i>即心是佛，无心是道；法无凡圣，亦无沈寂。</p></div></li>
+<li><span class="z">修</span><div><b>第三节　六度万行与一心</b><p><i>问</i>心既本来是佛，还修六度万行否？</p><p><i class="a">答</i>悟在于心，非关六度万行。我无一切心，何用一切法？</p></div></li>
+<li><span class="z">度</span><div><b>第四节　佛与众生不可得</b><p><i>问</i>佛度众生否？现有三十二相，何得言无？</p><p><i class="a">答</i>实无众生如来度者；凡所有相，皆是虚妄。</p></div></li>
+<li><span class="z">见</span><div><b>第五节　无边身与无所求</b><p><i>问</i>无边身菩萨，为什么不见如来顶相？</p><p><i class="a">答</i>实无可见；但无诸见，即是无边身。</p></div></li>
+<li><span class="z">说</span><div><b>第六节　说法与无一法可得</b><p><i>问</i>和尚见今说法，何得言无僧亦无法？</p><p><i class="a">答</i>若见有法可说，即是以音声求我；实无一法可得，名坐道场。</p></div></li>
+<li><span class="z">处</span><div><b>第七节　心佛不异与发菩提心</b><p><i>问</i>妄念起时，佛在何处？正悟时，佛在何处？</p><p><i class="a">答</i>觉正是佛；山是山，水是水；菩提无是处。</p></div></li>
+<li><span class="z">行</span><div><b>第八节　六道、慈悲、精进与出三界</b><p><i>问</i>诸佛如何行大慈悲？何者是精进？如何是出三界？</p><p><i class="a">答</i>佛慈悲者无缘；身心不起，是名第一牢强精进；善恶都莫思量，当处便出三界。</p></div></li>
+</ol>
+
+<h4>得、是、修、度、见、说、处、行</h4>
+<p>你把这八个字连起来读一遍：得，是，修，度，见，说，处，行。</p>
+<p>裴休一开口，问的是“得”：几个人得了？这是一个做官做事的人最自然的问法：看结果，点人头。然后他问“是”：佛到底是什么？再问“修”：那还修不修？再问“度”：佛度不度众生？问到这儿，他问的还都是“外面”的事：别人得没得，佛是什么，佛做什么。</p>
+<p>从第五节起，问题一步步贴到了自己身上：“见”，我能看见什么；“说”，你对我说的是什么；“处”，就在我妄念起的这一刻，佛在哪里；“行”，那我该怎么慈悲、怎么用功、怎么出去。</p>
+<p>一个人从“别人得没得”问到“我这一念”，再问到“我这一天怎么过”，这就是一个人真正上路的样子。</p>
+
+<h4>黄檗只答了一件事</h4>
+<p>再看黄檗的答。八节下来，他换了一个又一个比方：虚空，幻翳，放一捉一的猕猴，诸天共宝器食，铁围山，头上安头，一团水银，驴屋人屋，幻士，歌利王，一粒微尘……我讲的时候又给你添了几个：眼镜，左手和右手，缆绳。可底下只有一件事，第一节就说了：<q class="o">道在心悟，岂在言说？</q>第二节又说一遍：<q class="o">即心是佛，无心是道。</q>后面所有的答，都是这两句换个角度。</p>
+<p>所以读黄檗，不必记住每一个比方。哪个打动你，记那一个就够了。比方是钥匙，门只有一扇。</p>
+
+<h4>三个反复回来的担心</h4>
+<p>八节里还有三个担心，裴休隔几节就绕回来一次。你看看，里面有没有你自己的：</p>
+<ol class="pts">
+<li><span class="k">一</span><span><b>怕落空。</b>第二节“凡夫无心，莫沈空寂否”；第六节“无物便是否”；第八节“若无心行此道，得否”。怕空，又想抓空。黄檗每回都说：无心不是空白，无亦不是。</span></li>
+<li><span class="k">二</span><span><b>放不下“修”。</b>第三节“还修六度万行否”；第七节“如何发菩提心”；第八节“何者是精进”。黄檗没叫他把修扔掉，只是每回都把修从“换一个佛回来”那里挪开：六度是化门边事，要“如是一心中，方便勤庄严”；发心，发的是无所得心；精进，是身心不起。</span></li>
+<li><span class="k">三</span><span><b>佛和众生这一对。</b>第四节“佛度众生否”；第五节“不作佛见，不作众生见”；第七节“作佛见，便谓有佛可成”；第八节“慈者不见有佛可成，悲者不见有众生可度”。同一对名字，起了见是铁围山，不起见是大慈悲。</span></li>
+</ol>
+<p>这三个担心，差不多是每个认真修行的人都会有的。裴休替我们问了，黄檗替我们答了。</p>
+
+<h4>从问答到上堂</h4>
+<p>问答像撞钟：裴休敲一下，黄檗响一下。上堂不一样，没人敲，钟自己响。下面两讲读的第九节，是黄檗对着大众说的一大段话，想说什么就说什么，你会看到一个比问答里更热、更急的黄檗。</p>
+<p>再往后的第十节，我们会认真谈谈它为什么多半不是黄檗的原话。到那时候，这八节问答就是我们手里的尺子：黄檗平常怎么说话，你已经读熟了。</p>
+</article>
+</div>
+</section>
+
+<section class="band end" id="l5-end">
+<div class="in">
+<h3>第五讲小结</h3>
+<p class="one">水银怎么分，颗颗都圆；心里那点“有”，要分到一分不剩。本来不缺，所以一点也不必留。</p>
+<ol>
+<li><b>诸佛体圆，更无增减。</b>流入六道，处处皆圆；一团水银，颗颗皆圆，不分时秖是一块：此一即一切，一切即一。</li>
+<li><b>种种形貌，喻如屋舍。</b>驴屋、人屋，乃至佛屋，都是取舍处，所以有别；本源之性，何得有别。</li>
+<li><b>佛慈悲者无缘。</b>慈者不见有佛可成，悲者不见有众生可度；幻士为幻人说法；学来的慈悲是见解，不是自悟本心，究竟无益。</li>
+<li><b>身心不起，是第一牢强精进。</b>起心向外求，是爱游猎的歌利王；心不外游，是忍辱仙人。</li>
+<li><b>无心便是行此道。</b>更说什么得与不得；瞥起一念便是境，无一念则境忘心自灭。</li>
+<li><b>善恶都莫思量，当处便出三界。</b>若无一切心，三界亦非有；一粒微尘剩一分“有”，大乘也出不去。</li>
+<li><b>八节问答，一条线。</b>得、是、修、度、见、说、处、行：从“别人得没得”问到“我这一天怎么过”；黄檗只答了一件事：道在心悟，即心是佛，无心是道。</li>
+</ol>
+<h4>喝茶时想想（不是作业）</h4>
+<ul>
+<li>八个字里，哪一个最像你现在会问的？</li>
+<li>你心里那最后一根缆绳，是什么？</li>
+<li>你有没有过一回“左手帮右手”式的帮人：做完了，连自己帮过都忘了？</li>
+</ul>
+<div class="next">
+<h4>下一讲：识取自心</h4>
+<p class="cv">第九节 上堂（上）：从“即心是佛”到“枉服大乘法药”</p>
+<p>问答读完了，黄檗登堂开示。开口还是“即心是佛”，接着就把你此刻的嘴指给你看：<q class="o">即如今言语者，正是汝心。</q>不说话的时候呢？<q class="o">心体如虚空相似……亦不一向是无，有而不可见。</q>这正是第三讲“无亦不是”的另一面。接着他讲心怎么造出六道，讲《维摩经》里那间只剩一张床的屋子，讲射向天空的箭，力尽还堕；最后引宝志公一句很扎人的话：<q class="o">未逢出世明师，枉服大乘法药。</q></p>
+<p><span class="go">第六讲就接在下面。</span></p>
+</div>
+</div>
+</section>
+
+<section class="band lecture" id="l6">
+<div class="lec">
+<aside class="toc"><b>第六讲</b><nav>
+<a href="#l6">开讲：“如今”两个字</a>
+<a href="#l6-s9">第九节（上）上堂：识取自心</a>
+<a href="#l6-yan">即如今言语者</a>
+<a href="#l6-liu">心于六道不停</a>
+<a href="#l6-chuang">唯置一床</a>
+<a href="#l6-jian">箭射于空</a>
+<a href="#l6-dui">两个本子，同一番话</a>
+<a href="#l6-end">小结与下一讲</a>
+</nav></aside>
+<article class="read">
+<div class="lec-head">
+<h2>第六讲　识取自心</h2>
+<p>这一讲读：第九节上堂的前半，从“即心是佛”读到“枉服大乘法药”。</p>
+</div>
+
+<p>前八节问答读完了。从这一讲起，没人提问了，黄檗自己开口。</p>
+<p>“上堂”是禅院里的规矩。《景德传灯录》在百丈怀海的传后面附了一篇《禅门规式》，记的是黄檗的老师百丈定下的章程，里头有一句：<q class="o">不立佛殿，唯树法堂。</q>禅院可以不盖佛殿，法堂一定要有。又说：<q class="o">长老上堂升坐，主事徒众雁立侧聆。</q>住持登上法座，执事和大众像一行行大雁那样站着，侧着耳朵听。读这一节，你可以想着这个画面：几百个僧人站在堂下，黄檗坐在上头，没人插话，他一口气说下去。</p>
+<p>上一讲我说，问答像撞钟，上堂是钟自己响；你会看到一个更热、更急的黄檗。热和急，从一个词上就听得出来：<strong>如今</strong>。</p>
+<p>这一讲读的半节，五百来字，“如今”出现了七回：但如今识取自心；即如今言语者；如今但向无中栖泊；如今但学无心；如今但识自心；如今卧疾；如今若心里纷纷不定。差不多隔几句，黄檗就把大家往“如今”拽一把。</p>
+<p>你回想一下：第四讲裴休三回问“何处”，问的是地方，黄檗一回也不给；上一讲黄檗给了个“当处”。今天这个“如今”，说的是时候。当处，如今：就在这儿，就在这会儿。这段上堂要对付的，是人心里那个“将来”：将来修成了，将来悟了，将来出三界。黄檗把这些“将来”，一个一个换成了“如今”。</p>
+
+<h3 id="l6-s9"><span class="no">第九节</span>上堂：识取自心（上）</h3>
+<p>这半节我分六段来读。</p>
+
+<div class="yw" data-l="原文">
+<p>上堂云：<em>即心是佛</em>。上至诸佛，下至蠢动含灵，皆有佛性，同一心体。所以达摩从西天来，唯传一心法，直指一切众生本来是佛，不假修行。<em class="d">但如今识取自心，见自本性，更莫别求</em>。</p>
+</div>
+
+<h4>即心是佛，第三回</h4>
+<p>黄檗登座，头一句：<q class="o">即心是佛。</q></p>
+<p>这四个字，你已经听他说过两回了。第二节裴休问“如何是佛”，他答“即心是佛，无心是道”；第七节裴休又问“何者是佛”，他答“汝心是佛……故云即心是佛”。这回没人问，他自己先说。一个人翻来覆去说同一句话，要么是没别的可说，要么是这句话就是全部。黄檗是后一种。</p>
+<p><q class="o">上至诸佛，下至蠢动含灵，皆有佛性，同一心体。</q>上到诸佛，下到蠕蠕而动的小虫，都有佛性，是同一个心体。上一讲那团水银，说的就是这个“同一心体”：分开来颗颗都圆，合起来秖是一块。</p>
+
+<h4>不假修行</h4>
+<p><q class="o">所以达摩从西天来，唯传一心法，直指一切众生本来是佛，不假修行。</q></p>
+<p>“不假修行”四个字，最容易听岔。“假”是借，是靠。荀子《劝学》说：<q class="o">君子生非异也，善假于物也。</q>君子生下来跟别人没什么两样，只是善于借助外物：登高借山势，渡河借舟船。世上的事，大多要“假于物”。黄檗说，唯独这件事“不假”：你本来是佛，用不着借修行这条船渡过去。</p>
+<p>可“不假修行”不是“不要修行”。第二讲黄檗说过“如是一心中，方便勤庄严”；上一讲又说“身心不起，是名第一牢强精进”。修行照修，只是别指望它把你“渡”成佛。你本来就在岸上。</p>
+
+<h4>识取，不是抓取</h4>
+<p><q class="o">但如今识取自心，见自本性，更莫别求。</q></p>
+<p>这里有个“取”字，别被它吓着。上一讲“皆是汝取舍处”，那个“取”是坏字眼，是攥着不放。“识取”的“取”不一样，是唐人口语里一个虚字，跟在动词后面，像“看取”“记取”。唐诗《金缕衣》：<q class="o">劝君惜取少年时。</q>“惜取”，就是珍惜。“识取自心”，就是认一认你自己的心，没要你伸手去抓什么。</p>
+<p>“更莫别求”，是第二节的老话：<q class="o">不用别求，有求皆苦。</q>求，是把眼睛转到别处去；认，是把眼睛转回来。</p>
+
+<div class="yw" data-l="原文" id="l6-yan">
+<p>云何识自心？<em>即如今言语者，正是汝心</em>。若不言语，又不作用，心体如虚空相似，无有相貌，亦无方所，<em class="d">亦不一向是无，有而不可见</em>。故祖师云：</p>
+<p>真性心地藏，无头亦无尾。<br>应缘而化物，方便呼为智。</p>
+</div>
+
+<h4>说话的这个，就是</h4>
+<p>怎么认自己的心？黄檗给的答案，近得叫人发愣：<q class="o">即如今言语者，正是汝心。</q>此刻正在说话的这个，就是你的心。</p>
+<p>你想那个场面：堂下几百个人，等着黄檗讲“心”是什么，以为会听到一套很深的道理。他说：就是你，就是正站在这儿听我说话、待会儿还要开口问我的这个。你要找的，就是正在找的那个。</p>
+<p>第四讲那个满屋子找眼镜的人，眼镜就架在他额头上。这一句，就是家里人那一指。</p>
+<p>后来黄檗的学生临济义玄，把这一指用得更狠。他跟大众讲法身、报身、化身三身佛，讲完了说：<q class="o">此三种身，是你即今目前听法底人。</q>三身佛，就是你此刻站在这儿听法的这个人。师父指“言语者”，徒弟指“听法底人”，一个指说的，一个指听的；连“如今”“即今”都是一个口气。</p>
+
+<h4>宗密担心的那一句</h4>
+<p>你要是还记得第一讲，读到这里，心里该动一下。</p>
+<p>第一讲说过，裴休的老师宗密批评马祖这一系的洪州宗，说他们把起心动念、扬眉动目、所作所为，都当作佛性的作用，“触类是道而任心”。他担心人会把烦恼也认作佛性。“即如今言语者，正是汝心”，正是洪州宗最典型的说法，也正是宗密担心的那一类话。</p>
+<p>可你接着往下读。黄檗没停在“言语者”上，马上补了另一半：<q class="o">若不言语，又不作用，心体如虚空相似，无有相貌，亦无方所。</q>不说话、不起作用的时候，心体像虚空一样，没有相貌，也没有处所。</p>
+<p>这两句要连着读。说话的时候，指给你看那个在说话的；不说话的时候，指给你看虚空一样的心体。认出说话的这个，不是给说出来的每句话盖章，说“这句也是佛”；是认出那个能说、也能不说的。往下没几句，他就叫大家“但学无心，顿息诸缘”。《传心法要》里他说得更明白：<q class="o">汝每日行住坐卧、一切言语，但莫着有为法，出言瞬目，尽同无漏。</q>“但莫着有为法”，是前提。我还是第一讲那句话：不敢说黄檗是冲着宗密说的；可你看，宗密担心的那道口子，他自己补上了。</p>
+
+<h4>有而不可见</h4>
+<p>再看这半句：<q class="o">亦不一向是无，有而不可见。</q></p>
+<p>“一向”，在唐人嘴里是“一味、全然”的意思。心体像虚空，可也不是一味的“无”；它是有的，只是看不见。</p>
+<p>第三讲引过老子：<q class="o">凿户牖以为室，当其无，有室之用。</q>你这会儿坐的屋子，屋里那片空，你看得见吗？看不见。摸得着吗？摸不着。它没有形状，也说不出它在屋里哪个位置。可你能说它没有吗？没有它，你连转个身都不行。有而不可见，就是这个样子。</p>
+<p>第三讲裴休问“本来无一物，无物便是否”，黄檗只答了四个字：<q class="o">无亦不是。</q>那是从反面堵；今天这一句，是从正面说。第一讲裴休最早那个担心，“凡夫无心，莫沈空寂否”，到这里又得了一回答：心体像虚空，可虚空不是死寂，屋子能住人，全靠它。</p>
+
+<h4>真性心地藏，无头亦无尾</h4>
+<p>说到这里，黄檗引了一首祖师偈：<q class="o">真性心地藏，无头亦无尾。应缘而化物，方便呼为智。</q></p>
+<p>这也是禅门所传的西天祖师传法偈，一般记在第二十六祖不如蜜多名下；他把法传给般若多罗，般若多罗就是达摩的老师。第二讲那句“认得心性时，可说不思议”，是第二十三祖鹤勒那的偈。黄檗引祖师，爱引这一路。</p>
+<p>一句一句看。“真性心地藏”：真性就是心地，像大地一样，什么都藏得住，什么种子都能从里头长出来。“无头亦无尾”：找不着开头，也找不着结尾。“应缘而化物”：碰上因缘，就起作用，化育万物；你说话、走路、帮人做事，都是“应缘”。“方便呼为智”：为了方便，给它起个名字，叫“智”。</p>
+<p>最后一句最要紧。叫它“智”，只是方便。你要是抓住“智”这个字，说“我得了智慧了”，就又起了一个见。第三讲讲文殊“实智”、普贤“权智”，最后落在：<q class="o">究竟亦无权实，唯是一心。</q></p>
+
+<div class="yw" data-l="原文">
+<p>若不应缘之时，不可言其有无；<em>正应之时，亦无踪迹</em>。既知如此，<em class="d">如今但向无中栖泊</em>，即是行诸佛路。经云：“应无所住而生其心。”</p>
+</div>
+
+<h4>空谷传声</h4>
+<p><q class="o">若不应缘之时，不可言其有无；正应之时，亦无踪迹。</q>不应缘的时候，不能说它有，也不能说它无；正在应缘的时候，也不留踪迹。</p>
+<p>《千字文》里有一句：<q class="o">空谷传声。</q>一座空山谷，没人喊的时候，你说里头有回声吗？说不上有，也说不上没有。有人一喊，回声马上就来，一句不差；喊完了，山谷里什么也没留下，不会攒下一肚子回声。</p>
+<p>宋代天衣义怀禅师有个比方，更美：<q class="o">雁过长空，影沉寒水。雁无遗踪之意，水无留影之心。</q>大雁飞过长空，影子落进寒水里。大雁没想留下踪迹，水也没想留住影子。雁过去了，水还是那片水。</p>
+<p>心应缘，就是这样：人来了，照见；事来了，应对；过去了，不留。不是没有反应，是反应完了不攒着。</p>
+
+<h4>向无中栖泊</h4>
+<p><q class="o">既知如此，如今但向无中栖泊，即是行诸佛路。</q></p>
+<p>“栖泊”，鸟歇在树上叫栖，船靠在岸边叫泊。“向无中栖泊”，就是在“无”里歇脚，在“无”里靠岸。</p>
+<p>这话初听有点吓人。船要靠岸，总得有个码头，有根桩子拴缆绳；你叫我在“无”里靠岸，靠在哪儿？第一讲引过《传心法要》里黄檗的话：<q class="o">恐落空无栖泊处故，望崖而退。</q>多少人走到这条路的边上，怕的就是这个：没个落脚的地方。望着悬崖，退了回去。</p>
+<p>上一讲我们说，一条船解开九十九根缆绳，剩一根也走不了。今天黄檗告诉你，缆绳全解开以后，船停在哪儿：就停在“无”里。没有桩子，也不漂走。这个“无”，就是刚才那片“有而不可见”的虚空。</p>
+<p>可别又读成手里攥着一个“无”。栖在一根树枝上，树枝是能抓的；栖在“无”里，没有一根树枝可抓。要点正在这儿：歇着，可是不抓。大珠在《顿悟要门》里被人问过：心住在空上，算不算着空？他答：<q class="o">若作空想，即名着空。</q></p>
+<p>《传心法要》里同一番话，写的是：<q class="o">到此之时，无栖泊处，即是行诸佛行。</q>一本说“向无中栖泊”，一本说“无栖泊处”，听着正相反，说的是一回事：没有栖泊处的地方，就是你的栖泊处。两个本子的事，这一讲最后再细说。</p>
+
+<h4>应无所住而生其心</h4>
+<p>这一段收在一句《金刚经》上：<q class="o">应无所住而生其心。</q></p>
+<p>这大概是禅门里最有名的一句经文。通行本《坛经》说，五祖半夜给惠能讲《金刚经》，讲到这一句，惠能言下大悟，一连说了五个“何期自性”，头一个是：<q class="o">何期自性，本自清净。</q>哪想到自性本来清净！这句话，再过两段，黄檗也会说。</p>
+<p>你把这句经跟黄檗前面的话对一对。“应无所住”，就是“不应缘之时，不可言其有无”，就是“向无中栖泊”；“而生其心”，就是“应缘而化物”，就是“正应之时”。可这不是两段时间，先无住一阵，再生心一阵。是生心的当下就无所住，所以“正应之时，亦无踪迹”：雁正飞着，水正映着，就已经不留了。</p>
+
+<div class="yw" data-l="原文" id="l6-liu">
+<p>一切众生轮回生死者，<em>意缘走作，心于六道不停</em>，致使受种种苦。净名云：“难化之人，心如猿猴，故以若干种法制御其心，然后调伏。”所以心生种种法生，心灭种种法灭。故知一切诸法，皆由心造。<em class="d">乃至人天、地狱、六道、修罗，尽由心造</em>。</p>
+</div>
+
+<h4>意缘走作</h4>
+<p>前面说的是心本来的样子。这一段转过来问：那众生为什么轮回？</p>
+<p><q class="o">一切众生轮回生死者，意缘走作，心于六道不停，致使受种种苦。</q></p>
+<p>“意缘”，是意念攀着外缘；“走作”，是唐宋口语，跑偏、乱跑、不安分。意念攀着外头的东西跑来跑去，心在六道里停不下来，所以受种种苦。</p>
+<p>你留意黄檗怎么说轮回：不说“人在六道里轮回”，说“心于六道不停”。轮回的主角，是这颗停不下来的心。</p>
+
+<h4>心如猿猴</h4>
+<p>他引了净名，也就是维摩诘的话：<q class="o">难化之人，心如猿猴，故以若干种法制御其心，然后调伏。</q></p>
+<p>这句在《维摩经·香积佛品》里。别的佛土来的菩萨问维摩诘：释迦佛在你们这个世界，怎么教化众生？维摩诘说，这里的众生刚强难化，心像猴子，所以佛要用种种法门来管住它，才调伏得了。</p>
+<p>第二讲读过：<q class="o">犹如猕猴，放一捉一，无有歇期。</q>猴子手里抓着一个，看见另一个，扔了这个去抓那个，没个歇的时候。这只猴子又回来了。佛说那么多法，“若干种法”，是因为猴子花样太多。第二讲那首偈说的也是这个：<q class="o">佛说一切法，度我一切心。</q>法多，是因为心多。</p>
+
+<h4>一切唯心造</h4>
+<p><q class="o">所以心生种种法生，心灭种种法灭。</q>这句第四讲读过。接着：<q class="o">故知一切诸法，皆由心造。乃至人天、地狱、六道、修罗，尽由心造。</q></p>
+<p>《华严经》里有四句偈，民间叫它“破地狱偈”：<q class="o">若人欲了知，三世一切佛，应观法界性，一切唯心造。</q>传说有人念了这四句，就从地狱里出来了。故事当故事听，道理正是黄檗这一句：地狱也是心造的；心造的，心也解得开。</p>
+
+<h4>一天走一遍六道</h4>
+<p>禅门里常有人这样讲六道：不必等死了才去，一天就能走一圈。这不是黄檗的原话，是一种读法，我借来，配黄檗这句“心于六道不停”。你看像不像：</p>
+<ol class="liu">
+<li><span class="k">畜生</span><p><span class="t">早上七点</span>闹钟响了三遍，迷迷糊糊，脑子一团浆糊，只想再睡五分钟。</p></li>
+<li><span class="k">地狱</span><p><span class="t">八点半</span>地铁上被人狠狠踩了一脚，对方头都没回。一股火从胸口烧上来，一路烧到公司。</p></li>
+<li><span class="k">修罗</span><p><span class="t">上午十点</span>开会，为一个方案争得脸红脖子粗。方案好坏早就不要紧了，要紧的是不能输。</p></li>
+<li><span class="k">饿鬼</span><p><span class="t">午饭后</span>刷手机，一条接一条，刷了四十分钟，越刷越空，还是停不下来。</p></li>
+<li><span class="k">天</span><p><span class="t">下午四点</span>领导当众夸了你两句。整个人飘起来，走路都轻了，看谁都顺眼。</p></li>
+<li><span class="k">人</span><p><span class="t">晚上</span>回家吃饭，跟家里人说说笑笑，也拌两句嘴；躺下想想，这一天有苦有乐。</p></li>
+</ol>
+<p>佛门里常说：贪心重的堕饿鬼，瞋心重的堕地狱，愚痴重的堕畜生；阿修罗好斗，天人享乐。这几副样子，你一天里一样不缺。上一讲黄檗说“舍驴屋，入人屋”，这个家，你一天就能搬六回。</p>
+<p>话说回来，黄檗说的是“尽由心造”，没说“六道不存在”。一天里的六道，拿来照照自己的心就好，用不着拿它去否定什么，也用不着拿它去证明什么。要紧的是看清：哪一道，都是心搬进去的。</p>
+
+<div class="yw" data-l="原文">
+<p><em>如今但学无心，顿息诸缘</em>，莫生妄想分别。无人无我，无贪瞋，无憎爱，无胜负。但除却如许多种妄想，<em class="d">性自本来清净，即是修行、菩提、法、佛等</em>。若不会此意，纵尔广学，勤苦修行，木食草衣，不识自心，皆名邪行，尽作天魔外道、水陆诸神。如此修行，当复何益？志公云：“本体是自心作，那得文字中求？”</p>
+</div>
+
+<h4>学无心</h4>
+<p><q class="o">如今但学无心，顿息诸缘，莫生妄想分别。</q></p>
+<p>“学无心”三个字，有点绕。第四讲黄檗刚说过：<q class="o">若用心拟学取，即转远去。</q>用心去学，反倒走远了。那“学无心”又怎么学？</p>
+<p>你想想“学放松”。有人教你把肩膀放松，你越使劲“放松”，肩膀越紧。真放松，是你不再使劲的那一下。学无心也是这样：不是学会一样东西，是不再多出一样东西。所以紧跟着说“顿息诸缘”。顿，是一下子；息，是歇。</p>
+<p>第一讲我让你记住两个字，“息”和“忘”，说后面还会回来。它们回来了：这半节里，“顿息诸缘”，“息却思惟”，“攀缘都息”，三个“息”。</p>
+
+<h4>四对</h4>
+<p><q class="o">无人无我，无贪瞋，无憎爱，无胜负。</q></p>
+<p>你看这四样，都是成对的：人和我，贪和瞋，憎和爱，胜和负。第三讲说过，见都是两头的，一起就是一对，一对就是两重铁围山。</p>
+<p>最后一对“胜负”，第二讲读过：<q class="o">亦无胜负。无胜故无佛相，无负故无众生相。</q>下一讲黄檗还要拿它狠狠说一回：参禅的人跟人对答，赢了就欢喜，输了就惆怅。在黄檗眼里，胜负心是修行人身上最隐蔽的一根缆绳。</p>
+
+<h4>除却妄想，就是修行</h4>
+<p><q class="o">但除却如许多种妄想，性自本来清净，即是修行、菩提、法、佛等。</q></p>
+<p>只要除掉这许多妄想，本性自然本来清净，这就是修行，就是菩提，就是法，就是佛。“性自本来清净”，就是惠能那句“何期自性，本自清净”。</p>
+<p>这一句给“修行”重新下了定义。修行不是往身上加东西，加功德，加境界，加学问；修行是把多出来的拿掉。像天上的云散了，太阳不是新造出来的，本来就在那儿。</p>
+
+<h4>木食草衣</h4>
+<p>接着是很重的一段话：<q class="o">若不会此意，纵尔广学，勤苦修行，木食草衣，不识自心，皆名邪行，尽作天魔外道、水陆诸神。如此修行，当复何益？</q></p>
+<p>“木食草衣”，是苦行人的样子：吃树上的果子、草木，穿草编的衣裳。黄檗说，就算你学得再多，修得再苦，苦到木食草衣，不认识自己的心，都叫邪行，到头来做了天魔、外道、水陆诸神。</p>
+<p>“水陆诸神”，就是江河里、山野间那些受人供奉的神灵。民间供的不少神，原本是有大功德、大愿力的人。黄檗的意思是：苦修攒下的力量是真的，可它只能让你在三界里“升职”，做个神，做个魔王，还在三界里头。还是上一讲那句话：佛屋也只是一所房子。</p>
+<p>“邪”，别听成“坏”。邪是不正，是没对准。箭射得再用力，没对准靶子，就是偏了。释迦牟尼当年自己就苦行了六年，饿得皮包骨头；后来接受了牧女一碗乳糜，在菩提树下坐下来，才悟了道。苦行这条路，佛自己走过，也自己放下了。</p>
+
+<h4>本体是自心作</h4>
+<p>这一段收在宝志和尚一句话上：<q class="o">本体是自心作，那得文字中求？</q></p>
+<p>第一讲说过，黄檗很喜欢宝志，上堂时会两次引他的话，这是第一回。宝志是南朝的神异僧，梁武帝很敬重他，禅门也特别喜欢他。《碧岩录》第一则说，梁武帝见了达摩，没对上话，回头问宝志；宝志说：那是观音大士，来传佛心印的。按禅门自己记的年份，梁武帝见达摩时，宝志已经去世好几年了，这故事当不得真；可禅门偏要请宝志来点破这一回，也看得出他在禅门心里的分量。</p>
+<p>“本体是自心作”，字面有点费解。《传心法要》里同一句作：<q class="o">佛本是自心作，那得向文字中求？</q>这就清楚了：佛，本来就是你自己的心作的，怎么能到文字里去找？</p>
+<p>这句话是冲着我们来的。我们这会儿正在读文字。读没有错，第二讲说过，学来的见解像登楼的梯子；错在“中求”，以为佛在这些字里头，读得越多，离佛越近。字是家里人那一指，不是那副眼镜。</p>
+
+<div class="yw" data-l="原文" id="l6-chuang">
+<p>如今但识自心，<em>息却思惟</em>，妄想尘劳自然不生。净名云：“唯置一床，寝疾而卧。”心不起也。<em class="d">如今卧疾，攀缘都息，妄想歇灭，即是菩提</em>。如今若心里纷纷不定，任尔学到三乘四果、十地诸位，合杀秖向凡圣中坐。诸行尽归无常，势力皆有尽期。犹如箭射于空，力尽还堕，却归生死轮回。如斯修行，不解佛意，虚受辛苦，岂非大错？志公云：“<em>未逢出世明师，枉服大乘法药</em>。”</p>
+</div>
+
+<h4>息却思惟</h4>
+<p><q class="o">如今但识自心，息却思惟，妄想尘劳自然不生。</q></p>
+<p>“思惟”，这里不是说你从此不许动脑子，是说心里那份盘算、计较、翻来覆去的劳碌。“息却”，把它歇下。歇下了，妄想尘劳“自然”不生。又是“自然”：第四讲黄檗说<q class="o">汝若不生心动念，自然无妄。</q>不是你去把妄想一个一个打死，是你不再给它们添柴，火自己就熄了。</p>
+
+<h4>唯置一床，寝疾而卧</h4>
+<p>然后，第二讲那张床回来了：<q class="o">唯置一床，寝疾而卧。</q></p>
+<p>第二讲讲过这个场景：维摩诘病了，文殊带着大众去探病；维摩诘事先用神通把屋里的东西全搬空，侍者也遣走了，只留一张床，自己躺在上面。那时我说，第六讲黄檗会把这个画面讲透。他是这么讲的，只三个字：<q class="o">心不起也。</q></p>
+<p>为什么偏是“病着”躺着？《维摩经》那一品里，文殊问维摩诘：你这病从哪儿来？维摩诘答：<q class="o">以一切众生病，是故我病。</q>众生病了，所以我病。再往下讲到病根，几句话，差不多就是黄檗的全部意思：</p>
+<p><q class="o">何谓病本？谓有攀缘。从有攀缘，则为病本。何所攀缘？谓之三界。云何断攀缘？以无所得。</q></p>
+<p>病根是什么？是攀缘。攀缘的是什么？是三界。怎么断？无所得。你把这几句跟前几讲串起来：上一讲问怎么出三界，黄檗答“若无一切心，三界亦非有”；第四讲问怎么发菩提心，答“菩提无所得”；第三讲说“内见、外见俱错”，《维摩经》这里紧接着也说，无所得，就是离开内见、外见这两种见。黄檗翻来覆去说了那么多，维摩诘躺在一张病床上，几句话说完了。</p>
+
+<h4>如今卧疾</h4>
+<p>黄檗接着说：<q class="o">如今卧疾，攀缘都息，妄想歇灭，即是菩提。</q></p>
+<p>你生过病，大概有这种体会：发着烧躺在床上，平时那些要紧的事，忽然都不要紧了。消息不回了，饭局推了，升职的事想都不想，心里只剩一件：喝口水，睡一会儿。好多人说，只有生病的时候才真正歇过。</p>
+<p>黄檗说的是“如今卧疾”：不用等发烧，就在这会儿，像病人那样，把攀缘都放下。只不过病人是被迫放下，身上还难受；你是自己放下，身上没病。</p>
+<p>“妄想歇灭，即是菩提”，听着耳熟吗？第一讲《楞严经》里那个满城找头的演若达多，经里说：<q class="o">狂性自歇，歇即菩提。</q>一个“歇”字，从第一讲一直歇到了这里。</p>
+
+<h4>合杀秖向凡圣中坐</h4>
+<p><q class="o">如今若心里纷纷不定，任尔学到三乘四果、十地诸位，合杀秖向凡圣中坐。</q></p>
+<p>“三乘”是声闻、缘觉、菩萨；“四果”是声闻修行的四个果位，最高是阿罗汉；“十地”是菩萨修行的十个阶位。这些是修行路上一级一级的台阶。“合杀”，唐宋口语，到头来、末了。</p>
+<p>心里要是纷纷乱乱定不下来，任你一级一级爬到多高，到头来也只是坐在“凡”和“圣”中间。第三讲说“不作凡见，不作圣见”，凡圣本身就是一对见。台阶底下叫凡，台阶上头叫圣，你始终站在这架梯子上。</p>
+
+<h4 id="l6-jian">箭射于空，力尽还堕</h4>
+<p><q class="o">诸行尽归无常，势力皆有尽期。犹如箭射于空，力尽还堕，却归生死轮回。</q></p>
+<p>第一讲我引过永嘉《证道歌》：<q class="o">住相布施生天福，犹如仰箭射虚空。势力尽，箭还坠，招得来生不如意。</q>当时说，黄檗后面上堂也会用这个比方。就是这里。</p>
+<p>朝天射一支箭，射得再高，劲儿用完了，还是要掉下来。修来的果位、攒下的功德，都是“诸行”，都是做出来的；做出来的，就有尽头。“诸行无常”，是佛法最根本的一句话。</p>
+
+<figure class="fig">
+<svg class="tw" viewBox="0 0 640 300" role="img" aria-label="一支箭从地面射向天空，划出一道弧线，升到最高处又落回地面。上升的一段写着三乘四果、十地诸位，最高处写着势力皆有尽期，下落的一段写着力尽还堕；弧线中间的天空写着心体如虚空，不升，也不堕。">
+<rect class="sky" x="1" y="1" width="638" height="298" rx="4"/>
+<line class="gd" x1="40" y1="264" x2="600" y2="264"/>
+<path class="arc" d="M90,262 Q320,-122 550,262"/>
+<polygon class="ah" points="550,262 535,250 547,243"/>
+<text class="sk" x="320" y="44" text-anchor="middle">势力皆有尽期</text>
+<text class="sk" x="160" y="140" text-anchor="end">三乘四果</text>
+<text class="sk" x="130" y="172" text-anchor="end">十地诸位</text>
+<text class="sk" x="495" y="150">力尽还堕</text>
+<text class="sk2" x="320" y="196" text-anchor="middle">心体如虚空</text>
+<text class="sk" x="320" y="230" text-anchor="middle">不升，也不堕</text>
+</svg>
+<figcaption>箭射得再高，也是在虚空里飞；虚空自己从没升上去过，也就无所谓掉下来。</figcaption>
+</figure>
+
+<p>这里我多说一句自己的读法，你参考。箭是在哪儿飞的？在虚空里。箭升上去，又掉下来；虚空自己，从没升上去过，也就无所谓掉下来。这半节一开头，黄檗就说了：<q class="o">心体如虚空相似。</q>修行人最容易错认的，是把自己当成那支箭，拼命往高处射；其实你是那片天。</p>
+<p>第一讲那个比方，也是这个意思：盖宫殿是功德，宫殿里那片空间不是你盖的；宫殿塌了，空间一分不少。</p>
+<p><q class="o">如斯修行，不解佛意，虚受辛苦，岂非大错？</q>“虚受辛苦”四个字，黄檗说得一点不客气，可里头是心疼。</p>
+
+<h4>未逢出世明师，枉服大乘法药</h4>
+<p>最后，宝志第二回出场：<q class="o">未逢出世明师，枉服大乘法药。</q></p>
+<p>大乘的法，是药。药是好药，可没遇上明白的医生，药就白吃了。</p>
+<p>为什么白吃？第二讲那首偈：<q class="o">佛说一切法，度我一切心。我无一切心，何用一切法？</q>药是治病的，病好了就该停。可要是没人告诉你病已经好了，或者没人告诉你其实本来就没病，你就一直吃下去，越吃越多，把药当了饭。学来的佛法堆成一屋子见解，这就是“枉服”。下一讲黄檗说得更直白：如来说的法，就像拿黄叶子当金子，哄小孩不哭。</p>
+<p>“出世明师”，别听成“出了名的名师”。“出世”在禅门里常指出来住持一方、开堂说法；可黄檗自己在下文给“出世”下过定义：<q class="o">透得三界境过，名为佛出世。</q>第二讲也说过，“出世佛”出的是见解画出来的地界。所以出世明师，是自己真透出来了的人。他的本事，不是给你开更多的药，是指给你看：你本来没病；或者，病好了，药可以放下了。</p>
+<p>裴休是遇上了的。他跟宗密学了多年，学问见解堆了一屋子，后来遇见黄檗。黄檗做的，就是把他那一屋子搬空，只留一张床。</p>
+
+<h4 id="l6-dui">两个本子，同一番话</h4>
+<p>前面几处，我顺手提了《传心法要》。现在把这件事说完整。</p>
+<p>《传心法要》里有一节，你上传的本子题作“世谛与无漏智”，起头是有人问“如何是世谛”，黄檗答着答着，说出一大段话来，跟我们今天读的这半节，还有下一讲要读的后半节，几乎是同一番话。挑几句并排放着，你看：</p>
+<div class="dui">
+<div class="hd"><span>宛陵录 · 第九节</span><span>传心法要 · 世谛与无漏智</span></div>
+<div><span>如今但<b>向无中栖泊</b>，即是行诸佛<b>路</b>。</span><span>到此之时，<b>无栖泊处</b>，即是行诸佛<b>行</b>。</span></div>
+<div><span>木食草衣……皆名邪行，<b>尽作天魔外道、水陆诸神</b>。</span><span>草衣木食……尽名邪行，<b>定作天魔眷属</b>。</span></div>
+<div><span>志公云：“<b>本体</b>是自心作，那得文字中求？”</span><span>志公云：“<b>佛本</b>是自心作，那得向文字中求？”</span></div>
+<div><span>任尔学到<b>三乘</b>四果、十地诸位，<b>合杀秖向凡圣中坐</b>。</span><span>饶尔学得<b>三贤</b>、四果、十地满心，<b>也秖是在凡圣内坐</b>。</span></div>
+<div><span>诸行尽归无常，势力皆有尽期。<b>犹如箭射于空，力尽还堕</b>。</span><span>诸行无常，是生灭法。<b>势力尽，箭还坠，招得来生不如意。</b></span></div>
+<div><span>志公云：“<b>未逢</b>出世明师，枉服大乘法药。”</span><span>志公云：“<b>不逢</b>出世明师，枉服大乘法药。”</span></div>
+</div>
+<p>这两本书都跟裴休有关。《传心法要》前头有裴休的序，说他先后在钟陵、宛陵两处把黄檗请来，早晚问道受法，<q class="o">退而纪之，十得一二。</q>同一番话，在两个本子里各留了一份，字句有出入，像两个人记的同一堂课的笔记。哪一份更接近黄檗当时的原话，已经说不清了。</p>
+<p>对读有三样好处。第一，一本读不通的地方，另一本能帮忙：“本体是自心作”费解，“佛本是自心作”就清楚了。第二，看得出哪些是黄檗翻来覆去说的老话：箭，宝志，凡圣中坐，木食草衣，两边都有，是他的口头禅。第三，也是我最想让你记住的：这一节上堂，在另一个本子里找得到它的“孪生兄弟”。</p>
+<p>记着这一点。到第八讲读第十节，我们也去《传心法要》里替它找一找兄弟。找不找得到，结果会告诉我们一些事。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第一讲</span><span>宗密担心洪州宗“触类是道而任心”，今天碰上“即如今言语者，正是汝心”，黄檗自己补了另一半；“息”和“忘”；演若达多“狂性自歇，歇即菩提”与“妄想歇灭，即是菩提”；《证道歌》仰箭射虚空；宫殿与空间；“不用别求，有求皆苦”。</span></li>
+<li><span class="to">第二讲</span><span>“唯置一床，寝疾而卧”，今天讲透了；“犹如猕猴，放一捉一”与“心如猿猴”；“亦无胜负”；鹤勒那的偈与今天不如蜜多的偈；“出世佛”与“出世明师”；“佛说一切法，度我一切心”。</span></li>
+<li><span class="to">第三讲</span><span>“无亦不是”与“亦不一向是无，有而不可见”；老子“当其无，有室之用”；“不作凡见，不作圣见”与“合杀秖向凡圣中坐”；“内见、外见俱错”；“究竟亦无权实，唯是一心”。</span></li>
+<li><span class="to">第四讲</span><span>找眼镜的人；“若用心拟学取，即转远去”与“如今但学无心”；“心生则种种法生”；“自然无妄”；裴休问“何处”，今天黄檗句句说“如今”。</span></li>
+<li><span class="to">第五讲</span><span>水银与“同一心体”；“舍驴屋，入人屋”与“心于六道不停”；缆绳全解与“向无中栖泊”；“若无一切心，三界亦非有”与维摩诘“何所攀缘？谓之三界”。</span></li>
+<li><span class="to">第七讲</span><span>“如今但一切时中，行住坐卧，但学无心”；“若被他折伏，不如他，便即心怀惆怅”；“黄叶为金，权止小儿啼”。</span></li>
+<li><span class="to">传心法要</span><span>“世谛与无漏智”整段可以对读；同一节里：“汝每日行住坐卧、一切言语，但莫着有为法，出言瞬目，尽同无漏”；“心如日轮，常在虚空”。裴休序：“退而纪之，十得一二。”</span></li>
+<li><span class="to">顿悟要门</span><span>“住无住处”：心住空时，不是着空否？若作空想，即名着空。</span></li>
+</ul>
+<h5>容易想岔</h5>
+<div class="wu">
+<span class="w">误</span><p>“即如今言语者，正是汝心”，那我说什么、想什么都是佛心，发脾气也是。</p>
+<span class="z">正</span><p class="zz">下一句就是“若不言语，又不作用，心体如虚空相似”，往下又说“但学无心，顿息诸缘”。认出说话的这个，不是给说出来的每句话盖章。</p>
+<span class="w">误</span><p>“不假修行”，就是不用修行。</p>
+<span class="z">正</span><p class="zz">“假”是借、是靠。修照修，只是不靠它把你渡成佛；你本来就在岸上。</p>
+<span class="w">误</span><p>“向无中栖泊”，就是让心里一片空白。</p>
+<span class="z">正</span><p class="zz">黄檗刚说过“亦不一向是无”。栖在无中，是歇着不抓，不是抓住一个“空”。若作空想，即名着空。</p>
+<span class="w">误</span><p>黄檗看不起苦修的人。</p>
+<span class="z">正</span><p class="zz">他说的是“不识自心”的苦修。“邪”是没对准，不是坏。佛自己苦行过六年，又自己放下了。</p>
+<span class="w">误</span><p>“未逢出世明师”，所以得赶紧去找个有名的大师。</p>
+<span class="z">正</span><p>明师不是名师。明师的本事，是让你把药放下，认回自己的心。</p>
+</div>
+<h5>放到日子里</h5>
+<div class="daily">
+<p><b>指一指说话的这个。</b>今天找一回，在你刚说完一句话的时候，停半秒，问一声：说话的是谁？不用回答。</p>
+<p><b>听一回空谷。</b>两件事中间总有个空当，比如放下手机、还没拿起下一样东西的那一下。留意一下那片空：不说它有，也不说它无。</p>
+<p><b>数一数今天搬了几回家。</b>晚上躺下，回想今天去过六道里的哪几道。不用骂自己，数清楚就好。</p>
+<p><b>病一下。</b>不用真生病。给自己五分钟，像发着烧那样躺着，什么都可以不管。攀缘都息，看看会怎样。</p>
+<p><b>当一回天。</b>下次为一个更高的位置拼命的时候，想想那支箭。射，可以射；只是记住，你是那片天。</p>
+</div>
+</aside>
+</article>
+</div>
+</section>
+
+<section class="band end" id="l6-end">
+<div class="in">
+<h3>第六讲小结</h3>
+<p class="one">认自己的心，就认此刻说话、听话的这个；不说话时，它像虚空，有而不可见。别等将来，如今就歇。</p>
+<ol>
+<li><b>即心是佛，不假修行。</b>上至诸佛，下至蠢动含灵，同一心体；但如今识取自心，见自本性，更莫别求。</li>
+<li><b>即如今言语者，正是汝心。</b>不言语、不作用时，心体如虚空，无有相貌，亦无方所，亦不一向是无，有而不可见。</li>
+<li><b>应缘而化物，方便呼为智。</b>不应缘时不可言其有无，正应时亦无踪迹：雁无遗踪之意，水无留影之心。</li>
+<li><b>如今但向无中栖泊。</b>缆绳全解，船就停在这里；应无所住而生其心。</li>
+<li><b>心于六道不停。</b>意缘走作；人天、地狱、修罗，尽由心造。这个家，一天就能搬六回。</li>
+<li><b>但学无心，顿息诸缘。</b>除却妄想，性自本来清净，就是修行、菩提、法、佛；不识自心，木食草衣也是邪行。</li>
+<li><b>唯置一床，寝疾而卧：心不起也。</b>病本是攀缘，攀缘的是三界，断攀缘靠无所得；攀缘都息，妄想歇灭，即是菩提。</li>
+<li><b>箭射于空，力尽还堕。</b>果位功德都有尽期，你是那片天；未逢出世明师，枉服大乘法药。</li>
+</ol>
+<h4>喝茶时想想（不是作业）</h4>
+<ul>
+<li>六道里，你最常住的是哪一道？</li>
+<li>你有没有一味“法药”，病好了还一直在吃？</li>
+<li>这辈子，你什么时候最“歇”过？</li>
+</ul>
+<div class="next">
+<h4>下一讲：如痴人相似</h4>
+<p class="cv">第九节 上堂（下）：从“如今但一切时中”到“真佛无口”</p>
+<p>后半节是这段上堂最热的地方。黄檗说，行住坐卧都学无心：<q class="o">终日任运腾腾，如痴人相似。世人尽不识尔，尔亦不用教人识不识。</q>心要像一块没有缝的顽石头，一切法都透不进去；可他又说“不是一向不生，秖是随意而生”。然后是黄叶止啼，《法华经》里二十年除粪的穷子，还有对参禅人的一顿痛骂：扬眉动目，对答相当，就说自己悟了；赢了欢喜，输了惆怅。最后一句：<q class="o">真佛无口，不解说法；真听无耳，其谁闻乎？</q></p>
+<p><span class="go">第七讲就接在下面。</span></p>
+</div>
+</div>
+</section>
+
+<section class="band lecture" id="l7">
+<div class="lec">
+<aside class="toc"><b>第七讲</b><nav>
+<a href="#l7">开讲：一个“业”字</a>
+<a href="#l7-s9">第九节（下）上堂：如痴人相似</a>
+<a href="#l7-ren">自由人</a>
+<a href="#l7-ye">黄叶止啼</a>
+<a href="#l7-fen">二十年中，常令除粪</a>
+<a href="#l7-ji">扬眉动目，秖对相当</a>
+<a href="#l7-kou">真佛无口</a>
+<a href="#l7-hui">一段上堂，首尾相扣</a>
+<a href="#l7-end">小结与下一讲</a>
+</nav></aside>
+<article class="read">
+<div class="lec-head">
+<h2>第七讲　如痴人相似</h2>
+<p>这一讲读：第九节上堂的后半，从“如今但一切时中”读到“珍重”。</p>
+</div>
+
+<p>上一讲读到宝志那句“未逢出世明师，枉服大乘法药”。这一讲接着往下，是这段上堂最热的半截。</p>
+<p>“如今”还在：这半节又有两个，“如今但一切时中”，“如今既会此意”。整段上堂，一共九个“如今”。</p>
+<p>不过这一讲，我请你留意另一个字：<strong>业</strong>。不作人天业，不作地狱业；皆属魔业；乃至作净土佛事，并皆成业；但随缘消旧业。半节里五个“业”。</p>
+<p>“业”，梵文音译作“羯磨”，本义就是“作”，做事。做了，就留下一股劲儿，推着你往下走；这股劲儿也叫业。你看黄檗这五个“业”，有坏的，地狱业、魔业；也有听着很好的，人天业，连做净土佛事也算在里头。他划的那条线，不在好坏之间，在“着相去作”和“无心”之间：着了相去作，好事也成业；无心，才不成业。</p>
+<p>业的反面是什么？黄檗用了一个很响亮的词：<strong>自由人</strong>。一边是“被因果管束，去住无自由分”，一边是“即此身心是自由人”。这一讲，就是从业走到自由。</p>
+
+<h3 id="l7-s9"><span class="no">第九节</span>上堂：如痴人相似（下）</h3>
+<p>这半节我也分六段来读。</p>
+
+<div class="yw" data-l="原文">
+<p>如今但一切时中，行住坐卧，但学无心，亦无分别，亦无依倚，亦无住着。<em>终日任运腾腾，如痴人相似</em>。世人尽不识尔，尔亦不用教人识不识。<em class="d">心如顽石头，都无缝罅</em>，一切法透汝心不入，兀然无着。如此，始有少分相应。</p>
+</div>
+
+<h4>一切时中，行住坐卧</h4>
+<p><q class="o">如今但一切时中，行住坐卧，但学无心，亦无分别，亦无依倚，亦无住着。</q></p>
+<p>上一讲说“如今但学无心”，这里添了几个字：一切时中，行住坐卧。不是只在蒲团上学；走着、站着、坐着、躺着，都在学。</p>
+<p>三个“亦无”，一个一个看。“分别”，是分这分那，这个好那个坏。“依倚”，是靠着、倚着，像拄一根拐杖：靠一位老师，靠一部经，靠一种境界，靠“我已经懂了”。“住着”，是停在哪儿不走了，粘在哪儿下不来。拐杖本身没有错，错在离了它就不会走路。</p>
+
+<h4>任运腾腾，如痴人相似</h4>
+<p><q class="o">终日任运腾腾，如痴人相似。</q></p>
+<p>“任运”，是任它自己运转，不去推，也不去拦；“腾腾”，是唐人口语，悠悠然、不慌不忙的样子。一整天任运腾腾，像个傻子似的。</p>
+<p>这话叫人吃惊。上一讲刚说，愚痴重的堕畜生；怎么黄檗反倒要人像个“痴人”？</p>
+<p>你留意最后两个字：<strong>相似</strong>。不是痴人，是像痴人。这里头差得远。我列个表，你看三种“傻”：</p>
+
+<div class="five">
+<div class="hd"><span>三种“傻”</span><span>心里</span><span>别人看他</span></div>
+<div><b>痴人</b><span>真糊涂：分不清，也不知道自己分不清。</span><span>别人看他是傻，他自己浑然不觉。</span></div>
+<div><b>装糊涂</b><span>心里一本账算得清清楚楚，只是拿定主意不计较。</span><span>别人看他是厚道，或者精明。</span></div>
+<div><b>如痴人</b><span>明明白白，只是不分别、不依倚、不住着。</span><span>别人看他像个傻子，他也不在乎别人怎么看。</span></div>
+<span class="note">郑板桥那四个字“难得糊涂”，底下有一行小字：“聪明难，糊涂难，由聪明而转入糊涂更难。”那是难得的修养，可还是“转入”：先算清楚，再决定不算。黄檗的“如痴”，连这个决定也没有。</span>
+</div>
+
+<p>大珠和尚在《顿悟要门》里写过一首长偈，有几句简直是给这一句作注：<q class="o">道逢世人懒语，世人咸说我痴；外现瞪瞪暗钝，心中明若琉璃。</q>路上碰见人，懒得多说话，人人都说我傻；外面看着呆呆愣愣，心里亮得像琉璃。</p>
+<p>老子也写过这种人：<q class="o">俗人昭昭，我独昏昏；俗人察察，我独闷闷。</q>苏轼说得更短：<q class="o">大勇若怯，大智如愚。</q>为什么像傻子？因为分别心歇了。一个人不分别、不计较、不往外显摆，在一个人人都在分别、计较、显摆的地方，看上去就是傻的。</p>
+
+<h4>世人尽不识尔</h4>
+<p><q class="o">世人尽不识尔，尔亦不用教人识不识。</q>世人都不认识你；你也用不着叫人认识你，或者叫人不认识你。</p>
+<p>后半句很妙。《论语》开篇说：<q class="o">人不知而不愠，不亦君子乎？</q>别人不了解我，我也不恼，这已经很难得了。黄檗多走了一步，说的是“识不识”：不求人知，连“不求人知”也不求。</p>
+<p>你想想，有的人躲进深山，处处表明“我不要名”，这也是一种“教人不识”，力气还用得不小。黄檗说，这份力气也省了。人家认得你，好；认不得，也好。你只管任运腾腾。</p>
+
+<h4>心如顽石头，都无缝罅</h4>
+<p><q class="o">心如顽石头，都无缝罅，一切法透汝心不入，兀然无着。如此，始有少分相应。</q></p>
+<p>心要像一块顽石头，一条缝也没有，一切法都透不进你的心，兀然独立，什么也粘不上。这样，才有那么一点儿相应。</p>
+<p>第一讲我说过，这句话听着比“沉空”还像沉空，其实正相反。第四讲读过：<q class="o">心如木石，始有学道分。</q>《传心法要》里也说：<q class="o">内如木石，不动不摇；外如虚空，不塞不碍。</q></p>
+<p>你细看黄檗的比方：“都无缝罅”。说的是缝，不是说石头没知觉。下雨了，石头照样淋湿，雨水从它身上流过去，可是渗不进去。有缝的石头才渗水，渗进去的水一结冰，石头就裂了。人心里的缝是什么？是那一点“我要”“我怕”“我得留着”。夸你一句，从缝里渗进去，你就飘了；骂你一句，渗进去，你就裂了。</p>
+<p>还要留意：透不进去的是“一切法”。不光是坏东西，连佛法也透不进去。佛法从石头上流过，该润的润了，石头里头不留一滴。上一讲说的那味药，就该这样吃。</p>
+<p>最后一句“始有少分相应”，口气很谦虚：做到这样，才有一点点相应。黄檗从不把话说满。</p>
+
+<div class="yw" data-l="原文" id="l7-ren">
+<p>透得三界境过，名为佛出世；<em>不漏心相，名为无漏智</em>。不作人天业，不作地狱业，不起一切心，诸缘尽不生，<em class="d">即此身心是自由人</em>。不是一向不生，秖是随意而生。经云：“菩萨有意生身。”是也。</p>
+</div>
+
+<h4>佛出世，无漏智</h4>
+<p><q class="o">透得三界境过，名为佛出世；不漏心相，名为无漏智。</q></p>
+<p>前半句上一讲提前借用过：“出世明师”的“出世”，黄檗在这里下了定义。透过了三界的地界，就叫佛出世。佛出世，不是两千多年前在印度发生过一回的事；你哪一刻透过去，哪一刻就有佛出世。</p>
+<p>后半句在字眼上有个妙处。“无漏”是佛学里的老词：烦恼像漏，人心像一只漏水的桶，烦恼从里头渗出来、流出去，所以凡夫的一切叫“有漏”。我读着，黄檗像是故意把“漏”字落到了实处：不漏心相，就叫无漏智。心上的相，不往外漏。</p>
+<p>你把这句跟前面的顽石头连起来读：都无缝罅，所以外头的透不进来；不漏心相，所以里头的也渗不出去。一块没有缝的石头，不进，也不漏。</p>
+
+<h4>自由人</h4>
+<p><q class="o">不作人天业，不作地狱业，不起一切心，诸缘尽不生，即此身心是自由人。</q></p>
+<p>“人天业”，是能感得人身、天身的善业；“地狱业”，是恶业。黄檗说：善业不作，恶业也不作。</p>
+<p>善业也不作？先别急。第二讲兴善惟宽那句话还记得吗：<q class="o">金屑虽珍宝，在眼亦为病。</q>打个比方，恶业是铁锁，善业是金锁；金锁再好看，也是锁。黄檗不是叫你别做好事，是叫你别拿好事去换一个人天的果报。一换，就成了业，又被它推着走。</p>
+<p>“即此身心是自由人”，“即此”两个字最要紧：就是这个身，就是这颗心，不用换个身子，不用等下辈子。</p>
+<p>“自由”这个词，唐人嘴里跟今天不太一样，意思是“由得自己”。杜甫有一句：<q class="o">送客逢春可自由。</q>送走了客人，又逢着春天，可以由着自己了。黄檗的“自由人”，就是由得了自己的人。他的学生临济，后来把这个意思说成八个字：<q class="o">随处作主，立处皆真。</q></p>
+
+<h4>不是一向不生</h4>
+<p><q class="o">不是一向不生，秖是随意而生。经云：“菩萨有意生身。”是也。</q></p>
+<p>这一句，是给“顽石头”打的补丁。黄檗知道，听到“心如顽石头”“诸缘尽不生”，一定有人吓一跳：那不成了个死人？</p>
+<p>所以他马上说：不是一味的不生，只是随意而生。又是“一向”这个词：上一讲说心体“亦不一向是无”，这一讲说“不是一向不生”。黄檗一路都在拦，拦着你往“断灭”那条边上滑。第一讲裴休那个担心，“凡夫无心，莫沈空寂否”，他一回一回地答。</p>
+<p>“意生身”，出自《楞伽经》，是菩萨随着心意化现的身。凡夫是被业推着来的，像被人押上一趟车，车往哪儿开，由不得自己；菩萨是随着愿来的，像自己买了票上车，想去哪儿就去哪儿，还专挑受苦的人多的那一站下车。同样生在世间，一个是业生，一个是意生；一个被押着，一个是自由人。</p>
+<p>大珠在《顿悟要门》里讲“后有身”，正好是另一面：<q class="o">为众生现世心迷，好结诸业，后即随业受生。</q>心迷，就结业；结了业，就随业受生。</p>
+
+<div class="yw" data-l="原文" id="l7-ye">
+<p>忽若未会无心，着相而作者，<em>皆属魔业</em>。乃至作净土佛事，并皆成业，乃名佛障。障汝心故，<em class="d">被因果管束，去住无自由分</em>。所以菩提等法，本不是有。如来所说，皆是化人，犹如黄叶为金，权止小儿啼。故实无有法，名阿耨菩提。</p>
+</div>
+
+<h4>连佛事也成业</h4>
+<p><q class="o">忽若未会无心，着相而作者，皆属魔业。乃至作净土佛事，并皆成业，乃名佛障。</q></p>
+<p>要是还没领会无心，着了相去做事，都属魔业。连做净土佛事，也都成了业，叫作“佛障”。</p>
+<p>“净土佛事”，可以是念佛求生净土，也可以是造寺、写经、供养种种功德。黄檗这话说得很重，可你看清楚他的条件：“未会无心，着相而作”。不是佛事不好，是着了相去做，就成了一桩买卖：我做这些，换一片净土。</p>
+<p>《坛经》里惠能说得更直：<q class="o">东方人造罪，念佛求生西方；西方人造罪，念佛求生何国？</q>《维摩经》开篇有几句，禅门最爱引：<q class="o">若菩萨欲得净土，当净其心；随其心净，则佛土净。</q>大珠在《顿悟要门》里也拿前一句来问答过。心净了，脚下就是净土。</p>
+<p>“佛障”，第二讲读过：<q class="o">才作佛见，便被佛障。</q>佛事也好，佛见也好，一着相，佛就成了一堵墙。</p>
+
+<h4>去住无自由分</h4>
+<p><q class="o">障汝心故，被因果管束，去住无自由分。</q></p>
+<p>“管束”，就是被人管着、拘着；“去住”，是去和留，也是死和生。被因果管着，走也由不得你，留也由不得你。</p>
+<p>你把这句跟前一段并排看：一边是“即此身心是自由人”，一边是“去住无自由分”。分水岭只有一个：会不会无心。同样做一件好事，无心地做，是自由人在做事；着相地做，是业在推着人走。</p>
+
+<h4>黄叶止啼</h4>
+<p><q class="o">所以菩提等法，本不是有。如来所说，皆是化人，犹如黄叶为金，权止小儿啼。</q></p>
+<p>这个比方出自《涅槃经》：小孩哭闹，父母拿一片杨树黄叶，对他说：别哭别哭，给你金子。孩子看见黄叶，当是真金，就不哭了。经里说，这黄叶其实不是金子。</p>
+<p>第一讲开头，黄檗说<q class="o">言说只是化童蒙耳</q>，我当时请你记下，后面会有“黄叶止啼”。就是这里。佛说的种种法，菩提、涅槃、净土，都是那片黄叶：孩子哭的时候，它管用；孩子不哭了，还捧着一片黄叶当金子，就闹笑话了。</p>
+<p>这算不算骗人？我觉得不算。父母哄孩子，是心疼孩子。黄叶止住了哭，这件事是真的。孩子长大了，想起这片黄叶，只会笑，不会恨。</p>
+<p><q class="o">故实无有法，名阿耨菩提。</q>第二讲读过差不多的话：<q class="o">十方诸佛实无少法可得，名为阿耨菩提。</q>没有一样实在的法可得，这才叫无上正等正觉。</p>
+
+<div class="yw" data-l="原文" id="l7-fen">
+<p>如今既会此意，何用区区？<em>但随缘消旧业，更莫造新殃</em>。心里明明，所以旧时见解总须舍却。净名云：“除去所有。”法华云：“<em class="d">二十年中，常令除粪</em>。”秖是除去心中作见解处。又云：“蠲除戏论之粪。”所以如来藏本自空寂，并不停留一法。故经云：“诸佛国土，亦复皆空。”</p>
+</div>
+
+<h4>随缘消旧业，更莫造新殃</h4>
+<p><q class="o">如今既会此意，何用区区？但随缘消旧业，更莫造新殃。</q></p>
+<p>“区区”，这里是忙忙碌碌、辛辛苦苦的样子。既然领会了这个意思，还忙什么？只要随缘消掉旧业，别再造新的祸殃。</p>
+<p>这两句，是《宛陵录》里流传最广的话之一。它特别实在：黄檗没说悟了以后旧账一笔勾销。旧业还在，该还的照还，只是不再欠新的。像一个人背了一身债，明白过来以后，不再借新债，一笔一笔，随缘还旧的。</p>
+<p>第一讲提过达摩的《二入四行论》。同一篇里有“报冤行”：受苦的时候，想一想这是自己往昔的<q class="o">宿殃恶业果熟</q>，甘心忍受，不怨天尤人；又有“随缘行”：<q class="o">得失从缘，心无增减。</q>黄檗这里的“旧业”“新殃”，正接着达摩的话头。</p>
+<p>临济后来也说：<q class="o">但能随缘消旧业，任运著衣裳。</q>“任运”，又是这一节开头那个“任运腾腾”。</p>
+<p>《传心法要》那段孪生的话里，还有几句《宛陵录》没收，说得很体贴：<q class="o">为尔力量小，不能顿超，但得三年五年或十年，须得个入头处，自然会去。</q>力量小，一下子跳不过去，那就三年、五年、十年，总得找到个入头的地方。黄檗不是只会喝一声“顿”的人。</p>
+
+<h4>二十年中，常令除粪</h4>
+<p><q class="o">心里明明，所以旧时见解总须舍却。</q>心里明明白白，所以从前那些见解都得舍掉。第二讲读过：<q class="o">听汝学得三乘十二分教，一切见解总须舍却。</q></p>
+<p>然后连引两部经。净名，还是维摩诘：<q class="o">除去所有。</q>就是那间搬空了的屋子。《法华经》：<q class="o">二十年中，常令除粪。</q></p>
+<p>这是《法华经·信解品》里“穷子”的故事，我讲给你听。一个大富长者的儿子，小时候走丢了，在外头流浪几十年，穷得讨饭。有一天流浪到父亲的大宅门口，父亲一眼认出了他，赶紧派人去请。穷子一看这排场，吓坏了，以为要抓他，吓得昏倒在地。父亲知道他一下子受不了，就放他走，换了个法子：派两个面黄肌瘦、毫无威仪的人去，说这里招人除粪，工钱加倍。穷子来了，一除就是二十年。父亲也脱下华服，换上脏衣，拿着粪器，跟他一起干活，慢慢跟他亲近。到了临终，父亲召集亲族、国王、大臣，当众说：这是我的儿子，我的家产全是他的。</p>
+<p>故事里，长者是佛，穷子是我们，家产是佛性。他一直就是长者的儿子，从走丢那天起就是，一天也没变过；可他不信，也不敢信，所以要除二十年粪。</p>
+<p>黄檗的读法很干脆：<q class="o">秖是除去心中作见解处。</q>粪，就是你心里的见解。又引了同一品里的一句：<q class="o">蠲除戏论之粪。</q>戏论，就是不着边际的种种议论。除粪，就是把这些议论、见解一担一担挑出去。挑干净了，你本来就是那个儿子。</p>
+
+<h4>并不停留一法</h4>
+<p><q class="o">所以如来藏本自空寂，并不停留一法。故经云：“诸佛国土，亦复皆空。”</q></p>
+<p>“如来藏”，第三讲讲过，是那个藏着一切的宝库；黄檗只说它的一面：本自空寂，一法也不停留。像上一讲那座空谷，回声来了又走，什么也不留下。</p>
+<p>最后这句经，你可能想不到出处：还是《维摩经》，还是那间病房。文殊进门，看见屋里空空的，问维摩诘：你这屋子怎么空着，连个侍者都没有？维摩诘答：<q class="o">诸佛国土，亦复皆空。</q>一切佛的国土，也都是空的。</p>
+<p>你看黄檗收得多妙：前面说做“净土佛事”会成业；这里一句，连诸佛国土也空了。你着了相去求的那片净土，本来也是空的。</p>
+
+<div class="yw" data-l="原文" id="l7-ji">
+<p>若言佛道是修学而得，如此见解全无交涉。或作一机一境，<em>扬眉动目，秖对相当</em>，便道契会也，得证悟禅理也。忽逢一人，不解便道都无所知；对他若得道理，心中便欢喜；<em class="d">若被他折伏，不如他，便即心怀惆怅</em>。如此心意学禅，有何交涉？任汝会得少许道理，即得个心所法，禅道总没交涉。</p>
+</div>
+
+<h4>全无交涉</h4>
+<p><q class="o">若言佛道是修学而得，如此见解全无交涉。</q></p>
+<p>“交涉”，唐宋口语，就是“相干”。“全无交涉”，一点不相干。这一段里黄檗连说三回：全无交涉，有何交涉，总没交涉。第四讲也有一回：<q class="o">与尔本源真性佛有何交涉？</q>你听得出他的口气：不是“不太对”，是“根本不挨着”。</p>
+
+<h4>扬眉动目，秖对相当</h4>
+<p><q class="o">或作一机一境，扬眉动目，秖对相当，便道契会也，得证悟禅理也。</q></p>
+<p>这一段，黄檗冲着禅门自己人开火了。</p>
+<p>“一机一境”，第四讲读过，黄檗说这个法<q class="o">亦不是于一机一境上见得他</q>。“扬眉动目”，是马祖一系的招牌。马祖对药山说过：<q class="o">我有时教伊扬眉瞬目，有时不教伊扬眉瞬目。</q>第一讲宗密批评洪州宗，说的也是“扬眉动目”。到了黄檗这一辈，扬眉动目已经成了一种样子，有人照着样子学：你问一句，我扬扬眉；你瞪一眼，我回一句；对答得严丝合缝，像对对子一样，这就是“秖对相当”。对上了，就说自己契会了，悟了禅理了。</p>
+<p>黄檗是马祖的徒孙，扬眉动目本是他家里的东西。他在这里骂的不是马祖，是学马祖样子的人。真东西一成了样子，就成了假东西。</p>
+
+<h4>赢了欢喜，输了惆怅</h4>
+<p><q class="o">忽逢一人，不解便道都无所知；对他若得道理，心中便欢喜；若被他折伏，不如他，便即心怀惆怅。</q></p>
+<p>这几句写得活灵活现。碰上一个人，人家接不住你的话头，你就说他什么都不懂；跟他斗起来，你占了理，心里欢喜；被他驳倒了，不如他，就闷闷不乐。</p>
+<p>你在读书会上、网上的讨论里，大概都见过这种人。说实话，我们自己也常是这种人。上一讲说，胜负心是修行人身上最隐蔽的一根缆绳；这里黄檗把它拎出来给你看了：嘴上谈的是“无我”，心里斗的是“我赢”。</p>
+<p><q class="o">如此心意学禅，有何交涉？</q>拿这样的心思学禅，跟禅有什么相干？</p>
+
+<h4>得个心所法</h4>
+<p><q class="o">任汝会得少许道理，即得个心所法，禅道总没交涉。</q></p>
+<p>“心所法”，是佛学里的名词。佛学把心分作“心王”和“心所”：心王是心本身；心所，全称“心所有法”，是心所拥有的东西，种种念头、情绪、心理活动，贪、瞋、信、悔，都是心所。</p>
+<p>黄檗说：你懂了一点道理，不过是多得了一个“心所”，心里多了一样摆设，跟禅道一点不相干。好比一间屋子，你又往里头搬了一件家具，哪怕是一件很雅的家具，屋子还是更满了。维摩诘那间屋，是往外搬的。</p>
+
+<div class="yw" data-l="原文" id="l7-kou">
+<p>所以达摩面壁，都不令人有见处。故云：“<em>忘机是佛道，分别是魔境</em>。”此性纵汝迷时亦不失，悟时亦不得。天真自性，本无迷悟。尽十方虚空界，元来是我一心体。纵汝动用造作，岂离虚空？虚空本来无大无小，无漏无为，无迷无悟，了了见无一物，亦无人亦无佛。绝纤毫的量，是无依倚、无䊀缀。一道清流是自性，无生法忍，何有拟议？<em class="d">真佛无口，不解说法；真听无耳，其谁闻乎</em>？珍重。</p>
+</div>
+
+<h4>达摩面壁</h4>
+<p><q class="o">所以达摩面壁，都不令人有见处。</q></p>
+<p>第二讲说过，达摩到了北魏，在嵩山少林寺面壁九年。黄檗说，面壁，就是什么见处也不给人。来了的人，看见的只是一个背影、一面墙。你能从一面墙里得出什么道理？得不出。这就对了。</p>
+<p>达摩《二入四行论》讲“理入”，有一句：<q class="o">凝住壁观，无自无他，凡圣等一。</q>心像墙一样立住，没有自，没有他，凡圣一样。墙不是给人看的，是给人学着像的。</p>
+<p><q class="o">忘机是佛道，分别是魔境。</q>第一讲读第二节，黄檗说过：<q class="o">忘机则佛道隆，分别则魔军炽。</q>全卷开头不远处说过的话，上堂快收尾时，他又说了一遍。</p>
+
+<h4>迷时不失，悟时不得</h4>
+<p><q class="o">此性纵汝迷时亦不失，悟时亦不得。天真自性，本无迷悟。</q></p>
+<p>这个性，你迷的时候，它没丢；你悟的时候，也没多得什么。第四讲：<q class="o">佛亦不得菩提，众生亦不失菩提。</q>同一个意思。</p>
+<p>“天真自性”，永嘉《证道歌》开头就有：<q class="o">法身觉了无一物，本源自性天真佛。</q>今天说小孩天真，是说没被教坏；佛家说天真，是天然本真，不是修出来的，也不是装出来的。那个“如痴人相似”的人，就是一个天真的人。</p>
+
+<h4>岂离虚空</h4>
+<p><q class="o">尽十方虚空界，元来是我一心体。纵汝动用造作，岂离虚空？</q></p>
+<p>整个十方虚空，原来就是我这一心的体。就算你动手动脚、造这造那，离得开虚空吗？</p>
+<p>上一讲那支箭，你还记得吧？射得再高，掉得再低，岂离虚空？第四讲说<q class="o">三千世界，都来是汝个自己</q>：你跑到哪儿，都在你自己里头。</p>
+<p><q class="o">虚空本来无大无小，无漏无为，无迷无悟，了了见无一物，亦无人亦无佛。</q>“无大无小，无漏无为”，第二讲读过一模一样的字。“了了见无一物”，是清清楚楚地看见，没有一样东西：不是看不清，是看得清清楚楚，可就是没有一物。第三讲那句“本来无一物”，到这里添了“了了见”三个字。</p>
+
+<h4>无依倚，无䊀缀</h4>
+<p><q class="o">绝纤毫的量，是无依倚、无䊀缀。</q></p>
+<p>“的量”两个字不太好讲，各家理解不一，大意是连一丝一毫可以掂量的东西都没有。“䊀缀”，就是粘连、缀挂。没有靠的，也没有粘的。这半节开头说“亦无依倚”，收尾又说“无依倚”，首尾扣上了。</p>
+
+<h4>一道清流是自性</h4>
+<p><q class="o">一道清流是自性，无生法忍，何有拟议？</q></p>
+<p>自性像一道清清的流水。“无生法忍”，是菩萨很高的境界：安住在“本来无生”的实相上，心不动摇。“拟议”，是揣度、议论。到这里，还有什么可议论的？第四讲引过《传心法要》：<q class="o">拟心即差。</q></p>
+<p>寒山有一首诗，我很想放在这儿：<q class="o">吾心似秋月，碧潭清皎洁。无物堪比伦，教我如何说？</q>我的心像秋天的月亮，映在清清的碧潭里。没有东西比得上它，你叫我怎么说？黄檗的“何有拟议”，就是寒山的“教我如何说”。</p>
+
+<h4>真佛无口，不解说法</h4>
+<p>然后是这段上堂的最后一句：<q class="o">真佛无口，不解说法；真听无耳，其谁闻乎？</q></p>
+<p>真佛没有嘴，不会说法；真听没有耳朵，谁在听呢？</p>
+<p>你想，这话是黄檗坐在法座上，对着几百人，说了一大段法之后说的。他刚说完，就告诉大家：真佛没有嘴。台下的人站着听了半天，他说：真听没有耳朵。</p>
+<p>第四讲：<q class="o">释迦四十九年说，未尝说着一字。</q>第一讲第一节：<q class="o">道在心悟，岂在言说？</q>黄檗说了这么一大段，到最后，把“说”和“听”一起收了回去。</p>
+<p>然后两个字：<q class="o">珍重。</q></p>
+<p>这是禅师上堂结束时常说的话，意思是“大家保重”，散了吧。说了那么多，收在一句最家常的话上。像一位老人家，跟你聊了一晚上，最后拍拍你的肩：回去吧，路上小心。</p>
+
+<h4 id="l7-hui">一段上堂，首尾相扣</h4>
+<p>第九节读完了。退一步，看看这整段上堂。</p>
+<p>它这样开头：<q class="o">即心是佛。</q>接着：<q class="o">即如今言语者，正是汝心。</q>它这样结尾：<q class="o">真佛无口，不解说法；真听无耳，其谁闻乎？</q></p>
+<p>开头指着说话的人：就是你。结尾说：真佛没有嘴。两句放在一起，你琢磨琢磨。这不矛盾。开头那一指，指的不是嘴，是那个能说的；结尾那一收，收的也不是说话这件事，是收走你对“说”和“听”的执着。那个能说能听、又没有口没有耳的，就是上一讲那片“有而不可见”的虚空。</p>
+<p>中间，黄檗绕了一大圈：如今识取自心；心造六道；唯置一床；箭射于空；任运腾腾如痴人；顽石头；自由人；黄叶止啼；穷子除粪；骂扬眉动目的禅客。可每一圈都绕回同一个地方：<q class="o">但学无心。</q>这四个字，上半节说了一回，下半节又说了一回。</p>
+<p>问答里，黄檗是被裴休问着说的；上堂里，是他自己要说的。他自己要说的，就是这一句。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第一讲</span><span>“言说只是化童蒙耳”与黄叶止啼；“忘机则佛道隆，分别则魔军炽”与“忘机是佛道，分别是魔境”；宗密说的“扬眉动目”；裴休“莫沈空寂否”与“不是一向不生”；达摩《二入四行论》；“道在心悟，岂在言说”与“真佛无口”。</span></li>
+<li><span class="to">第二讲</span><span>兴善惟宽“金屑虽珍宝，在眼亦为病”；“才作佛见，便被佛障”；“一切见解总须舍却”；“除去所有”；“无大无小，无漏无为”；“十方诸佛实无少法可得”；达摩面壁九年。</span></li>
+<li><span class="to">第三讲</span><span>如来藏；“本来无一物”与“了了见无一物”。</span></li>
+<li><span class="to">第四讲</span><span>“心如木石，始有学道分”与“心如顽石头”；“一机一境”；“佛亦不得菩提，众生亦不失菩提”与“迷时亦不失，悟时亦不得”；“三千世界，都来是汝个自己”；“未尝说着一字”；“有何交涉”；“拟心即差”。</span></li>
+<li><span class="to">第六讲</span><span>“即如今言语者，正是汝心”与“真佛无口”；“亦不一向是无”与“不是一向不生”；“出世明师”与“透得三界境过，名为佛出世”；那支箭与“岂离虚空”；胜负心；维摩诘的病房。</span></li>
+<li><span class="to">第八讲</span><span>“平日只学口头三昧，说禅说道，喝佛骂祖，到遮里都用不着”：换了一种口气，骂的是同一种毛病。还有：“任运腾腾”跟“猛着精彩，守个无字”，怎么相处？</span></li>
+<li><span class="to">传心法要</span><span>“世谛与无漏智”：何不与我心心同虚空去，如枯木石头去，如寒灰死火去，方有少分相应；为尔力量小，不能顿超，但得三年五年或十年，须得个入头处；如将黄叶为金，止小儿啼，决定不实。“无心道人与菩萨所表”：内如木石，外如虚空。</span></li>
+<li><span class="to">顿悟要门</span><span>“共住与自察”的长偈：道逢世人懒语，世人咸说我痴，外现瞪瞪暗钝，心中明若琉璃。“无为法与中道”一节：众生现世心迷，好结诸业，后即随业受生。“净心与毕竟证”：欲得净土，当净其心。</span></li>
+</ul>
+<h5>容易想岔</h5>
+<div class="wu">
+<span class="w">误</span><p>“如痴人相似”，就是装傻，糊里糊涂过日子。</p>
+<span class="z">正</span><p class="zz">是“相似”，不是痴。外现瞪瞪暗钝，心中明若琉璃。装傻还是有心，是算清楚了再不算。</p>
+<span class="w">误</span><p>“心如顽石头”，就是冷冰冰、没感情。</p>
+<span class="z">正</span><p class="zz">说的是“都无缝罅”，不是没知觉。雨照样淋着，只是渗不进去。黄檗马上补了一句：不是一向不生，秖是随意而生。</p>
+<span class="w">误</span><p>“不作人天业”，那就不用做好事了。</p>
+<span class="z">正</span><p class="zz">好事照做，只是不拿好事去换果报。一换，金锁也是锁。</p>
+<span class="w">误</span><p>黄檗反对念佛，反对做佛事。</p>
+<span class="z">正</span><p class="zz">他说的是“未会无心，着相而作”。随其心净，则佛土净。</p>
+<span class="w">误</span><p>“随缘消旧业”，就是认命，什么都不管。</p>
+<span class="z">正</span><p>后半句是“更莫造新殃”：旧账照还，新账不欠。随缘不是随便。</p>
+</div>
+<h5>放到日子里</h5>
+<div class="daily">
+<p><b>当一天“痴人”。</b>挑一天，少解释一回，少争一句。别人误会了，就让他误会一回。</p>
+<p><b>找一找缝。</b>今天被夸了一句，或者被说了一句，留意它是从哪儿渗进来的。那儿，就是你的缝。</p>
+<p><b>不还价的好事。</b>做一件好事，事后不跟谁说，自己心里也不记账。看看它能不能不留痕迹。</p>
+<p><b>还一笔旧账，不借新的。</b>有什么旧日的别扭、亏欠，挑一件，随缘了了它；今天别再结一个新的。</p>
+<p><b>认出胜负。</b>下次讨论里你赢了，或者输了，留意心里那点欢喜或惆怅。不用压它，认出它就好：这是胜负，跟禅没有交涉。</p>
+</div>
+</aside>
+</article>
+</div>
+</section>
+
+<section class="band end" id="l7-end">
+<div class="in">
+<h3>第七讲小结</h3>
+<p class="one">像个痴人，心里明明白白；像块顽石，却随意而生。不造新业，随缘还旧，即此身心是自由人。</p>
+<ol>
+<li><b>一切时中，行住坐卧，但学无心。</b>亦无分别，亦无依倚，亦无住着；终日任运腾腾，如痴人相似：是“相似”，不是痴。</li>
+<li><b>世人尽不识尔，尔亦不用教人识不识。</b>不求人知，也不求人不知。</li>
+<li><b>心如顽石头，都无缝罅。</b>一切法透不进来，心相也不往外漏；如此，始有少分相应。</li>
+<li><b>即此身心是自由人。</b>人天业、地狱业都不作；不是一向不生，秖是随意而生：业生是被押着来，意生是自己来。</li>
+<li><b>着相而作，佛事也成业。</b>被因果管束，去住无自由分；如来所说，皆是黄叶止啼。</li>
+<li><b>随缘消旧业，更莫造新殃。</b>旧时见解总须舍却：二十年中，常令除粪，除的是心中作见解处。</li>
+<li><b>扬眉动目，秖对相当，全无交涉。</b>赢了欢喜，输了惆怅；会得少许道理，只是多得个心所法。</li>
+<li><b>迷时不失，悟时不得。</b>纵汝动用造作，岂离虚空；真佛无口，不解说法；真听无耳，其谁闻乎？珍重。</li>
+</ol>
+<h4>喝茶时想想（不是作业）</h4>
+<ul>
+<li>你心里最大的那条缝，是什么？</li>
+<li>你手里有没有一片黄叶，一直当金子捧着？</li>
+<li>“真佛无口”，那这几讲我说的这些话，算什么？</li>
+</ul>
+<div class="next">
+<h4>下一讲：寒彻骨，梅花香</h4>
+<p class="cv">第十节 上堂“闲时办得下，忙时得用” · 全卷总复习</p>
+<p>最后一讲，读全卷最出名、也最可疑的一段。口气全变了：<q class="o">预前若打不彻，腊月三十夜到来，管取尔热乱。</q>有骂“闲神野鬼”的，有劝“趁色力康健时”的，然后是：<q class="o">若是个丈夫汉，看个公案。</q>赵州狗子无佛性，昼参夜参，守个无字。最后那首人人会背的颂：<q class="o">不是一翻寒彻骨，争得梅花扑鼻香。</q></p>
+<p>我们拿前面九节当尺子，再去《传心法要》里替它找找兄弟，看看这段话为什么多半是后人添的；也看看它为什么仍然值得读，它跟“无心”怎么相处。最后，把八讲收成一页。</p>
+<p><span class="go">第八讲就接在下面。</span></p>
+</div>
+</div>
+</section>
+
+<section class="band lecture" id="l8">
+<div class="lec">
+<aside class="toc"><b>第八讲</b><nav>
+<a href="#l8">开讲：最后一个“无”字</a>
+<a href="#l8-s10">第十节　上堂：闲时办得下，忙时得用</a>
+<a href="#l8-xian">闲神野鬼</a>
+<a href="#l8-kou">口头三昧</a>
+<a href="#l8-wu">看个无字</a>
+<a href="#l8-song">寒彻骨，梅花香</a>
+<a href="#l8-shui">这段话，是谁说的</a>
+<a href="#l8-he">两个“无”，怎么相处</a>
+<a href="#l8-fu">全卷总复习</a>
+<a href="#l8-end">结语</a>
+</nav></aside>
+<article class="read">
+<div class="lec-head">
+<h2>第八讲　寒彻骨，梅花香</h2>
+<p>这一讲读：第十节上堂“闲时办得下，忙时得用”；然后把全卷从头到尾收一遍。</p>
+</div>
+
+<p>最后一讲了。茶续上。</p>
+<p>上一讲读完，黄檗说了声“珍重”，下了法座。照理说，《宛陵录》到这儿就该完了。可你翻到下一页，又是一段上堂，一开口，口气全变了：</p>
+<p><q class="o">预前若打不彻，腊月三十夜到来，管取尔热乱。</q></p>
+<p>没有“即心是佛”，没有“无心是道”。有的是催，是逼，是吓：死到临头，你拿什么抵挡？趁着身子还好，赶紧下死工夫！最后教你看一个公案，守一个“无”字，再送你一首人人会背的诗：不是一翻寒彻骨，争得梅花扑鼻香。</p>
+<p>这一讲的字，就是这个<strong>无</strong>。一路读到这儿，你见过多少个“无”了：无心是道，无一法可得，无亦不是，菩提无所得，慈悲者无缘，无漏智，无依倚。这些“无”，都是叫你放下、别抓。第十节的“无”不一样：它是要你“看”、要你“守”的。昼参夜参，猛着精彩，守个无字。</p>
+<p>第一讲我就交了底：这一节多半不是黄檗的原话，是后人添的。今天分三步走：先老老实实把它读一遍，它本身是一段好文字；再摆证据，看它为什么多半是后人添的；最后说说，这个要你“守”的无，跟前面那些叫你“放”的无，怎么相处。读完了，我们把全卷收成一页。</p>
+
+<h3 id="l8-s10"><span class="no">第十节</span>上堂：闲时办得下，忙时得用</h3>
+<p>这一节五百多字，我分五段来读。</p>
+
+<div class="yw" data-l="原文">
+<p>师一日上堂，开示大众云：</p>
+<p><em>预前若打不彻，腊月三十夜到来，管取尔热乱</em>。有般外道，才见人说做工夫，他便冷笑：“犹有遮个在！”我且问尔：<em class="d">忽然临命终时，尔将何抵敌生死</em>？尔且思量看，却有个道理。那得天生弥勒、自然释迦？</p>
+</div>
+
+<h4>腊月三十夜</h4>
+<p><q class="o">预前若打不彻，腊月三十夜到来，管取尔热乱。</q></p>
+<p>“预前”，是事先；“打不彻”，是没打通、没弄透；“管取”，是保管、一定。事先要是没弄透，到了腊月三十夜，保管你又急又乱。</p>
+<p>腊月三十，是一年的最后一夜。旧时候，一年的账都要在年前结清，讨债的除夕夜还登门，所以叫“年关”。禅门借它来说人生的最后一夜：死。账没算清，那一夜来了，你就“热乱”。这个说法，在宋代禅师的开示、书信里常见。</p>
+
+<h4>犹有遮个在</h4>
+<p><q class="o">有般外道，才见人说做工夫，他便冷笑：“犹有遮个在！”</q></p>
+<p>“遮个”，就是“这个”。有一种外道，一听见有人说“做工夫”，就冷笑：还有这个呢！意思是：本来是佛，哪还用得着做什么工夫？</p>
+<p>你听，这冷笑的人，嘴里说的不正是前九节的话吗？本来是佛，不假修行，无心是道。第一讲裴休最早的那个担心，“凡夫无心，莫沈空寂否”，怕的就是这种人：把“无心”听成了“什么也不用做”。第一讲的“前后牵线”里我写过一句：这层担心，几百年后长成了另一种宗风。就是这里。</p>
+<p>这一节，是冲着这种人来的。</p>
+
+<h4>将何抵敌生死</h4>
+<p><q class="o">我且问尔：忽然临命终时，尔将何抵敌生死？尔且思量看，却有个道理。那得天生弥勒、自然释迦？</q></p>
+<p>我问你：哪天忽然要死了，你拿什么去抵挡生死？你自己想想看，这里头是有道理的。哪有天生的弥勒、自然而然的释迦？</p>
+<p>这一问很硬，也很实在。前面讲得再好，“本来是佛”“迷时不失”，到了躺在病床上、喘不上气的那一刻，用得上吗？</p>
+<p>可最后一句，你要停一停：<q class="o">那得天生弥勒、自然释迦？</q>第九节刚说过：<q class="o">直指一切众生本来是佛，不假修行。</q>一个说本来是佛，一个说哪有天生的佛。这两句怎么摆在一起，后面专门说。</p>
+
+<div class="yw" data-l="原文" id="l8-xian">
+<p>有一般闲神野鬼，才见人有些少病，便与他人说：“<em>尔只放下着</em>。”及至他有病，又却理会不下，手忙脚乱。争柰尔肉如利刀碎割，做主宰不得。万般事，<em class="d">须是闲时办得下，忙时得用</em>，多少省力。休待临渴掘井，做手脚不办，遮场狼藉。如何回避前路黑暗？信采胡钻乱撞，苦哉！苦哉！</p>
+</div>
+
+<h4>尔只放下着</h4>
+<p>这一段骂得真狠，也真准：<q class="o">有一般闲神野鬼，才见人有些少病，便与他人说：“尔只放下着。”及至他有病，又却理会不下，手忙脚乱。</q></p>
+<p>有那么一类“闲神野鬼”，看见别人有点小病，就对人家说：你只管放下！等到自己病了，却怎么也处理不下，手忙脚乱。</p>
+<p>这种人，你我身边都有，我们自己恐怕也当过。劝别人“想开点”“放下吧”，容易得很；轮到自己，一点都放不下。</p>
+<p>第六讲读过：<q class="o">如今卧疾，攀缘都息，妄想歇灭，即是菩提。</q>我当时说，黄檗是叫人不用等发烧，就像病人那样放下。这一段正好是道考题：真病了，你那张床，还躺得下吗？</p>
+
+<h4>肉如利刀碎割</h4>
+<p><q class="o">争柰尔肉如利刀碎割，做主宰不得。</q>“争柰”，就是“怎奈”。怎奈你的肉像被利刀一片片割着，你做不了主。</p>
+<p>你想起第五讲的忍辱仙人了吗？歌利王一节一节割截他的身体，他心里没有我相、人相，所以不起瞋恨。那是做得了主。这里说的是另一种人：道理一套一套，刀一落下来，做不了主。</p>
+<p>“做主宰”，跟上一讲的“自由人”、临济的“随处作主”，说的是同一件事。第十节跟前九节，要的结果一样：做得了主。分歧只在怎么到那儿。</p>
+
+<h4>闲时办得下，忙时得用</h4>
+<p><q class="o">万般事，须是闲时办得下，忙时得用，多少省力。休待临渴掘井，做手脚不办，遮场狼藉。</q></p>
+<p>这是这一节的题目，也是这一节最好的一句：什么事，都要在闲的时候办妥当，忙的时候才用得上，省多少力气。别等渴了才去挖井，到时候手脚都来不及，一场狼藉。</p>
+<p>道理简单得像过日子。消防演习，要在没着火的时候演；考场上的功夫，要在平时下。人临死、临大病、临大难的时候，是“忙时”；那时候才想起来学放下，就是临渴掘井。</p>
+<p><q class="o">如何回避前路黑暗？信采胡钻乱撞，苦哉！苦哉！</q>“信采”，大概是随随便便、碰运气的意思。前头的路一片黑，你怎么躲？只能胡乱钻、胡乱撞。苦啊，苦啊！</p>
+
+<div class="yw" data-l="原文" id="l8-kou">
+<p>平日只学<em>口头三昧</em>，说禅说道，喝佛骂祖，到遮里都用不着。平日只管瞒人，争知道今日自瞒了也！阿鼻地狱中，决定放尔不得。而今末法将沈，全仗有力量兄弟家，负荷续佛慧命，莫令断绝。</p>
+<p>今时才有一个半个行脚，只去观山观景，不知光阴能有几何？<em class="d">一息不回，便是来生</em>，未知甚么头面。呜呼！劝尔兄弟家，趁色力康健时，讨取个分晓处，不被人瞒底一段大事。遮些关棙子，甚是容易，自是尔不肯去下死志做工夫，只管道难了又难。好教尔知，那得树上自生底木杓？尔也须自去做个转变始得。</p>
+</div>
+
+<h4>口头三昧，喝佛骂祖</h4>
+<p><q class="o">平日只学口头三昧，说禅说道，喝佛骂祖，到遮里都用不着。</q></p>
+<p>“三昧”本是禅定；“口头三昧”，就是只在嘴上的禅，后来人说“口头禅”，就是这个意思。平时只会耍嘴皮子，谈禅论道，喝佛骂祖，到了这一步，全用不上。</p>
+<p>上一讲黄檗骂“扬眉动目，秖对相当”，这里骂“说禅说道，喝佛骂祖”。病是同一种病：把真东西学成了样子。只是样子换了。“喝佛骂祖”，是德山、临济那一代以后才出名的家风，临济正是黄檗的学生；黄檗在世时，它大概还没成为一种要挨骂的时髦。这一点，你先记着。</p>
+
+<h4>自瞒</h4>
+<p><q class="o">平日只管瞒人，争知道今日自瞒了也！</q>平时只顾着唬人，哪知道今天把自己也唬住了。</p>
+<p>这句很扎心。会说漂亮话的人，最先骗倒的往往是自己：“我放下了”说了太多遍，自己也信了。直到病来了，刀落下来了，才知道没放下。</p>
+
+<h4>末法将沈</h4>
+<p><q class="o">而今末法将沈，全仗有力量兄弟家，负荷续佛慧命，莫令断绝。</q></p>
+<p>“末法”，是佛法衰微的时代。如今佛法快沉下去了，全靠有力量的兄弟们挑起担子，接续佛的慧命，别让它断了。</p>
+<p>这口气，倒不是黄檗身上没有的。《传心法要》那段跟第九节孪生的话里，黄檗也说<q class="o">如今末法向去，多是学禅道者，皆着一切声色</q>；那一段收尾，还有一句很急的话：<q class="o">既会如是意，大须努力，尽今生去，出息不保入息。</q>这口气出去了，下一口进不进得来，谁也不保。黄檗并不是只会说“任运腾腾”的人。这一点，后面用得上。</p>
+
+<h4>观山观景</h4>
+<p><q class="o">今时才有一个半个行脚，只去观山观景，不知光阴能有几何？一息不回，便是来生，未知甚么头面。</q></p>
+<p>“行脚”，是僧人云游四方、参访名师。好不容易有一个半个出门行脚的，只顾着游山玩水，不知道光阴还剩多少。一口气上不来，就是下辈子了，那时候是个什么面目，谁也不知道。</p>
+<p>放到今天，就是拿着手机去名寺古刹打卡。山是好山，景是好景，可你本来是去干什么的？</p>
+<p>“一息不回，便是来生，未知甚么头面”，你把它跟第五讲那句“舍驴屋，入人屋”放在一起读：搬家的事，一口气就搬了；搬进什么样的屋子，由不得你。</p>
+
+<h4>一段大事</h4>
+<p><q class="o">呜呼！劝尔兄弟家，趁色力康健时，讨取个分晓处，不被人瞒底一段大事。</q></p>
+<p>“色力”，是身体的气力。趁身体还好，讨个明白，弄清这件不被人蒙骗的大事。</p>
+<p>“一段大事”，让人想起《法华经》那句：<q class="o">诸佛世尊唯以一大事因缘故出现于世。</q>“不被人瞒”，临济也常这样叮嘱：<q class="o">你但莫受人惑。</q></p>
+
+<h4>难了又难</h4>
+<p><q class="o">遮些关棙子，甚是容易，自是尔不肯去下死志做工夫，只管道难了又难。</q></p>
+<p>“关棙子”，是门上的转轴、机关。这个关窍其实很容易，是你自己不肯下死心去做工夫，只会说“难啊难啊”。</p>
+<p>马祖门下的庞居士一家，禅门流传过他们一段对话，正好说这个难易。庞居士说：<q class="o">难难难，十担油麻树上摊。</q>庞婆说：<q class="o">易易易，百草头上祖师意。</q>女儿灵照说：<q class="o">也不难，也不易，饥来吃饭困来睡。</q>难的、易的、不难不易的，你自己挑一句。</p>
+
+<h4>树上自生底木杓</h4>
+<p><q class="o">好教尔知，那得树上自生底木杓？尔也须自去做个转变始得。</q></p>
+<p>告诉你吧：哪有树上自己长出来的木勺子？你得自己动手，做一番转变才行。</p>
+<p>木头是现成的，勺子可不是。这又是那个问题：前面说本来是佛，这里说得自己做。先记着，一会儿一起说。</p>
+
+<div class="yw" data-l="原文" id="l8-wu">
+<p>若是个丈夫汉，<em>看个公案</em>。僧问赵州：“狗子还有佛性也无？”州云：“无。”但去二六时中，看个无字。昼参夜参，行住坐卧，着衣吃饭处，阿屎放尿处，心心相顾，<em class="d">猛着精彩，守个无字</em>。日久月深，打成一片，忽然心花顿发，悟佛祖之机，便不被天下老和尚舌头瞒。</p>
+<p>便会开大口：达摩西来，无风起浪；世尊拈花，一场败缺。到这里，说甚么阎罗老子？千圣尚不柰尔何！不信道，直有遮般奇特。为甚如此？<em>事怕有心人</em>。</p>
+</div>
+
+<h4>狗子还有佛性也无</h4>
+<p><q class="o">若是个丈夫汉，看个公案。僧问赵州：“狗子还有佛性也无？”州云：“无。”</q></p>
+<p>要是条汉子，就去看一个公案。有僧人问赵州和尚：狗也有佛性吗？赵州说：无。</p>
+<p>这一问一答，是禅门最有名的公案。妙在它跟经教正好拧着：《涅槃经》明明说<q class="o">一切众生悉有佛性</q>，狗当然也是众生；第九节黄檗也刚说过“下至蠢动含灵，皆有佛性”。赵州偏说：无。你要拿道理去推，推不通；推不通，正是这个公案要你待着的地方。</p>
+<p>顺便说一句：赵州答这个问题，记载里不止一回，有一回答“无”，也有一回答“有”。后来专拣这个“无”字来参，是宋代以后的事。</p>
+
+<h4>看，参，守</h4>
+<p><q class="o">但去二六时中，看个无字。昼参夜参，行住坐卧，着衣吃饭处，阿屎放尿处，心心相顾，猛着精彩，守个无字。</q></p>
+<p>“二六时中”，就是一天十二个时辰，从早到晚。白天参，夜里参；走着、站着、坐着、躺着；穿衣吃饭的时候，拉屎撒尿的时候，念念相顾，打起十二分精神，守着这个“无”字。</p>
+<p>留意这几个动词：看，参，守。这个“无”不是拿来懂的，是拿来盯的。禅门后来有个比方，叫“如猫捕鼠”：猫守着老鼠洞，一动不动，可浑身都是劲。</p>
+<p>“着衣吃饭处，阿屎放尿处”，话粗，意思跟上一讲一样：一切时中，行住坐卧。修行不挑地方，茅房里也是道场。</p>
+
+<h4>打成一片，心花顿发</h4>
+<p><q class="o">日久月深，打成一片，忽然心花顿发，悟佛祖之机，便不被天下老和尚舌头瞒。</q></p>
+<p>日子久了，打成一片：动也是它，静也是它，醒着是它，睡着也是它。忽然有一天，心花一下子开了，悟到佛祖的机关，从此再不被天下老和尚的舌头瞒过。</p>
+<p>“忽然”这两个字，你见过。第四讲黄檗说：<q class="o">若欲会得，但知无心，忽悟即得。</q>一个是“但知无心”，忽悟；一个是“守个无字”，忽然心花顿发。终点都落在一个“忽”字上；路，一个松，一个紧。</p>
+
+<h4>达摩西来，无风起浪</h4>
+<p><q class="o">便会开大口：达摩西来，无风起浪；世尊拈花，一场败缺。</q></p>
+<p>悟了以后，你就敢开大口：达摩从西天来，是平地起风浪；世尊拈花，是一场败露。</p>
+<p>这是宋代禅门很爱用的“翻案”口气：把祖师的事迹翻过来说，越是神圣的，越说它多事。底下的意思是：本来无事，何必来传？这跟黄檗说“道在心悟，岂在言说”，意思不远，口气差得很远。</p>
+<p>还要留意“世尊拈花”。第四讲我提醒过：整卷《宛陵录》，只有这里提到拈花。佛在灵山会上拈花，迦叶破颜微笑，这个故事，学者一般认为最早见于北宋的《天圣广灯录》，那已经是黄檗去世一百多年以后了。</p>
+
+<h4>说甚么阎罗老子</h4>
+<p><q class="o">到这里，说甚么阎罗老子？千圣尚不柰尔何！不信道，直有遮般奇特。</q>到了这一步，还说什么阎罗王？一千个圣人也拿你没办法！你不信吗？真有这样的奇事。</p>
+<p>“阎罗老子”，《传心法要》那段孪生的话里也有，黄檗说：<q class="o">若不如是，他日尽被阎老子拷尔在。</q>拿阎王来吓人，黄檗也是会的。</p>
+
+<h4>事怕有心人</h4>
+<p>然后是最后一句：<q class="o">为甚如此？事怕有心人。</q>为什么能这样？事怕有心人。</p>
+<p>你品一品这句话。整卷《宛陵录》的总纲，是第二节那八个字：<q class="o">即心是佛，无心是道。</q>读了九节“无心”，最后一节的最后一句，是“有心人”。</p>
+<p>当然，这两个“心”不是一个意思。“事怕有心人”的“有心”，是有志气、肯下死工夫；“无心是道”的“无心”，是不生心动念、不起见。字一样，意思两样。可我还是想让你看见这个对照：一卷讲“无心”的书，最后落在“有心人”上。这本身就说明，第十节跟前面不是一路口气。</p>
+
+<div class="yw" data-l="原文" id="l8-song">
+<p>颂曰：</p>
+<p>尘劳迥脱事非常，紧把绳头做一场。<br><em>不是一翻寒彻骨，争得梅花扑鼻香</em>。</p>
+</div>
+
+<h4>寒彻骨，梅花香</h4>
+<p>“尘劳”，就是烦恼；“迥脱”，是远远地脱出去。从烦恼里脱身，不是寻常事，要攥紧绳头，拼上一场。</p>
+<p>“紧把绳头”，像牧牛的人攥着牛鼻子上的绳子，一刻不松。宋代禅门有一套《十牛图》，画的就是这件事：寻牛，得牛，牧牛，骑牛归家，到人牛俱忘；最后一幅叫“入廛垂手”，又回到街市上，跟大家一起过日子。</p>
+<p>后两句，是全卷流传最广的十四个字：<q class="o">不是一翻寒彻骨，争得梅花扑鼻香？</q>不经过一番彻骨的寒冷，哪来扑鼻的梅花香？后来民间又有“梅花香自苦寒来”的说法，是一个意思。很多人不知道《宛陵录》，可都会背这两句。</p>
+<p>这首颂确实好。它好在把一件抽象的事，说成了一个人人有体会的画面：一年最冷的时候，梅花开了。你吃过的苦，没有白吃。</p>
+<p>说个巧事。第六讲引过《维摩经·香积佛品》“心如猿猴”那几句，那段经文往下接着说：<q class="o">譬如象马㤭悷不调，加诸楚毒，乃至彻骨，然后调伏。</q>性子烈的象马不服管，要用苦楚，痛到彻骨，才调伏得了。“彻骨”两个字，经里早就有了。不过这只是字面上的巧合，我不敢说写颂的人心里想着它。</p>
+
+<h3 id="l8-shui"><span class="no">辨一辨</span>这段话，是谁说的</h3>
+<p>第十节读完了。现在说那件第一讲就交了底的事：这一节，为什么多半不是黄檗的原话。</p>
+<p>我把证据摆出来，你自己掂量。</p>
+<ol class="pts">
+<li><span class="k">一</span><span><b>口气不对。</b>前九节，黄檗从没说过“做工夫”“下死志”“猛着精彩”，也从没教人看一个公案。他教的是“但学无心”“息却思惟”“任运腾腾”。第十节句句是催、是逼、是“守”。第五讲我说过，前面的问答就是我们手里的尺子；如今再添上第九节这段上堂，拿尺子一量，差得太远。</span></li>
+<li><span class="k">二</span><span><b>找不到兄弟。</b>第六讲我们发现，第九节在《传心法要》里有一段孪生的话，句子一句一句对得上。第十节呢？我把你上传的《传心法要》翻了一遍：没有“腊月三十”，没有“赵州”，没有“公案”，也没有“无字”。</span></li>
+<li><span class="k">三</span><span><b>年代对不上。</b>从谂禅师人称“赵州”，是因为他住在赵州观音院。照传统的说法，他八十岁才在那里住下来，那是公元857年前后；黄檗大约在大中年间（847—859）去世。黄檗上堂就说“僧问赵州”，时间上很勉强。再加上“世尊拈花”：这个故事最早见于北宋，黄檗没法拿它说事。</span></li>
+<li><span class="k">四</span><span><b>方法是宋代的。</b>拿一则公案、一个字，昼参夜参，参到“打成一片”“心花顿发”：这套“看话禅”，到南宋大慧宗杲（1089—1163）手里才定型、大力推广。“喝佛骂祖”成了一种要骂的时髦，“腊月三十夜”挂在嘴边，也都是宋代禅门的口气。</span></li>
+<li><span class="k">五</span><span><b>明代人的按语。</b>明代袾宏编《禅关策进》，第一篇收的就是这段话，题作“筠州黄檗运禅师示众”，后面没有那首颂。他加了一句评语：<q class="o">此后代提公案看话头之始也。</q>袾宏是把它当黄檗的话来读的，说这是后代参话头的开端。你细品这句话：要真是黄檗说的，那他就比大慧早了差不多三百年，一个人发明了看话禅，而他别的语录里一个字也没留下。这不大可能。</span></li>
+</ol>
+<p>所以我的看法是：这一段，大概是宋代以后某个时候，有人把一段看话禅的开示接在了《宛陵录》后头；那首颂，可能更晚才加上去。为什么偏接在黄檗名下？我猜，黄檗是临济的老师，大慧正是临济宗的传人，把看话禅的源头安到黄檗身上，等于给它找了一位响亮的祖宗。这是我的推测，你听听就好。</p>
+<p>我不敢把话说死，古书流传，什么情况都有。可证据都往一个方向指。</p>
+
+<h3 id="l8-he"><span class="no">合一合</span>两个“无”，怎么相处</h3>
+<p>说它多半是后人添的，不等于说它该扔。我倒觉得，它跟在《宛陵录》后面，是件很有意思的事。我们把两边并排放着看：</p>
+<div class="dui">
+<div class="hd"><span>第一到九节</span><span>第十节</span></div>
+<div><span>即心是佛，<b>无心</b>是道。</span><span>为甚如此？事怕<b>有心</b>人。</span></div>
+<div><span>本来无一物，无物便是否？<b>无亦不是</b>。</span><span>但去二六时中，<b>看个无字</b>……守个无字。</span></div>
+<div><span>终日<b>任运腾腾</b>，如痴人相似。</span><span>心心相顾，<b>猛着精彩</b>。</span></div>
+<div><span>直指一切众生<b>本来是佛</b>，不假修行。</span><span><b>那得天生弥勒</b>、自然释迦？</span></div>
+<div><span>若用心拟学取，<b>即转远去</b>。</span><span>自是尔不肯去<b>下死志做工夫</b>。</span></div>
+</div>
+<p>每一行都像是拧着的。可你细看，拧得没那么死。我说四层。</p>
+
+<h4>第一层：两个“无”，不是一个“无”</h4>
+<p>第六节的“无亦不是”，是说别把“无”当一样东西攥着。第十节的“无”，是叫人攥着一个“无”吗？宋代教人参“无”字最有力的大慧宗杲，在书信里给参“无”字的人列过一长串“不得”，里头有：<q class="o">不得作有无会</q>，不许当成有无的无去理解；<q class="o">不得作道理会</q>，不许当道理去懂；<q class="o">不得向扬眉瞬目处垛根</q>，不许在扬眉瞬目上扎根；<q class="o">不得飏在无事甲里</q>，不许躲进“无事”的壳子里；<q class="o">不得向文字中引证</q>，不许到文字里找证据。</p>
+<p>你把这串“不得”跟黄檗对一对：不作有见、无见，是第五节；骂扬眉动目，是第九节；那得文字中求，也是第九节；骂躲在“无事”里冷笑的人，正是第十节自己。参话头的人不许做的事，正是黄檗不许做的事。</p>
+<p>那这个“无”字是干什么用的？我的理解是：它像一把锁，把那颗东想西想、分别不停的心，锁在一个点上。这个点上没有道理可讲，没有东西可抓，分别心使尽浑身解数也咬不动它，最后只好歇下来。那一歇，就是“心花顿发”。守个无字是手段，无心才是它要去的地方。</p>
+
+<h4>第二层：松和紧，是一张琴上的弦</h4>
+<p>“任运腾腾”和“猛着精彩”，一松一紧。佛经里有个故事：有个弟子叫二十亿耳，修行太猛，经行把脚都走出了血，还是不得力，想着干脆还俗算了。佛问他：你在家时会弹琴吗？弦太松，怎样？他说：不响。太紧呢？会断。不松不紧呢？声音才好。佛说：修行也是这样。</p>
+<p>前九节，黄檗对着的，多半是一群用力过猛的人：拼命求佛，拼命学解，拼命想“得”。所以他一路往松里调：别求，别学，任运腾腾。到了后来，风气反过来了：满嘴“本来是佛”，什么工夫也不做，一听“做工夫”就冷笑，弦松得不响了。第十节，是往紧里调。</p>
+<p>第六讲说，法是药。药要对病。同一个大夫，对一个发高烧的人说“别动，躺着”，对一个躺了半年、腿都躺软了的人说“起来走”。两句话相反，都是对的。</p>
+
+<h4>第三层：本来是佛，和做个转变</h4>
+<p>“本来是佛，不假修行”跟“那得天生弥勒、自然释迦”，这一对最尖。可你想想上一讲的穷子。</p>
+<p>他是不是长者的儿子？是，生下来就是，一天也没变过：本来是佛。可他得除二十年粪，才敢认这个家：那得天生弥勒。两句说的不是一件事：一句说你本来是什么，一句说你认没认出来。木头是现成的，勺子得自己做；可做勺子，也不是往木头里添什么，是把多余的削掉。黄檗的“除去所有”，第十节的“做个转变”，削的是同一样东西。</p>
+<p>何况黄檗自己也不是只会往松里调。《传心法要》那段孪生的话里，他说“为尔力量小，不能顿超，但得三年五年或十年，须得个入头处”，又说“大须努力，尽今生去，出息不保入息”，还拿“阎老子”吓人。第十节那份急，在黄檗身上是有根的。后人添进来的，是“看公案、守无字”这个方法，和那一身宋代的口气。</p>
+
+<h4>第四层：裴休的担心，有了回音</h4>
+<p>还记得全卷第一个疑问吗？第二节裴休问：<q class="o">凡夫无心，莫沈空寂否？</q>凡夫要是无心了，会不会沉到一片空寂里去？</p>
+<p>黄檗当时答：法无凡圣，亦无沈寂。他答得对。可后来，裴休担心的那种人真出现了：把无心听成了无事，一听“做工夫”就冷笑。第十节，就是后来的禅师替黄檗补的一个回答，补给那个时代的。</p>
+<p>所以你可以这样读第十节：它不是黄檗写给裴休的，是一位后学写给自己那个时代的一封信，夹在了黄檗的书里。收信人，是那些把前九节读歪了的人。前九节读得太舒服的时候，翻到这一页，被它冰一下，正好。</p>
+<p>只是别反过来，拿第十节当黄檗的底色。要是把“寒彻骨”当成黄檗的全部，就把他读反了。黄檗的底色，是第二节那八个字。</p>
+
+<h3 id="l8-fu"><span class="no">总复习</span>一卷书，收成一页</h3>
+<p>八讲读完了。我们把全卷收一收。</p>
+
+<h4>一卷书，一句话</h4>
+<p>第一讲我说，第二节开头那八个字是整卷的总纲，后面七讲说到底都在给它作注。现在回头看，确实是这样：<q class="o">即心是佛，无心是道。</q></p>
+<p>“即心是佛”，说的是你本来是什么：不用求，不用修成，不用换个地方、换个时候。“无心是道”，说的是怎么走：不是加上一个什么，是别在这颗心上再起一个心。一句是“认”，一句是“歇”。前九节翻来覆去，就是这两件事。</p>
+
+<h4>八讲，八个字</h4>
+<p>从第二讲起，每一讲我都请你留意一个字；第一讲的字不用说，就是那个“心”。连起来，就是这卷书的一张路线图：</p>
+<ol class="lu">
+<li><span class="z">心</span><div><b>第一讲　即心是佛，无心是道</b><p>总纲八个字。无心，不是脑子空白，是不生心动念，不在心上再起一个心。</p></div></li>
+<li><span class="z">度</span><div><b>第二讲　谁度谁</b><p>没有河，没有要渡的人，也没有摆渡的人；船照样天天在开。</p></div></li>
+<li><span class="z">见</span><div><b>第三讲　一切见都放下</b><p>起一个见，就站到一条边上；连“无”也不攥着：无亦不是。</p></div></li>
+<li><span class="z">处</span><div><b>第四讲　妄念起时，佛在哪里</b><p>佛没有处所。觉正是佛；山是山，水是水。</p></div></li>
+<li><span class="z">分</span><div><b>第五讲　一团水银</b><p>本性分不开，颗颗都圆；心里那点“有”，要分到一分不剩。</p></div></li>
+<li><span class="z">今</span><div><b>第六讲　识取自心</b><p>认此刻说话的这个；它像虚空，有而不可见。别等将来，如今就歇。</p></div></li>
+<li><span class="z">业</span><div><b>第七讲　如痴人相似</b><p>着相去作，好事也成业；随缘消旧业，更莫造新殃，即此身心是自由人。</p></div></li>
+<li><span class="z">无</span><div><b>第八讲　寒彻骨，梅花香</b><p>一个叫你放下的无，一个叫你守着的无；一松一紧，去的是同一个地方。</p></div></li>
+</ol>
+<p>你看，前四个字，心、度、见、处，是在拆：拆掉要渡的河，拆掉见，拆掉“佛在某处”。后四个字，分、今、业、无，是在落地：落到此刻，落到日子，落到做事，落到用功。一卷书，前半拆，后半落。这是我读出来的一个样子，你不妨也找找你自己的。</p>
+
+<h4>三个最容易的误会</h4>
+<div class="wu">
+<span class="w">误</span><p>无心，就是脑子一片空白，做个木头人。</p>
+<span class="z">正</span><p class="zz">无心是不生心动念、不起见。心体像虚空，亦不一向是无，有而不可见；不是一向不生，秖是随意而生。</p>
+<span class="w">误</span><p>本来是佛，所以什么都不用做。</p>
+<span class="z">正</span><p class="zz">不假修行，不是不修。修在一心里：方便勤庄严，随缘消旧业，二十年除粪。第十节那一盆冷水，泼的正是这个误会。</p>
+<span class="w">误</span><p>道不在言说，所以书不用读，话不用听。</p>
+<span class="z">正</span><p>言说化童蒙，黄叶止啼，梯子登楼。读，尽管读；只是别到文字里去“求”。读完了，能把书放下，才算读进去了。</p>
+</div>
+
+<h4>带走两句</h4>
+<p>要是这一卷书你只能带走两句，我替你挑：</p>
+<p>一句用来认：<q class="o">汝今觉妄起时，觉正是佛。</q>妄念起来的时候，那个发觉它起来的，就是。</p>
+<p>一句用来歇：<q class="o">如今但学无心，顿息诸缘。</q>不用等，如今就歇。</p>
+<p>认了，歇了，日子照过。饭照吃，班照上，人照帮。只是心里少了一样东西：那个总想再“得”一点什么的心。</p>
+
+<aside class="cha">
+<h5>前后牵线</h5>
+<ul class="xian">
+<li><span class="to">第一讲</span><span>裴休“凡夫无心，莫沈空寂否”，到第十节有了回音；“有求皆苦”；“道在心悟，岂在言说”与“达摩西来，无风起浪”。</span></li>
+<li><span class="to">第三讲</span><span>“无亦不是”与“看个无字”；“不作有见，不作无见”与大慧的“不得作有无会”。</span></li>
+<li><span class="to">第四讲</span><span>“但知无心，忽悟即得”与“忽然心花顿发”；全卷唯一的“世尊拈花”。</span></li>
+<li><span class="to">第五讲</span><span>歌利王割截身体与“肉如利刀碎割，做主宰不得”；“舍驴屋，入人屋”与“一息不回，便是来生”。</span></li>
+<li><span class="to">第六讲</span><span>“如今卧疾”与“尔只放下着”；法是药；《维摩经·香积佛品》的“心如猿猴”，下文正有“乃至彻骨”；第九节在《传心法要》里的孪生兄弟。</span></li>
+<li><span class="to">第七讲</span><span>“扬眉动目，秖对相当”与“说禅说道，喝佛骂祖”；“任运腾腾”与“猛着精彩”；“自由人”与“做主宰”；穷子二十年除粪与“做个转变”。</span></li>
+<li><span class="to">传心法要</span><span>“世谛与无漏智”：如今末法向去；他日尽被阎老子拷尔在；为尔力量小，不能顿超，但得三年五年或十年，须得个入头处；大须努力，尽今生去，出息不保入息。</span></li>
+</ul>
+<h5>放到日子里</h5>
+<div class="daily">
+<p><b>闲时办一件。</b>挑一件你知道迟早要面对的事，趁现在不急，先把心理准备做一点。不用多，一点就好。</p>
+<p><b>病床考题。</b>下次身体不舒服，留意一下：平时劝别人的那句“放下吧”，自己用不用得上。用不上也不要紧，记下来，那就是你的“闲时”功课。</p>
+<p><b>调一调弦。</b>问问自己：最近是太紧，还是太松？太紧，读第七讲，任运腾腾；太松，读这一讲，寒彻骨。</p>
+<p><b>两句话，一天各用一回。</b>妄念起来时，想一句“觉正是佛”；手忙脚乱时，想一句“如今但学无心”。</p>
+</div>
+</aside>
+</article>
+</div>
+</section>
+
+<section class="band end" id="l8-end">
+<div class="in">
+<h3>第八讲小结</h3>
+<p class="one">第十节多半是后人添的，可添得不坏：它是泼给把“无心”读成“无事”的人的一盆冷水。黄檗的底色，仍是那八个字。</p>
+<ol>
+<li><b>闲时办得下，忙时得用。</b>腊月三十夜到来，临渴掘井来不及；劝人“放下着”的，自己病了也放不下。</li>
+<li><b>口头三昧，喝佛骂祖，到遮里都用不着。</b>跟上一讲骂“扬眉动目”是同一种病：把真东西学成了样子。</li>
+<li><b>看个无字。</b>二六时中，昼参夜参，猛着精彩，守个无字，打成一片，忽然心花顿发。</li>
+<li><b>寒彻骨，梅花香。</b>尘劳迥脱事非常，紧把绳头做一场。</li>
+<li><b>多半是后人添的。</b>口气不对；《传心法要》里找不到兄弟；赵州和拈花的年代对不上；看话禅是宋代的方法；袾宏的按语反倒露了馅。</li>
+<li><b>两个“无”，一松一紧。</b>话头的“无”不作有无会；黄檗自己也催人努力；第十节，是给后来那个弦太松的时代调的音。</li>
+</ol>
+<h4>全卷一句话</h4>
+<p class="one">即心是佛，无心是道。认得了，如今就歇；歇下来，日子照过。</p>
+<h4>喝茶时想想（不是作业）</h4>
+<ul>
+<li>你现在的弦，是太紧，还是太松？</li>
+<li>你的“腊月三十夜”，要是今晚就来，你手里有什么？</li>
+<li>八讲里，哪一句你已经用上了？</li>
+</ul>
+<div class="next">
+<h4>往后读什么</h4>
+<p class="cv">《宛陵录》读完了。下面三部，都可以接着读。</p>
+<p><b>《传心法要》。</b>也是裴休记的黄檗语录，篇幅比《宛陵录》大，第九节那段话的孪生兄弟就在里面。你已经上传了，读起来最顺。</p>
+<p><b>《临济录》。</b>黄檗的学生临济义玄的语录。“无位真人”“随处作主”“即今目前听法底人”，你会听出好多黄檗的回声。</p>
+<p><b>《顿悟入道要门论》。</b>马祖门下大珠慧海的书，比黄檗早一辈，讲顿悟讲得极清楚。这八讲引了它好多回，你也上传了。</p>
+<p>想接着读哪一部，跟我说一声。我们还是这样，一讲一讲，泡着茶读。</p>
+</div>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="in">
+<p>原文据你上传的《黄檗断际禅师宛陵录 现代阅读》本；《传心法要》《顿悟入道要门论》的引文，据同一项目里你上传的本子，节名也照那两个本子。</p>
+<p>人物事迹：黄檗、临济见《宋高僧传》《景德传灯录》《临济录》；裴休见《旧唐书》；马祖与大梅法常、兴善惟宽与白居易的问答，以及西天祖师传法偈，见《景德传灯录》；唐宣宗与黄檗的故事见《碧岩录》第十一则评唱；宗密对洪州宗的评述见《中华传心地禅门师资承袭图》等书；元晓事见《宋高僧传》；马祖“平常心是道”、百丈“心如木石”见《景德传灯录》；青原惟信语见《五灯会元》；袾宏评语见《禅关策进》；百丈《禅门规式》附见《景德传灯录》；梁武帝、达摩与宝志的故事见《碧岩录》第一则评唱；天衣义怀语见《五灯会元》；马祖与药山“扬眉瞬目”的问答见《景德传灯录》；郑板桥“难得糊涂”见其题字；拈花故事的早期记载见《天圣广灯录》；大慧宗杲语见《大慧普觉禅师书》；庞居士一家问答见《庞居士语录》；二十亿耳弹琴之喻见阿含经典；《十牛图》为宋代廓庵所作。引经：《金光明经》《金刚经》、天亲《金刚经论》、《楞严经》《法华经》《维摩经》《涅槃经》《胜鬘经》《心经》、敦煌本与通行本《坛经》、达摩《二入四行论》、宝志《大乘赞》、永嘉《证道歌》、《信心铭》、《大乘起信论》《楞伽经》《华严经》，并经《顿悟入道要门论》转引的《思益经》；旁引《庄子》《老子》《论语》《荀子·劝学》《礼记·学记》《千字文》，唐诗《金缕衣》与杜甫、李白、苏轼、寒山诗。</p>
+</div>
+</footer>
+
+<script>
+{
+  try {
+    const links = [...document.querySelectorAll('.toc a')];
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const targets = [...byId.keys()].map(id => document.getElementById(id)).filter(Boolean);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = innerHeight * 0.28;
+      let best = null, bestTop = -Infinity;
+      for (const el of targets) {
+        const t = el.getBoundingClientRect().top;
+        if (t <= line && t > bestTop) { best = el; bestTop = t; }
+      }
+      const on = best ? byId.get(best.id) : null;
+      links.forEach(x => x.classList.toggle('on', x === on));
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(update); });
+    update();
+  } catch (e) {}
+}
+</script>
+
+</body></html>

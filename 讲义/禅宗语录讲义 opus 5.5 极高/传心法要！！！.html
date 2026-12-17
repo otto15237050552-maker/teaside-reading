@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>传心法要喝茶细读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday study: calm, warm, a teacher talking over tea
+   IDEA   a Tang sutra scroll on 黄檗-dyed paper, original text set in woodblock double-ruled frames, the teacher's talk around it
+   PICTURE the book's own central image: empty sky with a sun rising and setting over 黄檗山; drag to see light and dark change while the sky does not
+   COLOUR white ground, 黄檗 yellow field, ink black, 朱砂 seal red as the one accent; night: ink-brown ground, the yellow becomes the light
+   TYPE   Ma Shan Zheng for the title, Noto Serif SC for original text and headings, system sans for the talk
+   LAYOUT yellow title band across the top, sky picture full width below it, route of ten lectures, then sticky contents left and one reading column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14120d);
+--ink:light-dark(#1d1b16,#ece5d2);
+--mute:light-dark(#5f584a,#aaa08a);
+--huang:light-dark(#f1cf2c,#2b260f);
+--huang-ink:light-dark(#1d1b16,#f1cf2c);
+--paper:light-dark(#fcf3c6,#211d0e);
+--rule:light-dark(#2a2619,#8d7f45);
+--zhu:light-dark(#b3311c,#e8735c);
+--line:light-dark(#e7e1cf,#302b1f);
+--card:light-dark(#faf7ee,#1b1912);
+--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+--sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+
+/* hero */
+.hero{background:var(--huang);color:var(--huang-ink);padding-bottom:clamp(22px,3vw,40px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.hero h1{margin:0;font-family:"Ma Shan Zheng",var(--serif);font-weight:400;font-size:clamp(64px,11vw,132px);line-height:1.02;letter-spacing:.02em;white-space:nowrap;position:relative}
+.seal{display:inline-grid;place-items:center;width:clamp(30px,3.6vw,46px);height:clamp(30px,3.6vw,46px);background:var(--zhu);color:#fff7e6;font:600 clamp(12px,1.3vw,16px)/1.05 var(--serif);writing-mode:vertical-rl;letter-spacing:.04em;vertical-align:top;margin-left:.1em;margin-top:.2em;border-radius:3px}
+.sub{font:600 clamp(20px,2.4vw,28px)/1.3 var(--serif);margin:10px 0 0}
+.by{font:15px/1.6 var(--serif);margin:6px 0 0;opacity:.85;display:flex;flex-wrap:wrap;gap:0 14px}
+.by span{white-space:nowrap}
+.lead{margin:0;font-size:17px;line-height:1.85;max-width:34em}
+
+/* sky */
+.sky{background:var(--bg)}
+.skyfig{position:relative;height:clamp(230px,34vw,400px);overflow:hidden;background:#77b2e0}
+.skyfig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.skybar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:14px 32px;align-items:center;padding-block:18px;border-bottom:1px solid var(--line)}
+.cap1{font:600 clamp(20px,2.6vw,30px)/1.3 var(--serif);margin:0}
+.cap1 em{font-style:normal;color:var(--zhu)}
+.cap2{margin:2px 0 0;color:var(--mute);font:15px/1.6 var(--serif)}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctl label{font-size:14px;color:var(--mute);white-space:nowrap}
+#play{min-width:72px;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer}
+#play:hover{background:var(--huang);color:var(--huang-ink)}
+#play:focus-visible,#t:focus-visible,.toc a:focus-visible,.done input:focus-visible{outline:3px solid var(--zhu);outline-offset:2px}
+#t{-webkit-appearance:none;appearance:none;width:min(320px,62vw);height:44px;background:transparent;cursor:pointer}
+#t::-webkit-slider-runnable-track{height:8px;border-radius:4px;box-shadow:0 0 0 1px var(--line);background:linear-gradient(90deg,#f1cf2c,#f2a35e 45%,#1a2244 55%,#0b1128)}
+#t::-moz-range-track{height:8px;border-radius:4px;box-shadow:0 0 0 1px var(--line);background:linear-gradient(90deg,#f1cf2c,#f2a35e 45%,#1a2244 55%,#0b1128)}
+#t::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#fff;border:2px solid #1d1b16}
+#t::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #1d1b16}
+
+/* route */
+.route h2,.lh h2,.endh{font:900 clamp(28px,3.6vw,40px)/1.2 var(--serif);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.route .intro{color:var(--mute);margin:8px 0 22px;max-width:40em}
+.stops{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:48px}
+.stops li{break-inside:avoid;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 14px;padding:12px 0;border-top:1px solid var(--line)}
+.stops .n{font:900 26px/1.2 var(--serif);color:var(--zhu);text-align:right}
+.stops a{text-decoration:none;font:600 18px/1.45 var(--serif)}
+.stops a:hover{text-decoration:underline;text-decoration-color:var(--zhu);text-underline-offset:4px}
+.stops .q{display:block;font:15px/1.6 var(--serif);color:var(--mute);margin-top:2px}
+.stage{display:inline-block;font:13px/1 var(--sans);padding:4px 7px;border-radius:3px;background:var(--huang);color:var(--huang-ink);margin-left:6px;vertical-align:2px;white-space:nowrap}
+
+/* reading layout */
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.toc{padding:14px 0;border-bottom:1px solid var(--line)}
+.toc .lbl{font:600 14px/1.4 var(--sans);color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.toc li{flex:none}
+.toc a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:22px;text-decoration:none;font:15px/1.3 var(--serif);border:1px solid var(--line);white-space:nowrap}
+.toc a .d{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--mute);flex:none}
+.toc a.on{background:var(--huang);color:var(--huang-ink);border-color:transparent}
+.toc a.read .d{background:var(--zhu);border-color:var(--zhu)}
+#prog{font:14px/1.4 var(--sans);color:var(--mute);margin:8px 0 0}
+main{max-width:740px;padding-bottom:40px}
+@media (min-width:1000px){
+.wrap{grid-template-columns:200px minmax(0,740px);gap:64px;justify-content:center}
+.toc{position:sticky;top:20px;align-self:start;border:0;padding:44px 0 0}
+.toc ol{flex-direction:column;overflow:visible;gap:2px}
+.toc a{border:0;border-radius:4px;min-height:40px;white-space:normal}
+}
+
+/* lectures */
+.lec{padding-top:clamp(40px,6vw,72px);border-bottom:1px solid var(--line);padding-bottom:36px}
+.lh .no{display:block;font:600 15px/1.4 var(--serif);color:var(--zhu);margin-bottom:6px}
+.lh{margin-bottom:24px}
+.lh .hook{color:var(--mute);margin:10px 0 0;font-size:16px}
+.talk p{margin:0 0 1.05em}
+.talk p b{font-weight:600}
+.yuan{margin:26px 0;padding:0}
+.yuan blockquote{margin:0;background:var(--paper);border:5px double var(--rule);padding:20px clamp(16px,3vw,28px);font:400 18.5px/2.05 var(--serif);letter-spacing:.03em}
+.yuan blockquote p{margin:0 0 .6em}
+.yuan blockquote p:last-child{margin:0}
+.yuan figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:10px}
+.yuan figcaption b{color:var(--ink);font-weight:600}
+.dlg p{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:0 8px}
+.dlg p b{font-weight:900;color:var(--zhu)}
+.tea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:26px 0;font-size:16px;line-height:1.85}
+.tea .tl{display:block;font:600 15px/1.4 var(--serif);margin-bottom:6px;color:var(--zhu)}
+.tea p{margin:0 0 .8em}
+.tea p:last-child{margin:0}
+.key{margin:30px 0 18px;font:600 19px/1.75 var(--serif);padding-left:30px;position:relative}
+.key::before{content:"要";position:absolute;left:0;top:.32em;width:22px;height:22px;background:var(--zhu);color:#fff7e6;font:600 13px/22px var(--serif);text-align:center;border-radius:2px}
+.think{border-top:1px dashed var(--rule);padding-top:14px;margin-top:10px}
+.think b{font:600 15px/1.4 var(--serif);display:block;margin-bottom:4px}
+.think p{margin:0;font-size:16px}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;font-size:15px;color:var(--mute);cursor:pointer}
+.done input{width:20px;height:20px;accent-color:var(--zhu);margin:0}
+.endlist{margin:0 0 1em;padding-left:1.3em}
+.endlist li{margin-bottom:.6em}
+.foot{color:var(--mute);font-size:14px;line-height:1.8;border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+@media (max-width:760px){
+.hero .in{grid-template-columns:minmax(0,1fr);align-items:start}
+.skybar{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+body{font-size:16.5px}
+.yuan blockquote{font-size:17.5px;line-height:2}
+.key{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="in">
+    <div>
+      <h1>传心法要<span class="seal" aria-hidden="true">黄檗</span></h1>
+      <p class="sub">喝茶细读 · 十讲</p>
+      <p class="by"><span>《黄檗山断际禅师传心法要》</span><span>唐 · 黄檗希运 说</span><span>裴休 记</span></p>
+    </div>
+    <p class="lead">来，坐，茶先倒上。这一篇正文七千来字，是禅宗里一块硬骨头，也是一块好骨头。咱们不赶，一讲一壶茶的功夫，我把原文摆在你面前，一句一句掰开了跟你聊。你只管听，听到哪儿心里一动，就在哪儿停一停。</p>
+  </div>
+</header>
+
+<section class="sky" aria-label="虚空与日轮">
+  <div class="skyfig" id="skyfig">
+    <svg id="sky" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="一片天空，太阳在黄檗山上升起又落下">
+      <defs>
+        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#77b2e0"/><stop id="s2" offset="1" stop-color="#f4e8b0"/></linearGradient>
+        <radialGradient id="sg"><stop offset="0" stop-color="#fff8d6"/><stop offset=".6" stop-color="#ffd84a"/><stop offset="1" stop-color="#f2b42a"/></radialGradient>
+        <radialGradient id="gl"><stop offset="0" stop-color="#fff3b0" stop-opacity=".75"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1200" height="380" fill="url(#sk)"/>
+      <circle id="glow" cx="300" cy="150" r="130" fill="url(#gl)"/>
+      <circle id="sun" cx="300" cy="150" r="34" fill="url(#sg)"/>
+      <path d="M0 245 C120 210 210 200 330 232 C430 258 520 190 640 200 C760 210 820 240 930 222 C1030 206 1110 214 1200 236 L1200 380 L0 380Z" fill="#c4d0cb"/>
+      <path d="M0 245 C120 210 210 200 330 232 C430 258 520 190 640 200 C760 210 820 240 930 222 C1030 206 1110 214 1200 236" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+      <path d="M0 292 C140 252 250 238 380 262 C470 280 560 246 660 236 C760 226 840 268 960 270 C1060 272 1130 258 1200 262 L1200 380 L0 380Z" fill="#8fa49c"/>
+      <path d="M0 292 C140 252 250 238 380 262 C470 280 560 246 660 236 C760 226 840 268 960 270 C1060 272 1130 258 1200 262" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+      <g transform="translate(662 236)" fill="#4a5f57"><path d="M-30 -9 Q-16 -11 -11 -19 L11 -19 Q16 -11 30 -9 Z"/><rect x="-20" y="-10" width="40" height="11"/><rect x="-4" y="-25" width="8" height="7"/></g>
+      <path d="M0 342 C160 302 300 298 430 320 C560 342 660 302 780 294 C900 286 1010 322 1200 308 L1200 380 L0 380Z" fill="#4d665c"/>
+      <path d="M0 342 C160 302 300 298 430 320 C560 342 660 302 780 294 C900 286 1010 322 1200 308" fill="none" stroke="#a9c0b3" stroke-opacity=".5" stroke-width="2"/>
+      <rect id="night" width="1200" height="380" fill="#0a1128" opacity="0"/>
+      <g id="stars" opacity="0" fill="#fff8dc"></g>
+    </svg>
+  </div>
+  <div class="band skybar" style="padding-block:18px">
+    <div>
+      <p class="cap1" id="cap1">日升之时，明遍天下——<em>虚空不曾明</em></p>
+      <p class="cap2">明暗之境自相陵夺，虚空之性廓然不变。这是整本书的核心画面，第三讲专门讲它。</p>
+    </div>
+    <div class="ctl">
+      <button id="play" type="button" aria-label="暂停日升日落">暂停</button>
+      <input id="t" type="range" min="0" max="200" step="1" value="30" aria-label="日升到日没">
+      <label for="t">拖动：日升 → 日没 → 夜</label>
+    </div>
+  </div>
+</section>
+
+<section class="band route" id="plan">
+  <div class="in">
+    <h2>这十讲，先认人，再立见地，最后落到日子里</h2>
+    <p class="intro">前一讲认识说话的人和记话的人；中间五讲把黄檗的“见地”立起来；后面四讲讲怎么用、怎么在生活里带着它。每讲都是先摆原文，再聊，最后留一个小问题给你回到自己身上看一眼。</p>
+    <ol class="stops">
+      <li><span class="n">一</span><div><a href="#l1">先认识两个人：一个敢说，一个肯记</a><span class="stage">认人</span><span class="q">序 · 其言简，其理直，其道峻，其行孤</span></div></li>
+      <li><span class="n">二</span><div><a href="#l2">一心：当体便是，动念即乖</a><span class="stage">见地</span><span class="q">诸佛与一切众生，唯是一心，更无别法</span></div></li>
+      <li><span class="n">三</span><div><a href="#l3">虚空与日轮：明暗来去，天不动</a><span class="stage">见地</span><span class="q">明暗之境自相陵夺，虚空之性廓然不变</span></div></li>
+      <li><span class="n">四</span><div><a href="#l4">无心：不是没有念头，是不再劈成两头</a><span class="stage">见地</span><span class="q">供养十方诸佛，不如供养一个无心道人</span></div></li>
+      <li><span class="n">五</span><div><a href="#l5">见闻觉知：粘上去不对，逃开去也不对</a><span class="stage">见地</span><span class="q">不即不离，不住不著，纵横自在，无非道场</span></div></li>
+      <li><span class="n">六</span><div><a href="#l6">额内珠：找到的就是本来的</a><span class="stage">见地</span><span class="q">我于阿耨菩提实无所得</span></div></li>
+      <li><span class="n">七</span><div><a href="#l7">心与境：除心，不除事</a><span class="stage">用功</span><span class="q">凡夫取境，道人取心，心境双忘，乃是真法</span></div></li>
+      <li><span class="n">八</span><div><a href="#l8">方便与知解：黄叶能止啼，但不是金子</a><span class="stage">用功</span><span class="q">所谓知解不消，皆为毒药</span></div></li>
+      <li><span class="n">九</span><div><a href="#l9">问答现场：黄檗怎么拆你的问题</a><span class="stage">现场</span><span class="q">道是何物，汝欲修行？</span></div></li>
+      <li><span class="n">十</span><div><a href="#l10">落到日用：行住坐卧，但学无心</a><span class="stage">日用</span><span class="q">尽今生去，出息不保入息</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="toc" aria-label="目录">
+    <p class="lbl">目录</p>
+    <ol id="toc">
+      <li><a href="#l0"><span class="d"></span>开讲之前</a></li>
+      <li><a href="#l1"><span class="d"></span>一 · 认识两个人</a></li>
+      <li><a href="#l2"><span class="d"></span>二 · 一心</a></li>
+      <li><a href="#l3"><span class="d"></span>三 · 虚空与日轮</a></li>
+      <li><a href="#l4"><span class="d"></span>四 · 无心</a></li>
+      <li><a href="#l5"><span class="d"></span>五 · 见闻觉知</a></li>
+      <li><a href="#l6"><span class="d"></span>六 · 额内珠</a></li>
+      <li><a href="#l7"><span class="d"></span>七 · 心与境</a></li>
+      <li><a href="#l8"><span class="d"></span>八 · 方便与知解</a></li>
+      <li><a href="#l9"><span class="d"></span>九 · 问答现场</a></li>
+      <li><a href="#l10"><span class="d"></span>十 · 落到日用</a></li>
+      <li><a href="#end"><span class="d"></span>结课</a></li>
+    </ol>
+    <p id="prog">已读 0 / 10 讲</p>
+  </nav>
+  <main>
+<section class="lec" id="l0">
+  <header class="lh"><span class="no">开讲之前</span><h2>为什么偏偏是这一篇，又该怎么读</h2></header>
+  <div class="talk">
+    <p>先跟你说说，为什么我非要带你读这一篇。</p>
+    <p>禅宗的书多得很。可要是让我从唐代那一大堆语录里只挑一本，挑那本把“禅到底在说什么”讲得最透、最干脆、又最不绕弯子的，我挑《传心法要》。别的语录多半是机锋，你来我往，一棒一喝，外人看着云里雾里。这一篇不一样，它是黄檗禅师对着一位学问极大的居士裴休，一五一十把底牌摊开来讲。他讲得少见地耐心，翻来覆去，就为了让一个读过万卷书的人，别再拿书去套这件事。所以它是禅宗里少见的、肯“讲道理”的书，可讲到最后，他又一步一步把道理也拆了。</p>
+    <p>还有一层。黄檗是临济义玄的老师，后来中国禅宗里势力最大的临济宗，最初那股劲儿就在这本书里。你读懂了黄檗，再去读《临济录》，会发现临济那些吓人的话，原来都是从这儿长出来的。</p>
+    <p>怎么读？我跟你约三件事。</p>
+    <p><b>第一，原文慢读，最好出声。</b>唐人说话短，一句一个钉子，读快了就滑过去了。</p>
+    <p><b>第二，先别急着“懂”。</b>这本书有个怪脾气：你越急着把它整理成一套理论，就离它越远。黄檗自己说“情存学解，却成迷道”。所以读的时候，允许自己有一点“没全明白，但好像被敲了一下”的感觉，那一下比笔记值钱。</p>
+    <p><b>第三，每读一段，回到自己身上看一眼。</b>他说“使佛觅佛，将心捉心”，你就看看自己今天有没有在干这件事。这本书不是讲给一千多年前的人听的，是讲给正在读它的这个人听的。</p>
+    <p>好，路线上面已经给你排好了。咱们开始。</p>
+  </div>
+</section>
+
+<section class="lec" id="l1">
+  <header class="lh"><span class="no">第一讲 · 序</span><h2>先认识两个人：一个敢说，一个肯记</h2><p class="hook">整本书是一场对话。说话的人什么脾气、听话的人什么来头，决定了这本书的火力往哪儿打。</p></header>
+  <div class="talk">
+    <p>读语录，先得知道是谁在说、说给谁听。这一点在《传心法要》里格外要紧。</p>
+    <p>先说黄檗。他法名希运，福建人，小时候在家乡的黄檗山出家。后来到了江西洪州高安，住进一座山里，因为想念老家那座山，就把新住的山也叫作黄檗山。所以“黄檗”既是山名，后来也成了他的名号。灯录里说他身高七尺，额头正中隆起一块，像颗珠子，说话声音清亮。这颗“珠子”你先记着，第六讲还要用。</p>
+    <p>他的老师是百丈怀海，百丈的老师是马祖道一，马祖往上是南岳怀让，再往上就是六祖慧能。所以裴休在序里说他是“曹溪六祖之嫡孙”，正宗的嫡系。</p>
+    <p>讲个小故事，你就知道黄檗是个什么样的人。有一天百丈跟大家回忆，说自己当年再去参马祖，马祖冲他大喝一声，他耳朵聋了三天。黄檗在旁边听着，不自觉吐了吐舌头。百丈问他：你以后是要去继承马祖吧？黄檗说：不。今天听师父一讲，我看到了马祖的大机大用，可我并不认识马祖；要是去继承马祖，往后我的儿孙就要断了。百丈听了很欢喜，说了一句后来很有名的话：<b>“见与师齐，减师半德；见过于师，方堪传授。”</b>见地跟老师一样，已经比老师少了一半；见地超过老师，才配接这个法。</p>
+    <p>你品品这句话。禅宗传的不是一套可以照抄的东西，老师最怕的，恰恰是学生把他抄得一模一样。这股劲儿，贯穿整本《传心法要》。</p>
+    <p>再说裴休。他不是一般信佛的官员。晚唐有名的士大夫，后来做到宰相，字也写得好。更要紧的是，他早年跟华严宗的大德圭峰宗密交往极深，宗密好几部大书的序都是他写的。换句话说，裴休是揣着满肚子佛学来见黄檗的，经论、判教、名相，样样门儿清。</p>
+    <p>这一点一定记住，它决定了整本书的火力方向。黄檗面对的不是什么都不懂的初学者，而是一个学问太多的人。所以他翻来覆去要拆的，正是“知解”，那些你以为已经懂了的东西。</p>
+  </div>
+  <aside class="tea"><span class="tl">喝口茶 · 高僧何在</span>
+    <p>灯录里记着他俩初见的情形，很有味道。裴休在地方上做官，有一天进寺烧香，看见墙上画着高僧像，就问执事：这画的是什么？执事说：高僧的真容。裴休说：“真仪可观，高僧何在？”真容在这儿看得见，高僧在哪里？执事答不上来。</p>
+    <p>裴休又问：这儿有参禅的人吗？执事说：最近来了个和尚，在寺里干杂活，有点像禅僧。那就是黄檗，当时他隐在寺里扫地。请来以后，裴休把问题又问了一遍。黄檗高声叫：“裴休！”裴休应了一声。黄檗说：“在什么处？”</p>
+    <p>高僧在哪里？就在那个应声的地方。这一问一答，已经是整本书的预告片了。</p>
+  </aside>
+  <figure class="yuan">
+    <blockquote>
+      <p>有大禅师，法讳希运，住洪州高安县黄檗山鹫峰下，乃曹溪六祖之嫡孙……独佩最上乘离文字之印，唯传一心，更无别法；心体亦空，万缘俱寂。如大日轮升虚空中，光明照耀，净无纤埃。证之者无新旧，无浅深；说之者不立义解，不立宗主，不开户牖。直下便是，动念即乖，然后为本佛。故其言简，其理直，其道峻，其行孤。四方学徒望山而趋，睹相而悟，往来海众常千余人。</p>
+      <p>予会昌二年廉于钟陵，自山迎至州，憩龙兴寺，旦夕问道。大中二年廉于宛陵，复去礼迎至所部，安居开元寺，旦夕受法。退而纪之，十得一二，佩为心印，不敢发扬。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　法讳：法名　·　廉：任观察使，监察一方　·　钟陵：洪州，今江西南昌一带　·　宛陵：宣州，今安徽宣城　·　户牖：门和窗</figcaption>
+  </figure>
+  <div class="talk">
+    <p>序是裴休在大中十一年，也就是公元857年写的，那时黄檗已经圆寂了。这段序我建议你背下来，它就是全书的缩写。</p>
+    <p>“唯传一心，更无别法。”这八个字，是黄檗一辈子说的所有话加起来的总和。后面七千字，都是对着不同的误会，从不同的角度，把这一句再说一遍。</p>
+    <p>“心体亦空，万缘俱寂。如大日轮升虚空中，光明照耀，净无纤埃。”这里出现了全书最核心的画面：虚空里升起一轮太阳。页面最上头那幅图就是照着这句画的，第三讲我们专门讲它。</p>
+    <p>接着裴休讲黄檗说法的路数：“不立义解，不立宗主，不开户牖。”不立义解，是不搞一套解释系统；不立宗主，是不立一个“我们这派的宗旨是什么”；不开户牖，是不给你开个门、开扇窗，让你从这儿进、从那儿出。为什么？因为“直下便是，动念即乖”，当下就是，一动念头去够它就拧了。你一开门，人就以为“门里”和“门外”是两回事了。</p>
+    <p>然后是四个字的评语。你把它们当成读这本书的四把钥匙。</p>
+    <p><b>言简</b>，话少，没有铺垫。别指望他先下定义、再推论、再总结。</p>
+    <p><b>理直</b>，道理不拐弯，从头到尾就一个意思。你读着觉得他老在重复，那不是啰嗦，是他一直在堵你想绕过去的那条小路。</p>
+    <p><b>道峻</b>，峻是陡，像悬崖。这本书不给你台阶，没有“先修这个、再修那个”。后面黄檗自己会说，很多人走到这儿“望崖而退”。</p>
+    <p><b>行孤</b>，行事孤高，不随大流，也不讨好谁。</p>
+    <p>再看“退而纪之，十得一二”。裴休很老实：我回去凭记忆记下来，十成里只记住一两成。这句话我很喜欢。它提醒我们，手上这本书本身就只是指月的那根手指，还是一根不全的手指。连记录的人都不把它当全部，咱们就更不必抱着字句不放了。</p>
+    <p>顺带说一下时代。会昌二年是842年，大中二年是848年，中间夹着那场有名的“会昌法难”，唐武宗大规模拆寺院、勒令僧尼还俗。裴休两次请法，一次在法难前夕，一次在法难过后、佛教刚缓过气来的时候。你想想那个情景：外面庙被拆、像被毁，黄檗讲的偏偏是“不著相”“不向外求”。庙拆得掉，这颗心拆不掉。带着这个背景读，味道会厚一些。</p>
+  </div>
+  <p class="key">全书只有一句话：唯传一心，更无别法。其余七千字，都是对着不同的误会，把这句话再说一遍。</p>
+  <div class="think"><b>课后琢磨</b><p>裴休问“高僧何在”，黄檗叫了他一声。下次有人在背后叫你名字，你回头答应的那一下，留意看看：那一下里，有没有“找”？</p></div>
+  <label class="done"><input type="checkbox" id="d1" data-l="l1">这一讲我读完了</label>
+</section>
+
+<section class="lec" id="l2">
+  <header class="lh"><span class="no">第二讲 · 总纲</span><h2>一心：当体便是，动念即乖</h2><p class="hook">他讲的“心”，很可能不是你脑子里那个“心”。要紧的不是去找一个心，而是别在心上再生一个心。</p></header>
+  <figure class="yuan">
+    <blockquote>
+      <p>师谓休曰：诸佛与一切众生，唯是一心，更无别法。此心无始已来，不曾生不曾灭，不青不黄，无形无相，不属有无，不计新旧，非长非短，非大非小，超过一切限量、名言、踪迹、对待，当体便是，动念即乖。犹如虚空，无有边际，不可测度。唯此一心即是佛，佛与众生更无别异。但是众生著相外求，求之转失，使佛觅佛，将心捉心，穷劫尽形终不能得。不知息念忘虑，佛自现前。</p>
+      <p>此心即是佛，佛即是众生。为众生时此心不减，为诸佛时此心不添。乃至六度万行、河沙功德，本自具足，不假修添。遇缘即施，缘息即寂。若不决定信此是佛，而欲著相修行以求功用，皆是妄想，与道相乖。……如今学道人不悟此心体，便于心上生心，向外求佛，著相修行，皆是恶法，非菩提道。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　乖：背离、拧了　·　对待：相对的两头，如有无、大小、凡圣　·　穷劫尽形：穷尽无量劫、用尽这一生　·　六度万行：布施、持戒、忍辱等一切修行</figcaption>
+  </figure>
+  <div class="talk">
+    <p>这是正文第一段，也是全书的总纲。黄檗一开口，没寒暄，没铺垫，直接把最底下那张牌亮出来：诸佛和一切众生，只是一个心，没有别的法。</p>
+    <p>你可能会想：这话听过啊，“即心是佛”，禅宗天天讲。别急，咱们一句一句看他怎么讲，你会发现他说的“心”，跟你平时脑子里那个“心”，多半不是一回事。</p>
+    <p>先看他怎么形容这个心。一口气一大串“不”：不曾生不曾灭，不青不黄，无形无相，不属有无，不计新旧，非长非短，非大非小。最后来一句总的：“超过一切限量、名言、踪迹、对待。”</p>
+    <p>这一串“不”，你别当形容词去记。它的作用像剥洋葱，你心里只要给这个心安上一个样子，他就剥掉一层。你想它是光明的？不青不黄。你想它很大、无边无际？非大非小。你想它是“有”的一样东西？不属有无。你想它是“空”的、什么都没有？照样不属有无。</p>
+    <p>“对待”这个词要特别留意。古文里它不是“对待别人”的意思，是“相对的两头”：有和无、大和小、凡和圣、迷和悟。我们的脑子天生靠这种两头来认东西，要认得“大”，得有“小”衬着。黄檗说这个心超过一切对待，意思是：你脑子惯用的那套“对比着认识”的办法，够不着它。</p>
+    <p>那怎么办？他接着给了八个字，这八个字是整本书的心脏：<b>当体便是，动念即乖。</b></p>
+    <p>“当体”，就是它本身、就在这儿。“乖”，是背离、拧了。当下这个就是；你一动念头想去认识它、抓住它、确认它，就已经拧了。</p>
+    <p>打个比方。你现在看着这行字，看得清清楚楚。那个“正在看”，需要你去找吗？不需要，它已经在了。可要是我说：来，把那个“正在看的”找出来给我瞧瞧——你就开始忙了，转过头去“看那个看”，结果找到的全是被看到的东西，“看”本身反倒溜了。这就是“将心捉心”。</p>
+    <p>黄檗这儿用了两个很狠的词：使佛觅佛，将心捉心。拿着佛去找佛，用心去捉心。就像骑在驴背上到处问人：我的驴呢？你找得越认真，越说明你没意识到自己就骑在上面。所以他说“求之转失”，越求越丢；“穷劫尽形终不能得”，找一辈子、找无量劫也找不着。不是因为它太远，是“找”这个动作本身，就把它推成了一个“在别处的东西”。</p>
+    <p>出路呢？“不知息念忘虑，佛自现前。”注意，他用的是“息”和“忘”，不是“灭”和“压”。不是让你拿锤子把念头砸死，那又是一个新的动念了。是你不再跟着那股“找”的劲儿跑，它自己就歇了。歇下来，本来就在的自然显出来，用不着你去“现”它。</p>
+    <p>第二段里有两句，我希望你多读几遍：“为众生时此心不减，为诸佛时此心不添。”</p>
+    <p>分量很重。你现在这副烦恼重重、迷迷糊糊的样子，这个心一分没少；将来哪天成了佛，这个心也一分没多。修行不是往里头加东西，迷也没从里头减东西。</p>
+    <p>那修行还有什么用？他紧跟着就答了：“六度万行、河沙功德，本自具足，不假修添。遇缘即施，缘息即寂。”</p>
+    <p>“遇缘即施，缘息即寂”这八个字特别美。黄檗不是说“别布施了、别持戒了，反正本来具足”。他说的是：功德本来就在，碰上因缘，它自己就流出来，看见人有难，手自然就伸过去，这就是布施；事情过去了，它就安静下来，不留一个“我刚做了件好事”的影子。像镜子，东西来了就照，走了就空，从来不用镜子“努力去照”。</p>
+    <p>所以黄檗反对的不是修行，是“著相修行以求功用”，揣着一个“我要靠这个换成佛”的算盘去修。算盘一打，你就已经默认了：佛在那边，我在这边，中间隔着一段要拿功德去填的路。这一默认，就是他最后说的“心上生心”。</p>
+    <p>“心上生心”这四个字，你可以当一面小镜子随身带着。本来就是一个心，偏要在它上头再生出一个心：“我要成佛的心”“我要开悟的心”“我怎么还没开悟的焦虑之心”。等于头上再安一个头。黄檗说这些“皆是恶法”，话很重，但你想想就明白：最磨人的，往往不是烦恼本身，是为烦恼再烦一次。</p>
+  </div>
+  <p class="key">不是去找一个心，而是别在心上再生一个心。当体便是，动念即乖。</p>
+  <div class="think"><b>课后琢磨</b><p>下次为一件事烦的时候，留意一下：有没有“因为自己正在烦，又烦了一层”？那第二层，就是心上生心。看见它就行，不用赶它。</p></div>
+  <label class="done"><input type="checkbox" id="d2" data-l="l2">这一讲我读完了</label>
+</section>
+
+<section class="lec" id="l3">
+  <header class="lh"><span class="no">第三讲 · 核心画面</span><h2>虚空与日轮：明暗来去，天从来不动</h2><p class="hook">亮是境，暗也是境。要看的不是太阳和黑夜，是那个让明暗都能发生、自己却不明不暗的。</p></header>
+  <figure class="yuan">
+    <blockquote>
+      <p>佛与众生，一心无异。犹如虚空，无杂无坏；如大日轮，照四天下。日升之时，明遍天下，虚空不曾明；日没之时，暗遍天下，虚空不曾暗。明暗之境自相陵夺，虚空之性廓然不变。佛及众生，心亦如此。若观佛作清净光明解脱之相，观众生作垢浊暗昧生死之相，作此解者，历河沙劫终不得菩提，为著相故。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　陵夺：欺压、争抢　·　廓然：空阔无碍的样子　·　河沙劫：像恒河沙那么多的劫，极言其久</figcaption>
+  </figure>
+  <div class="talk">
+    <p>这一讲只讲一个画面，就是页面最上头那幅：一片天，一轮太阳。你可以回去拖一拖滑块，看太阳升起来、落下去。</p>
+    <p>黄檗说：太阳升起来，整个天下都亮了，可虚空本身亮过吗？没有。太阳落下去，整个天下都黑了，虚空本身黑过吗？也没有。亮和暗在那里你争我夺、轮流坐庄，“自相陵夺”这个词用得真好，陵是欺压，夺是抢；而虚空的性子“廓然不变”。</p>
+    <p>然后他把这幅画翻过来，套在人身上：“佛及众生，心亦如此。”</p>
+    <p>说得生活一点。今天心情好，脑子清楚，觉得世界亮堂，这是日升。明天被人误会了，事情搞砸了，夜里睡不着，觉得一片灰，这是日没。我们平时就把这些明明暗暗当成了“我的心”：心情好就是我好，心情坏就是我坏。黄檗说，这些都是天上来来去去的光线，它们真实地发生着，但它们不是那片天。那片天从来没被照亮过，也从来没被弄黑过。</p>
+    <p>讲到这儿，很多人会松一口气：哦，心里那些黑的东西，伤不着本心。这没错。可黄檗马上来了个回马枪，这一枪特别要紧：</p>
+    <p>“若观佛作清净光明解脱之相，观众生作垢浊暗昧生死之相，作此解者，历河沙劫终不得菩提。”</p>
+    <p>他连“亮”也不放过。你以为佛就是一种特别光明、特别清净、特别解脱的状态？那你还是把日升当成了虚空。不少修行人在这儿卡很久：某天打坐，忽然身心通透、一片光明，欢喜得不得了，心想“就是这个了”，然后天天去追这个光明，追不着就沮丧。黄檗说，这照样是著相，只不过著的是一个漂亮的相。光明是境，黑暗也是境，佛不在光明那一边。</p>
+    <p>所以这幅图得会看：要看的不是太阳，也不是黑夜，是那个让亮和暗都能发生、自己却不亮也不暗的。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>言佛真法身犹若虚空，此是喻法身即虚空，虚空即法身。……若定言有虚空，虚空不是法身；若定言有法身，法身不是虚空。但莫作虚空解，虚空即法身；莫作法身解，法身即虚空。虚空与法身无异相，佛与众生无异相，生死与涅槃无异相，烦恼与菩提无异相。离一切相即是佛。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　法身：佛的真身，在这里就是本心　·　定言：一口咬定地说</figcaption>
+  </figure>
+  <div class="talk">
+    <p>可是我刚说“那个”的时候，你脑子里是不是又冒出一幅“虚空”的图像：一大片空空的、透明的、无边无际的什么？黄檗早防着这一手了。</p>
+    <p>“但莫作虚空解，虚空即法身；莫作法身解，法身即虚空。”这话绕，我给你拆开。虚空只是个比喻。你要真把法身想象成一大片空间，那你想出来的那片空间，就又成了一个相，一幅你脑子里的画。所以他说：你别在“虚空”上起解，它就是法身；你别在“法身”上起解，它就是虚空。你一“定言有”，一口咬定有这么个东西，它就不是了。</p>
+    <p>这是读禅宗书最难、也最妙的地方：每个比喻都是递给你过河的筏子，过了河要放下；你要是扛着筏子上岸，比喻就成了新的包袱。我画的那幅天空也一样，看懂了，就把它忘了。</p>
+    <p>接着他一口气列了四对：虚空与法身、佛与众生、生死与涅槃、烦恼与菩提，“无异相”。然后一句收住：“离一切相即是佛。”</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>本源清净佛上，更不著一物。譬如虚空，虽以无量珍宝庄严，终不能住。佛性同虚空，虽以无量功德智慧庄严，终不能住。但迷本性，转不见耳。</p>
+    </blockquote>
+  </figure>
+  <div class="talk">
+    <p>这个比方我特别喜欢。你拿无量的珍宝去装点虚空，挂得上去吗？挂不上去，珍宝落下来了，虚空还是虚空。佛性也一样，拿无量的功德智慧去装点它，也挂不住。</p>
+    <p>这不是说功德智慧没用。它们在天上照样闪闪发光，照样利益众生，只是改变不了那片天。你本来就不缺，所以也没法再往上加。</p>
+    <p>那我们为什么看不见？“但迷本性，转不见耳。”只是迷了，转过头去看别的了。留意这个“转”字：不是丢了，是转了身。转回来，就在那儿。</p>
+  </div>
+  <p class="key">明是境，暗也是境；天不曾明，也不曾暗。还有，别把“虚空”这个比喻也抱进怀里。</p>
+  <div class="think"><b>课后琢磨</b><p>下回心情特别好、觉得一切都通透的时候，问问自己：这份“明”，是天，还是太阳？</p></div>
+  <label class="done"><input type="checkbox" id="d3" data-l="l3">这一讲我读完了</label>
+</section>
+
+<section class="lec" id="l4">
+  <header class="lh"><span class="no">第四讲 · 门</span><h2>无心：不是没有念头，是不再劈成两头</h2><p class="hook">“即心是佛，无心是道。”前半句说的是什么，后半句说的是怎么到。无心这两个字，最容易被误会。</p></header>
+  <figure class="yuan">
+    <blockquote>
+      <p>供养十方诸佛，不如供养一个无心道人。何故？无心者，无一切心也。如如之体，内如木石，不动不摇；外如虚空，不塞不碍。无能所，无方所，无相貌，无得失。趋者不敢入此法，恐落空无栖泊处，故望崖而退，例皆广求知见。所以求知见者如毛，悟道者如角。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　如如：本来如此，不增不减　·　能所：能取的与所取的，即“我”和“对象”　·　栖泊：落脚、停靠　·　如毛如角：多如牛毛，少如麟角</figcaption>
+  </figure>
+  <div class="talk">
+    <p>如果说“一心”是黄檗的地基，“无心”就是他的门。《宛陵录》里有一句话，常被拿来概括黄檗一生的禅法：“即心是佛，无心是道。”</p>
+    <p>开头这句口气大得吓人：供养十方一切诸佛，不如供养一个无心道人。不是说无心的人比佛还了不起，是说：你供养诸佛，佛在那边、你在这边，那还是一个往外求的动作；一个无心的人，就是活生生的佛，用不着往外走一步。</p>
+    <p>那无心到底是什么？先说它不是什么。</p>
+    <p>它不是没心没肺，不是发呆，也不是把念头全压下去、脑子一片空白。要是这么理解，你就成了一块木头。黄檗确实说了“内如木石”，可你得看他紧接着的那句：“外如虚空，不塞不碍。”木石，是说里头不动不摇，不被境牵着跑；虚空，是说外头不塞不碍，什么都通得过、什么都容得下。光有木石没有虚空，那是死人；两样合起来，才是活泼泼的无心。</p>
+    <p>它是什么？他自己下了定义：“无心者，无一切心也。”后面跟着四个“无”：无能所，无方所，无相貌，无得失。</p>
+    <p>“能所”是关键。能，是能看的那个；所，是被看的那个。能求的我，所求的佛；能修的人，所证的果。我们几乎每个念头都是这个架子：一个“我”在这头，一个“东西”在那头。无心，就是这个“这头和那头”的架子不再搭起来。不是念头没了，是那种劈成两半、一头去抓另一头的架势没了。</p>
+    <p>然后黄檗说了一句很懂人的话，懂到有点心疼：“趋者不敢入此法，恐落空无栖泊处，故望崖而退。”</p>
+    <p>想往这条路上走的人，走到门口不敢进了。怕什么？怕一脚踩空，没地方落脚。人总要抓点什么：一个身份，一个信念，一份“我在进步”的感觉。现在跟他说，放下能所，什么都别抓，他往下一看，像悬崖，就退回去了。退回去干什么？“例皆广求知见”，都去搜罗知识见解了。知见是抓得住的，攒得起来的，读一本书多一点，听一堂课多一点，很踏实。</p>
+    <p>所以他叹一句：“求知见者如毛，悟道者如角。”追知见的人多如牛毛，真悟道的人少如麟角。</p>
+    <p>说到这儿，我得给咱俩泼盆冷水：咱们这十讲，搞不好也是“广求知见”。读得越多、记得越多，越觉得踏实，小心，那份踏实可能就是你没敢跳的那道崖边。这话第八讲我还要说。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>恒河沙者，佛说是沙。诸佛菩萨、释梵诸天步履而过，沙亦不喜；牛羊虫蚁践踏而行，沙亦不怒；珍宝馨香，沙亦不贪；粪尿臭秽，沙亦不恶。此心即无心之心，离一切相，众生诸佛更无差别。但能无心，便是究竟。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　释梵诸天：帝释天、梵天等天神</figcaption>
+  </figure>
+  <div class="talk">
+    <p>恒河沙这一段，是黄檗最动人的文字之一。佛菩萨、天神踩着沙子走过，沙子不高兴；牛羊虫蚁踩过去，沙子也不恼；珍宝香料撒上去，沙子不贪；屎尿脏东西倒上去，沙子也不嫌。</p>
+    <p>你看，沙子不是没经历这些。诸佛走过，牛羊踩过，香的臭的都落在它身上，它全都承受了、全都托住了。它只是不往上加东西：不加喜，不加怒，不加贪，不加嫌。这就是“无心之心”。它不是麻木。麻木是什么都感觉不到；无心是什么都清清楚楚地到了，到了就到了，不再往上搭一层。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>此法即心，心外无法；此心即法，法外无心。心自无心，亦无无心者。将心无心，心却成有。默契而已，绝诸思议，故曰言语道断，心行处灭。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　默契：无言而相合　·　言语道断，心行处灭：语言的路断了，心念的去处也没了</figcaption>
+  </figure>
+  <div class="talk">
+    <p>最后这段是全书最精细、最容易一眼滑过去的：“心自无心，亦无无心者。将心无心，心却成有。”</p>
+    <p>它在防一个很隐蔽的坑。听我讲了这么半天无心，你心里很可能已经立了个志：好，我要做到无心！停。这个“我要做到无心”，本身就是一个心。拿一个心去“无”这个心，那个心反倒更“有”了。</p>
+    <p>就像夜里失眠，越是使劲想“我必须马上睡着”，越清醒。又像有人跟你说：接下来一分钟，千万别想一头白熊。你试试。</p>
+    <p>所以黄檗说：心本来就无心，你不用去“做”一个无心出来；也没有一个“无心的人”站在那儿，连“我现在很无心”这个形象都不要有。剩下的，他只给了四个字：“默契而已。”不是想通的，是对上的。像钥匙插进锁里，咔哒一声，不用解释。</p>
+  </div>
+  <aside class="tea"><span class="tl">喝口茶 · 无心的人还拜佛吗</span>
+    <p>灯录里有个故事正好回答这个问题。黄檗在盐官禅师那里的时候，后来当了皇帝的唐宣宗，那会儿还是个小沙弥。他看见黄檗在佛殿上礼佛，就挑衅说：“不著佛求，不著法求，不著僧求，长老礼拜，当何所求？”什么都不求，那你拜个什么？</p>
+    <p>黄檗说：“不著佛求，不著法求，不著僧求，常礼如是事。”我什么都不求，就这么拜。小沙弥还不服：那拜它干什么？黄檗抬手就是一巴掌。</p>
+    <p>你看，无心不是不拜，是拜而无所求。手照样合，头照样低，只是没有“我在拿礼拜换东西”的算盘。至于那一巴掌，咱们第九讲再说。</p>
+  </aside>
+  <p class="key">无心不是没有念头，是不再把一切劈成“我”和“那个”去抓。也别拿一个心去“做”无心。</p>
+  <div class="think"><b>课后琢磨</b><p>你最怕“放下”的是什么？那个东西，就是你的栖泊处。不用急着放，先把它看清楚。</p></div>
+  <label class="done"><input type="checkbox" id="d4" data-l="l4">这一讲我读完了</label>
+</section>
+
+<section class="lec" id="l5">
+  <header class="lh"><span class="no">第五讲 · 位置</span><h2>见闻觉知：粘上去不对，逃开去也不对</h2><p class="hook">无心了，眼睛还看不看、耳朵还听不听？这一段把两头的路都堵死了，留下的那条，就在你正在看、正在听的地方。</p></header>
+  <figure class="yuan">
+    <blockquote>
+      <p>此本源清净心，常自圆明遍照。世人不悟，只认见闻觉知为心，为见闻觉知所覆，所以不睹精明本体。但直下无心，本体自现，如大日轮升于虚空，遍照十方，更无障碍。故学道人唯认见闻觉知施为动作，空却见闻觉知，即心路绝，无入处。但于见闻觉知处认本心，然本心不属见闻觉知，亦不离见闻觉知。但莫于见闻觉知上起见解，亦莫于见闻觉知上动念，亦莫离见闻觉知觅心，亦莫舍见闻觉知取法。不即不离，不住不著，纵横自在，无非道场。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　见闻觉知：看、听、觉、知，一切感知与意识活动　·　精明本体：本来明澈的心体　·　施为动作：举止作为　·　道场：修道之处</figcaption>
+  </figure>
+  <div class="talk">
+    <p>上一讲讲无心，你心里可能已经有个担心：那我眼睛还看不看？耳朵还听不听？念头还转不转？这一讲黄檗正面回答。我觉得这一段是全书讲得最周全、最不留死角的，值得逐字读。</p>
+    <p>“见闻觉知”，就是眼看、耳听、身觉、心知，你可以理解成我们全部的感知和意识活动。</p>
+    <p>黄檗先点出第一种毛病：“世人不悟，只认见闻觉知为心。”多数人把这一串看、听、想、感受，当成了“我的心”。我看见了，所以我在；我想着，所以我在。结果“为见闻觉知所覆”，被它们盖住了，“不睹精明本体”。</p>
+    <p>好比一个人整天盯着电影，悲欢离合，哭了笑了，就是没意识到幕布本身。没有幕布什么都映不出来，可幕布从不跟着哭、跟着笑。（这个比方不全贴切，后面说为什么，你先用着。）</p>
+    <p>第一种毛病懂了，很多人立刻跑到另一头去：既然见闻觉知不是本心，那我全关掉！眼睛闭上，耳朵不听，念头切断，往里头找那颗“真心”。黄檗说：“空却见闻觉知，即心路绝，无入处。”你把这些全空掉，心的路就断了，连个进门的地方都没了。</p>
+    <p>为什么？因为本心不在见闻觉知之外的哪个角落。你闭上眼往里找，“找”这个动作，本身还是见闻觉知。你跳不出去，也用不着跳出去。</p>
+    <p>所以他给了一个非常精确的位置：“但于见闻觉知处认本心。”就在你看、你听、你觉、你知的这个地方认。紧跟着又补一句防摔的：“然本心不属见闻觉知，亦不离见闻觉知。”它不是见闻觉知的一部分，可它一刻也没离开过见闻觉知。</p>
+    <p>这就是幕布的比方不全贴切的地方：幕布和电影还是两样东西，你还能指着说“这是幕布、那是电影”。本心和见闻觉知之间，你指不出一条分界线。</p>
+    <p>然后是四个“莫”，最实用。我拿一个情景帮你过一遍。</p>
+    <p>假设清早你坐在窗边，外头一只鸟叫了一声。</p>
+    <p><b>莫于见闻觉知上起见解</b>：不在听到的东西上编一套说法，“这是喜鹊，喜鹊叫是好兆头，今天要有好事”。声音到了就到了，不必给它配个故事。</p>
+    <p><b>莫于见闻觉知上动念</b>：不在上面起贪恋或嫌恶，“真好听，再叫一声”，或者“吵死了，大清早的”。</p>
+    <p><b>莫离见闻觉知觅心</b>：不因为听说“本心不属见闻”，就把耳朵堵上，躲到“里面”去找一颗安静的真心。</p>
+    <p><b>莫舍见闻觉知取法</b>：不觉得这鸟叫是虚妄的、要丢掉，然后另去抓一个“真实的法”。</p>
+    <p>四条放在一起，你会发现是两两成对的：前两条防的是“粘上去”，后两条防的是“逃开去”。一个往里陷，一个往外躲，黄檗把两头都堵住了。</p>
+    <p>剩下的就是那十六个字，背下来：“不即不离，不住不著，纵横自在，无非道场。”</p>
+    <p>不即，不等同于它；不离，也不离开它；不住，不停在上面；不著，不粘在上面。这样你就“纵横自在”，横着竖着随便走，而且“无非道场”，在哪儿都是道场。坐在禅堂里是，挤地铁也是；读经是，回邮件也是。修行不必换地方，因为本心从来没离开过你此刻待的地方。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>所言同是一精明，分为六和合。一精明者，一心也；六和合者，六根也。……学道人皆知此，但不能免作一精明、六和合解，遂被法缚，不契本心。</p>
+    </blockquote>
+  </figure>
+  <div class="talk">
+    <p>“一精明、六和合”本是《楞严经》的话：一个精明之体，分成六根去和外境相合，眼对色、耳对声，一直到意对法。黄檗解释得很干净：一精明就是一心，六和合就是六根。</p>
+    <p>可他最后补了一刀：“学道人皆知此，但不能免作一精明、六和合解，遂被法缚。”还是那个老问题：大家都懂了这套说法，然后把“一精明”当成一样东西去抓，把“六和合”当成一套理论去背。懂了，反倒被这个“懂”捆住了。你看，黄檗对“懂”的警惕，几乎是本能。</p>
+  </div>
+  <p class="key">本心不属见闻觉知，也不离见闻觉知。粘上去不对，逃开去也不对，就在看、听、觉、知的当处认得。</p>
+  <div class="think"><b>课后琢磨</b><p>明天随便找一个声音，试一回“四个莫”：不编故事，不起好恶，不往里躲，不往外丢。别太用力，一用力，又成了“将心无心”。看看那一下是什么滋味。</p></div>
+  <label class="done"><input type="checkbox" id="d5" data-l="l5">这一讲我读完了</label>
+</section>
+
+<section class="lec" id="l6">
+  <header class="lh"><span class="no">第六讲 · 得与失</span><h2>额内珠：找到的，就是本来那一颗</h2><p class="hook">“实无所得”不是悲观，是说找回来的东西从来没丢过。向外找得再辛苦，也不是找到的原因；回头才是。</p></header>
+  <figure class="yuan">
+    <blockquote>
+      <p>世人闻道诸佛皆传心法，将谓心上别有一法可证可取，遂将心觅法，不知心即是法，法即是心。不可将心更求于心，历千万劫终无得日。不如当下无心，便是本法。如力士迷额内珠，向外求觅，周行十方，终不能得；智者指之，当时自见本珠如故。……及证道时，只证本心佛，历劫功用并是虚修。如力士得珠时，只得本额珠，不关向外求觅之力。故佛言：我于阿耨菩提实无所得。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　力士额珠：出自《涅槃经》　·　阿耨菩提：阿耨多罗三藐三菩提，无上正等正觉</figcaption>
+  </figure>
+  <div class="talk">
+    <p>还记得第一讲让你记住黄檗额头上那颗“珠子”吗？这一讲正好讲额头上的珠子。灯录说他额间隆起如珠，他自己说法偏又爱用“额内珠”打比方，你说巧不巧。</p>
+    <p>这个比方出自《涅槃经》。说有个大力士，眉间嵌着一颗金刚珠。有一回跟人角力，珠子被撞进了皮肉里，伤口长好了，珠子埋在里头，他自己不知道，以为丢了，急得到处找。后来一位良医告诉他：珠子没丢，就在你额头里。拿镜子一照，清清楚楚就在那儿。</p>
+    <p>黄檗借这个故事说了两层意思。</p>
+    <p>第一层，珠子从来没丢过。“智者指之，当时自见本珠如故。”“如故”两个字，一点没变，跟原来一模一样。你找回来的，不是一颗新珠子，也不是一颗被你修补过、擦亮过的珠子，就是原来那颗。</p>
+    <p>换个现在的版本：有人把眼镜推到头顶上，然后满屋子找眼镜，翻抽屉、掀沙发垫，越找越急。旁边有人笑：在你头上呢。他一摸，就在那儿。这时你问他：这一趟你找到了什么？严格说，他什么也没“得到”，眼镜本来就在头上。这就是“实无所得”。</p>
+    <p>第二层更扎心：“如力士得珠时，只得本额珠，不关向外求觅之力。”他重新看见珠子，跟他之前满世界跑了多远、找得多辛苦，没有关系。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>纵使三祇精进修行，历诸地位，及一念证时，只证元来自佛，向上更不添得一物。却观历劫功用，总是梦中妄为。</p>
+      <p>然证此心有迟疾。有闻法一念便得无心者；有至十信、十住、十行、十回向乃得无心者；有至十地乃得无心者。长短得无心乃住，更无可修可证，实无所得，真实不虚。一念而得，与十地而得者，功用恰齐，更无深浅，只是历劫枉受辛勤耳。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　三祇：三大阿僧祇劫，经中说菩萨成佛所需的极长时间　·　十信、十住、十行、十回向、十地：菩萨修行的阶位　·　迟疾：慢和快</figcaption>
+  </figure>
+  <div class="talk">
+    <p>这段听着有点残忍吧？那我这么多年读经、打坐、吃苦，全白费了？黄檗说得更直白：一念之间得无心的人，跟修到十地才得无心的人，“功用恰齐，更无深浅，只是历劫枉受辛勤耳”。功夫一样，没有深浅，后者只是白白多吃了许多劫的苦。</p>
+    <p>这句话得放稳了理解，不然很容易读歪。</p>
+    <p>他不是说“努力没用”，他是说“往外找的那部分力气，跟找到没有因果关系”。找眼镜的人抽屉翻得再勤，也不会因此让眼镜出现在抽屉里。真正让他找着的，是有人一指、他一摸，是那个“回头”。</p>
+    <p>那为什么有人一念就回头，有人要很久？黄檗自己也承认“证此心有迟疾”，有快有慢，这话很老实。慢的人，也许要在外面找得够累了，才肯停下来摸一摸自己的头。从这个意义上说，那些辛苦也不是一无是处，它们让你累到肯回头。可到了回头那一刻你会发现，那颗珠子一点也没有因为你辛苦而更亮。</p>
+    <p>还有一句别漏了：“长短得无心乃住，更无可修可证。”不管长短，到了无心就停了，再没什么可修可证。修行不是一条没有尽头的上坡路，它有一个“到了”；而到了的标志，恰恰是发现原来没地方要去。</p>
+    <p>最后，“我于阿耨菩提实无所得”是《金刚经》里佛的原话。阿耨菩提，就是佛教里最高的那个觉悟。佛说他对这最高的觉悟“实无所得”，不是谦虚，是实情：觉悟不是一件你能拿到手、揣进兜里、从此“拥有”的东西。有所得，就有所失；有个东西可拿，就有个东西可丢。本来就是你自己的，谈不上得，也谈不上失。</p>
+  </div>
+  <aside class="tea"><span class="tl">喝口茶 · 顿和渐打架吗</span>
+    <p>你可能听过“顿悟”“渐修”之争。黄檗在这里的立场很清楚：悟是顿的，要么回头了，要么没回头，没有“回了一半头”。可他也不天真，第十讲你会看到他说“但得三年五年或十年，须得个入头处”。</p>
+    <p>两句话放一起并不矛盾：转身在一念之间，把这一转身在日子里养熟，是要时间的。</p>
+  </aside>
+  <p class="key">找到的就是本来的，不多一分，所以说“实无所得”。往外找得再苦，也不是找到的原因；回头才是。</p>
+  <div class="think"><b>课后琢磨</b><p>你心里有没有一幅“等我修到某个程度，就会变成另一个人”的画面？如果有，想想黄檗看到这幅画，会说什么。</p></div>
+  <label class="done"><input type="checkbox" id="d6" data-l="l6">这一讲我读完了</label>
+</section>
+
+<section class="lec" id="l7">
+  <header class="lh"><span class="no">第七讲 · 用功</span><h2>心与境：不是境碍着心，是心碍着境</h2><p class="hook">从这一讲开始，从“见地”转到“用”上：明白了这些，碰到事情怎么办。要除的是心，不是事。</p></header>
+  <figure class="yuan">
+    <blockquote>
+      <p>凡夫取境，道人取心，心境双忘，乃是真法。忘境犹易，忘心至难。人不敢忘心，恐落空无捞摸处，不知空本无空，唯一真法界耳。</p>
+      <p>凡夫皆逐境生心，心遂忻厌。若欲无境，当忘其心。心忘即境空，境空即心灭。若不忘心而但除境，境不可除，只益纷扰。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　忻厌：欣喜与厌恶　·　捞摸：抓取、摸索　·　纷扰：纷乱</figcaption>
+  </figure>
+  <div class="talk">
+    <p>前面五讲，一直在讲见地，本心是什么样子。从这一讲起往“用”上走。</p>
+    <p>第一段是三级台阶，非常清楚。</p>
+    <p><b>凡夫取境</b>：普通人抓的是外面的东西，钱、名声、别人的眼光、事情的结果。</p>
+    <p><b>道人取心</b>：修道的人懂得回过头来，不抓外面了，改抓心：我要心安，我要清净，我要开悟。这已经进了一大步。</p>
+    <p>可黄檗说还不够：“心境双忘，乃是真法。”心和境两头都放下，才是真法。</p>
+    <p>为什么“取心”还不够？因为一“取”，又有能所了：一个我在这头，抓着一颗叫“心”的东西。比起抓钱抓名，这东西高级了一点，可抓的姿势一模一样。</p>
+    <p>接着：“忘境犹易，忘心至难。”放下外面的东西还算容易，经历过大起大落的人，名利多少能看淡。可放下那个“正在修行的我”、那颗“追求清净的心”，难上加难。难在哪儿？还是老原因：“恐落空无捞摸处”，怕掉进空里，什么都捞不着、摸不着。这跟第四讲的“望崖而退”是同一个怕。黄檗把人性看得很透：人最后舍不得的，往往是那个“在舍”的自己。</p>
+    <p>他安慰了一句：“不知空本无空，唯一真法界耳。”你怕的那个空，底下并没有一个“空”等着吞掉你。掉下去，接住你的是整个法界。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>凡人多为境碍心，事碍理，常欲逃境以安心，屏事以存理，不知乃是心碍境，理碍事。但令心空，境自空；但令理寂，事自寂。勿倒用心也。凡人多不肯空心，恐落于空，不知自心本空。愚人除事不除心，智者除心不除事。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　屏：屏除、推开　·　倒用心：把力气用反了</figcaption>
+  </figure>
+  <div class="talk">
+    <p>这一段我特别想跟你细聊，它太贴近现在的人了。</p>
+    <p>“凡人多为境碍心，事碍理，常欲逃境以安心，屏事以存理。”一般人觉得，是外境妨碍了我的心：要是没有这个烦人的同事、这堆做不完的事、这座吵闹的城市，我就能安心了。所以想逃，换工作，换城市，去山里住一阵。</p>
+    <p>黄檗说你弄反了：“不知乃是心碍境，理碍事。”不是境碍着心，是心碍着境。那颗抓来抓去、喜恶分明的心，才是让境变得那么碍事的原因。“勿倒用心也”，别把力气用反了。</p>
+    <p>你想想是不是这样：有人逃到山里，头一个礼拜神清气爽，第二个礼拜开始嫌虫子多、网太慢、邻居太闲。境换了，那颗挑挑拣拣的心原封不动跟过去了。上一段说的“若不忘心而但除境，境不可除，只益纷扰”，就是这个：光想着清除外境，外境是清不完的，越清越乱。</p>
+    <p>于是有了那句名言：<b>愚人除事不除心，智者除心不除事。</b></p>
+    <p>我特别想强调“不除事”三个字。黄檗没让你辞职、断绝来往、什么都不干。事照做，同事照处，城市照住；要除的，是那颗在事上粘来粘去、嫌来嫌去的心。事是除不尽的，也不需要除尽。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>然舍有三等：内外身心一切俱舍，犹如虚空，无所取著，然后随方应物，能所皆忘，是为大舍。若一边行道布德，一边旋舍，无希望心，是为中舍。若广修众善，有所希望，闻法知空，遂乃不著，是为小舍。大舍如火烛在前，更无迷悟；中舍如火烛在傍，或明或暗；小舍如火烛在后，不见坑阱。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　旋舍：随即放下　·　随方应物：到什么处境，就回应什么事　·　坑阱：陷坑</figcaption>
+  </figure>
+  <div class="talk">
+    <p>最后是“三种舍”，比喻很漂亮，我给你理一理。</p>
+    <p><b>小舍</b>：先是广修众善，心里有所希望，想得福报、想得好名声；后来听了佛法，知道一切是空，这才不执著了。好比举着火把，可火把在身后：路走过了才被照亮，前面的坑看不见。舍是有的，只是总慢半拍，事后才放下。</p>
+    <p><b>中舍</b>：一边做好事，一边就放下，做的时候就不存指望。好比火把在身边，有时照得到，有时照不到，或明或暗。</p>
+    <p><b>大舍</b>：里里外外、身心一切都舍，像虚空一样无所取著，然后“随方应物”，到哪儿应哪儿的事，能所都忘了。好比火把在前头，路全照亮了，“更无迷悟”，连迷和悟这回事都不存在了。</p>
+    <p>注意，大舍不是什么都不做，而是“随方应物”，做得更自在、更恰到好处。舍掉的是那份“有所取著”，不是舍掉生活。</p>
+  </div>
+  <p class="key">不是境碍着心，是心碍着境。除心，不除事。</p>
+  <div class="think"><b>课后琢磨</b><p>最近有没有冒出过“要是没有某某，我就能安心了”？把这句话反过来说一遍：要是没有我这颗嫌着某某的心……</p></div>
+  <label class="done"><input type="checkbox" id="d7" data-l="l7">这一讲我读完了</label>
+</section>
+
+<section class="lec" id="l8">
+  <header class="lh"><span class="no">第八讲 · 药与毒</span><h2>方便与知解：黄叶能止啼，但不是金子</h2><p class="hook">这一讲的话最容易断章取义。法是对症的药；不消化的知解是毒，包括从这本书里读来的。</p></header>
+  <figure class="yuan">
+    <blockquote>
+      <p>为有贪嗔痴，即立戒定慧；本无烦恼，焉有菩提？故祖师云：佛说一切法，为除一切心；我无一切心，何用一切法？</p>
+    </blockquote>
+  </figure>
+  <div class="talk">
+    <p>先看这句：因为有贪嗔痴，才立了戒定慧去对治；本来就没有烦恼，哪来一个菩提？然后引了祖师的话：“佛说一切法，为除一切心；我无一切心，何用一切法？”</p>
+    <p>这话潇洒，很多人一读就兴奋：好，那我不用守戒、不用打坐、不用读经了！停一下。看清楚这句话的条件：“我无一切心”。你真的无一切心了吗？还会被人一句话气得睡不着，还会为一点得失翻来覆去，那你就还有“一切心”，“一切法”对你就还有用。这句话是已经下了船的人说的：船是渡河用的，过了河不必再扛着。可你还站在河中间就把船拆了，那叫跳河，不叫解脱。</p>
+    <p>那黄檗为什么还要这么说？因为站在他面前的是裴休这样的人，不是缺法，是法太多。对一个口袋里塞满了药的人，最该提醒的是：药是治病的，不是拿来收藏的。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>言化城者，二乘及十地、等觉、妙觉，皆是权立接引之教，并为化城。言宝所者，乃真心本佛自性之宝。……宝所不可指，指即有方所，非真宝所也。故云在近而已，不可定量言之。</p>
+      <p>如来所说，皆为化人。如将黄叶为金，止小儿啼，决定不实。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　化城：《法华经》里导师变化出来的城，喻方便　·　宝所：真正的目的地，喻本心　·　二乘：声闻、缘觉　·　权立：暂时设立</figcaption>
+  </figure>
+  <div class="talk">
+    <p>化城出自《法华经》。一群人去远方取宝，路又长又险，走到半路累得想放弃。领路人用神通在半道变出一座城，说：到了，进城歇歇吧。大家进城休息，缓过劲来。领路人这才把城收了，说：这城是我变的，宝所还在前头，咱们接着走。</p>
+    <p>黄檗说，二乘，乃至菩萨的十地、等觉、妙觉这些阶位，“皆是权立接引之教”，全是化城，临时搭起来接引人的。真正的宝所在哪儿？“宝所不可指，指即有方所。”一指，就有方向、有地点了，那就不是真宝所了。只能说“在近而已”，很近。近到什么程度？近到没法指。还记得那副推到头顶上的眼镜吗？</p>
+    <p>黄叶的比喻更朴素。小孩哭闹，大人随手捡片黄叶子说：别哭了，给你金子。孩子就不哭了。</p>
+    <p>这话要两面看。一面，黄叶确实不是金子，佛说的种种法都不是终极的实物，不能供起来当金子。另一面，黄叶确实让孩子不哭了，方便是起作用的，是慈悲。黄檗没说“别给孩子黄叶”，他说的是：孩子不哭了，别把黄叶锁进保险柜。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>我此禅宗，从上相承已来，不曾教人求知求解。只云学道，早是接引之词。然道亦不可学，情存学解，却成迷道。……古人心利，才闻一言，便乃绝学，所以唤作绝学无为闲道人。今时人只欲得多知多解，广求文义，唤作修行，不知多知多解翻成壅塞。唯知多与儿酥乳吃，消与不消都总不知。三乘学道人皆是此样，尽名食不消者。所谓知解不消，皆为毒药。</p>
+      <p>三乘教网，只是应机之药，随宜所说，临时施设，各各不同。但能了知，即不被惑。第一不得于一机一教边守文作解。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　情存学解：心里存着“学到一个理解”的念头　·　绝学：学到头，不再需要学　·　酥乳：奶酪、乳品　·　壅塞：堵塞　·　应机：对应根机</figcaption>
+  </figure>
+  <div class="talk">
+    <p>这是全书最“刺人”的一段，专刺读书人。</p>
+    <p>“今时人只欲得多知多解，广求文义，唤作修行，不知多知多解翻成壅塞。”现在的人只想多知道一点、多理解一点，到处搜罗经文义理，还管这叫修行；不知道知得多、解得多，反倒堵住了。“唯知多与儿酥乳吃，消与不消都总不知。”就像只顾拼命给孩子喂奶喂酥，消化不消化，一概不问。</p>
+    <p>然后一句狠话：<b>所谓知解不消，皆为毒药。</b></p>
+    <p>注意，他说的是“不消”的。吃进去、消化了、化成你的力气，那是营养；吃进去、堆在那里、变成跟人辩论的谈资、变成“这个我懂”的优越感，那就是毒。</p>
+    <p>再看前面那句：“古人心利，才闻一言，便乃绝学，所以唤作绝学无为闲道人。”绝学不是不学，是学到了头、不再需要学。一句话就够了，因为那一句真吃进去了。</p>
+    <p>在这儿我得停一下，跟你说句体己话。咱们这十讲，本身就是一大碗酥乳。我讲得越细，你记得越多，这个风险就越大。所以每讲后面的“课后琢磨”，我从来不出“请解释某某概念”这种题，都是让你回到自己身上看一眼，那就是在消化。哪天你发现这些讲法忘得差不多了，可碰到事情时，心里那股“抓”的劲儿松了一点，那才是真吃进去了。</p>
+    <p>最后，黄檗给一切教法定了性：“三乘教网，只是应机之药，随宜所说，临时施设，各各不同。”都是对症下药，随机而说，临时搭的架子。“第一不得于一机一教边守文作解。”最要紧的，是别在某一句、某一种教法上死守字面。这句话，对《传心法要》本身也一样适用。</p>
+  </div>
+  <p class="key">法是黄叶，能止啼，不是金子。不消化的知解是毒药，包括从这本书里读来的。</p>
+  <div class="think"><b>课后琢磨</b><p>读到这里，你心里记下了哪几句“金句”？挑一句问问自己：它是我消化了的，还是我收藏起来的？</p></div>
+  <label class="done"><input type="checkbox" id="d8" data-l="l8">这一讲我读完了</label>
+</section>
+
+<section class="lec" id="l9">
+  <header class="lh"><span class="no">第九讲 · 现场</span><h2>问答现场：他不替你答题，他拆地基</h2><p class="hook">前八讲是黄檗在“讲”。这一讲去现场，看他怎么“答”。几段问答，几乎每一段都是同一个手法。</p></header>
+  <div class="talk">
+    <p>书的后半部分，是一连串问答。问的人有时是裴休，有时是别的僧人，原文只记作“问”“云”。你读的时候，可以想象一个很认真、很有学问、也很着急的人，在黄檗面前一次次扑空。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote class="dlg">
+      <p><b>问</b><span>如何是道？如何修行？</span></p>
+      <p><b>师</b><span>道是何物，汝欲修行？</span></p>
+      <p><b>问</b><span>诸方宗师相承参禅学道如何？</span></p>
+      <p><b>师</b><span>引接钝根人语，未可依凭。</span></p>
+      <p><b>问</b><span>此即是引接钝根人语，未审接上根人复说何法？</span></p>
+      <p><b>师</b><span>若是上根人，何处更就人觅？他自己尚不可得，何况更别有法当情？</span></p>
+      <p><b>问</b><span>若如此，则都不要求觅也？</span></p>
+      <p><b>师</b><span>若与么，则省心力。</span></p>
+      <p><b>问</b><span>如是则浑成断绝，不可是无也。</span></p>
+      <p><b>师</b><span>阿谁教他无？他是阿谁，你拟觅他？</span></p>
+      <p><b>问</b><span>既不许觅，何故又言莫断他？</span></p>
+      <p><b>师</b><span>若不觅，便休，即谁教你断？你见目前虚空，作么生断他？</span></p>
+      <p><b>问</b><span>……应是不与人生解耶？</span></p>
+      <p><b>师</b><span>我不曾障你，要且解属于情，情生则智隔。</span></p>
+    </blockquote>
+    <figcaption><b>字眼</b>　与么：这样　·　浑成断绝：全都断灭了　·　阿谁：谁　·　作么生：怎么　·　情：情识，凭习惯分别去估量的心，不是“感情”</figcaption>
+  </figure>
+  <div class="talk">
+    <p>头一句就够狠。“如何是道？如何修行？”任何认真的人都会这么问，再正常不过。黄檗反问：“道是何物，汝欲修行？”道是个什么东西，你要去修它？</p>
+    <p>这个问题底下埋着一个前提：道是个东西，在某个地方，我在这儿，要靠修行走过去。黄檗不回答“怎么走”，直接问“那东西在哪儿”。</p>
+    <p>有点像有人问你：北极再往北，是什么地方？你没法答“再往北是某某”，只能告诉他这个问题立不住，到了北极，往哪儿走都是南。</p>
+    <p>再看学生怎么挣扎。先搬权威：各地大师都在教参禅学道呀？黄檗：那是接引钝根人的话，靠不住。那对上根人说什么法？上根人哪里还用向别人找？连“他自己”都不可得，哪还有一个别的法摆在面前？</p>
+    <p>学生被逼急了，往另一头跳：那就什么都不用求了？黄檗：那倒省心。你看他多轻松。学生又慌了：那不全断了，什么都没了？黄檗：谁让它“无”了？它是谁，你还打算去找它？</p>
+    <p>这一来一回特别典型。学生在两头之间来回弹，一会儿“求”，一会儿“断”；一会儿“有”，一会儿“无”。这就是第二讲说的“对待”，脑子只会在两头里挑一头。黄檗从不站到另一头去，他只是把学生刚站上去的那块地抽掉。“你见目前虚空，作么生断他？”眼前这片虚空，你怎么断它？不求，不等于断灭，就像你不去抓天空，天空也不会因此没了。</p>
+    <p>最后是全场的诊断：“解属于情，情生则智隔。”理解属于情识，情识一起，智慧就隔开了。他还特意说了句“我不曾障你”：我没拦着你理解，只是理解本身就是一层隔。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote class="dlg">
+      <p><b>问</b><span>从上来皆云即心是佛，未审即哪个心是佛？</span></p>
+      <p><b>师</b><span>你有几个心？</span></p>
+      <p><b>问</b><span>为复即凡心是佛，即圣心是佛？</span></p>
+      <p><b>师</b><span>你何处有凡圣心耶？</span></p>
+      <p><b>问</b><span>即今三乘中说有凡圣，和尚何得言无？</span></p>
+      <p><b>师</b><span>三乘中分明向你道：凡圣心是妄。你今不解，返执为有，将空作实，岂不是妄？……汝但除却凡情圣境，心外更无别佛。……一念情生，即堕异趣。</span></p>
+    </blockquote>
+    <figcaption><b>字眼</b>　为复：还是　·　异趣：岔路、歧途</figcaption>
+  </figure>
+  <div class="talk">
+    <p>“都说即心是佛，到底是哪个心是佛？”这个问题听着挺学术。黄檗只回了五个字：“你有几个心？”</p>
+    <p>五个字把问题连根拔了。问“哪个心”，前提是你有好几个心可挑：凡心、圣心、妄心、真心。黄檗问你：你到底有几个？学生不死心：是凡心是佛，还是圣心是佛？你哪儿来的凡心圣心？</p>
+    <p>学生搬出经教：三乘里明明说有凡有圣，和尚怎么说没有？黄檗：三乘里也明明白白告诉你了，凡圣心都是妄。你不明白，反倒执为实有，把空的当成实的，这不是妄是什么？“一念情生，即堕异趣。”</p>
+  </div>
+  <figure class="yuan">
+    <blockquote class="dlg">
+      <p><b>问</b><span>妄能障自心，未审而今以何遣妄？</span></p>
+      <p><b>师</b><span>起妄遣妄，亦成妄。妄本无根，只因分别而有。你但于凡圣两处情尽，自然无妄。更拟若为遣他？</span></p>
+    </blockquote>
+  </figure>
+  <div class="talk">
+    <p>“妄念障住了本心，拿什么去赶走妄念？”几乎每个打坐的人都问过这个。黄檗：“起妄遣妄，亦成妄。”你起一个念头去赶念头，这个“赶”的念头也是妄。</p>
+    <p>像一碗浑水，拿勺子去搅，想把泥搅出去，只会越搅越浑。不搅，它自己就清了。“妄本无根，只因分别而有”，妄念没有根，是分别心在养着它；分别歇了，它自然没了着落。“更拟若为遣他？”你还打算怎么赶它？</p>
+  </div>
+  <figure class="yuan">
+    <blockquote class="dlg">
+      <p><b>问</b><span>祇如目前虚空，可不是境？岂无指境见心乎？</span></p>
+      <p><b>师</b><span>什么心教汝向境上见？设汝见得，只是个照境底心。如人以镜照面，纵然得见眉目分明，元来只是影像，何关汝事？</span></p>
+      <p><b>问</b><span>若不因照，何时得见？</span></p>
+      <p><b>师</b><span>若也涉因，常须假物，有什么了时？汝不见他向汝道：撒手似君无一物，徒劳谩说数千般。</span></p>
+      <p><b>问</b><span>他若识了，照亦无物耶？</span></p>
+      <p><b>师</b><span>若是无物，更何用照？你莫开眼寱语去。</span></p>
+    </blockquote>
+    <figcaption><b>字眼</b>　涉因：牵涉到某个凭借　·　假物：借助外物　·　寱语：说梦话</figcaption>
+  </figure>
+  <div class="talk">
+    <p>这段有个漂亮的镜子比喻。学生问：眼前这片虚空不是境吗？难道不能借境见心？黄檗：什么心叫你到境上去见？就算见着了，也只是个“照境的心”。好比拿镜子照脸，眉毛眼睛清清楚楚，可那原本只是影子，跟你有什么关系？</p>
+    <p>学生：不借照，什么时候能见？黄檗：要是得靠个凭借，就永远得借东西，哪有了结的时候？</p>
+    <p>学生：那他要是认得了，照的时候也就没东西了吧？黄檗一句极妙的：“若是无物，更何用照？你莫开眼寱语去。”既然没东西，还照什么？别睁着眼说梦话了。</p>
+    <p>“开眼寱语”，睁着眼说梦话。这四个字骂得多准，又多好笑。我们讨论“悟”的时候，很多时候可不就是睁着眼在说梦话。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote class="dlg">
+      <p><b>问</b><span>向来如许多言说，皆是抵敌语，都未曾有实法指示于人。</span></p>
+      <p><b>师</b><span>实法无颠倒，汝今问处自生颠倒，觅什么实法？</span></p>
+      <p><b>问</b><span>既是问处自生颠倒，和尚答处如何？</span></p>
+      <p><b>师</b><span>你且将物照面看，莫管他人。</span></p>
+    </blockquote>
+    <figcaption><b>字眼</b>　抵敌语：挡架、招架的话</figcaption>
+  </figure>
+  <div class="talk">
+    <p>这段我特意放进来，因为学生说出了很多读者心里的话：您说了这么多，全是招架的话，从没给人一个实在的法！</p>
+    <p>黄檗：实法没有颠倒，是你问的地方自己颠倒了，还找什么实法？那和尚答的地方呢？“你且将物照面看，莫管他人。”先拿面镜子照照你自己，别管别人。</p>
+    <p>这句我也送给你。读到这里，你要是也觉得“黄檗怎么老不正面回答”，就先照一照：自己想要的那个“正面回答”，是不是又一样可以攥在手里的东西？</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>上堂云：百种多知，不如无求最第一也。道人是无事人，实无许多般心，亦无道理可说。无事散去。</p>
+    </blockquote>
+  </figure>
+  <div class="talk">
+    <p>最后是全书最短的一次上堂。一百种知识，比不上一个“无求”。道人是个无事的人，没那么多心思，也没什么道理可讲。没事了，散了吧。</p>
+    <p>每次读到“无事散去”四个字，我都想笑，又像被什么轻轻推了一下。一大群人等着听开示，就这么散了。可你细想想，还有比这更完整的开示吗？</p>
+  </div>
+  <aside class="tea"><span class="tl">喝口茶 · 那一巴掌</span>
+    <p>第四讲答应过要说那一巴掌。黄檗的“答”，有时不是话，是手。</p>
+    <p>最有名的是临济。临济在黄檗门下三年，老老实实，一句话没问过。首座劝他去问，他就去问“如何是佛法的的大意”，话没说完，黄檗就打。三次去问，三次挨打。临济灰了心要走，黄檗让他去找大愚禅师。临济在大愚那里讲了经过，问自己到底错在哪儿。大愚说：“黄檗与么老婆，为汝得彻困，更来这里问有过无过！”黄檗这样婆婆心切，为你累成这样，你还跑来问有没有过错！临济当下大悟：“元来黄檗佛法无多子。”原来黄檗的佛法，也没多少东西。</p>
+    <p>“老婆心切”，就是那些棒子和巴掌的底色：打在你念头正转的那一瞬，不给情识留一点缝。当然，那是唐代禅堂里师徒之间的事，咱们领会意思就好，可别拿去对付人。</p>
+  </aside>
+  <p class="key">他从不替你回答问题，他拆的是问题底下的地基：道是个东西吗？你有几个心？拿妄赶妄，赶得完吗？</p>
+  <div class="think"><b>课后琢磨</b><p>你自己心里最常问的那个修行问题（或者人生问题）是什么？试着像黄檗那样，找找它底下埋着的那个前提。</p></div>
+  <label class="done"><input type="checkbox" id="d9" data-l="l9">这一讲我读完了</label>
+</section>
+
+<section class="lec" id="l10">
+  <header class="lh"><span class="no">第十讲 · 日用</span><h2>落到日用：行住坐卧，但学无心</h2><p class="hook">黄檗的落脚点平常得很：走路、吃饭、说话、眨眼。说了半天无求，最后落在“努力”两个字上。</p></header>
+  <figure class="yuan">
+    <blockquote>
+      <p>汝每日行住坐卧一切言语，但莫著有为法，出言瞬目尽同无漏。……你但离却有无诸法，心如日轮常在虚空，光明自然不照而照，不是省力底事？到此之时，无栖泊处，即是行诸佛行，便是应无所住而生其心。</p>
+      <p>你如今一切时中行住坐卧，但学无心，久久须实得。为你力量小，不能顿超，但得三年五年或十年，须得个入头处，自然会去。……大须努力，尽今生去，出息不保入息。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　有为法：有造作、有生灭的事物　·　无漏：不漏落于烦恼，清净　·　省力底事：省力的事　·　入头处：入门的地方　·　出息不保入息：一口气呼出去，不保准还能吸进来</figcaption>
+  </figure>
+  <div class="talk">
+    <p>最后一讲，把前面的东西都放回日子里。黄檗不是只会讲高妙道理的人，你看他的落脚点，平常得很：行住坐卧，一切言语，出言瞬目。走路、站着、坐着、躺着、说话、眨眼。</p>
+    <p>“但莫著有为法，出言瞬目尽同无漏。”只要不粘在有为的造作上，说话眨眼都是清净的。禅不在禅堂里，在你说的下一句话、眨的下一次眼里。</p>
+    <p>又是那个太阳：“心如日轮常在虚空，光明自然不照而照，不是省力底事？”太阳不用使劲去照，它就照了。黄檗用了个特别口语的词，“省力”。不是更累，是更省力。你回想前面讲的那些“找”“抓”“逃”“压”，哪一样不费劲？无心，本来就是最省力的活法。</p>
+    <p>“到此之时，无栖泊处，即是行诸佛行，便是应无所住而生其心。”还记得第四讲那份“恐落空无栖泊处”的怕吗？到这里，“无栖泊处”不再是悬崖了，它就是诸佛的行处，就是《金刚经》那句“应无所住而生其心”。没有一个地方落脚，原来就是处处都能落脚。</p>
+    <p>接下来这段，我觉得是全书最温暖的话：“为你力量小，不能顿超，但得三年五年或十年，须得个入头处，自然会去。”</p>
+    <p>这个一路把人逼到墙角、说话又冷又峻的老和尚，在这里放软了。他承认：你力量小，一下子跳不过去，没关系。三年、五年、十年，一切时中、行住坐卧，“但学无心”，总会有个入头处，然后自然就会了。</p>
+    <p>第六讲说顿和渐不打架，就在这儿：那个转身是一下子的，可在生活里一次次发现“我又在找了”“我又在抓了”，然后放下，这个要日子。</p>
+    <p>还有一句叮嘱，我替他放大一点：“大须努力，尽今生去，出息不保入息。”说了半天无心无求，最后落在“努力”上。这不矛盾。要努力的，正是不再往外跑。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>有识食，有智食。四大之身，饥疮为患，随顺给养，不生贪著，谓之智食。恣情取味，妄生分别，惟求适口，不生厌离，谓之识食。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　四大之身：地水火风所成的身体　·　饥疮为患：饥饿像疮一样要照料</figcaption>
+  </figure>
+  <div class="talk">
+    <p>那在日子里具体怎么带着这本书？我说几件小事，你当拐棍用，别当法门。</p>
+    <p><b>吃饭。</b>黄檗专门分了“智食”和“识食”：身体会饿，像生了疮得上药，顺着给它养着，不生贪著，这叫智食；由着性子挑味道、挑三拣四、只求可口，没完没了，这叫识食。你不必变成苦行僧，只是吃饭的时候，就吃饭。</p>
+    <p><b>念头。</b>念头起来，不跟着跑，也别拿另一个念头去赶它，“起妄遣妄，亦成妄”。像看天上的云，来了，走了。</p>
+    <p><b>烦心事。</b>想逃的时候，想想“除心不除事”。事照做，心别粘上去。</p>
+    <p><b>“找”的时候。</b>每当发现自己在找，找开悟、找感觉、找答案、找一个更好的自己，就轻轻停一下。使佛觅佛，停下来，看看驴是不是就在身子底下。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>凡人临欲终时，但观五蕴皆空，四大无我，真心无相，不去不来。生时性亦不来，死时性亦不去，湛然圆寂，心境一如。……若见善相，诸佛来迎，及种种现前，亦无心随去；若见恶相种种现前，亦无心怖畏。但自忘心，同于法界，便得自在。此即是要节也。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　五蕴：色受想行识，构成身心的五类要素　·　湛然圆寂：澄澈、圆满、寂静　·　要节：要紧的关节</figcaption>
+  </figure>
+  <div class="talk">
+    <p>这段讲临终。你也许觉得离自己还远，可黄檗说这是“要节”，要紧的关节。我的理解是：临终是最后一次考试，考的就是平时是不是真的不抓了。好的景象来了，不跟着去；可怕的景象来了，不怕。生时性也不来，死时性也不去。平时练的就是这个，临了用的也是这个。</p>
+  </div>
+  <figure class="yuan">
+    <blockquote>
+      <p>六祖云：不思善，不思恶，正当与么时，还我明上座父母未生时面目来。明于言下忽然默契，便礼拜云：如人饮水，冷暖自知。某甲在五祖会中，枉用三十年工夫，今日方省前非。……</p>
+      <p>岂不见阿难问迦叶云：世尊传金襕外，别传何物？迦叶召阿难，阿难应诺。迦叶云：倒却门前刹竿著。……汝千日学慧，不如一日学道。若不学道，滴水难消。</p>
+    </blockquote>
+    <figcaption><b>字眼</b>　明上座：惠明　·　与么时：这个时候　·　金襕：金襕袈裟　·　刹竿：寺门前的幡竿，竖着表示正在说法论议</figcaption>
+  </figure>
+  <div class="talk">
+    <p>全书快结尾时，黄檗讲了两个故事。</p>
+    <p>一个是六祖慧能和惠明。惠明追到大庾岭要夺六祖的衣钵，衣钵却提不动。他说：我不是为衣来的，是为法来的。六祖让他先把念头收一收，善恶都别想，然后问：“不思善，不思恶，正当与么时，还我明上座父母未生时面目来。”就在不想善、不想恶的这一刻，把你爹娘还没生你以前的本来面目，拿出来我看。惠明当下就对上了，拜下去说：“如人饮水，冷暖自知。”在五祖门下白白用了三十年功夫，今天才知道以前错了。</p>
+    <p>另一个是阿难和迦叶。阿难跟了佛几十年，多闻第一，可就是没悟。他问迦叶：世尊除了传给你金襕袈裟，另外还传了什么？迦叶叫了一声：“阿难！”阿难应道：“在。”迦叶说：“倒却门前刹竿著。”</p>
+    <p>刹竿竖着，表示这里正在说法、在论辩。放倒它，意思是：说完了，可以收摊了。</p>
+    <p>你发现没有，这个结尾跟第一讲裴休和黄檗的初见，几乎一模一样。黄檗叫“裴休”，裴休应了；迦叶叫“阿难”，阿难应了。整本书在一声呼唤里开头，又在一声呼唤里收尾。那个应声的，是什么？</p>
+    <p>黄檗在阿难的故事后面引了佛的一句话，我也拿它当咱们十讲的最后一句：“汝千日学慧，不如一日学道。若不学道，滴水难消。”学一千天的智慧知识，不如学一天的道。</p>
+  </div>
+  <p class="key">吃饭就吃饭，念头来了不跟也不赶，事照做而心不粘，发现自己在找就停一下。三年五年十年，自然会去。</p>
+  <div class="think"><b>课后琢磨</b><p>今天有人叫你名字的时候，你应了一声。那个应声的，是什么？不用回答，看一眼就行。</p></div>
+  <label class="done"><input type="checkbox" id="d10" data-l="l10">这一讲我读完了</label>
+</section>
+
+<section class="lec" id="end" style="border-bottom:0">
+  <header class="lh"><span class="no">结课</span><h2 class="endh">茶凉了。最后叮嘱三件事，再给你指几条往下走的路</h2></header>
+  <div class="talk">
+    <p>这本书读起来痛快，读歪了也快。最常见的走偏有三种，你心里有个数。</p>
+    <p><b>一是把“无心”读成木头。</b>以为无心就是不想事、不动情、发呆放空。回去看第四讲：内如木石，外如虚空，不塞不碍；“心自无心，亦无无心者”；黄檗照样拜佛，照样上堂，照样给裴休讲了一遍又一遍。无心是不再劈成两头去抓，不是把自己关掉。</p>
+    <p><b>二是把“一切佛法总不用学”当成通行证。</b>拿它当不读书、不守戒、不用功的理由。回去看第八讲：“我无一切心，何用一切法”，前提是“无一切心”。黄檗自己也说得明白：“为你不是与么人，须要向古人建化门广学知解。”还没过河的人，船还得用。</p>
+    <p><b>三是把这本书读成又一套知识。</b>记了满肚子“当体便是”“不即不离”“实无所得”，跟人谈起来头头是道，心里那股抓的劲儿一点没松。这就是黄檗说的“知解不消，皆为毒药”。得鱼，就把筌忘了吧。</p>
+    <p>往下读，我给你排个顺序：</p>
+    <ol class="endlist">
+      <li><b>《宛陵录》</b>：裴休在宛陵记的另一部分，和这本书同出一源，常合在一起刊印。“即心是佛，无心是道”就在那里。读完这本，接着读它最顺。</li>
+      <li><b>《六祖坛经》</b>：黄檗的祖师爷。书里引的“不思善，不思恶”，源头在这儿。</li>
+      <li><b>《临济录》</b>：黄檗的学生。看这股劲儿怎么长成一棵大树，你会更明白黄檗。</li>
+      <li><b>《信心铭》</b>：三祖僧璨的韵文，篇幅很短。“至道无难，唯嫌拣择”，跟黄檗是一个味道，适合背。</li>
+    </ol>
+    <p>还有个笨办法我一直很推崇：每天抄一段原文，不求多，抄的时候不琢磨意思，就一个字一个字写。手慢下来，心就慢下来，有些句子会自己从纸上站起来。</p>
+    <p>好了，今天就到这儿。书合上，茶喝完，出门该干什么干什么。黄檗那句话还在耳边：“无事散去。”</p>
+  </div>
+  <label class="done"><input type="checkbox" id="d11" data-l="end">全部读完了</label>
+  <p class="foot">原文据《大正藏》第48册 No.2012A《黄檗山断际禅师传心法要》，转为简体，个别字取通行写法（如“你”“什么”，一本作“尔”“甚么”）；引文中的“……”表示删节。问答原文中追问处多作“云”，此处统一标作“问”。黄檗与百丈、裴休、唐宣宗、临济的故事，出自《景德传灯录》《五灯会元》《临济录》等灯录记载。</p>
+</section>
+  </main>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const sun=$('sun'),glow=$('glow'),night=$('night'),stars=$('stars'),s1=$('s1'),s2=$('s2'),cap=$('cap1'),rng=$('t'),play=$('play'),fig=$('skyfig');
+let seed=11;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let st='';
+for(let i=0;i<80;i++){st+=`<circle cx="${(rnd()*1200).toFixed(1)}" cy="${(rnd()*205).toFixed(1)}" r="${(0.6+rnd()*1.5).toFixed(2)}" opacity="${(0.35+rnd()*0.65).toFixed(2)}"/>`;}
+stars.innerHTML=st;
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mix=(a,b,k)=>{const pa=hex(a),pb=hex(b);return '#'+pa.map((v,i)=>Math.round(v+(pb[i]-v)*k).toString(16).padStart(2,'0')).join('');};
+let t=0.3,phase=-1;
+const draw=()=>{
+  const day=t<1;
+  const h=day?Math.sin(Math.PI*t):0;
+  const w=day?(1-h)**2:1;
+  s1.setAttribute('stop-color',mix('#77b2e0','#6c84b8',w));
+  s2.setAttribute('stop-color',mix('#f4e8b0','#f2a35e',w));
+  if(day){
+    const x=120+960*t,y=318-250*h;
+    for(const el of [sun,glow]){el.setAttribute('cx',x.toFixed(1));el.setAttribute('cy',y.toFixed(1));el.style.opacity=1;}
+  }else{sun.style.opacity=0;glow.style.opacity=0;}
+  const d=day?0.5*(1-h)**3:0.5+0.36*Math.sin(Math.PI*(t-1));
+  night.setAttribute('opacity',d.toFixed(3));
+  stars.setAttribute('opacity',Math.max(0,Math.min(1,(d-0.52)/0.3)).toFixed(3));
+  const p=day?0:1;
+  if(p!==phase){phase=p;cap.innerHTML=day?'日升之时，明遍天下——<em>虚空不曾明</em>':'日没之时，暗遍天下——<em>虚空不曾暗</em>';}
+  rng.value=String(Math.round(t*100));
+};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const period=36000;
+let playing=false,vis=true,raf=0,prev=0;
+const tick=ts=>{
+  if(!(playing&&vis)){raf=0;prev=0;return;}
+  if(prev){t=(t+(ts-prev)/period*2)%2;draw();}
+  prev=ts;raf=requestAnimationFrame(tick);
+};
+const kick=()=>{if(playing&&vis&&!raf){prev=0;raf=requestAnimationFrame(tick);}};
+const setPlay=on=>{playing=on;play.textContent=on?'暂停':'播放';play.setAttribute('aria-label',on?'暂停日升日落':'播放日升日落');kick();};
+play.addEventListener('click',()=>setPlay(!playing));
+rng.addEventListener('input',()=>{if(playing)setPlay(false);t=Math.min(1.999,Number(rng.value)/100);draw();});
+const skyObs=new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick();});
+skyObs.observe(fig);
+if(reduce){t=0.35;}
+draw();
+setPlay(!reduce);
+
+const links=[...document.querySelectorAll('#toc a')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secIo=new IntersectionObserver(es=>{
+  for(const e of es){
+    if(!e.isIntersecting)continue;
+    const a=map.get(e.target.id);
+    if(!a)continue;
+    links.forEach(x=>x.classList.remove('on'));
+    a.classList.add('on');
+  }
+},{rootMargin:'-25% 0px -65% 0px'});
+document.querySelectorAll('.lec').forEach(s=>secIo.observe(s));
+
+const KEY='cxfy-done-v1';
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){done={};}
+const boxes=[...document.querySelectorAll('.done input')];
+const prog=$('prog');
+const sync=()=>{
+  let n=0;
+  for(const b of boxes){
+    const k=b.dataset.l,on=!!done[k];
+    b.checked=on;
+    const a=map.get(k);
+    if(a)a.classList.toggle('read',on);
+    if(on&&k!=='end')n++;
+  }
+  prog.textContent=`已读 ${n} / 10 讲`;
+};
+boxes.forEach(b=>b.addEventListener('change',()=>{
+  done[b.dataset.l]=b.checked;
+  try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}
+  sync();
+}));
+sync();
+}
+</script>
+</body>
+</html>

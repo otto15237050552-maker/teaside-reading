@@ -1,0 +1,4073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>马祖语录茶边细读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a teacher talking over tea, calm, warm, unhurried
+   IDEA a hand-kept lecture notebook: an ink-slab band on top, 原文 set like a woodblock page stamped with a cinnabar seal, the teacher's talk in plain type, 朱批 asides
+   PICTURE the eight-round course drawn as a route of stations across the ink band; inside, 马祖's journey as a line of stops and two small diagrams
+   COLOUR ink-black band, white paper, cinnabar seal red as the one sharp accent, warm grey for quiet text
+   TYPE Ma Shan Zheng brush for the title and round numbers, Noto Serif SC for headings and 原文, system sans for the talk
+   LAYOUT laptop: full-bleed ink band (title, then route of 8 stations in 4 columns), then one 740px reading column; phone: title, stations stacked, reading column */
+:root{color-scheme:light dark;
+--bg:light-dark(#fcfbf8,#141514);
+--ink:light-dark(#1d1b18,#e9e5dc);
+--soft:light-dark(#5f584e,#b4ab9c);
+--panel:light-dark(#f2eee6,#1e1f1d);
+--line:light-dark(#e1dbcf,#33342f);
+--zhu:light-dark(#b3301c,#e2694f);
+--band:light-dark(#1b1d1c,#0c0d0c);
+--bandink:#f2eee5;
+--bandsoft:#a9a294}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.serif,h1,h2,h3,.yuan,.verse{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+.band{background:var(--band);color:var(--bandink);padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(28px,4vw,48px)}
+.band .in{max-width:1100px;margin:0 auto}
+.brush{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-weight:400}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0;letter-spacing:.02em;text-wrap:balance}
+.round{font-size:clamp(20px,3vw,26px);margin:14px 0 6px;color:var(--bandink)}
+.lead{color:var(--bandsoft);max-width:40em;margin:0 0 30px;font-size:16px}
+.maptitle{font-size:15px;color:var(--bandsoft);margin:0 0 10px}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}
+.route li{position:relative;padding:28px 14px 0 0}
+.route li::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:1.5px solid #4a4c48}
+.route li:nth-child(4n)::before{right:50%}
+.route .no{font-style:normal;position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:var(--band);border:1.5px solid #6b6d68;display:grid;place-items:center;font-size:19px;line-height:1;color:var(--bandink)}
+.route .now .no{background:#c23a24;border-color:#c23a24;color:#fff}
+.route b{display:block;font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;line-height:1.35;margin-top:10px}
+.route span{display:block;font-size:13.5px;line-height:1.6;color:var(--bandsoft);margin-top:4px}
+.route .now b::after{content:"本回";font-family:system-ui,sans-serif;font-size:12px;font-weight:600;background:#c23a24;color:#fff;border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+nav.toc{background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);z-index:5}
+nav.toc .in{max-width:1100px;margin:0 auto;display:flex;gap:4px 20px;flex-wrap:wrap;padding:10px 0;font-size:15px}
+nav.toc a{color:var(--soft);text-decoration:none;white-space:nowrap;padding:4px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--zhu)}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+main{padding:0 max(5vw,16px) 40px}
+.col{max-width:740px;margin:0 auto}
+section.lec{padding-top:clamp(36px,6vw,72px)}
+.lec>header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:8px}
+.kicker{color:var(--zhu);font-size:22px;margin:0}
+h2{font-size:clamp(30px,4.6vw,42px);line-height:1.15;margin:4px 0 10px;font-weight:700;text-wrap:balance}
+.dek{color:var(--soft);margin:0;font-size:16px}
+h3{font-size:22px;line-height:1.4;margin:44px 0 6px;font-weight:700}
+h3 .n{color:var(--zhu);margin-right:.4em}
+p{margin:.85em 0}
+strong{font-weight:700}
+em{font-style:normal;color:var(--zhu)}
+.yuan{position:relative;background:var(--panel);border-radius:6px;padding:22px 22px 14px;margin:26px 0 20px;font-size:18px;line-height:2}
+.yuan::before{content:"原文";position:absolute;top:-11px;left:18px;background:var(--zhu);color:#fff;font-size:13px;line-height:1;padding:5px 7px;border-radius:2px;letter-spacing:.1em}
+.yuan p{margin:.2em 0}
+.verse{font-size:20px;line-height:2;text-align:left;padding:6px 0 6px 1.5em;margin:14px 0}
+.verse span{display:block}
+.pi{border:1px solid color-mix(in srgb,var(--zhu) 40%,transparent);border-radius:6px;padding:12px 18px;margin:22px 0;font-size:16px;line-height:1.85}
+.pi b{color:var(--zhu);margin-right:.4em}
+.think{background:color-mix(in srgb,var(--zhu) 7%,var(--bg));border-radius:6px;padding:16px 20px 8px;margin:28px 0}
+.think h4{margin:0 0 4px;font-size:17px;color:var(--zhu);font-family:"Noto Serif SC",serif}
+.think ul{margin:6px 0;padding-left:1.2em}
+.think li{margin:.5em 0}
+.take{counter-reset:t;list-style:none;padding:0;margin:16px 0}
+.take li{counter-increment:t;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+.take li::before{content:counter(t,cjk-ideographic);position:absolute;left:0;top:8px;font-family:"Ma Shan Zheng",serif;font-size:26px;color:var(--zhu);line-height:1.4}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 10px}
+.duo div{border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:16px;line-height:1.75}
+.duo b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:4px}
+.verdict{text-align:center;font-family:"Noto Serif SC",serif;font-size:18px;padding:12px;border-radius:6px;background:var(--panel);margin:0 0 22px}
+.verdict::before{content:"↓ ";color:var(--zhu)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.7;margin:20px 0}
+th{text-align:left;font-weight:700;font-family:"Noto Serif SC",serif;border-bottom:1.5px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td.q{font-family:"Noto Serif SC",serif}
+.trip{list-style:none;margin:24px 0;padding:0}
+.trip li{display:grid;grid-template-columns:9.5em 22px minmax(0,1fr);column-gap:12px}
+.trip .pl{font-family:"Noto Serif SC",serif;font-weight:700;text-align:right;line-height:1.5;padding:4px 0 18px}
+.trip .pl small{display:block;font-family:system-ui,sans-serif;font-weight:400;font-size:13px;color:var(--soft)}
+.trip .dot{position:relative}
+.trip .dot::before{content:"";position:absolute;left:10px;top:0;bottom:0;border-left:1.5px solid var(--line)}
+.trip li:first-child .dot::before{top:12px}
+.trip li:last-child .dot::before{bottom:auto;height:12px}
+.trip .dot::after{content:"";position:absolute;left:4px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--soft)}
+.trip .key .dot::after{background:var(--zhu);border-color:var(--zhu)}
+.trip .ev{font-size:15.5px;line-height:1.6;padding:4px 0 18px}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:18px 0}
+.gloss div{border-top:1px solid var(--line);padding:10px 0;font-size:15.5px;line-height:1.7}
+.gloss dt{font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px}
+.gloss dd{margin:2px 0 0;color:var(--soft)}
+.next{background:var(--band);color:var(--bandink);margin-top:64px;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.next .in{max-width:740px;margin:0 auto}
+.next h2{color:var(--bandink)}
+.next p{color:#d9d3c6}
+.next .q{font-family:"Noto Serif SC",serif;font-size:19px;color:var(--bandink);border-left:0;padding:10px 0}
+.route .done .no{border-color:#c23a24;color:#e8806a}
+.rdiv{margin:clamp(56px,8vw,96px) 0 0;padding-top:14px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+.rdiv:first-child{margin-top:clamp(36px,5vw,56px)}
+.rdiv .brush{font-size:34px;color:var(--zhu);line-height:1.2}
+.rdiv b{font-family:"Noto Serif SC",serif;font-size:22px}
+.duo.poem div{padding:14px 18px 8px}
+.duo.poem .verse{font-size:18px;padding:0;margin:4px 0 0;border:0;border-radius:0}
+.rdiv+section.lec{padding-top:20px}
+.sea{margin:26px 0 22px}
+.sea svg{display:block;width:100%;height:auto}
+.sea .riv{fill:none;stroke:var(--soft);stroke-linecap:round}
+.sea .water{fill:color-mix(in srgb,var(--soft) 16%,var(--bg))}
+.sea .wave{fill:none;stroke:var(--bg);stroke-width:2;opacity:.9}
+.sea .sun{fill:var(--zhu)}
+.sea figcaption{font-family:"Noto Serif SC",serif;font-size:16px;color:var(--soft);margin-top:8px;text-align:center}
+td.h{font-family:"Noto Serif SC",serif;font-weight:700;white-space:nowrap}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 14px}
+.trio div{border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:15.5px;line-height:1.75}
+.trio b{display:block;font-family:"Noto Serif SC",serif;font-size:18px}
+.trio .serif{display:block;font-size:16.5px;line-height:1.7;margin:6px 0 8px}
+.trio .me{border-color:var(--zhu);background:color-mix(in srgb,var(--zhu) 6%,var(--bg))}
+.trio .me b{color:var(--zhu)}
+.ml{margin:24px auto 22px;max-width:420px}
+.ml svg{display:block;width:100%;height:auto}
+.ml .l{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ml .g{stroke:var(--zhu);stroke-width:1.2;stroke-dasharray:4 5;opacity:.8}
+.ml figcaption{font-size:15px;color:var(--soft);text-align:center;margin-top:6px}
+@media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.four div{border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:15px;line-height:1.6;color:var(--soft)}
+.four b{display:block;font-family:"Noto Serif SC",serif;font-size:19px;color:var(--ink);margin-bottom:2px}
+@media(max-width:700px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:10px;margin:24px 0 18px}
+.stair div{border-top:3px solid var(--ink);background:var(--panel);border-radius:0 0 6px 6px;padding:12px 14px 14px;font-size:15px;line-height:1.65}
+.stair div:nth-child(1){min-height:150px}
+.stair div:nth-child(2){min-height:185px}
+.stair div:nth-child(3){min-height:220px}
+.stair div:nth-child(4){min-height:255px;border-top-color:var(--zhu)}
+.stair b{display:block;font-family:"Noto Serif SC",serif;font-size:19px}
+.stair span{display:block;font-size:13.5px;color:var(--soft);margin:2px 0 6px}
+@media(max-width:700px){.stair{grid-template-columns:minmax(0,1fr)}.stair div{min-height:0!important;border-top:0;border-left:3px solid var(--ink);border-radius:0 6px 6px 0}.stair div:nth-child(4){border-left-color:var(--zhu)}.stair div:nth-child(2){margin-left:12px}.stair div:nth-child(3){margin-left:24px}.stair div:nth-child(4){margin-left:36px}}
+.lines{margin:24px auto 22px;max-width:460px}
+.lines svg{display:block;width:100%;height:auto}
+.lines .ink{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.lines .zh{fill:none;stroke:var(--zhu);stroke-width:5;stroke-linecap:round}
+.lines .dot{fill:var(--zhu)}
+.lines figcaption{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:14.5px;color:var(--soft);margin-top:4px}
+.pong{list-style:none;margin:24px 0;padding:0;position:relative}
+.pong::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed var(--line)}
+.pong li{position:relative;width:calc(50% - 22px);background:var(--panel);border-radius:6px;padding:12px 16px;font-size:15.5px;line-height:1.7;margin-bottom:12px;counter-increment:pg}
+.pong li.r{margin-left:calc(50% + 22px)}
+.pong li::before{content:counter(pg);position:absolute;top:12px;width:24px;height:24px;border-radius:50%;background:var(--zhu);color:#fff;font-size:13px;display:grid;place-items:center;line-height:1}
+.pong li.l::before{right:-34px}
+.pong li.r::before{left:-34px}
+.pong b{display:block;font-family:"Noto Serif SC",serif;font-size:16px;color:var(--zhu)}
+.pong{counter-reset:pg}
+@media(max-width:600px){.pong::before{left:11px}.pong li,.pong li.r{width:auto;margin-left:34px}.pong li.l::before,.pong li.r::before{left:-34px;right:auto}}
+.atlas{margin:24px 0;border-top:2px solid var(--ink)}
+.atlas>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;border-bottom:1px solid var(--line);padding:14px 0}
+.atlas>div>b{font-size:38px;line-height:1.1;color:var(--zhu);text-align:center}
+.atlas>div>p{margin:0;font-size:16px;line-height:1.8}
+.atlas>div:last-child{background:color-mix(in srgb,var(--zhu) 6%,var(--bg))}
+.rivers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.rivers>div{border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.rivers>div>b{display:block;font-family:"Noto Serif SC",serif;font-size:19px;margin-bottom:6px}
+.rivers ul{margin:0;padding-left:1.1em;font-size:15px;line-height:1.75}
+.rivers li{margin:.35em 0}
+.rivers strong{color:var(--zhu)}
+@media(max-width:700px){.rivers{grid-template-columns:minmax(0,1fr)}.atlas>div{grid-template-columns:44px minmax(0,1fr);gap:10px}.atlas>div>b{font-size:30px}}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:28px 16px 40px}
+@media(max-width:860px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route li:nth-child(4n)::before{right:0}.route li:nth-child(2n)::before{right:50%}}
+@media(max-width:600px){
+body{font-size:16.5px}
+.route{grid-template-columns:minmax(0,1fr);row-gap:0}
+.route li{padding:0 0 18px 48px}
+.route li::before,.route li:nth-child(2n)::before,.route li:nth-child(4n)::before{left:15px;right:auto;top:0;bottom:0;border-top:0;border-left:1.5px solid #4a4c48}
+.route li:last-child::before{bottom:auto;height:16px}
+.route b{margin-top:2px}
+.duo,.gloss{grid-template-columns:minmax(0,1fr)}
+.yuan{padding:22px 16px 12px;font-size:17px}
+.verse{padding-left:.5em;font-size:18px}
+.trip li{grid-template-columns:6.5em 22px minmax(0,1fr);column-gap:8px}
+table{font-size:14px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft)}
+}
+</style>
+</head>
+<body>
+
+<header class="band" id="map">
+<div class="in">
+<h1 class="brush">马祖语录 · 茶边细读</h1>
+<p class="round brush">第八回　江西与湖南，总复盘</p>
+<p class="lead">最后一回：读完石臼、药山、慧朗、东湖四则，再合上书，画一张马祖的思想全图，听一听宗密的批评，看看这条河流向了哪里。全八回已完结，从第一回起可以一路读下来。</p>
+<p class="maptitle">八回课程地图</p>
+<ol class="route">
+<li class="done"><i class="no brush">一</i><b>一块砖，一匹马驹</b><span>行履与传法：南岳参学（磨砖作镜）· 受印开法 · 示疾入灭</span></li>
+<li class="done"><i class="no brush">二</i><b>心就是佛，道不属修</b><span>示众：自心是佛 · 修道与达道（海印三昧、死灰之喻）</span></li>
+<li class="done"><i class="no brush">三</i><b>平常心是道</b><span>示众：平常心是道（理事、体用、心真如与心生灭、一悟永悟）</span></li>
+<li class="done"><i class="no brush">四</i><b>门下三大士</b><span>机缘：玩月 · 南泉行粥 · 百丈问旨趣 · 藏头白海头黑 · 麻谷问涅槃</span></li>
+<li class="done"><i class="no brush">五</i><b>“即心是佛”怎么落地</b><span>机缘：大珠宝藏 · 梅子熟也 · 汾州无业 · 即心即佛与非心非佛 · 即今是甚么意</span></li>
+<li class="done"><i class="no brush">六</i><b>打、蹋、召、画</b><span>机缘：泐潭二则 · 亮座主 · 讲僧 · 洪州水老 · 合道 · 耽源圆相 · 四画 · 寄书径山</span></li>
+<li class="done"><i class="no brush">七</i><b>奇人奇事</b><span>机缘：石巩射鹿牧牛 · 邓隐峰两则 · 丹霞天然 · 庞居士 · 洪州廉使</span></li>
+<li class="now"><i class="no brush">八</i><b>江西与湖南，总复盘</b><span>机缘：石臼 · 药山 · 潭州慧朗 · 东湖水满；全书思想地图与后世回响</span></li>
+</ol>
+</div>
+</header>
+
+<nav class="toc" aria-label="目录">
+<div class="in">
+<a href="#map">课程地图</a>
+<a href="#r1">第一回</a>
+<a href="#l1">第一讲 · 磨砖作镜</a>
+<a href="#l2">第二讲 · 马驹出世</a>
+<a href="#r2">第二回</a>
+<a href="#l3">第三讲 · 自心是佛</a>
+<a href="#l4">第四讲 · 道不属修</a>
+<a href="#r3">第三回</a>
+<a href="#l5">第五讲 · 何为平常</a>
+<a href="#l6">第六讲 · 镜与日出</a>
+<a href="#r4">第四回</a>
+<a href="#l7">第七讲 · 一轮月</a>
+<a href="#l8">第八讲 · 急水</a>
+<a href="#r5">第五回</a>
+<a href="#l9">第九讲 · 宝藏</a>
+<a href="#l10">第十讲 · 梅子熟</a>
+<a href="#r6">第六回</a>
+<a href="#l11">第十一讲 · 打与蹋</a>
+<a href="#l12">第十二讲 · 召与画</a>
+<a href="#r7">第七回</a>
+<a href="#l13">第十三讲 · 猎人与牧人</a>
+<a href="#l14">第十四讲 · 吸西江</a>
+<a href="#r8">第八回</a>
+<a href="#l15">第十五讲 · 铁牛与东湖</a>
+<a href="#l16">第十六讲 · 总复盘</a>
+<a href="#words">词语表</a>
+<a href="#next">结业</a>
+</div>
+</nav>
+
+<main>
+<div class="col">
+
+<div class="rdiv" id="r1"><span class="brush">第一回</span><b>一块砖，一匹马驹</b></div>
+
+<section class="lec" id="open">
+<header>
+<p class="kicker brush">开场闲话</p>
+<h2>先泡壶茶：为什么这个人值得一句一句读</h2>
+<p class="dek">进正文之前，先认个人、交个底、说说语录该怎么读。</p>
+</header>
+
+<p>来，先坐，茶刚好。咱们今天开始读马祖。</p>
+
+<p>我先跟你交个底。要是整个禅宗只许挑一个人来细读，很多人会挑六祖慧能，这没错。可要是换个问法：<strong>后来我们熟悉的那个禅宗</strong>——棒喝、机锋、公案，“平常心是道”，师父一声喊、徒弟一回头就开悟——<strong>是从谁手里成形的？</strong>答案多半就是马祖道一。慧能是开山的人；马祖是把山上的路修出来、让后人能成群结队走上去的人。</p>
+
+<p>几样事实先摆在桌上：</p>
+<ul>
+<li>他生于唐中宗景龙三年（709），圆寂于德宗贞元四年（788），活了八十岁。四川人，俗姓马，所以人称“马祖”“马大师”。</li>
+<li>他的师父是南岳怀让，怀让是六祖慧能的弟子。论辈分，马祖是六祖的徒孙。</li>
+<li>他在江西洪州（今天南昌一带）开法，门下号称“入室弟子一百三十九人”。百丈怀海、南泉普愿、西堂智藏、大珠慧海、大梅法常……后来禅宗“五家”里的临济宗、沩仰宗，都是从他这一支长出来的。</li>
+<li>禅宗史上被直接称作“祖”的人不多：达摩是祖，六祖是祖；再往后，被千年禅门顺口叫作“某祖”的，几乎就他一个。这个称呼本身就是分量。</li>
+</ul>
+
+<p>那他到底说了什么？我先递给你三根“线头”，后面每一讲都会绕回到这三句上：</p>
+<ol>
+<li><strong>即心是佛。</strong>你现在这颗心就是佛，不在别处。</li>
+<li><strong>道不用修，但莫污染。</strong>不是去“造”一个道出来，是别去弄脏它。</li>
+<li><strong>平常心是道。</strong>穿衣吃饭、行住坐卧，就是道场。</li>
+</ol>
+<p>这三句听着都很“顺”，顺到你一眼就滑过去了。咱们这一路要做的，就是在每一句上停下来，掂一掂它到底有多重。</p>
+
+<h3><span class="n">·</span>读语录的三个心法</h3>
+
+<p><strong>第一，当“现场录像”看，别当论文看。</strong>语录里没有一句话是对着“全人类”说的，每一句都是对着某一个人、某一个时刻说的。同样一句“如何是西来意”，马祖有时打人，有时反问“即今是甚么意”，有时叫你“低声近前来”。你要是把这些答案摆在一起找“标准答案”，一定越看越糊涂。读的时候得问：<em>他这是在对谁说话？治的是什么病？</em></p>
+
+<p><strong>第二，盯住动作。</strong>回头、礼拜、拂袖、吹耳朵、踢一脚、伸腿拦路……语录里最要紧的地方，常常不在话里，在动作里。我们读的时候，脑子里要放电影。</p>
+
+<p><strong>第三，别急着“懂”。</strong>有些段落第一遍读完，心里会“嗯？”一下，卡住了。那个卡住的感觉，别急着消掉它——禅门管这叫“疑情”，是好东西。我会尽量把道理揉碎了喂给你，但最后那一口，得你自己咽。</p>
+
+<div class="pi"><b>插一句</b>还有一句实在话。这本《马祖广录》是宋代人把五代、北宋各种灯录（《祖堂集》《景德传灯录》之类）里马祖的材料编在一起的，不是当年的录音。里面有些故事年代对不上，有些显然是后人添的彩，我碰到了都会跟你点明。但这不妨碍我们读：我们读的是“禅门千年记忆里的马祖”，这个形象本身，就是禅宗精神凝出来的结晶。</div>
+
+</section>
+
+<section class="lec" id="l1">
+<header>
+<p class="kicker brush">第一讲</p>
+<h2>一块砖：病不在“坐”，在“图”</h2>
+<p class="dek">原文：行履与传法 · 出家与南岳参学。整本语录的地基，就是这一块砖。</p>
+</header>
+
+<h3><span class="n">一</span>先认认这个人</h3>
+
+<div class="yuan">
+<p>江西道一禅师，汉州什方县人也，姓马氏，本邑罗汉寺出家。容貌奇异，牛行虎视，引舌过鼻，足下有二轮文。幼岁依资州唐和尚落发，受具于渝州圆律师。唐开元中，习定于衡岳传法院，遇让和尚，知是法器。</p>
+</div>
+
+<p>开头这一段，看着像一张履历表，其实处处有讲究。</p>
+
+<p>“汉州什方县人”，就是今天四川的什邡。“本邑罗汉寺出家”，在老家的寺里出的家。“幼岁依资州唐和尚落发”——这位唐和尚是资州的处寂禅师，俗姓唐，所以人称唐和尚。他属于当时四川很兴盛的一支禅门，是从五祖弘忍的弟子智诜那里传下来的。然后“受具于渝州圆律师”，在渝州（今天的重庆）跟一位持律的法师受了具足戒，成了正式的比丘。</p>
+
+<p>这几句你只要抓住一个要点：<strong>马祖到南岳之前，不是一张白纸。</strong>他在四川已经剃度、受戒、修过禅，是个很认真、很肯“坐”的出家人。正因为他会坐、肯坐，下面怀让那一块砖才砸得那么准——病，恰恰长在他最用功、最得意的地方。</p>
+
+<p>再看那段相貌：“容貌奇异，牛行虎视，引舌过鼻，足下有二轮文。”</p>
+<ul>
+<li><strong>牛行虎视</strong>：走路像牛，稳、沉、不慌；看人像虎，眼里有光有锋。一个“稳”，一个“锐”。后来马祖接人，正是又稳又狠。</li>
+<li><strong>引舌过鼻</strong>：舌头伸出来能盖过鼻尖。</li>
+<li><strong>足下有二轮文</strong>：脚底有轮形的纹路。</li>
+</ul>
+<p>后两条，熟悉佛经的人会心一笑：佛有“三十二相”，里头就有“广长舌相”（舌头宽长，能覆住面孔）和“足下千辐轮相”（脚底有千辐轮纹）。编语录的人在这儿悄悄告诉你：<strong>这个人，天生一副佛相。</strong></p>
+
+<p>妙就妙在这里。一个长着佛相的人，接下来却躲在山里拼命“图作佛”。你品品这个反讽：佛的样子都长在身上了，还在满世界找佛。说穿了，这就是我们每个人的处境。下面整个故事，就是在拆这个结。</p>
+
+<p>“唐开元中，习定于衡岳传法院”——开元年间（大约公元730年代），他在南岳衡山的传法院修习禅定。“遇让和尚，知是法器”：碰上了怀让，怀让一眼看出这是块“法器”，也就是能盛得住大法的器皿。</p>
+
+<div class="pi"><b>插一句</b>怀让本人的来历很值得一提。他初见六祖，六祖劈头问：“什么物恁么来？”——是个什么东西这样走来？他答不上来，回去参了整整八年，才回了一句“说似一物即不中”：说它像个什么东西，就已经不对了。所以怀让自己就是被一个问题憋了八年的人，他最懂一个好问题有多大力量。你马上会看到，他对马祖，也是先抛出一个问题。</div>
+
+<h3><span class="n">二</span>一句问话，扎在动机上</h3>
+
+<div class="yuan">
+<p>问曰：“大德坐禅图什么？”</p>
+<p>师曰：“图作佛。”</p>
+</div>
+
+<p>你看怀让问的是什么。他没问“你坐得好不好”“坐了多久”“有什么境界”——那些都是功夫层面的问题。他问的是：<strong>“你坐禅，图个什么？”</strong></p>
+
+<p>这一问，绕开了“怎么做”，直接扎到“为什么做”上。</p>
+
+<p>马祖答得非常老实：“图作佛。”想成佛。这有什么错？出家人坐禅不图成佛，还图什么？这个回答放进任何一本修行手册，都是满分。</p>
+
+<p>可病根，恰恰就藏在这个满分答案里。</p>
+
+<p>你琢磨一下“图作佛”这三个字的结构：这边有个“我”，现在还不是佛；那边有个“佛”，在将来某处；中间一条路，叫坐禅。这么一摆，佛就被推到了未来，成了一个“目标”；而眼下这个正在坐的自己，被定义成了“还不够的那个”。人就被劈成两截——一截是现在的凡夫，一截是将来的佛。更要命的是，你越用功，这道缝就越深：你越是使劲，就越是在确认“我还不是”。</p>
+
+<p>这个结构太自然了，自然到我们干什么都这样：图个学位，图个结果，图个将来。我不是说图结果不对，过日子当然要有目标。但禅宗在这里点出一件很要紧的事：<strong>如果“佛”指的是你这颗心的本来面目，那它就不可能是一个将来才到手的东西。</strong>把它当成将来的东西去追，这个“追”本身，就把它推远了。</p>
+
+<h3><span class="n">三</span>磨砖：老师不讲理，先演一出戏</h3>
+
+<div class="yuan">
+<p>让乃取一砖于彼庵前磨。</p>
+<p>师曰：“磨砖作么？”</p>
+<p>让曰：“磨作镜。”</p>
+<p>师曰：“磨砖岂得成镜？”</p>
+<p>让曰：“磨砖既不成镜，坐禅岂得成佛耶？”</p>
+</div>
+
+<p>怀让没接着讲道理。他捡了块砖，就在马祖的草庵门口，找块石头“嚓——嚓——”地磨起来。</p>
+
+<p>这招特别好。你想，一个人正专心坐禅，门口有人一下一下磨砖，那声音多磨人。马祖终于忍不住了：“磨砖作么？”——你磨砖干什么？</p>
+
+<p>注意，<strong>这一问是马祖自己开的口。</strong>好老师不硬塞答案，而是做一件让你忍不住要问的事。马祖这一问，局面就翻过来了：刚才是怀让问他“图什么”，现在轮到他问怀让“图什么”。同一个问题，原封不动地绕回到了他自己身上。</p>
+
+<p>“磨作镜。”——磨成镜子。</p>
+
+<p>“磨砖岂得成镜？”——砖怎么可能磨成镜子？这句话，又是马祖自己说的。你看怀让多省事，整个逻辑都让马祖亲口讲出来了。他只需要最后轻轻一推：“磨砖既不成镜，坐禅岂得成佛耶？”砖磨不成镜，那坐禅又怎么坐得成佛？</p>
+
+<p>这里有个细节，咱们得放回唐朝去读。古人用的是铜镜，铜镜用久了会发乌、照不清，要请磨镜匠来磨。所以“磨镜”在当时是件真有的手艺，不是凭空编的比喻。而禅门拿镜子比心，也是有来头的。你一定记得神秀那首偈：</p>
+
+<div class="verse"><span>身是菩提树，心如明镜台。</span><span>时时勤拂拭，勿使惹尘埃。</span></div>
+
+<p>还有慧能的回应：</p>
+
+<div class="verse"><span>菩提本无树，明镜亦非台。</span><span>本来无一物，何处惹尘埃？</span></div>
+
+<p>怀让是慧能的弟子。他手里这块砖，你完全可以看成是慧能那首偈“演出来”的版本。它在问马祖：你这样坐，是不是还在“时时勤拂拭”？是不是还当心是一面要靠功夫一点点磨亮的镜子？</p>
+
+<p>更狠的是，这个比喻两头都堵死了：</p>
+
+<div class="duo">
+<div><b>假如心本来是镜</b>那它已经是镜了，根本用不着“磨作镜”。你磨的，是一个本来就有的东西。</div>
+<div><b>假如心是一块砖</b>那磨到天荒地老也成不了镜。功夫再勤，材料不对，白搭。</div>
+</div>
+<p class="verdict">所以“把它磨成另一个东西”这个计划，本身就不成立</p>
+
+<p>问题不在你磨得够不够勤，而在“把自己加工成佛”这个想法上。</p>
+
+<p>我得在这儿提醒你一个最常见的误读。很多人读到这里，得出一个结论：“禅宗反对坐禅。”<strong>不对。</strong>怀让拆的不是“坐”，是“图”——是“靠坐这个动作，把自己加工成佛”的那个思路。你把这个区分记牢，后面整本语录都好读了。最有力的证据在马祖一生的结尾，第二讲我们会看到。先卖个关子。</p>
+
+<h3><span class="n">四</span>牛车：原来你一直在打车</h3>
+
+<div class="yuan">
+<p>师曰：“如何即是？”</p>
+<p>让曰：“如牛驾车，车不行，打车即是？打牛即是？”</p>
+<p>师无对。</p>
+</div>
+
+<p>马祖到底是个肯问的人，他马上追：“如何即是？”——那怎样才对？</p>
+
+<p>怀让又打了个比方：牛拉着车，车不走了，你是打车呢，还是打牛？</p>
+
+<p>这题看着简直是送分题：当然打牛啊，打车有什么用？可马祖<strong>“无对”</strong>，答不出来。</p>
+
+<p>为什么答不出来？因为就在那一瞬间，他看见了：<strong>自己这些年干的，就是在打车。</strong></p>
+
+<p>车是什么？是这副身体，是这个坐姿，是调息、盘腿、腰背挺直这一整套“外面的功夫”。牛是什么？是那个真正让车动起来的东西——心。马祖修了这么多年，鞭子全抽在车上。车上的漆都抽掉了，车还是不走。</p>
+
+<p>我特别喜欢“师无对”这三个字。语录里常常出现“无对”“罔措”“茫然”，你别以为这是丢脸的记录。这是被问到了要害、整个人卡住的那一刻。一个修行人肯老老实实卡在那儿，不拿一句漂亮话糊弄过去，这本身就是好根器。</p>
+
+<p>再多说一句：那“打牛”是不是就对了？也不尽然。如果你把“打牛”理解成“好，那我就狠狠管住我的心，把念头一个个摁下去”——那其实是换了个地方继续打车，只不过这回的车叫“心”。怀让这个比方的重点，不是教你换个地方使劲，而是让你看清：<strong>真正在“走”的那个，是活的。</strong>你得认识它，而不是把它当成一个待加工的零件。下面那段开示，讲的就是这个。</p>
+
+<div class="pi"><b>埋个伏笔</b>“牛”这个意象，在马祖这里会反复出现。他自己“牛行虎视”；《法华经》里最上乘的那辆车，叫“大白牛车”；后面我们还会读到弟子石巩在厨房干活，马祖问他做什么，他说“牧牛”，马祖赞他“子真牧牛”。到那时你再回头看这辆不走的牛车，会很有意思。</div>
+
+<h3><span class="n">五</span>怀让的一大段：把“坐”和“佛”都拆开</h3>
+
+<div class="yuan">
+<p>让又曰：“汝为学坐禅？为学坐佛？若学坐禅，禅非坐卧。若学坐佛，佛非定相。于无住法，不应取舍。汝若坐佛，即是杀佛。若执坐相，非达其理。”</p>
+<p>师闻示诲，如饮醍醐。</p>
+</div>
+
+<p>这一段是整个故事的理论核心。咱们一句一句来。</p>
+
+<p><strong>“汝为学坐禅？为学坐佛？”</strong>你是在学“坐禅”，还是在学“坐佛”？怀让先摆出两个选项，然后两个都拆。</p>
+
+<p><strong>“若学坐禅，禅非坐卧。”</strong>“禅”这个字，是梵文 dhyāna 的音译，本义是“静虑”。可到了慧能这里，禅已经不是一个姿势了。《坛经》说：“外离相为禅，内不乱为定。”禅说的是心的状态，不是身体的形状。坐着可以是禅，站着、躺着、走路也可以；反过来，坐得纹丝不动、心里翻江倒海，那也不是禅。</p>
+
+<p><strong>“若学坐佛，佛非定相。”</strong>佛没有一个固定的样子。《金刚经》说：“若以色见我，以音声求我，是人行邪道，不能见如来。”你心里要是有个“佛就是这样端坐的”样板，然后照着坐成那个样子，以为这就是在“做佛”——那你是在模仿一尊佛像。</p>
+
+<p><strong>“于无住法，不应取舍。”</strong>这是关节。“无住”出自《金刚经》的“应无所住而生其心”——慧能当年就是听人诵这一句开的悟。法本身是“无住”的，不停在任何一个点上。你“取”坐、“舍”动，“取”静、“舍”闹，就等于在一条流动的河里硬打了一根桩。</p>
+
+<p>然后是最狠的一句：<strong>“汝若坐佛，即是杀佛。”</strong></p>
+
+<p>为什么说是“杀”？我给你打个比方。你在野地里看见一只蝴蝶，美极了，想永远留住它，就把它捉住，用一根针钉在标本板上。它确实永远“保持”住了那个美丽的姿态——可它再也不会飞了。蝴蝶的美，本来就在它飞。你把它固定住的那一刻，就把它杀了。</p>
+
+<p>佛也是这样。佛之所以是佛，在于它是活的、应物现形的、“无住”的。你把它钉死在“盘腿端坐”这个姿势上，就是把活的东西做成了标本。这就叫“坐佛即是杀佛”。</p>
+
+<p><strong>“若执坐相，非达其理。”</strong>执着在坐的样子上，就没有通达那个道理。</p>
+
+<div class="pi"><b>对照着看</b>后来马祖的曾徒孙临济义玄（马祖→百丈→黄檗→临济）说“逢佛杀佛，逢祖杀祖”。这两个“杀”方向正好相反：怀让是警告你别把活佛杀死，临济是叫你杀掉心外求来的假佛。但病根是同一个——把佛当成一个外在的、固定的东西。</div>
+
+<p><strong>“师闻示诲，如饮醍醐。”</strong>醍醐是从牛奶里一层层提炼出来的最精纯的东西。《涅槃经》里讲“五味”：从乳出酪，从酪出生酥，从生酥出熟酥，从熟酥出醍醐，醍醐最上。你想象大热天里一个人又渴又闷，忽然一碗冰凉的醍醐灌下去——我们今天说“醍醐灌顶”，就是这个醍醐。马祖憋了这么多年的那口气，这一刻通了。</p>
+
+<h3><span class="n">六</span>悟了还要追问：一个真学生的样子</h3>
+
+<p>我特别想让你留意接下来这一段。很多公案讲到“如饮醍醐”就收尾了，好像一听就悟，皆大欢喜。可马祖没停。他礼拜之后，一口气追问了三个问题，一个比一个深。这三问，恰恰是一个认真的人听完那番话之后，心里必然会冒出来的三个疑问。</p>
+
+<div class="yuan">
+<p>礼拜问曰：“如何用心，即合无相三昧？”</p>
+<p>让曰：“汝学心地法门，如下种子。我说法要，譬彼天泽。汝缘合故，当见其道。”</p>
+</div>
+
+<p><strong>第一问：“如何用心，即合无相三昧？”</strong>那我该怎么用心，才能契合那个“无相”的境界？</p>
+
+<p>你看，马祖刚刚被告知“不应取舍”，他的第一反应还是：“那我该怎么做？”这就是习惯的力量。几十年都在找“方法”，一下子转不过弯来。这一问很真实，换了谁都会这么问。</p>
+
+<p>怀让答得很温柔：“汝学心地法门，如下种子。我说法要，譬彼天泽。汝缘合故，当见其道。”</p>
+
+<p>“心地”，是把心比作大地。地里本来就埋着种子——这是你自己的，不是我给你的。我说法，就像天上下雨。种子遇到雨水，时节因缘一到，自己就发芽了。</p>
+
+<p>这个比喻有三层，你细品：</p>
+<ul>
+<li><strong>种子是你本有的。</strong>佛性不是外来的，不是老师塞给你的。</li>
+<li><strong>雨是外缘。</strong>老师的话、经典的一句、生活里一个偶然的机缘，都是雨。没有雨，种子也就一直睡着。</li>
+<li><strong>发芽靠“缘合”，不靠硬来。</strong>你不能揪着苗往上拔，也不能对着地皮使劲“用心”。</li>
+</ul>
+<p>所以对“如何用心”，怀让的回答其实是：不是你拿一个什么心去把它造出来；是条件到了，它自己长。</p>
+
+<div class="yuan">
+<p>又问曰：“道非色相，云何能见？”</p>
+<p>让曰：“心地法眼，能见乎道；无相三昧，亦复然矣！”</p>
+</div>
+
+<p><strong>第二问：“道非色相，云何能见？”</strong>您说要“见道”，可道没有形状颜色，拿什么去见？</p>
+
+<p>这个问题非常漂亮，逻辑很硬。马祖抓住了一个看起来自相矛盾的地方：你一边说道“无相”，一边又说“当见其道”——没有相的东西，怎么个“见”法？</p>
+
+<p>怀让答：“心地法眼，能见乎道；无相三昧，亦复然矣！”意思是，见道不是拿肉眼对着一个对象去看，而是心地本身就有一只“法眼”。这有点像：眼睛看不见眼睛自己，可你从来不会怀疑自己“能看”。“看”这件事本身明明白白，用不着再拿另一只眼睛去看它，它才算数。道也是如此——它不是一个被看的东西，而是那个“明白”本身。无相三昧也一样：并不是有一个叫“无相”的境界摆在那儿，等你走进去。</p>
+
+<div class="yuan">
+<p>师曰：“有成坏否？”</p>
+<p>让曰：“若以成坏、聚散而见道者，非见道也。”</p>
+</div>
+
+<p><strong>第三问：“有成坏否？”</strong>这个道，有生成、有毁坏吗？</p>
+
+<p>你听听他在担心什么。他担心的是：我今天见到了，明天会不会又丢了？这是所有修行人心底最深的焦虑——得了又失。</p>
+
+<p>怀让答：“若以成坏、聚散而见道者，非见道也。”你要是拿“成和坏”“聚和散”这套框架去看道，那你看见的就不是道。成坏聚散，是“东西”才有的性质；道不是一个东西，所以谈不上得到，也就谈不上失去。</p>
+
+<h3><span class="n">七</span>一首偈，把三问一并收了</h3>
+
+<div class="yuan">
+<p>听吾偈曰：</p>
+<div class="verse"><span>心地含诸种，遇泽悉皆萌；</span><span>三昧华无相，何坏复何成？</span></div>
+</div>
+
+<p>最后怀让说了这首偈。我要你注意一件很妙的事：<strong>这四句，正好把马祖刚才那三问全都回答了。</strong></p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>马祖之问</th><th>怀让当场之答</th><th>偈中落在哪句</th></tr></thead>
+<tbody>
+<tr><td class="q" data-l="马祖之问">如何用心，即合无相三昧？</td><td data-l="怀让当场之答">种子本有，说法如雨，缘合自见</td><td class="q" data-l="偈中落在哪句">心地含诸种，遇泽悉皆萌</td></tr>
+<tr><td class="q" data-l="马祖之问">道非色相，云何能见？</td><td data-l="怀让当场之答">心地法眼能见，不是用眼看对象</td><td class="q" data-l="偈中落在哪句">三昧华无相</td></tr>
+<tr><td class="q" data-l="马祖之问">有成坏否？</td><td data-l="怀让当场之答">以成坏聚散见道，即非见道</td><td class="q" data-l="偈中落在哪句">何坏复何成</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>“华”就是“花”。种子在心地里，雨一到，全都发芽；长出来的那朵三昧之花，没有形相——既然没有形相，哪来的坏，又哪来的成？</p>
+
+<p>这就是好老师。学生问了三句，他用一首四句的偈全兜住了，而且兜得像一首诗，让你记得住、带得走。一千多年后的我们还在念它，就是证明。</p>
+
+<h3><span class="n">八</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>病不在坐，在“图”。</strong>把佛当成将来的目标去追，就把自己劈成了两截；越使劲，越在确认“我还不是”。</li>
+<li><strong>打车不如认牛。</strong>功夫全用在外形上，车不会走。可“认牛”也不是狠狠地去管心，而是认得那个本来就活着的东西。</li>
+<li><strong>佛无定相，坐佛即杀佛。</strong>把活的钉成死的，就是杀——蝴蝶标本再美，也不会飞了。</li>
+<li><strong>种子本有，缘合自萌。</strong>这不等于什么都不用做。下一讲你会看到：马祖听完这番话，又在怀让身边待了整整十年。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>你自己做事的时候，有没有过“图作佛”的时刻？太盯着一个将来的结果，反倒把手头正在做的事，过成了“还不够”？做研究的人，对这种滋味大概都不陌生。</li>
+<li>假如马祖当时脱口而出“打牛！”，你猜怀让会怎么接？</li>
+<li>砖磨不成镜。那如果心本来就是镜，它会不会“脏”？要不要擦？——这个问题，马祖自己后来回答了，就在示众里那句“道不用修，但莫污染”。第二回开始答，第三回收尾。</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l2">
+<header>
+<p class="kicker brush">第二讲</p>
+<h2>一匹马驹：出山、开法，和一场很平常的告别</h2>
+<p class="dek">原文：行履与传法 · 受印与开法 · 示疾与入灭。从一块砖开始，到一次盘腿结束。</p>
+</header>
+
+<h3><span class="n">一</span>悟了以后，还待十年</h3>
+
+<div class="yuan">
+<p>师蒙开悟，心意超然，侍奉十秋，日益玄奥。</p>
+</div>
+
+<p>这一句短，但我一定要拎出来说。</p>
+
+<p>“侍奉十秋”：开悟以后，马祖在怀让身边又待了十年。“日益玄奥”：一天比一天深。</p>
+
+<p>这个细节，正好回答了上一讲留下的那个担心：禅宗说“坐禅岂得成佛”，后面马祖还要说“道不属修”，是不是就叫人什么都别干了？你看马祖实际上是怎么做的——悟了，没走；没急着出去开山收徒，没忙着证明自己；就在师父身边侍奉，一待十年。</p>
+
+<p>禅门有个说法叫“保任”：悟了以后，要像护着一件宝贝那样，慢慢把它养熟、养透。一瞬间的“醍醐灌顶”，和把这份明白融进穿衣吃饭的每一刻，中间隔着很长一段路。马祖后来示众时说“长养圣胎”，说“随分过生”，那都是他自己一步一步走过来的。</p>
+
+<h3><span class="n">二</span>一匹马驹的预言</h3>
+
+<div class="yuan">
+<p>初，六祖谓让和尚云：“西天般若多罗谶汝足下出一马驹，蹋杀天下人。”</p>
+<p>盖谓师也。让弟子六人，惟师密受心印。</p>
+</div>
+
+<p>这是一段“谶语”，也就是预言。据说六祖慧能曾对怀让说：西天的般若多罗尊者早有预言，你门下会出一匹马驹，把天下人都踏死。</p>
+
+<p>般若多罗是谁？是菩提达摩的师父，印度禅宗所谓的第二十七祖。把一个预言挂在他名下，等于在说：马祖的出现，早在达摩之前就写进剧本了。“马驹”，自然暗扣马祖的姓。</p>
+
+<p>“蹋杀天下人”，你别被这个“杀”字吓着。它正好可以和上一讲“坐佛即是杀佛”的“杀”对着看。马祖这匹马驹要踏死的，是天下人身上那些僵死的执着——把佛钉成标本的那些念头。禅门讲“大死一番，再活现成”，被马祖踏过一脚的人，死掉的是那个旧的自己。</p>
+
+<p>而且这个“蹋”字，后来还真应验了，是字面意义上的。后面我们会读到洪州水老和尚问马祖西来意，马祖叫他“礼拜著”，他刚拜下去，马祖当胸一脚把他踹翻，他爬起来拍手大笑，说：“自从一吃马师蹋，直至如今笑不休。”编语录的人，这根线埋得很深。</p>
+
+<div class="pi"><b>实话实说</b>这类“早有预言”的说法，多半是后人为了给马祖这一系争正统、添分量加进去的。你当成禅门的“家族传说”来听，就刚刚好。</div>
+
+<p>“让弟子六人，惟师密受心印。”灯录里有个说法：怀让有六个入室弟子，他一一印可，说某人“得吾眉”，某人“得吾眼”，其余几位分别“得吾耳”“得吾鼻”“得吾舌”，唯独道一“得吾心”。这和当年达摩对弟子说“汝得吾皮”“汝得吾肉”“汝得吾骨”“汝得吾髓”是一个路数——师父把自己拆成几份，最要紧的那一份，交给最对的那个人。</p>
+
+<h3><span class="n">三</span>从深山走进都会</h3>
+
+<div class="yuan">
+<p>始自建阳佛迹岭，迁至临川，次至南康龚公山。大历中，隶名于钟陵开元寺。时连帅路嗣恭聆风景慕，亲受宗旨，由是四方学者，云集座下。</p>
+</div>
+
+<p>这一段是马祖的行脚路线。我把他一生走过的地方连成一条线，你一看就明白了：</p>
+
+<ol class="trip">
+<li class="key"><div class="pl">汉州什邡<small>今四川什邡</small></div><div class="dot"></div><div class="ev">709年生。本邑罗汉寺出家。</div></li>
+<li><div class="pl">资州<small>今四川资中一带</small></div><div class="dot"></div><div class="ev">依唐和尚（处寂）落发。</div></li>
+<li><div class="pl">渝州<small>今重庆</small></div><div class="dot"></div><div class="ev">从圆律师受具足戒。</div></li>
+<li class="key"><div class="pl">南岳衡山<small>今湖南</small></div><div class="dot"></div><div class="ev">开元中习定，遇怀让，磨砖开悟，侍奉十年。</div></li>
+<li><div class="pl">建阳佛迹岭<small>今福建北部</small></div><div class="dot"></div><div class="ev">出山后最初落脚处。</div></li>
+<li><div class="pl">临川<small>今江西抚州</small></div><div class="dot"></div><div class="ev">进入江西。</div></li>
+<li><div class="pl">南康龚公山<small>今江西赣州一带</small></div><div class="dot"></div><div class="ev">长住，学人渐渐聚拢。</div></li>
+<li class="key"><div class="pl">钟陵开元寺<small>洪州，今南昌</small></div><div class="dot"></div><div class="ev">大历中（766–779）挂名官寺；观察使路嗣恭亲受宗旨，四方学者云集。“洪州宗”由此得名。</div></li>
+<li class="key"><div class="pl">建昌石门山<small>今江西靖安</small></div><div class="dot"></div><div class="ev">贞元四年（788）二月一日，沐浴、跏趺、入灭。</div></li>
+</ol>
+
+<p>你看这条线，前半截在四川和湖南，是“学”；后半截一路往东、往北，从福建山里到江西南部，再到洪州这座大城，是“化”。方向非常清楚：<strong>从深山，到州县，再到一座大都会里的官寺。</strong></p>
+
+<p>“隶名于钟陵开元寺”，是说他在这座官办大寺正式挂了名、有了僧籍。“时连帅路嗣恭聆风景慕，亲受宗旨”：连帅是统辖一方的长官，路嗣恭当时是江西观察使，地方上的一把手。这样的人物“闻风仰慕”、亲自来受法，等于给马祖背了书。“由是四方学者，云集座下”——禅，从山林里少数人的修行，变成了一个有规模、有道场、天下学人都往这儿跑的中心。</p>
+
+<p>当时有句话很有名：“江西主大寂，湖南主石头。”江西有马祖（大寂是他身后的谥号），湖南有石头希迁，天下学禅的人在这两处之间来来往往。有个流传很广的说法，说“走江湖”的“江湖”就是这么来的——这个说法未必靠得住，你当个茶余谈资就好。不过江西、湖南两家的往来，在后面的公案里会一再出现：邓隐峰、药山、石臼，都在这两家之间跑来跑去。</p>
+
+<h3><span class="n">四</span>“三十年不少盐酱”</h3>
+
+<div class="yuan">
+<p>让和尚闻师阐化江西，问众曰：“道一为众说法否？”</p>
+<p>众曰：“已为众说法。”</p>
+<p>让曰：“总未见人持个消息来。”</p>
+<p>遂遣一僧往彼：“俟伊上堂时，但问作么生，待渠有语记取来。”</p>
+<p>僧依教往问之，师曰：“自从胡乱后，三十年不少盐酱。”</p>
+<p>僧回举似让，让然之。</p>
+</div>
+
+<p>这是一则特别有人情味的小故事。</p>
+
+<p>怀让听说徒弟在江西开法了，就问大家：“道一在给大众说法吗？”大家说：“已经在说了。”怀让说：“可总没见谁带个消息回来。”意思是：光听说他在讲，讲成什么样了，没人给我捎句实话。</p>
+
+<p>于是派了个僧人去，嘱咐他：“等他上堂说法的时候，你什么都别问，只问一句‘作么生’，他回什么，你记下来带回来。”</p>
+
+<p>“作么生”是唐宋口语，就是“怎么样”“怎么着”。你注意怀让挑的这个问法：他不让僧人问“如何是佛”“如何是道”，偏偏问一个最平常、像街坊打招呼一样的“怎么样啊”。这是老师父的验法：<strong>看一个人的境界，不看他能讲多少大道理，要看他怎么接一个没有内容的问题。</strong>有内容的问题，背熟了也能答；没内容的问题，只能拿你当下的样子去接。</p>
+
+<p>马祖答：“自从胡乱后，三十年不少盐酱。”</p>
+
+<p>这句话有两种读法，我都给你摆出来。</p>
+
+<p><strong>一种</strong>把“胡乱”读成“胡人作乱”，也就是安史之乱（755年起）。那这句话就是：自从天下大乱以来，这三十年，我这儿盐和酱从没缺过。</p>
+
+<p>可这个读法有个硬伤：怀让在744年就圆寂了，那时安史之乱还没开始，更谈不上“乱后三十年”。所以从年代上说，这个故事本身就是后人编排的师徒佳话；而“胡乱”更顺的读法，是<strong>第二种</strong>——</p>
+
+<p>“胡乱”，就是我们今天说的“胡乱”“稀里糊涂”。马祖这是自谦里带着幽默：自从我稀里糊涂（明白了）以后，三十年来，盐和酱从没少过。</p>
+
+<p>不管哪种读法，落脚点都一样：<strong>盐和酱。</strong></p>
+
+<p>盐和酱是什么？是饭菜的滋味，是过日子最基本的东西。马祖不说“我悟到了什么境界”，也不说“我在弘扬什么法”，他说的是：我日子过得有滋有味，什么都不缺。</p>
+
+<p>你品一品里面的意思：佛法不在饭菜之外，就在这一口咸淡之中。“不少”，就是“具足”——不欠什么，用不着再往外求。后来马祖示众说“著衣吃饭，长养圣胎”，说“平常心是道”，种子其实早就埋在这句“盐酱”里了。</p>
+
+<p>“让然之”，怀让点头认了。他为什么认？因为马祖交出来的“消息”不是一套说法，而是一种活法。当年那个“图作佛”的年轻人，如今不图了，就踏踏实实过日子，而且日子里样样不缺。磨砖那一课，算是交卷了。</p>
+
+<div class="yuan">
+<p>师入室弟子一百三十九人，各为一方宗主，转化无穷。</p>
+</div>
+
+<p>一百三十九个能独当一面的弟子（也有记载作八十四人），在禅宗史上是惊人的数字。“马驹蹋杀天下人”——这就是“踏”出来的成果。这些人里的好几位，第四回开始我们会一个个见到。</p>
+
+<h3><span class="n">五</span>自己挑好的地方</h3>
+
+<div class="yuan">
+<p>师于贞元四年正月中，登建昌石门山，于林中经行，见洞壑平坦，谓侍者曰：“吾之朽质，当于来月归兹地矣！”</p>
+<p>言讫而回。</p>
+</div>
+
+<p>贞元四年是公元788年，马祖八十岁。正月里，他登上建昌的石门山（在今天江西靖安，后来这里建起宝峰寺，马祖的塔就在那儿），在林子里经行——就是慢慢地来回走。看见一片山谷平坦开阔，他对侍者说：“我这副朽坏的身子，下个月就回到这儿来了。”</p>
+
+<p>“言讫而回”——说完，就回去了。</p>
+
+<p>你听这个语气：不悲伤，不庄严，也没什么仪式感。就像一位老人家散步，看见一块向阳的平地，随口说一句“嗯，下个月我就搬这儿来住了”，说完转身回家吃饭。</p>
+
+<p>“朽质”这个词也有意思。这副身体是会朽坏的物质，他称呼它的口吻，像在称呼一件穿旧了的衣服。不嫌弃，也不留恋。</p>
+
+<h3><span class="n">六</span>日面佛，月面佛</h3>
+
+<div class="yuan">
+<p>既而示疾，院主问：“和尚近日尊候如何？”</p>
+<p>师曰：“日面佛、月面佛。”</p>
+</div>
+
+<p>这是禅宗史上最有名的临终之语之一，后来被圆悟克勤收进《碧岩录》，就是第三则“马大师不安”。</p>
+
+<p>马祖病了。院主——寺里主管事务的僧人——来问候：“和尚近来身体怎么样？”马祖答：“日面佛、月面佛。”</p>
+
+<p>先说字面。“日面佛”“月面佛”是两尊佛的名号，出自《佛名经》一类的经典。按经里的说法，日面佛寿命极长，一千八百岁；月面佛寿命极短，只有一日一夜。</p>
+
+<p>一个人在病中被问“身体怎样”，答了两尊一长一短的佛。这是在说什么？我给你几层读法，由浅入深：</p>
+
+<p><strong>第一层，最直白的：</strong>白天是日面佛，晚上是月面佛。日日夜夜，都好。</p>
+
+<p><strong>第二层：</strong>活一千八百岁，是佛；活一日一夜，也是佛。院主那句“尊候如何”背后，藏着的其实是“您还能撑多久”的担心。马祖回他的是：长也好，短也好，都是佛——活着，是佛；走了，也是佛。</p>
+
+<p><strong>第三层，回到他一生的教法：</strong>病中这副身子，这份痛，这份虚弱，也都是“日面”或“月面”，也都在法性之中。不需要把它推开，也不需要把它粉饰成别的什么。马祖示众时说“一切法皆是佛法”，这一句，他是躺在病床上亲身示范的。</p>
+
+<p>你注意，马祖没有回避问题，也没拿一句“高深”的话把人打发走。他是把这个问题完完整整地答了——只是答在了比“好些了”“不太好”更深的那一层。</p>
+
+<h3><span class="n">七</span>首尾相接：他是坐着走的</h3>
+
+<div class="yuan">
+<p>二月一日，沐浴、跏趺、入灭。元和中，谥大寂禅师，塔曰大庄严。</p>
+</div>
+
+<p>“二月一日，沐浴、跏趺、入灭。”洗了个澡，盘腿坐好，走了。</p>
+
+<p>上一讲卖的关子，就在这里。</p>
+
+<p>你还记得吗？年轻的马祖在南岳拼命坐禅，被怀让一块砖点醒：“坐禅岂得成佛？”“汝若坐佛，即是杀佛。”很多人读到那儿，就以为禅宗从此不坐了。</p>
+
+<p>可你看，八十岁的马祖，最后是<strong>“跏趺”</strong>——结跏趺坐，盘着腿坐着走的。</p>
+
+<p>这不是矛盾，这正是答案。年轻的马祖坐，是“图作佛”：坐是手段，佛是目的，坐里藏着一个“我还不是”。年老的马祖坐，什么都不图了：洗完澡，坐下，就像吃完饭放下碗一样平常。同样是坐，一个是在磨砖，一个本来就是镜。</p>
+
+<p><strong>怀让拆掉的从来不是“坐”，是“图”。</strong>这个故事从一块砖开始，到一次跏趺结束，正好画成了一个圆。</p>
+
+<p>“元和中，谥大寂禅师，塔曰大庄严。”唐宪宗元和年间（806–820），朝廷追赐谥号“大寂禅师”，塔名“大庄严”。“大寂”这两个字取得极好。你等着，到第三回读“平常心是道”那段示众，马祖自己会说一句：“不生不灭，是大寂灭。”他身后的名号，正是他生前的话。</p>
+
+<h3><span class="n">八</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>悟了还要养。</strong>“侍奉十秋，日益玄奥”。一下子的通透，和把它活进日子里，是两回事。</li>
+<li><strong>看一个人，看他怎么接一个平常的问题。</strong>“作么生”，答“三十年不少盐酱”。真东西就在盐酱里。</li>
+<li><strong>生死也在平常里。</strong>挑墓地像挑一块晒太阳的地方，问病情答两尊佛，走的时候洗澡、坐下。他一辈子讲的东西，最后用身体又讲了一遍。</li>
+<li><strong>一块砖到一次跏趺。</strong>怀让拆的是“图”，不是“坐”。这是读懂整本语录的第一把钥匙。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>要是有人问你“最近怎么样”，你能不能找到一个既诚实、又不被“好／不好”困住的回答？“日面佛、月面佛”给了你什么启发？</li>
+<li>怀让只让人问三个字“作么生”。要是有人此刻拿这三个字来“验”你，你会怎么答？</li>
+<li>马祖从山林走进都会官寺，有了地方长官的支持，四方云集。你觉得这对“禅”本身是福还是隐忧？——这个问题，第八回读到唐代宗密对“洪州宗”的批评时，我们还会再碰一次。</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r2"><span class="brush">第二回</span><b>心就是佛，道不属修</b></div>
+
+<section class="lec" id="pre2">
+<header>
+<p class="kicker brush">回前小叙</p>
+<h2>续一杯茶：从听故事，换到听说法</h2>
+<p class="dek">先接上回留的题，再说说“示众”该怎么读。</p>
+</header>
+
+<p>来，续上一杯。上一回我们读的是“故事”：马祖怎么被点醒，怎么出山，怎么走。从这一回起换个口味，读马祖自己上堂讲的法，语录里叫“示众”。</p>
+
+<p>先接一下上回留的那道题：砖磨不成镜；可要是心本来就是镜，它会不会脏？要不要擦？</p>
+
+<p>我先不揭底，只提醒你留意：这一回你会听到马祖说“道不属修”，说“不滞”，说“一念返照”；下一回一开头，他会把话挑明，一句“道不用修，但莫污染”。两回连起来，这道题就答完了。你读的时候，不妨一直把这面“镜子”揣在怀里。</p>
+
+<p>读示众，有一点和读故事不一样。故事是一来一往的；示众是马祖一个人成段地讲，信息很密，还大量引经——《楞伽》《维摩》《华严》《金刚》，张口就来。很多人以为禅宗“不立文字”就是不读经，读完这两节你就知道，马祖对经典熟得很。只是他用经的方式很特别：不是拿来做注释，是拿来“印心”，用经文给你此刻这颗心盖个章。</p>
+
+<p>还有一个节奏，你一旦看出来，示众就好读了。马祖每讲一段，几乎都是这么走的：<strong>先立一句</strong>（比如“自心是佛”），<strong>再引经作证</strong>，<strong>再打个比方</strong>，<strong>最后一定落回到日子里</strong>——著衣吃饭、言谈应对、行住坐卧。不管前面讲得多玄，他最后总要把你放回饭桌前。这个“落地”的动作，就是马祖的签名。你这一回就盯着它看，看他每次是怎么落下来的。</p>
+</section>
+
+<section class="lec" id="l3">
+<header>
+<p class="kicker brush">第三讲</p>
+<h2>心外无别佛：信得及，就是开头</h2>
+<p class="dek">原文：示众 · 自心是佛。马祖的第一课，不讲修，先讲信。</p>
+</header>
+
+<h3><span class="n">一</span>开口第一个要紧字，是“信”</h3>
+
+<div class="yuan">
+<p>祖示众云：汝等诸人，各信自心是佛，此心即佛。达磨大师从南天竺国来至中华，传上乘一心之法，令汝等开悟。又引《楞伽经》以印众生心地。恐汝颠倒，不信此一心之法，各各有之。故《楞伽经》以佛语心为宗，无门为法门。</p>
+</div>
+
+<p>马祖开口第一句：“汝等诸人，各信自心是佛，此心即佛。”</p>
+
+<p>我要你盯住一个字：<strong>信</strong>。</p>
+
+<p>他没说“各修自心成佛”，也没说“各悟自心是佛”，他说的是“各信”。为什么是信？因为在马祖看来，问题根本不在你“没有”，而在你“不信自己有”。后面那句说得更明白：“恐汝颠倒，不信此一心之法，各各有之。”——我怕你们颠倒，不相信这个一心之法人人本有。</p>
+
+<p>颠倒，就是把有的当成没有，把自家的当成外头的。</p>
+
+<p>《法华经》里有个故事，正好拿来配这句话。有个穷汉到朋友家喝酒，喝醉睡着了。朋友有急事要出远门，临走前把一颗无价的宝珠缝进他衣服里头，没叫醒他。穷汉醒来，什么都不知道，照旧四处流浪、讨饭度日，过得紧紧巴巴。多年以后又碰上那位朋友，朋友一摸他衣襟：“宝珠一直在你身上啊！”</p>
+
+<p>你看，那颗珠子用不着去“挣”，也用不着去“修”，它一直都在。缺的只有一件事：知道它在，并且信。</p>
+
+<p>再看“各”字：每一个人，不是只有圣人高僧。还有“此心”的“此”：<strong>就是这个</strong>——正在听我说话、正在读这行字的这个心。很多修行路子讲“真心”，叫你把表面这层乱糟糟的“妄心”剥掉，往深处去找一颗清净的“真心”。马祖偏不这么说，他说“此心”。不是另一颗更干净的心，就是这一颗。第五回我们会读到他对一位学僧说：“只未了底心即是。”——就是你这颗“还没弄明白”的心，就是它。到时候你再回想这个“此”字。</p>
+
+<h3><span class="n">二</span>达摩、《楞伽经》，和一次漂亮的“借题发挥”</h3>
+
+<p>“达磨大师从南天竺国来至中华，传上乘一心之法。”马祖把源头追到达摩：达摩从南印度来，传的是“一心之法”。“又引《楞伽经》以印众生心地。”早期禅门有个记载，达摩把四卷本《楞伽经》交给二祖慧可，说：“我观汉地，惟有此经，仁者依行，自得度世。”所以最早的一批禅者，有时被称作“楞伽师”。</p>
+
+<p>接着一句：“故《楞伽经》以佛语心为宗，无门为法门。”</p>
+
+<p>这里有个很有意思的地方，值得你多看一眼。四卷本《楞伽经》每一品的品名，都叫“一切佛语心品”。这个“心”字，在梵文原意里是 hṛdaya，意思是“心要”“精髓”——“一切佛语心”，本来是“一切佛所说的精髓”，和《心经》的“心”一样，是“核心”的意思。</p>
+
+<p>可马祖把它读成了：“佛所说的，以‘心’为宗。”心要的“心”，变成了心性的“心”。</p>
+
+<p>你说这算不算误读？从语文学上讲，算。可禅门恰恰常这样读经：不去考证经文原意，而是拿经文来照见自己的心。这种读法，你得知道它是“借题发挥”；但也得承认，借得漂亮。</p>
+
+<p>“无门为法门”：没有门，就是入法之门。为什么没有门？因为你本来就在屋里。一个人站在屋子正中间，满屋子找门要进屋——真找到了门，反倒走出去了。后来南宋的无门慧开编了一部很有名的公案集，叫《无门关》，自序开头引的就是这两句：“佛语心为宗，无门为法门。”</p>
+
+<h3><span class="n">三</span>“求法者，应无所求”</h3>
+
+<div class="yuan">
+<p>夫求法者，应无所求。心外无别佛，佛外无别心。不取善、不舍恶，净秽两边，俱不依怙。达罪性空，念念不可得，无自性故。</p>
+</div>
+
+<p>“夫求法者，应无所求。”这句出自《维摩经》。听着像绕口令：求法的人，应当无所求？</p>
+
+<p>其实一点都不绕，你回想第一讲那块砖就明白了。一“求”，就预设了法在别处、在将来、在我够不着的地方——这就是“图作佛”。所以真求法的人，第一件事是把“求”这个姿势放下。</p>
+
+<p>然后是一对很工整的话：“心外无别佛，佛外无别心。”这两个半句，各砍掉一样东西：</p>
+
+<div class="duo">
+<div><b>心外无别佛</b>砍掉的是<strong>向外求</strong>。心以外，没有另一个佛让你去找。</div>
+<div><b>佛外无别心</b>砍掉的是<strong>自卑</strong>。佛以外，也没有另一颗“凡夫心”——不存在一个“我这颗心太差，佛管不到”的角落。</div>
+</div>
+
+<p>很多人只听进了前半句，于是往里找，找着找着又觉得自己这颗心太乱、太脏，不配。后半句就是来堵这条退路的。</p>
+
+<p>接着：“不取善、不舍恶，净秽两边，俱不依怙。”</p>
+
+<p>这句最容易被误会，我得说清楚。马祖不是在说“善恶无所谓，做坏事也行”。你翻到下一回“平常心是道”的结尾，他明明白白要人“不造诸业”“戒行增薰，积于净业”。在日常行为上，他是很讲戒律的。</p>
+
+<p>那这句说的是什么？说的是<strong>心的姿态</strong>。“取善舍恶”当作一种修行策略，就是把心切成两块：好的那块留着，坏的那块扔掉，自己天天当挑拣工。这又回到了怀让那句“于无住法，不应取舍”。“依怙”是依靠。“净秽两边俱不依怙”：既不拿“我已经很干净了”当靠山，也不被“我还很脏”压垮。</p>
+
+<p>打个比方。天上飘过白云，也飘过乌云。天空不挑：不抓着白云不放，也不去推开乌云。可天空也从来没被哪一片云弄脏过。</p>
+
+<p>“达罪性空，念念不可得，无自性故。”罪的本性是空的。不是说罪不存在、做了不算；是说罪没有一个“实体”，一直钉在你身上、跟着你走。为什么？因为“念念不可得”：过去的念头已经过去，未来的还没来，现在这一念，你一抓，它也走了（《金刚经》：“过去心不可得，现在心不可得，未来心不可得”）。“无自性故”：一切都是因缘凑起来的，没有一个独立不变的本体。</p>
+
+<p>禅门有个故事，配这句话最好。三祖僧璨当年还是个居士，身上有病，去见二祖慧可，说：“弟子身缠风恙，请和尚忏罪。”慧可说：“将罪来，与汝忏。”——把你的罪拿来，我给你忏。僧璨找了半天，说：“觅罪不可得。”——找不着。慧可说：“我与汝忏罪竟。”——好，已经给你忏完了。</p>
+
+<p>你看，罪不是被“洗掉”的，是被“找不到”的。这对一个背着沉重愧疚的人，是多大的松绑。但请注意，这个松绑不是给你开“随便犯错”的通行证，而是把你从“我就是个有罪的人”这个死结里解开。解开了，人才有力气好好往前走。</p>
+
+<h3><span class="n">四</span>“心不自心，因色故有”</h3>
+
+<div class="yuan">
+<p>故三界唯心，森罗及万象，一法之所印。凡所见色，皆是见心。心不自心，因色故有。汝但随时言说，即事即理，都无所碍。菩提道果，亦复如是。</p>
+</div>
+
+<p>这一段是这一节的哲学心脏，咱们慢一点。</p>
+
+<p>“三界唯心”：欲界、色界、无色界，整个轮回的世界，都是心。这是《华严经》的意思（“三界所有，唯是一心”）。“森罗及万象，一法之所印”：天地间森罗万象，都是同一个法印出来的。这句出自一部古经，禅门很爱引。</p>
+
+<p>“凡所见色，皆是见心。”这里的“色”不是颜色，是佛教术语，指一切有形有相、能被经验到的东西。你看见一座山，就是在“见心”。</p>
+
+<p>读到这儿，很容易误会成：“哦，所以世界都是我想出来的，山是我心里变的。”那就成了唯我论。</p>
+
+<p>马祖紧跟着一句话，把这个误会堵死了：<strong>“心不自心，因色故有。”</strong>心，不是自己就能成立的心；它是因为有“色”，才有的。</p>
+
+<p>你看这个对称多漂亮：前面说“见色就是见心”，好像心是根本；马上又说“心不自心，因色故有”，心也不是根本，它离不开色。心和色互相成立，谁都不是那个独立的、先在的“老大”。</p>
+
+<p>我打个比方。“听”这件事，离不开被听见的声音。你没法想象一个“纯粹的听”：什么声音都没有，它自己在那儿“听着”。心也是这样。它不是一间空房子先盖好，然后东西一件件搬进来；心就是“和事物相遇”这件事本身。没有相遇，就无所谓心。</p>
+
+<div class="pi"><b>借个味道</b>熟悉数学的朋友也许会想起一种思路：一个对象，可以完全由它和别的对象之间的关系来刻画（范畴论里米田引理说的就是这个）。“心不自心，因色故有”有点这个味道：心没有一个藏在关系背后的“本体”，它就活在它与万物打交道的方式里。当然，这只是借个味道，别当成严格的对应。</div>
+
+<p>所以马祖的“唯心”，不是“一切都在我脑子里”，而是：<strong>心和世界，从来就没分开过。</strong></p>
+
+<p>“汝但随时言说，即事即理，都无所碍。”所以你只管随时说话、随时做事。“事”是具体的事情，“理”是背后的道理、空性。“即事即理”：事就是理，用不着先离开这件事，跑到一个更高的“理”那儿去。说话就是说话，这个说话本身，就是理。</p>
+
+<p>“菩提道果，亦复如是。”开悟成佛，也是这样，不在这之外。</p>
+
+<h3><span class="n">五</span>“生即不生”——然后，穿衣吃饭</h3>
+
+<div class="yuan">
+<p>于心所生，即名为色。知色空故，生即不生。若了此意，乃可随时著衣吃饭，长养圣胎。任运过时，更有何事？</p>
+</div>
+
+<p>“于心所生，即名为色。”心里生起的，就叫作色。“知色空故，生即不生。”知道色是空的，那么“生”也就是“不生”。</p>
+
+<p>“生即不生”听着玄，我拿水和浪来说。风一吹，水面起了浪——浪确实“生”了，看得见，摸得着。可起了这个浪，水多了一滴没有？没有。浪落下去，水少了一滴没有？也没有。浪的起落是真的，可在水那里，什么也没增减。从浪看，有生；从水看，生即不生。</p>
+
+<p>你心里起一个念头、碰上一件事，也是这样。它真起来了，用不着假装没有；但它起来的时候，你那颗心并没因此多了什么、坏了什么。看清这一点，就不必如临大敌。</p>
+
+<p>然后，马祖又把你放回了饭桌前：“若了此意，乃可随时著衣吃饭，长养圣胎。任运过时，更有何事？”</p>
+
+<p>明白了这层意思，就可以随时穿衣吃饭，在穿衣吃饭里“长养圣胎”。“圣胎”是个比喻：悟了以后，那份明白像刚怀上的胎儿，要在日常里慢慢养大。还记得上一回的“侍奉十秋”吗？就是这个。</p>
+
+<p>“任运过时”：顺其自然地过日子。“更有何事？”——还有什么别的事呢？</p>
+
+<p>这话耳熟吧？就是上一回那句“三十年不少盐酱”。马祖讲了这么一大篇三界唯心、生即不生，最后的落脚处，是踏踏实实吃饭。这就是我说的那个签名。</p>
+
+<p>顺带说一句：“任运”不是“躺平”。任运的反面是“造作”——硬给自己加戏、加目标、加一层“我在修行”的表演。任运是把这层表演卸下来，该干什么干什么，而且干得踏踏实实。</p>
+
+<h3><span class="n">六</span>马祖的偈：几十年后，回了师父一首</h3>
+
+<div class="yuan">
+<p>汝受吾教，听吾偈曰：</p>
+<div class="verse"><span>心地随时说，菩提亦只宁。</span><span>事理俱无碍，当生即不生。</span></div>
+</div>
+
+<p>“心地随时说”：心地法门，随时都能说，随处都是。“菩提亦只宁”：“只宁”是唐代口语，大意是“也就是这样”——菩提也不过如此，没什么神秘的。“事理俱无碍”：事和理两边都通，互不妨碍。“当生即不生”：正在生起的当下，就是不生。</p>
+
+<p>现在请你把第一讲怀让那首偈拿过来，并排放着读：</p>
+
+<div class="duo poem">
+<div><b>怀让 · 南岳</b><div class="verse"><span>心地含诸种，遇泽悉皆萌；</span><span>三昧华无相，何坏复何成？</span></div></div>
+<div><b>马祖 · 江西</b><div class="verse"><span>心地随时说，菩提亦只宁；</span><span>事理俱无碍，当生即不生。</span></div></div>
+</div>
+
+<p>两首都以“心地”开头，都以一个“成坏”“生灭”的消解收尾。</p>
+
+<p>几十年前，怀让在南岳给他种下一颗种子，说“遇泽悉皆萌”；几十年后，这颗种子长成了马祖自己的话：“心地随时说”。不再是等着雨来发芽，而是随时随处都在说法。同一块“心地”，从“含诸种”到“随时说”——这就是一个学生，把师父的话活成了自己的话。</p>
+
+<h3><span class="n">七</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>开头是“信”，不是“修”。</strong>宝珠一直缝在衣服里，缺的是知道它在。</li>
+<li><strong>心外无别佛，佛外无别心。</strong>前一句断向外求，后一句断自卑。</li>
+<li><strong>不取善不舍恶，说的是心的姿态，不是行为上的放任。</strong>罪性本空，是解开死结，不是开通行证。</li>
+<li><strong>心不自心，因色故有。</strong>马祖的“唯心”不是唯我：心和世界从来没分开过。</li>
+<li><strong>讲得再玄，最后落回著衣吃饭。</strong>任运不是躺平，是卸下“我在修行”的表演。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>“佛外无别心”——你心里有没有一个“这部分的我肯定不是佛”的角落？它是什么样子？</li>
+<li>怎么分辨“任运”和“放任”？试着从自己的日子里各找一个例子。</li>
+<li>马祖把“心要”的“心”读成了“心性”的“心”。你怎么看这种读经方式？它和做学问讲究的“回到原意”，一定是冲突的吗？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l4">
+<header>
+<p class="kicker brush">第四讲</p>
+<h2>道不属修：修也不对，不修也不对</h2>
+<p class="dek">原文：示众 · 修道与达道。从“不滞”讲到海印三昧，再讲到一捧死灰。</p>
+</header>
+
+<h3><span class="n">一</span>一句话，两头堵死</h3>
+
+<div class="yuan">
+<p>僧问：“如何是修道？”</p>
+<p>曰：“道不属修。若言修得，修成还坏，即同声闻。若言不修，即同凡夫。”</p>
+</div>
+
+<p>有僧人问：“如何是修道？”——怎样修道？</p>
+
+<p>马祖这个回答两头都堵死了，我们一头一头看。</p>
+
+<p><strong>“道不属修。”</strong>道，不归“修”管，不是修出来的东西。</p>
+
+<p><strong>“若言修得，修成还坏。”</strong>你要说道是修来的，那修成了还会坏。为什么？凡是“做”出来的东西，都有成、住、坏、空。盖起来的房子会塌，练出来的功夫会退。道要是你修出来的，它就成了一件“作品”，作品就会坏。</p>
+
+<p>你还记得第一讲马祖的第三问吗？“有成坏否？”怀让当时答：“若以成坏、聚散而见道者，非见道也。”几十年后，马祖把师父这句回答化成了自己的话。你看，种子又发了一颗芽。</p>
+
+<p><strong>“即同声闻。”</strong>“声闻”原意是“听闻佛陀声教而悟的人”。在大乘的语境里，多指那种按部就班、一级一级修、以自身解脱为目标的修行者。马祖说：把道当成修来的，就跟声闻一样了。他下面还会细说声闻的毛病。</p>
+
+<p><strong>“若言不修，即同凡夫。”</strong>可你要说干脆不修，那就和一般人一样，随波逐流了。</p>
+
+<p>修，不对；不修，也不对。那怎么办？</p>
+
+<p>我先给你一个比方，你揣着它往下读。</p>
+
+<p>健康这件事，是“造”不出来的。医生没法给你“生产”一份健康塞进身体里，身体本来就有它的平衡和自愈能力。从这个意义上说，健康“不属修”。可你要因此说“反正健康是本来的”，于是天天熬夜、暴饮暴食、从不动弹——那你很快就会病倒。</p>
+
+<p>合理的态度是什么？<strong>不是去“造”健康，而是别去伤它；伤了，就把伤它的东西去掉。</strong></p>
+
+<p>马祖的答案就是这个意思。下一回他会说得很直白：“道不用修，但莫污染。”而这一讲里，他用的词叫“不滞”。</p>
+
+<h3><span class="n">二</span>什么叫“修道人”：不滞</h3>
+
+<div class="yuan">
+<p>又问：“作何见解，即得达道？”</p>
+<p>祖曰：“自性本来具足，但于善恶事中不滞，唤作修道人。取善舍恶，观空入定，即属造作。更若向外驰求，转疏转远。”</p>
+</div>
+
+<p>僧人追问：“作何见解，即得达道？”——要有什么样的见地，才能通达这个道？</p>
+
+<p>马祖答：“自性本来具足，但于善恶事中不滞，唤作修道人。”</p>
+
+<p>你看他怎么重新定义“修道人”的。修道人，不是“修出了某样东西”的人，而是<strong>“不滞”</strong>的人。</p>
+
+<p>“滞”，就是停住、卡住、黏住。好事来了，黏在好事上：得意，贪恋，盼着再来一回；坏事来了，黏在坏事上：懊恼，怨恨，翻来覆去地嚼。不滞，就像水流过石头：碰上了，绕过去，接着流，不在石头上停下来。</p>
+
+<p>前提是“自性本来具足”：水本来就在流，你用不着去挖一条河，只要别筑坝。</p>
+
+<p>“取善舍恶，观空入定，即属造作。”这句非常大胆。“取善舍恶”上一讲说过了。“观空入定”呢？观空、入定，那可是佛教里最正统的修行方法！马祖说，这些也属“造作”——人为地造一个状态出来。他不是说这些方法一无是处，而是说：只要你还在“造”一个境界，你和道之间就隔着一层。</p>
+
+<p>“更若向外驰求，转疏转远。”再要往外奔着去找，就越跑越远。“驰”是骑马飞奔。骑着马，满世界找马。</p>
+
+<h3><span class="n">三</span>“一念”是什么，“无一念”又是什么</h3>
+
+<div class="yuan">
+<p>但尽三界心量，一念妄心，即是三界生死根本。但无一念，即除生死根本，即得法王无上珍宝。</p>
+</div>
+
+<p>“心量”，是心的计较、度量、分别。“一念妄心，即是三界生死根本”：整个三界的生死轮回，根子就在“一念妄心”。“但无一念，即除生死根本，即得法王无上珍宝”：只要没有这一念，就拔掉了生死的根，得到佛（法王）的无上珍宝。</p>
+
+<p>这里一定要小心。<strong>“无一念”，不是叫你把脑子弄成一片空白</strong>，什么都不想，像块木头石头。六祖在《坛经》里专门批过这种理解：“若百物不思，当令念绝，即是法缚。”——要是什么都不想，硬把念头掐断，那恰恰是被法绑住了。</p>
+
+<p>那“无一念”是什么？《坛经》讲“无念”，说的是“于念而无念”：念头照样起，但不被念头牵着走，不在念头上再加一个“我”“我的”“这是真的”。马祖这里的“一念妄心”，关键在那个“妄”字：不是念头本身是生死根本，是那个“妄”——把念头当真、抓住不放的那一下。</p>
+
+<h3><span class="n">四</span>“起时唯法起”：没有一个“我”在起</h3>
+
+<div class="yuan">
+<p>无量劫来，凡夫妄想，谄曲邪伪，我慢贡高，合为一体。故经云：“但以众法合成此身，起时唯法起，灭时唯法灭。”此法起时不言我起，灭时不言我灭。</p>
+</div>
+
+<p>“无量劫来，凡夫妄想，谄曲邪伪，我慢贡高，合为一体。”无数劫以来，凡夫的妄想、谄媚曲折、虚伪、傲慢自大，这些东西搅在一起，合成了“一个人”。</p>
+
+<p>这话说得很重，可你想想是不是这样：我们所谓的“我”，有多少是这些习气一层层堆起来的？</p>
+
+<p>马祖接着引《维摩经》：“但以众法合成此身，起时唯法起，灭时唯法灭。”这个身子，只是各种因素（佛教叫“法”）凑合而成的；起的时候，只是这些法在起；灭的时候，只是这些法在灭。“此法起时不言我起，灭时不言我灭”：这些法起来时，不会说“是我起来了”；灭的时候，也不会说“是我灭了”。</p>
+
+<p>我想到一个比方。一支乐队奏一首曲子，各种乐器的声音合起来，成了一段旋律。旋律响起的时候，没有哪个音符站出来说“是我在响”；曲终的时候，也没有哪个音符说“我死了”。是我们这些听的人，硬要在曲子里找一个“主角”。</p>
+
+<p>这一段为什么放在“达道”的回答里？因为“我”正是那个最大的“滞”。好事来了，是“我”做了好事；坏事来了，是“我”受了委屈。把“我”这层黏合剂松开，事情照样发生，可“滞”就没了着力的地方。</p>
+
+<h3><span class="n">五</span>海印三昧：百千条河，都叫海水</h3>
+
+<div class="yuan">
+<p>前念后念中念，念念不相待，念念寂灭，唤作海印三昧，摄一切法。如百千异流，同归大海，都名海水。住于一味，即摄众味；住于大海，即混诸流。如人在大海中浴，即用一切水。</p>
+</div>
+
+<p>这是我最喜欢的一段，也是整篇示众里最美的意象。</p>
+
+<p>先看<strong>“念念不相待”</strong>。我们平时的心是怎么转的？前一个念头拽着后一个念头，一环扣一环。比如：刚才被人说了一句——我生气了——我怎么又生气了——我就是个脾气差的人——我真没用……一个念头生出一串，像一条链子。这就叫“相待”：互相依赖，互相拖拽。</p>
+
+<p>“念念不相待”，是每一念都完整、自足。来了，就是这一念；走了，就走了，不留一根链子去拴下一念。像鸟飞过天空，天上不留痕迹。</p>
+
+<p><strong>“念念寂灭”</strong>：每一念在生起的当下就是寂静的。不是念头没了，是它不再掀起那一串波澜。</p>
+
+<p>这样的心境，马祖叫它<strong>“海印三昧”</strong>。这个词出自《华严经》，相传佛说《华严经》时，入的就是海印三昧。“海印”的意思是：风平浪静的大海，天上的日月星辰、地上的山川万物，都清清楚楚印在海面上——一切都映现了，海却不动。所以说“摄一切法”。</p>
+
+<figure class="sea">
+<svg viewBox="0 0 720 220" role="img" aria-label="六条粗细不一的河流从上方蜿蜒流下，汇入同一片海；海面上映着太阳的倒影">
+<circle class="sun" cx="648" cy="52" r="17"/>
+<rect class="water" x="0" y="148" width="720" height="72"/>
+<ellipse class="sun" cx="648" cy="186" rx="20" ry="4" opacity=".55"/>
+<path class="riv" stroke-width="3" d="M30 0 C10 40 90 70 50 105 S70 140 60 152"/>
+<path class="riv" stroke-width="4.5" d="M110 0 C140 35 90 70 140 100 S160 135 170 152"/>
+<path class="riv" stroke-width="2.5" d="M200 0 C180 40 250 60 230 100 S270 130 280 152"/>
+<path class="riv" stroke-width="5" d="M300 0 C330 30 290 70 340 100 S360 135 380 152"/>
+<path class="riv" stroke-width="3.5" d="M390 0 C370 45 440 70 420 105 S470 135 480 152"/>
+<path class="riv" stroke-width="2" d="M470 0 C500 35 470 80 520 105 S560 135 570 152"/>
+<path class="wave" d="M0 172 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+<path class="wave" d="M-20 200 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+</svg>
+<figcaption>百千异流，同归大海，都名海水。日在天上，印在海里。</figcaption>
+</figure>
+
+<p>然后马祖打了个比方：“如百千异流，同归大海，都名海水。”成百上千条不同的河流进大海，就都叫海水了。在陆地上，它们各有名字：这条叫长江，那条叫黄河，这条清，那条浑。可一入大海，谁还分得出哪一捧是长江水？</p>
+
+<p>“住于一味，即摄众味；住于大海，即混诸流。”大海只有一种味道：咸。安住在这一味里，就包含了所有的味道；安住在大海里，就融合了所有的河流。</p>
+
+<p>最后一句，我觉得是神来之笔：<strong>“如人在大海中浴，即用一切水。”</strong>一个人在大海里洗澡，他用的是所有的水。</p>
+
+<p>你琢磨琢磨这句话。你泡在海里，并没有一瓢一瓢去舀长江水、黄河水、珠江水，可你身边的海水里全都有。你一入海，就“用了一切水”。</p>
+
+<p>落到日子里是什么意思？就是你全然在这一刻里：吃饭就全然吃饭，听人说话就全然听。这一刻就是大海，你用的是“一切水”。用不着把天下的道理一条条收集齐全再拼起来。一即一切。</p>
+
+<h3><span class="n">六</span>“声闻悟迷，凡夫迷悟”：悟了会迷，迷了能悟</h3>
+
+<div class="yuan">
+<p>所以声闻悟迷，凡夫迷悟。声闻不知圣心本无地位、因果阶级，心量妄想，修因证果，住于空定，八万劫二万劫，虽即已悟，悟已却迷。诸菩萨观如地狱苦，沈空滞寂，不见佛性。</p>
+<p>若是上根众生，忽尔遇善知识指示，言下领会，更不历于阶级地位，顿悟本性。故经云：“凡夫有反覆心，而声闻无也。”</p>
+</div>
+
+<p>“所以声闻悟迷，凡夫迷悟。”这八个字像绕口令，但结合后文一看就清楚：<strong>声闻是“悟了又迷”，凡夫是“迷了能悟”。</strong></p>
+
+<p>先说声闻为什么“悟了又迷”。“声闻不知圣心本无地位、因果阶级”：他们不知道圣心本来没有什么阶位，没有一级一级的“因果台阶”。“心量妄想，修因证果”：用计较的心打着妄想，一步步修因、证果。“住于空定，八万劫二万劫”：证了果以后，住进空寂的禅定里，一住就是经里说的几万劫，长得不可思议。“虽即已悟，悟已却迷”：虽然确实悟了，悟了以后，又迷在这个“悟”里了。</p>
+
+<p>这就是“悟迷”：<strong>把“悟”当成了一个可以住进去的地方。</strong>悟本来是把门推开，他们却把开悟的那间屋子又锁上，自己住了进去。</p>
+
+<p>接着一句更惊人：“诸菩萨观如地狱苦，沈空滞寂，不见佛性。”——在菩萨看来，这种沉在空里、滞在寂静里、见不到佛性的状态，就像地狱一样苦。</p>
+
+<p>你想，一个人在极其安宁的禅定里待上几万劫，外人看来多清净、多自在啊！可菩萨看它像地狱。为什么？因为那是一潭死水。不起一丝波澜，也就再没有活泼泼的“用”了。</p>
+
+<p>打个比方：有个人被生活伤透了，为了不再痛，把自己关进一间绝对安静、什么都碰不着的屋子，一关就是几万年。从外面看，他很平静；可那其实是另一种牢房。佛性是活的，要在世间应物现形，把它关起来“保鲜”，和第一讲说的“坐佛即是杀佛”，是同一回事。</p>
+
+<p>这一点，对今天的人也是个提醒。有时候我们追求的“内心平静”，其实是一种躲：躲开麻烦，躲开感受，躲开人。马祖会说：那不是道，那叫“沈空滞寂”。</p>
+
+<p>再说凡夫为什么“迷了能悟”：“若是上根众生，忽尔遇善知识指示，言下领会，更不历于阶级地位，顿悟本性。”根器好的人，忽然碰上一位好老师指点，当下就领会了，不用一级一级爬台阶，直接顿悟本性。</p>
+
+<p>马祖还引《维摩经》作证：“凡夫有反覆心，而声闻无也。”凡夫还能回转，声闻却回转不了。《维摩经》原来的意思是：凡夫听了佛法，还能发起成佛的大心；声闻自以为已经到头了，反倒再也发不起来。</p>
+
+<p>这就像：一个什么都还没学的人，往往比一个学了一半、自以为懂了的人更容易学会。后者手里攥着“我已经懂了”，攥得太紧，就再也接不住新东西。</p>
+
+<p>第一讲里的马祖，其实就站在这两者之间。他是个极用功的修行人，差一点就走成了“修因证果”的那种人。幸好碰上了怀让——“忽尔遇善知识指示”，一块砖下去，“言下领会”。</p>
+
+<p>我把这一节里的三种人，给你排成一张表：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>凡夫</th><th>声闻</th><th>菩萨 · 上根</th></tr></thead>
+<tbody>
+<tr><td class="h">对道的姿态</td><td data-l="凡夫">随名逐相，向外驰求</td><td data-l="声闻">修因证果，一级级爬台阶</td><td data-l="菩萨 · 上根">于善恶事中不滞</td></tr>
+<tr><td class="h">症状或长处</td><td data-l="凡夫">迷情妄起，造种种业</td><td data-l="声闻">悟已却迷，沈空滞寂</td><td data-l="菩萨 · 上根">言下领会，顿悟本性</td></tr>
+<tr><td class="h">还能不能转</td><td data-l="凡夫">有反覆心，能回转</td><td data-l="声闻">攥着果位，难回转</td><td data-l="菩萨 · 上根">道业纯熟，诸恶不染</td></tr>
+<tr><td class="h">死灰之喻</td><td data-l="凡夫">（尚未成灰）</td><td data-l="声闻">淋过的灰：无力</td><td data-l="菩萨 · 上根">未淋过的灰：有力</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>最后一行的“死灰”，第八节就讲。</p>
+
+<h3><span class="n">七</span>本来没迷，悟也立不住</h3>
+
+<div class="yuan">
+<p>对迷说悟，本既无迷，悟亦不立。一切众生从无量劫来，不出法性三昧，长在法性三昧中，著衣吃饭，言谈祗对，六根运用，一切施为，尽是法性。不解返源，随名逐相，迷情妄起，造种种业。若能一念返照，全体圣心。</p>
+</div>
+
+<p>“对迷说悟，本既无迷，悟亦不立。”“悟”这个字，是对着“迷”才说的。本来没有迷，“悟”也就立不起来。就像“醒”，只对睡着的人才有意义；对一个从来没睡过的人说“醒来吧”，他只会莫名其妙。</p>
+
+<p>那众生本来有没有迷？马祖说：“一切众生从无量劫来，不出法性三昧，长在法性三昧中，著衣吃饭，言谈祗对，六根运用，一切施为，尽是法性。”所有众生，无量劫以来，从来没离开过“法性三昧”，一直就在里面。穿衣、吃饭、说话、应答（“祗对”就是应对），眼耳鼻舌身意的一切运用，一切作为，全是法性。</p>
+
+<p>你听，又落回饭桌前了。</p>
+
+<p>这就像鱼在水里找水。鱼游遍了江河湖海，到处打听“水在哪儿”，却不知道自己每一口呼吸、每一下摆尾，都在水里。</p>
+
+<p>那为什么还会迷？“不解返源，随名逐相，迷情妄起，造种种业。”不懂得回到源头，跟着名字跑，追着表相走，于是迷惑的情绪妄起，造下种种的业。“随名逐相”四个字太准了：我们一辈子多少力气，都花在追名逐相上？</p>
+
+<p>出路呢？<strong>“若能一念返照，全体圣心。”</strong>只要一念回光返照，整个儿就是圣心。“返照”，就是把向外追的那道目光转回来，看看那个正在追的东西。</p>
+
+<div class="pi"><b>埋个伏笔</b>第五、六回我们会读到马祖的一个招牌手法：一个人问完话要走了，马祖在他背后喊一声“大德！”或“座主！”，那人一回头，马祖就问：“是什么？”好几个人就在这一回头之间开了悟。那个“回头”，就是“一念返照”被演成了一个动作。到时候你回想这一句。</div>
+
+<h3><span class="n">八</span>“不如还我死灰来”</h3>
+
+<div class="yuan">
+<p>汝等诸人各达自心，莫记吾语。纵饶说得河沙道理，其心亦不增；纵说不得，其心亦不减。说得亦是汝心，说不得亦是汝心，乃至分身放光，现十八变，不如还我死灰来。淋过死灰无力，喻声闻妄修因证果；未淋过死灰有力，喻菩萨道业纯熟，诸恶不染。</p>
+</div>
+
+<p>“汝等诸人各达自心，莫记吾语。”你们各自去通达自己的心，别记我的话。</p>
+
+<p>这话从一位老师嘴里说出来，很有意思：讲了半天，叫你别记。我们现在一字一句在读的，正是他叫人“别记”的话。这不矛盾。他的话像一根指着月亮的手指，你要看的是月亮，不是把手指背下来。</p>
+
+<p>“纵饶说得河沙道理，其心亦不增；纵说不得，其心亦不减。说得亦是汝心，说不得亦是汝心。”就算你能讲出恒河沙那么多道理，你那颗心也没多出一点；一句都讲不出来，心也没少一点。讲得出，是你的心；讲不出，也是你的心。</p>
+
+<p>这对爱讲道理的人（也包括我）是当头一棒：口才不等于心地。</p>
+
+<p>然后话锋一转，出现了这一节最费解的一句：“乃至分身放光，现十八变，不如还我死灰来。”哪怕你能分身、放光、现出十八种神通变化，都不如把一捧死灰还给我。</p>
+
+<p>死灰？要死灰做什么？</p>
+
+<p>马祖自己解释了：“淋过死灰无力，喻声闻妄修因证果；未淋过死灰有力，喻菩萨道业纯熟，诸恶不染。”</p>
+
+<p>这句得懂一点古人的日子才读得通。古人没有肥皂、洗衣粉，衣服脏了用什么洗？用草木灰。把灰放进容器里，用水一淋，淋下来的水带着碱，叫“灰汁”，能去油污。《礼记》里就有“冠带垢，和灰请漱”：帽带脏了，和上灰洗一洗。</p>
+
+<p>所以灰分两种：</p>
+
+<div class="duo">
+<div><b>淋过的灰</b>碱已经被水冲走了。看着还是一堆灰，其实已经没劲了——“无力”。马祖说，这是声闻：看着像修成了，力气早在“修因证果”里冲光了。</div>
+<div><b>没淋过的灰</b>看上去一样是一堆死气沉沉的灰，里头劲儿却足着呢，一淋就能洗净污垢——“有力”。这是菩萨：“道业纯熟，诸恶不染”。</div>
+</div>
+
+<p>“诸恶不染”四个字，你结合灰的用处去体会：不是躲着脏东西走，而是脏东西碰上它，沾不住，反倒被它洗干净了。</p>
+
+<p>现在回头再读那句：“分身放光，现十八变，不如还我死灰来。”你给我表演神通、放光变化，那些都是热闹；我要的是一捧不起眼、却真正有力的灰。</p>
+
+<p>还有一层对照很妙。“死灰”这个词，最有名的出处是《庄子》：“形固可使如槁木，而心固可使如死灰乎？”心如死灰，后世常被理解为一种寂灭、冷却的境界。马祖借来这个词，又把它翻了过来：灰有两种，一种是真死了，一种是看着死、其实最有力。他要的是后一种。这正好接上前面对“沈空滞寂”的批评：<strong>死寂不是目标；看着平常、内里有力，才是。</strong></p>
+
+<h3><span class="n">九</span>钩锁，和一句“珍重”</h3>
+
+<div class="yuan">
+<p>若说如来权教三藏，河沙劫说不尽，犹如钩锁亦不断绝。若悟圣心，总无余事。</p>
+<p>久立，“珍重！”</p>
+</div>
+
+<p>“若说如来权教三藏，河沙劫说不尽，犹如钩锁亦不断绝。”“权教”是为了接引不同的人而方便施设的教法；“三藏”是经、律、论。要是讲佛陀的方便教法，讲上恒河沙数那么多劫也讲不完，就像一环扣一环的钩锁，永远不会断。</p>
+
+<p>这话很诚实。理论是讲不完的：每个解释都要求另一个解释，每个概念都钩着下一个概念。做学问的人最懂这个滋味——解决一个问题，冒出来十个。</p>
+
+<p>“若悟圣心，总无余事。”可要是悟了圣心，就什么多余的事都没有了。</p>
+
+<p>最后，马祖说：<strong>“久立，珍重！”</strong></p>
+
+<p>古时上堂说法，僧众是站着听的。马祖讲完这一大篇——三界唯心、海印三昧、声闻菩萨、死灰钩锁——最后一句是：大家站了这么久，辛苦了，各自保重。</p>
+
+<p>你品品这一句。讲完最深的道理，收尾是一句最家常的体贴。这本身就是他讲的平常心。下一回，我们就正式读“平常心是道”。</p>
+
+<h3><span class="n">十</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>道不属修。</strong>修出来的会坏，不修又随波逐流。出路是“不滞”：像水流过石头，碰上了，绕过去，不停下。</li>
+<li><strong>“无一念”不是脑子空白。</strong>念头照样起，只是不在上面加“妄”、加“我”。</li>
+<li><strong>海印三昧：念念不相待。</strong>全然在这一刻，就是入了海，“即用一切水”。</li>
+<li><strong>悟了也会迷。</strong>别把开悟当房子住进去；沈空滞寂，在菩萨眼里如同地狱。</li>
+<li><strong>要一捧没淋过的死灰。</strong>不要神通热闹，要看着平常、内里有力的功夫。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>找个机会观察一次自己的“念念相待”：一个念头是怎么拽出一串念头的？下次它再发生，试试只看见第一个念头，不去接第二个。</li>
+<li>你见过“淋过的灰”吗？样子都对、其实已经没劲了的状态——在修行里，在工作里，在学问里？</li>
+<li>“对迷说悟，本既无迷，悟亦不立。”既然如此，马祖为什么还要上堂说法？他自己的话，会不会也成了“钩锁”？</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r3"><span class="brush">第三回</span><b>平常心是道</b></div>
+
+<section class="lec" id="pre3">
+<header>
+<p class="kicker brush">回前小叙</p>
+<h2>换壶新茶：这一节，是整本语录的山顶</h2>
+<p class="dek">只读一节，分两讲。先说为什么值得这么慢。</p>
+</header>
+
+<p>今天换壶新茶，因为要爬山顶了。</p>
+
+<p>前两回，我们看过马祖被一块砖点醒，听过他讲“自心是佛”“道不属修”。这一回只读一节，《平常心是道》。它是三段示众里最长的一段，也是马祖思想收得最完整的一段：前面埋下的线头，“信”“不滞”“返照”“落回饭桌”，在这里会一根一根收拢。马祖身后最有名的那句话，也出在这里。</p>
+
+<p>因为长，我把它拆成两讲：</p>
+<ul>
+<li><strong>第五讲</strong>，读前半：什么叫“污染”，什么叫“平常心”，以及马祖怎么用“月影”说一和多。</li>
+<li><strong>第六讲</strong>，读后半：体和用，镜和像，日和暗。第一回那面镜子，在这里会正式回来，给出完整的答案。</li>
+</ul>
+
+<p>还有上回最后那道题：既然“本既无迷，悟亦不立”，马祖为什么还要上堂说法？这一回你会读到一句“建立亦得，扫荡亦得，尽是妙用”。读到那儿，答案就露了一角。</p>
+</section>
+
+<section class="lec" id="l5">
+<header>
+<p class="kicker brush">第五讲</p>
+<h2>何为平常：不是凑合，是不弄脏</h2>
+<p class="dek">原文：示众 · 平常心是道（上）。从“但莫污染”讲到“立处即真”。</p>
+</header>
+
+<h3><span class="n">一</span>“道不用修，但莫污染”：镜子题收尾的第一步</h3>
+
+<div class="yuan">
+<p>示众云：道不用修，但莫污染。何为污染？但有生死心，造作趋向，皆是污染。若欲直会其道，平常心是道。</p>
+</div>
+
+<p>开门见山，第一句：<strong>“道不用修，但莫污染。”</strong></p>
+
+<p>你把第一回那道题拿出来：砖磨不成镜；可要是心本来就是镜，它会不会脏？要不要擦？</p>
+
+<p>马祖这一句，等于回答了一半：道不用“修”——不用去造，不用去磨，它本来就是镜；但是，“莫污染”——别去弄脏它。</p>
+
+<p>你看，这和上回那个健康的比方完全对上了：健康造不出来，但可以别去伤它。马祖的修行观，就落在这个“莫”字上。不是加法，是减法；不是“做出什么”，是“别添什么”。</p>
+
+<p>那么，到底什么叫“污染”？这是关键。如果你以为“污染”是指念头、欲望、烦恼这些“脏东西”，那你就又回到神秀那里去了——时时勤拂拭，勿使惹尘埃。</p>
+
+<p>马祖给的定义出人意料：</p>
+
+<p><strong>“但有生死心，造作趋向，皆是污染。”</strong></p>
+
+<p>三样东西：</p>
+<ul>
+<li><strong>生死心</strong>：把生和死、得和失看成天大的事，心里时刻揪着“怕失去”“想得到”。</li>
+<li><strong>造作</strong>：我们上一讲见过，人为地营造一个状态，加一层表演。</li>
+<li><strong>趋向</strong>：朝着某个目标奔过去。“我要开悟”“我要清净”“我要成佛”——这就是趋向。</li>
+</ul>
+
+<p>看出来了吗？<strong>马祖说的污染，不是那些“坏东西”，而恰恰是“想变好”的那股劲。</strong>“图作佛”，就是最典型的“造作趋向”。第一回那块砖要拆的，正是这个。</p>
+
+<p>这个定义很颠覆。我们一般觉得，修行人最怕的是贪嗔痴；马祖却说，你那个“我要去除贪嗔痴、我要奔向清净”的急切，本身就是污染。好比一池水本来是清的，你嫌它不够清，伸手进去搅，想把泥捞干净——越捞越浑。</p>
+
+<p>然后，就是那句一千多年来被人反复念诵的话：<strong>“若欲直会其道，平常心是道。”</strong>想直截了当地领会道吗？平常心就是道。</p>
+
+<h3><span class="n">二</span>“平常心”的五个“无”</h3>
+
+<div class="yuan">
+<p>何谓平常心？无造作，无是非，无取舍，无断常，无凡无圣。</p>
+</div>
+
+<p>“平常心是道”这五个字太有名了，有名到今天成了一句励志口号：考试别紧张，保持平常心；比赛输了，平常心看待。这些用法不能说全错，但离马祖的意思差得不少。好在马祖自己给了定义，五个“无”，咱们一个一个掂。</p>
+
+<p><strong>无造作。</strong>不加戏，不表演，不硬造一个状态。饿了吃饭，困了睡觉，不在吃饭睡觉上再叠一层“我在修行”。</p>
+
+<p><strong>无是非。</strong>这一条最容易误会。“无是非”难道是是非不分、对错不论？当然不是，马祖这一节的结尾就要人“不造诸业，戒行增薰”。这里的“是非”，说的是那颗随时随地急着下判决的心：看见一个人，马上“这人不行”；遇到一件事，马上“这不公平”；判完了，还把判决揣在怀里反复咀嚼。中文里“惹是非”的“是非”，也是这个味道。</p>
+
+<p>打个比方：一个好裁判，吹哨吹得清清楚楚，犯规就是犯规；但吹完了，他不记恨那个犯规的球员，下一个回合照样公正。眼睛里分得清，心里不结疙瘩，这才叫“无是非”。</p>
+
+<p><strong>无取舍。</strong>第一讲怀让就说过“于无住法，不应取舍”。不挑拣：不抓着好的不放，也不拼命推开坏的。</p>
+
+<p><strong>无断常。</strong>这是佛教的两种“边见”。“常见”：以为有一个永恒不变的东西（一个“我”、一个实体），死死抓住。“断见”：以为一切都会断灭、归于虚无，于是“反正都是空的，什么都无所谓”。落到今天的日子里，一个是执着，一个是虚无。平常心两头都不落：不抓死，也不撒手不管。</p>
+
+<p><strong>无凡无圣。</strong>不给自己贴“我是凡夫”的标签，也不贴“我是圣人”的标签。“我太差了”是一种污染，“我已经开悟了”同样是一种污染，而且是更难洗的那种。</p>
+
+<p>五条读完，你会发现一件很有意思的事：<strong>“平常心”一点都不“平常”。</strong></p>
+
+<p>我们一般人的心，一天到晚在造作、在判是非、在挑挑拣拣、在执着和虚无之间来回摆，时而觉得自己了不起，时而觉得自己一无是处。这颗心起起伏伏，一点也不平。所以平常心不是“凡夫的日常心态”，更不是“凑合、随便、佛系”。</p>
+
+<p>我给你拆一下这两个字：<strong>“平”</strong>，是平等，不起高低，不分凡圣是非；<strong>“常”</strong>，是本来如此、一向如此，不是今天修出来、明天会丢的东西。平常心，就是那颗本来平平、一向如此的心——只要你别去弄脏它。</p>
+
+<div class="pi"><b>插一句</b>马祖的弟子南泉，后来把这句话传给了徒弟赵州。赵州问：“如何是道？”南泉说：“平常心是道。”赵州追问：“还可趣向否？”——那我可以朝着它努力吗？南泉说：“拟向即乖。”——你一打算朝它去，就错了。你看，这正是马祖说的“趋向”即是污染。南泉还说了一句：“若真达不拟之道，犹如太虚，廓然洞豁，岂可强是非也？”——又是“无是非”。这段对话后来收进《无门关》，题目就叫“平常是道”。南泉这个人，下一回我们就会见到。</div>
+
+<div class="pi"><b>实话实说</b>“平常心是道”后来也引来过担心。唐代的宗密就批评马祖这一系“触类是道而任心”——什么都是道，那岂不是可以任着性子来？这个批评有它的道理，我们第八回再细谈。眼下你先记住马祖自己设的防线：五个“无”，加上这一节结尾的“戒行增薰”。平常心，不是任性心。</div>
+
+<h3><span class="n">三</span>行住坐卧，尽是道</h3>
+
+<div class="yuan">
+<p>经云：“非凡夫行，非圣贤行，是菩萨行。”只如今行住坐卧，应机接物，尽是道。道即是法界，乃至河沙妙用，不出法界。若不然者，云何言心地法门？云何言无尽灯？</p>
+</div>
+
+<p>马祖又引了《维摩经》：“非凡夫行，非圣贤行，是菩萨行。”——不是凡夫那种随波逐流的活法，也不是自命清高的圣贤那种活法，是菩萨的活法。这正好给“无凡无圣”作了个注脚。</p>
+
+<p>菩萨的活法是什么样？<strong>“只如今行住坐卧，应机接物，尽是道。”</strong>就是现在，走路、站着、坐着、躺着，碰到什么情况就应对什么情况，接人待物——全是道。</p>
+
+<p>“应机接物”这四个字很好。“机”是时机、情境、对方的状态；“接物”是和人、和事打交道。道不在山洞里，就在你回一封邮件、接一个电话、给朋友倒一杯茶的那一下。</p>
+
+<p>“道即是法界，乃至河沙妙用，不出法界。”法界就是一切事物的总体。恒河沙数那么多的妙用，没有一个跑出法界之外。</p>
+
+<p>然后马祖反问了两句，很有力：<strong>“若不然者，云何言心地法门？云何言无尽灯？”</strong>要不是这样，凭什么叫“心地”法门？凭什么叫“无尽灯”？</p>
+
+<p>“心地”，我们第一讲就讲过：心是大地，什么都从这里长出来，没有哪块地方不是“地”。“无尽灯”出自《维摩经》：一盏灯点燃百千盏灯，暗处都亮了，原来那盏灯的光却一点没少。马祖的意思是：如果道只在禅堂里、只在打坐时才有，那它就不是“地”，只是一块菜园子；也不是“无尽灯”，只是一盏会灭的油灯。正因为道在行住坐卧、应机接物的每一处，它才配得上这两个名字。</p>
+
+<h3><span class="n">四</span>一切法皆是心法</h3>
+
+<div class="yuan">
+<p>一切法皆是心法，一切名皆是心名，万法皆从心生，心为万法之根本。经云：“识心达本源，故号为沙门。”名等义等，一切诸法皆等，纯一无杂。</p>
+</div>
+
+<p>这一段是在为前面撑腰：为什么行住坐卧都是道？因为“一切法皆是心法，一切名皆是心名”。一切现象都是心的现象，一切名字都是心起的名字。“万法皆从心生，心为万法之根本。”</p>
+
+<p>这几句和第三讲的“三界唯心”是一路的。你只要记得马祖在那里亲手装好的那道保险：“心不自心，因色故有”。这里的“心为万法之根本”，不是说有一个孤零零的心在那儿生产世界，而是说：你经验到的一切，都离不开心。</p>
+
+<p>“经云：识心达本源，故号为沙门。”意思出自《四十二章经》开头：认识了心、通达了本源，才配叫“沙门”（出家修行人）。注意，不是剃了头、穿上袈裟就叫沙门，是“识心”。</p>
+
+<p>“名等义等，一切诸法皆等，纯一无杂。”名字是平等的，意义是平等的，一切法都是平等的，纯然一味，没有杂质。这又和上一讲的“海印三昧”接上了：百千条河流进大海，都叫海水，同一个咸味——“纯一无杂”。</p>
+
+<h3><span class="n">五</span>立什么，就全是什么</h3>
+
+<div class="yuan">
+<p>若于教门中，得随时自在。建立法界，尽是法界；若立真如，尽是真如；若立理，一切法尽是理；若立事，一切法尽是事。举一千从，理事无别，尽是妙用，更无别理，皆由心之回转。</p>
+</div>
+
+<p>这一段很见功力，我慢慢说。</p>
+
+<p>“若于教门中，得随时自在。”在佛教的各种教理里，你可以随时自在。怎么个自在法？</p>
+
+<p>“建立法界，尽是法界；若立真如，尽是真如；若立理，一切法尽是理；若立事，一切法尽是事。”</p>
+
+<p>你要是立一个“法界”的说法，那一切就都是法界；立“真如”，一切都是真如；立“理”，一切法都是理；立“事”，一切法都是事。</p>
+
+<p>这是什么意思？佛教里有许多大概念：法界、真如、理、事……各宗各派常常争论，到底哪个才是根本。马祖说：别争了。你拿哪一个当入口都行，从哪一个看进去，都能看见全体。<strong>“举一千从”</strong>：提起一个，一千个都跟着来了，就像提起渔网的总绳，整张网都起来了。</p>
+
+<div class="pi"><b>借个味道</b>学几何的人对这个可能很亲切：同一个流形，你可以用这张坐标卡去描述，也可以换一张，每一张都能把局部说得清清楚楚；坐标不同，流形还是那一个。换坐标不改变对象，只改变你描述它的方式。马祖说“若立理，一切法尽是理；若立事，一切法尽是事”，有点这个意思：理和事，像两套坐标，描的是同一个东西。照例，只是借个味道。</div>
+
+<p>“理事无别，尽是妙用，更无别理，皆由心之回转。”理和事没有分别，全是妙用；没有另外一个藏在背后的道理。立这个、立那个，都只是“心之回转”——心转个方向而已。</p>
+
+<h3><span class="n">六</span>月印万川：千个月影，一个月亮</h3>
+
+<div class="yuan">
+<p>譬如月影有若干，真月无若干；诸源水有若干，水性无若干；森罗万象有若干，虚空无若干；说道理有若干，无碍慧无若干。种种成立，皆由一心也。</p>
+</div>
+
+<p>这一段，是全篇最美的排比之一。四组对子，“有若干”对“无若干”：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>有若干（多）</th><th>无若干（一）</th><th>白话</th></tr></thead>
+<tbody>
+<tr><td class="q" data-l="有若干（多）">月影</td><td class="q" data-l="无若干（一）">真月</td><td data-l="白话">千江万湖映出千万个月亮，天上只有一个</td></tr>
+<tr><td class="q" data-l="有若干（多）">诸源水</td><td class="q" data-l="无若干（一）">水性</td><td data-l="白话">河流泉源各不相同，湿性只是一种</td></tr>
+<tr><td class="q" data-l="有若干（多）">森罗万象</td><td class="q" data-l="无若干（一）">虚空</td><td data-l="白话">万物千姿百态，容纳它们的虚空只有一个</td></tr>
+<tr><td class="q" data-l="有若干（多）">说道理</td><td class="q" data-l="无若干（一）">无碍慧</td><td data-l="白话">道理千说万说，那份通透的智慧只有一份</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>“种种成立，皆由一心也。”种种的“有若干”，都是从这一颗心里成立的。</p>
+
+<p>月亮这个比方，后来成了中国思想里一个大意象。永嘉玄觉（六祖的弟子）的《证道歌》里说：“一月普现一切水，一切水月一月摄。”到了南宋，朱熹讲“理一分殊”，还特地引了这两句，说佛家也窥见了这个道理。一个禅门的比喻，最后走进了理学的门。</p>
+
+<p>不过，这里我得提醒你一件特别要紧的事，它决定了你是读懂了马祖，还是把马祖读成了别人。</p>
+
+<p>读到“月影有若干，真月无若干”，很多人会顺手得出一个结论：月影是假的，真月才是真的；所以要丢掉月影，去找真月。也就是：丢掉这个乱糟糟的现实世界，去找背后那个唯一的“本体”。</p>
+
+<p><strong>马祖不是这个意思。</strong>你看紧接着的下一段——</p>
+
+<h3><span class="n">七</span>建立亦得，扫荡亦得：立处即真</h3>
+
+<div class="yuan">
+<p>建立亦得，扫荡亦得，尽是妙用，尽是自家。非离真而有立处，立处即真，尽是自家体。若不然者，更是何人？</p>
+</div>
+
+<p>“建立亦得，扫荡亦得。”“建立”是肯定、安立名相；“扫荡”是否定、扫除一切。立也可以，扫也可以，“尽是妙用，尽是自家”——都是妙用，都是自家的事。</p>
+
+<p>然后是关键一句：<strong>“非离真而有立处，立处即真。”</strong>不是离开“真”，另外有一个你站立的地方；你站的地方，就是真。</p>
+
+<p>这句话有来头，出自东晋僧肇的《不真空论》：“非离真而立处，立处即真也。然则道远乎哉？触事而真。”道远吗？碰到什么事，什么事就是真。马祖顺手借了过来。</p>
+
+<p>现在回到月亮。月影不是要被丢掉的假东西，月影就是真月的光。你在湖里看见月亮，看见的正是那轮真月照下来的光，不是另一个冒牌货。千江有水千江月，每一江的月，都是那一轮月。所以不必离开这个世界去找“本体”——你脚下这一处，就是。</p>
+
+<p>这也就回答了上回那道题：既然“悟亦不立”，马祖为什么还说法？因为“建立亦得，扫荡亦得，尽是妙用”。说法是“建立”，叫你“莫记吾语”是“扫荡”，两样都是对机的妙用。他不是在建一个理论大厦，而是随手立一个、随手扫一个，看你卡在哪儿。</p>
+
+<p>“尽是自家体。若不然者，更是何人？”全都是你自家的本体。要不是这样，那还能是谁呢？</p>
+
+<p>这句收尾很亲切，有点像老师拍着你的肩膀说：“除了你自己，还能是谁？”</p>
+
+<h3><span class="n">八</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>道不用修，但莫污染。</strong>污染不是那些“坏东西”，而是生死心、造作、趋向——恰恰是“想变好”的那股急劲。</li>
+<li><strong>平常心不平常。</strong>五个“无”：无造作、无是非、无取舍、无断常、无凡无圣。平，是不起高低；常，是本来如此。它不是凑合，也不是任性。</li>
+<li><strong>行住坐卧，应机接物，尽是道。</strong>否则就配不上“心地”和“无尽灯”这两个名字。</li>
+<li><strong>立什么，全是什么。</strong>理和事、法界和真如，只是心转的方向，举一千从。</li>
+<li><strong>月影就是月光，立处即真。</strong>不必丢掉这个世界去找本体，你站的地方就是。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>在你最近的日子里，“想变好”的那股劲，有没有哪一次反倒成了“污染”？——越想睡着越睡不着，大概就是最常见的一种。</li>
+<li>“无是非”和“是非分明”，能不能在同一个人身上同时成立？你身边有没有这样的人？</li>
+<li>“月影就是月光”——这和柏拉图“洞穴里的影子是假的、要走出洞穴看真实”的思路，有什么根本的不同？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l6">
+<header>
+<p class="kicker brush">第六讲</p>
+<h2>镜子、灯光和日出：体用不二，一悟永悟</h2>
+<p class="dek">原文：示众 · 平常心是道（下）。第一回那面镜子，在这里有了完整的答案。</p>
+</header>
+
+<h3><span class="n">一</span>一切法皆是佛法，不待时节</h3>
+
+<div class="yuan">
+<p>一切法皆是佛法，诸法即是解脱，解脱者即是真如。诸法不出于真如，行住坐卧，悉是不思议用，不待时节。经云：“在在处处，则为有佛。”</p>
+</div>
+
+<p>“一切法皆是佛法，诸法即是解脱，解脱者即是真如。”这是一条链子：一切法 = 佛法 = 解脱 = 真如。马祖把“解脱”从遥远的终点，拉回到了诸法当下。</p>
+
+<p>“行住坐卧，悉是不思议用，不待时节。”这四个字我很想让你记住：<strong>不待时节。</strong></p>
+
+<p>我们做什么都在“等时节”：等放假了再好好休息，等忙完这阵再陪家人，等论文发了再开心，等闭关了再好好修行。马祖说，不用等。行住坐卧本身就是“不思议用”，不是将来某一天才轮到的。还记得第一讲“图作佛”的毛病吗？“待时节”，就是“图作佛”的另一副面孔：把要紧的事永远推到将来。</p>
+
+<p>“经云：在在处处，则为有佛。”到处、每一处，都有佛在。</p>
+
+<h3><span class="n">二</span>佛是什么样：如天起云，如画水成文</h3>
+
+<div class="yuan">
+<p>佛是能仁，有智慧善机性，能破一切众生疑网，出离有无等缚。凡圣情尽，人法俱空，转无等伦，超于数量，所作无碍，事理双通。如天起云，忽有还无，不留碍迹。犹如画水成文，不生不灭，是大寂灭。</p>
+</div>
+
+<p>“佛是能仁。”释迦牟尼这个名号，古人意译为“能仁寂默”，“能仁”就是佛。马祖接着给佛下了一个很“功能性”的定义：“有智慧善机性，能破一切众生疑网，出离有无等缚。”——有智慧，善于应机，能破开众生的疑网，脱出“有”“无”这些捆绑。</p>
+
+<p>注意，他没有描述佛长什么样、坐在哪里、有多少相好，而是描述佛<strong>能做什么</strong>：破疑网，解缠缚。第一讲说“佛非定相”，这里就是正面的说法：佛不是一个样子，是一种作用。</p>
+
+<p>“凡圣情尽，人法俱空。”凡、圣这些情见都消尽了，“我”和“法”都空了。“转无等伦，超于数量。”无可比拟，超出一切计量。“所作无碍，事理双通。”做什么都无碍，事和理两边通透。</p>
+
+<p>然后是两个比方，美极了：</p>
+
+<p><strong>“如天起云，忽有还无，不留碍迹。”</strong>像天上起云，忽然有了，忽然又没了，不留一点痕迹。第三讲我们拿天空和云打过比方，你看，马祖自己也是这么想的。</p>
+
+<p><strong>“犹如画水成文，不生不灭，是大寂灭。”</strong>像在水面上画画：手指一划，水纹出来了；手指过去，水纹就平了。你说它生了吗？生了，你看见了。可它留下来了吗？没有。佛的一切作为，就像在水上作画：该画就画，画完了不留。</p>
+
+<p>然后——<strong>“是大寂灭”。</strong></p>
+
+<p>第二讲那个伏笔，在这里收了。马祖身后被谥为“大寂禅师”。“大寂”是什么？就是这个“画水成文，不生不灭”的大寂灭。</p>
+
+<p>这里请你特别留意：马祖的“寂”，和第四讲批评的“沈空滞寂”，完全是两回事。沈空滞寂，是一潭不起波澜的死水；大寂灭，是水面上一直有画、一直有纹，却从不留下痕迹。一个是“不动”，一个是“动而不留”。马祖的寂，是活的寂。</p>
+
+<h3><span class="n">三</span>体和用：灯和光</h3>
+
+<div class="yuan">
+<p>在缠名如来藏，出缠名净法身。法身无穷，体无增减。能大能小，能方能圆，应物现形。如水中月，滔滔运用，不立根栽，不尽有为，不住无为。有为是无为家用，无为是有为家依。不住于依，故云如空无所依。</p>
+</div>
+
+<p>“在缠名如来藏，出缠名净法身。”“缠”是缠缚，指烦恼。被烦恼缠着的时候，它叫“如来藏”——如来就藏在里头；脱出缠缚，它叫“清净法身”。注意，是<strong>同一个东西，两个名字</strong>。就像金子埋在矿石里，叫金矿；炼出来，叫金子。金子从来没变过，变的只是外头裹没裹着石头。</p>
+
+<p>“法身无穷，体无增减。”法身无穷无尽，本体不增不减。上一讲“说得河沙道理，其心亦不增”，就是这个意思。</p>
+
+<p>“能大能小，能方能圆，应物现形。”像水：放进方的器皿就是方的，放进圆的就是圆的。“如水中月，滔滔运用，不立根栽。”像水中的月亮，随着流水滔滔运用，却不扎下根来。</p>
+
+<p>“不尽有为，不住无为。”这是《维摩经》的话。“有为”是有造作、有生灭的世间事；“无为”是不生不灭的寂静。菩萨不舍弃世间的种种事务（不尽有为），也不躲进寂静里不出来（不住无为）。</p>
+
+<p>然后是这一段的核心，一个非常精炼的公式：</p>
+
+<p class="verdict" style="text-align:left">有为是无为家用，无为是有为家依。</p>
+
+<p>“有为”是“无为”家里的“用”；“无为”是“有为”家里的“依”（依靠、根据）。这就是中国思想里讲了上千年的“体用”关系：无为是体，有为是用。</p>
+
+<p>六祖在《坛经》里打过一个最好懂的比方：“犹如灯光。有灯即光，无灯即暗。灯是光之体，光是灯之用。”灯和光，你没法把它们拆开：没有不发光的“灯”（那就只是个摆设），也没有离开灯的“光”。体在用里，用在体上。</p>
+
+<p>马祖的意思是：你在世间做的每一件事（有为），都是那个不生不灭者（无为）在起作用；而那个不生不灭者，也不是躲在世间之外的另一个东西，它就是世间万事的依靠。</p>
+
+<p>可他马上又补了一刀：<strong>“不住于依，故云如空无所依。”</strong>但你也别住在那个“依”上。别以为找到了一个“体”，就可以抱着它不撒手。那又成了“滞”。所以说，像虚空一样，无所依靠。</p>
+
+<p>你看马祖这个人，每次给你一个落脚点，下一句就把它抽掉。不是故意为难你，是怕你一落脚，就又住进去了。这正是“建立亦得，扫荡亦得”。</p>
+
+<h3><span class="n">四</span>心真如，心生灭：镜子回来了</h3>
+
+<div class="yuan">
+<p>心生灭义，心真如义。心真如者，譬如明镜照像。镜喻于心，像喻诸法。若心取法，即涉外因缘，即是生灭义。不取诸法，即是真如义。</p>
+</div>
+
+<p>终于，镜子回来了。</p>
+
+<p>“心生灭义，心真如义。”这是从《大乘起信论》来的框架。《起信论》讲“一心二门”：同一颗心，从一个门看进去是“心真如”——不生不灭的本来面目；从另一个门看进去是“心生灭”——念念生灭的现象。</p>
+
+<p>马祖怎么解释这两个门？用镜子：</p>
+
+<p>“心真如者，譬如明镜照像。镜喻于心，像喻诸法。”镜子是心，镜子里照出的像，是诸法——你见到、想到、遇到的一切。</p>
+
+<p>关键在下面两句：</p>
+
+<div class="duo">
+<div><b>若心取法</b>镜子去“抓”像，抓着不放、想留住、想推开——“即涉外因缘，即是生灭义”。心被卷进外面的因缘，跟着起起落落，这就是生灭。</div>
+<div><b>不取诸法</b>镜子照见一切，像来就照，像去就空，不抓不推——“即是真如义”。这就是真如。</div>
+</div>
+
+<p>你看，真如和生灭，不是两颗心，甚至也不是两种“像”。差别只在一个字：<strong>取</strong>，还是不取。</p>
+
+<p>现在，我们可以把第一回那道题完整地答出来了。</p>
+
+<p>那道题是：心要是本来是镜，它会不会脏？要不要擦？三位祖师，三种回答，我给你并排摆着：</p>
+
+<div class="trio">
+<div><b>神秀</b><span class="serif">时时勤拂拭，勿使惹尘埃</span>镜子会落灰，要勤擦。这里把念头、境界都当成了“尘”。</div>
+<div><b>慧能</b><span class="serif">本来无一物，何处惹尘埃</span>根本没有镜台，也就无处落灰。一把扫掉了“镜”和“尘”这对概念。</div>
+<div class="me"><b>马祖</b><span class="serif">镜喻于心，像喻诸法；不取诸法，即是真如</span>镜子照什么都行，像不是尘。<strong>“取”才是尘。</strong></div>
+</div>
+
+<p>这是我的读法，你可以掂量：马祖把镜子请了回来，但换了一个关键。<strong>像不是脏东西，照见万物正是镜子的本分；让镜子“脏”的，是它去抓像、黏像、拒像。</strong>所以不用擦，因为没有尘可擦；要做的只是“莫污染”：不去取。这就是“道不用修，但莫污染”。</p>
+
+<p>庄子也有一段话，和这个几乎可以对着看：“至人之用心若镜，不将不迎，应而不藏，故能胜物而不伤。”——至人用心像镜子：不送、不迎，照应而不收藏，所以能应付万物而不被伤害。“应而不藏”四个字，就是马祖的“不取诸法”。</p>
+
+<h3><span class="n">五</span>同一个性，迷时叫识，悟时叫智</h3>
+
+<div class="yuan">
+<p>声闻闻见佛性，菩萨眼见佛性，了达无二，名平等性。性无有异，用则不同。在迷为识，在悟为智。顺理为悟，顺事为迷。迷即迷自家本心，悟即悟自家本性。</p>
+</div>
+
+<p>“声闻闻见佛性，菩萨眼见佛性。”《涅槃经》里有“闻见”和“眼见”的分别。闻见，是听说过：像你读过一座城市的介绍，地图都背熟了；眼见，是亲眼看见：你真走进了那座城，闻到了街上的味道。声闻是“听说”佛性，菩萨是“看见”佛性。</p>
+
+<p>“了达无二，名平等性。”通达了“没有两样”，就叫平等性。</p>
+
+<p><strong>“性无有异，用则不同。在迷为识，在悟为智。”</strong>本性没有两样，作用却不同。迷的时候，它叫“识”；悟的时候，它叫“智”。</p>
+
+<p>这句话很关键：迷和悟，用的是同一个东西。不是迷的时候用一颗心，悟了换一颗心。分别计较的“识”，和明明白白的“智”，是同一个本性的两种用法。唯识学有个说法叫“转识成智”，就是这个意思：不是扔掉识、另装一个智，是识本身转过来。</p>
+
+<p>“顺理为悟，顺事为迷。”顺着理，就是悟；顺着事，就是迷。</p>
+
+<p>读到这儿，你可能会皱眉：上一讲不是刚说“理事无别”吗？怎么这里又“顺理为悟，顺事为迷”，理和事又分高下了？</p>
+
+<p>好问题，说明你在认真读。我的理解是：这里的“顺事”，是被事牵着走，也就是第四讲说的“随名逐相”；不是说“事”本身是坏的。站在悟的地方看，理事无别，事事都是理；站在迷的地方，人只会被事拖着跑，看不见理。所以“理事无别”说的是实相，“顺理为悟，顺事为迷”说的是方向：是你转事，还是事转你。</p>
+
+<p>“迷即迷自家本心，悟即悟自家本性。”迷，迷的是自家的心；悟，悟的是自家的性。从头到尾，没有离开过“自家”。上一讲的“更是何人”，这里又响了一遍。</p>
+
+<h3><span class="n">六</span>“一悟永悟”：和“悟已却迷”矛盾吗？</h3>
+
+<div class="yuan">
+<p>一悟永悟，不复更迷。如日出时，不合于暗。智慧日出，不与烦恼暗俱。了心及境界，妄想即不生。妄想既不生，即是无生法忍。本有今有，不假修道坐禅。不修不坐，即是如来清净禅。</p>
+</div>
+
+<p><strong>“一悟永悟，不复更迷。”</strong>一旦悟了，永远是悟，不会再迷。</p>
+
+<p>我在上回的预告里就提醒过：这句话和第四讲那句“声闻……虽即已悟，悟已却迷”放在一起，像是打架。一边说悟了还会迷，一边说一悟永悟。马祖自相矛盾吗？</p>
+
+<p>不矛盾。关键在于：两个“悟”，不是同一种悟。</p>
+
+<p>声闻的“悟”，是“修因证果”得来的，是一个<strong>果位</strong>，一个修出来的状态。第四讲开头马祖就说了：“若言修得，修成还坏。”修出来的东西，本来就会坏，所以“悟已却迷”。</p>
+
+<p>马祖这里的“悟”，是“悟自家本性”，是<strong>看见</strong>一个从来没丢过的东西。它不是一件作品，也就无所谓“坏”。就像衣里那颗宝珠：你一旦知道它缝在你衣服里，就再也不会“不知道”了。</p>
+
+<p>马祖的比方是日出：“如日出时，不合于暗。”太阳出来的时候，黑暗不是被太阳打败了，黑暗本来就不是一个“东西”，只是光不在。光一来，暗就没有立足之处。“智慧日出，不与烦恼暗俱。”</p>
+
+<p>可这里还有一个更细的问题，我不想替你瞒着：悟了以后，烦恼就再也不起了吗？那马祖自己为什么还要“侍奉十秋”“长养圣胎”？这一节结尾为什么还说“戒行增薰”？</p>
+
+<p>我给你看一张小图，你一看就明白了。</p>
+
+<figure class="ml">
+<svg viewBox="0 0 360 130" role="img" aria-label="缪勒-莱尔错觉：两条一样长的横线，上面一条两端是向内的箭头，看起来较短；下面一条两端是向外张开的箭尾，看起来较长；两条竖虚线表明它们其实一样长">
+<line class="g" x1="90" y1="8" x2="90" y2="122"/>
+<line class="g" x1="270" y1="8" x2="270" y2="122"/>
+<path class="l" d="M90 38 H270 M90 38 L110 22 M90 38 L110 54 M270 38 L250 22 M270 38 L250 54"/>
+<path class="l" d="M90 94 H270 M90 94 L70 78 M90 94 L70 110 M270 94 L290 78 M270 94 L290 110"/>
+</svg>
+<figcaption>两条横线一样长，虚线可以作证。可你再看一眼——下面那条，还是“显得”长。</figcaption>
+</figure>
+
+<p>这是心理学上有名的缪勒-莱尔错觉。你一旦用尺子量过，<strong>知道</strong>了两条线一样长，这个“知道”就再也不会丢：你永远不会再被它骗着相信两条线不一样长。这就是“一悟永悟”。</p>
+
+<p>可是，你的眼睛还是会“看着”下面那条长一些。错觉的“现象”并没有因为你知道了就消失。这就是习气，还需要时间慢慢化。</p>
+
+<p>后来有一句很有名的话，正好说的是这层关系，出自《楞严经》：“理则顿悟，乘悟并销；事非顿除，因次第尽。”道理上，一下子就悟了；习气上，得一点一点除。马祖的“一悟永悟”，说的是“见”不会退；结尾的“戒行增薰”，说的是“行”还要养。两句一点都不打架。</p>
+
+<p>“了心及境界，妄想即不生。妄想既不生，即是无生法忍。”看清了心和境界是怎么回事，妄想就不再生起；妄想不生，就是“无生法忍”。这里的“忍”不是忍耐，是“认可、安住”：彻底认可了诸法本来不生，安住在这个认识里。</p>
+
+<p>“本有今有，不假修道坐禅。不修不坐，即是如来清净禅。”本来就有，现在也有，用不着借助修道坐禅。不修不坐，就是如来清净禅。</p>
+
+<p>“不修不坐”，你看到这四个字，一定会想起第一讲那块砖。对，就是同一件事。也请你同时想起第二讲的结尾：说“不修不坐”的这个人，最后是盘着腿坐着走的。“不坐”，不是不许坐，是不把“坐”当成通往佛的梯子。“如来清净禅”这个名字后来很有分量，宗密给禅分等级时，最上一等就叫这个名字。</p>
+
+<h3><span class="n">七</span>落地：一衣一衲，戒行增薰</h3>
+
+<div class="yuan">
+<p>如今若见此理真正，不造诸业，随分过生；一衣一衲，坐起相随，戒行增薰，积于净业，但能如是，何虑不通。久立，诸人珍重！</p>
+</div>
+
+<p>讲完了法界真如、体用不二、心真如心生灭、一悟永悟，马祖又一次把你放回了日子里。而且这一次，放得特别实在。</p>
+
+<p>“如今若见此理真正，不造诸业，随分过生。”现在如果真正见到了这个道理，就别再造种种恶业，安分随缘地过日子。</p>
+
+<p>“一衣一衲，坐起相随。”一件衣服，一件百衲衣，简简单单；坐也好，起也好，跟着大众一起过。你注意，<strong>“坐”还在</strong>。马祖从来没废掉坐。</p>
+
+<p>“戒行增薰，积于净业。”“薰”是熏习：像一件衣服挂在香炉边，日复一日，不知不觉就满是香气。持戒的功夫，也是这样一天天熏出来的，积累清净的行业。</p>
+
+<p>“但能如是，何虑不通。”只要能这样，还怕什么不通？</p>
+
+<p>最后，又是那句：“久立，诸人珍重！”</p>
+
+<p>你把这一节从头到尾想一遍：开头说“道不用修”，结尾说“戒行增薰”。这不是自相矛盾，而是马祖整套思想的两只脚。<strong>“不用修”是见地，“戒行增薰”是行履。</strong>见地上，一丝不加，因为本来具足；行履上，一点不苟，因为日子要一天天过、习气要一点点化。前一只脚防的是“图作佛”，后一只脚防的是“任心”放纵。两只脚都在，才走得了路。</p>
+
+<h3><span class="n">八</span>三段示众，一张图</h3>
+
+<p>到这里，马祖的三段示众我们全读完了。还记得第二回开头我说的那个“签名”吗？先立一句，再引经，再打比方，最后落回日子。现在把三段摆在一起，你看是不是：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>示众</th><th>立一句</th><th>引经</th><th>打比方</th><th>落回日子</th></tr></thead>
+<tbody>
+<tr><td class="h">自心是佛</td><td class="q" data-l="立一句">各信自心是佛</td><td data-l="引经">《楞伽》佛语心为宗；《维摩》求法者应无所求</td><td data-l="打比方">（以偈收束：心地随时说）</td><td class="q" data-l="落回日子">随时著衣吃饭，长养圣胎</td></tr>
+<tr><td class="h">修道与达道</td><td class="q" data-l="立一句">道不属修</td><td data-l="引经">《维摩》起时唯法起；凡夫有反覆心</td><td data-l="打比方">百川归海；淋过与未淋过的死灰</td><td class="q" data-l="落回日子">著衣吃饭，言谈祗对</td></tr>
+<tr><td class="h">平常心是道</td><td class="q" data-l="立一句">道不用修，但莫污染</td><td data-l="引经">《维摩》非凡夫行；《起信》心真如、心生灭</td><td data-l="打比方">月影、画水、明镜照像、日出</td><td class="q" data-l="落回日子">一衣一衲，坐起相随，戒行增薰</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>三段的“立一句”，其实是一层一层推进的：先叫你<strong>信</strong>（自心是佛），再告诉你<strong>不用造</strong>（道不属修），最后告诉你<strong>只要别弄脏</strong>（但莫污染）。而三段的最后一格，都落在同一个地方：穿衣，吃饭，过日子。</p>
+
+<p>从下一回开始，我们离开法堂，走进马祖和弟子们一来一往的“机缘”里。你会看到，这三段示众里讲的每一句话，是怎么被马祖用一声喊、一巴掌、一脚、一个问题，活生生地“演”出来的。</p>
+
+<h3><span class="n">九</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>不待时节。</strong>行住坐卧都是不思议用，别把要紧的事推到将来。</li>
+<li><strong>大寂是活的寂。</strong>如天起云、如画水成文：动而不留，不是死水一潭。</li>
+<li><strong>体用不二，但不住于依。</strong>有为是无为家用，无为是有为家依；灯在光里，光在灯上。找到了“体”，也别抱着不放。</li>
+<li><strong>像不是尘，取才是尘。</strong>真如和生灭的差别，只在“取”与“不取”。这是第一回镜子题的完整答案。</li>
+<li><strong>一悟永悟，习气渐化。</strong>知道两条线一样长，就再不会被骗；可眼睛还会看错一阵子。见地不退，行履还要熏。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>找一件今天让你心里“挂着”的事。你“挂着”的，是那件事本身（像），还是你对它的抓取（取）？</li>
+<li>你有没有过一种“一旦明白就回不去了”的体验？明白之后，旧的习惯是不是还跟了你一阵子？</li>
+<li>“道不用修”和“戒行增薰”，你觉得哪一只脚，是你自己更容易缺的？</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r4"><span class="brush">第四回</span><b>门下三大士</b></div>
+
+<section class="lec" id="pre4">
+<header>
+<p class="kicker brush">回前小叙</p>
+<h2>走出法堂：示众是讲给你听，机缘是演给你看</h2>
+<p class="dek">从这一回起读“参问机缘”。先说三个读法，再认三个人。</p>
+</header>
+
+<p>前三回，我们在法堂里站着听马祖讲了三大段，讲到“久立，珍重”。从这一回起，咱们走出法堂，到月下、到斋堂、到山路上去，看马祖怎么跟一个个具体的人打交道。语录里管这叫“机缘”：一个人的“机”（根器、状态、此刻卡在哪儿），碰上老师的“缘”（一句话、一个动作），擦出来的那一下。</p>
+
+<p>如果说示众是马祖“讲”的，机缘就是马祖“演”的。示众里那些话——不待时节、趋向即是污染、不取诸法、向外驰求转疏转远——在机缘里都会变成一声问、一句骂、一次甩袖、一次“去问别人”。读机缘，我建议你盯住三样东西：</p>
+
+<ol>
+<li><strong>先认人。</strong>谁在问？他后来成了什么样的人？同一个问题，问的人不同，马祖的回答就不同。认识了人，答案就不显得那么古怪。</li>
+<li><strong>再看场景。</strong>赏月、盛粥、走路、干活……你会发现，机缘几乎都发生在日常里，很少在打坐的时候。这本身就是“平常心是道”。</li>
+<li><strong>最后看马祖怎么“收”。</strong>马祖很爱用一句评语收尾，而且常常是双关、是俏皮话：“经入藏，禅归海”“藏头白，海头黑”“梅子熟也”。这些评语，就是他的“批改”。</li>
+</ol>
+
+<p>这一回的主角，是马祖门下最出名的三位。传统上，马祖门下“入室弟子一百三十九人”，这三位常被并称：</p>
+
+<div class="trio">
+<div><b>西堂智藏</b><span class="serif">735–814 · 住虔州西堂</span>跟马祖最早、最久的弟子之一，做事稳重，马祖曾派他进长安给南阳慧忠国师送信。新罗来的好几位僧人在他门下得法，回国后开出了朝鲜半岛“九山禅门”里的几座山头。</div>
+<div><b>百丈怀海</b><span class="serif">约749–814 · 住洪州百丈山</span>相传是他给禅僧定下了第一套寺院规矩，后世称“百丈清规”；“一日不作，一日不食”就是他的话。他门下出了黄檗（再传临济）和沩山（再传仰山），五家里的两家都从他这儿来。</div>
+<div><b>南泉普愿</b><span class="serif">748–834 · 住池州南泉山</span>俗姓王，常自称“王老师”。机锋最利，“南泉斩猫”的故事就是他。上一回我们见过他对弟子赵州说“平常心是道，拟向即乖”。</div>
+</div>
+
+<p>一个稳重，一个严谨，一个锋利。你先把这三副面孔记在心里，下面的月亮就好赏了。</p>
+</section>
+
+<section class="lec" id="l7">
+<header>
+<p class="kicker brush">第七讲</p>
+<h2>一轮月，三种回答</h2>
+<p class="dek">原文：参问机缘 · 西堂、百丈、南泉玩月；南泉行粥；百丈问佛旨趣。</p>
+</header>
+
+<h3><span class="n">一</span>“正恁么时如何？”</h3>
+
+<div class="yuan">
+<p>西堂、百丈、南泉侍祖玩月次，祖曰：“正恁么时如何？”</p>
+</div>
+
+<p>先把场景放出来。一个月夜，月色很好。三个弟子陪着老师赏月——“侍祖玩月次”，“侍”是陪侍，“次”是“……的时候”。没有法堂，没有香炉，就是师徒几个站在院子里看月亮。</p>
+
+<p>你还记得吗，上一回马祖刚讲过“月影有若干，真月无若干”。现在，他真的带着学生在看那一轮“真月”了。</p>
+
+<p>马祖开口：<strong>“正恁么时如何？”</strong>“恁么”是“这样”，“正恁么时”就是“正在这个时候”“就在此刻”。整句话是：就在此时此刻，怎么样？</p>
+
+<p>这一问，你应该觉得耳熟。第二讲里，怀让派人去江西验马祖，只让问三个字：“作么生”。一个空空的、什么都没指的问题，专门看你怎么接。现在马祖当了师父，用的是同一招。一代一代，问法都传下来了。</p>
+
+<p>这类问题最难答。它没给你任何抓手，答什么都可以，所以答什么都会暴露你此刻站在哪儿。</p>
+
+<h3><span class="n">二</span>三种回答</h3>
+
+<div class="yuan">
+<p>西堂云：“正好供养。”</p>
+<p>百丈云：“正好修行。”</p>
+<p>南泉拂袖便去。</p>
+</div>
+
+<p><strong>西堂：“正好供养。”</strong>这样的月色，正好拿来供佛。“供养”是以香、花、灯、心意礼敬三宝。西堂看见月色之美，第一念是：这么好的东西，应当献上去。这是一颗恭敬的心，有礼，有情，有分寸。</p>
+
+<p><strong>百丈：“正好修行。”</strong>这么清静的夜，正好用功。百丈看见月色，第一念是：别浪费了这个好时辰。这是一颗精进的心。一个后来立下“一日不作，一日不食”的人，说出这句话一点都不奇怪。</p>
+
+<p><strong>南泉：拂袖便去。</strong>一甩袖子，走了。一句话都没说。</p>
+
+<p>先别急着说谁高谁低。你仔细看前两个回答的结构：<strong>“正好……”</strong>——正好供养，正好修行。月色是好的，好在可以拿来“做”点什么。月亮在他们这里，成了一个“机会”：供养的机会，修行的机会。</p>
+
+<p>南泉呢？他什么都没“拿”月亮去做。月亮就是月亮，此刻就是此刻，用不着再给它安一个用途。你一开口说“正好怎样”，就已经从这一刻里走出去了，奔向了下一件事。上一回讲的“趋向即是污染”，南泉后来亲口说的“拟向即乖”，就在这一甩袖里。</p>
+
+<p>还有一层。他不光不答，还“便去”，走了。连“赏月”这件美事也不黏。第六讲说佛的作为“如天起云，忽有还无，不留碍迹”。再美的月夜，也不住进去。</p>
+
+<h3><span class="n">三</span>马祖的评语：三个名字，三个双关</h3>
+
+<div class="yuan">
+<p>祖云：“经入藏、禅归海，唯有普愿独超物外。”</p>
+<p>（西堂藏，百丈海，南泉愿。）</p>
+</div>
+
+<p>马祖的评语，是一句漂亮的文字游戏。原文后面那个小注，就是给你提示的：西堂名智藏，百丈名怀海，南泉名普愿。</p>
+
+<ul>
+<li><strong>“经入藏”</strong>：经，收进了“藏”里。佛经的总集叫“大藏经”，“藏”是经卷的库房；智藏的“藏”也是这个字。意思是：经教这一块，归智藏了。</li>
+<li><strong>“禅归海”</strong>：禅，归入了“海”。怀海的“海”。意思是：禅修这一块，归怀海了。你还可以顺手想起第四讲的“百千异流，同归大海”。</li>
+<li><strong>“唯有普愿独超物外”</strong>：只有普愿一个人，超出了万物之外。</li>
+</ul>
+
+<p>很多人读这一则，只记住了最后一句，结论是：南泉第一，西堂、百丈不行。我觉得这样读，亏待了马祖，也亏待了那两位。</p>
+
+<p>你想，“经入藏，禅归海”是什么分量的话？经教有人传了，禅修有人担了。这是把两大块家业，分别交到了两个人手里。事实也的确如此：西堂的法脉远传到了海东，相传百丈立下的规矩，让禅宗从此有了自己的寺院生活，后世的清规都以它为祖本。说马祖贬低他们，说不过去。</p>
+
+<p>那南泉呢？“独超物外”，是说他身上有一样别人没有的东西：不被任何“用处”拴住的那份自在。马祖在三个人身上，看到了禅门的三张面孔：<strong>恭敬、精进、超脱。</strong>一个道场，这三样都得有。只有恭敬，容易拘谨；只有精进，容易紧绷；只有超脱，容易飘走。马祖一句话，把三个学生都认了，各给了一个位置，只是把最难得的那一样，特别点了出来。</p>
+
+<div class="pi"><b>插一句</b>这一则还有个很可爱的地方：三个答案，和三个人后来的一生完全对得上。西堂稳稳当当守着，百丈一板一眼立规矩，南泉在山里一住三十年，机锋越来越利。老师在一个月夜里，用一个问题，就把三个学生的底色照出来了。“正恁么时如何”，照的是人。</div>
+
+<h3><span class="n">四</span>千万别学“拂袖”</h3>
+
+<p>读到这里，我得泼一盆冷水，这很要紧。</p>
+
+<p>南泉的拂袖，好就好在它是从南泉身上“长”出来的，那一刻，他就是那样。如果你读完这一则，下次有人问你什么，你也一甩袖子走了，那就坏了。那不是“独超物外”，是“造作”，是表演，是第五讲说的污染。</p>
+
+<p>禅宗后来最大的毛病之一，就出在这里。后人读语录，看见祖师拂袖、喝、打、竖拂子，觉得很酷，就学。学来学去，满堂都是喝声、棒声，没有一下是真的。古人管这叫“学语之流”，学的是腔调，不是那颗心。</p>
+
+<p>所以这一则，你要学的不是动作，是那个“不给此刻安用途”的心。它可以是一甩袖，也可以是安安静静地看月亮，也可以是说一句“月亮真好”。关键不在说不说、走不走，在于你有没有从这一刻里“跑出去”。</p>
+
+<h3><span class="n">五</span>南泉行粥：“这老汉合取口”</h3>
+
+<div class="yuan">
+<p>南泉为众僧行粥次，祖问：“桶里是甚么？”</p>
+<p>泉曰：“这老汉合取口作恁么语话？”</p>
+<p>祖便休。</p>
+</div>
+
+<p>换个场景：斋堂。南泉正在给大众盛粥——“行粥”，就是提着粥桶，一碗一碗给僧众打粥。这是寺里的日常执事，很普通的活儿。</p>
+
+<p>马祖走过来，问：“桶里是甚么？”</p>
+
+<p>你看这个问题多“坑”。桶里是什么？粥啊！谁都知道。可马祖是什么人？他这么问，一定不是在问粥。那么南泉该怎么答？</p>
+
+<ul>
+<li>答“粥”——好像太老实了，被问题牵着鼻子走。</li>
+<li>答点玄的，比如“佛性”“法身”——那就更糟，在一桶粥上硬安一个道理，正是“造作”。</li>
+</ul>
+
+<p>南泉的回答是：<strong>“这老汉合取口作恁么语话？”</strong>“合取口”就是“闭上嘴”。整句是：你这老头儿，闭嘴吧，说的什么话！</p>
+
+<p>“祖便休。”马祖就不说了。</p>
+
+<p>这一则太有意思了，我分几层说。</p>
+
+<p><strong>第一层，南泉没有被问题拽走。</strong>他正在盛粥，盛粥就是盛粥。马祖一问，是想把他从“盛粥”这件事里拉出来，拉到一个“话题”里去。南泉不上钩。你还记得第六讲的镜子吗？“若心取法，即是生灭；不取诸法，即是真如。”问题来了，南泉照见了，但不去“取”它。他把问题原封不动退了回去：您这问的是什么话。</p>
+
+<p><strong>第二层，盛粥就是道。</strong>上一回马祖讲“行住坐卧，应机接物，尽是道”。南泉这会儿就在“应机接物”：一碗一碗打粥。这件事本身已经圆满了，用不着再问“桶里是甚么”。马祖的问题，在南泉看来，是多余的那一句，所以“合取口”。</p>
+
+<p><strong>第三层，这师徒关系。</strong>徒弟管师父叫“老汉”，还叫他闭嘴，师父不但不恼，还“便休”，等于点头认可了。这在别处是大逆不道，在禅门里却是佳话。因为禅门的师徒，最终比的不是辈分，是见地。南泉这一句如果说得虚，马祖一定当场拆穿；说得实，马祖就收手。“便休”两个字，是马祖最高的认可之一。</p>
+
+<p>你把这一则和上面的玩月放在一起看：两次，南泉都拒绝给“此刻”加注解。一次是走开，一次是叫师父闭嘴。手法不同，心是同一颗。</p>
+
+<h3><span class="n">六</span>百丈问佛旨趣：“正是汝放身命处”</h3>
+
+<div class="yuan">
+<p>百丈问：“如何是佛旨趣？”</p>
+<p>祖云：“正是汝放身命处。”</p>
+</div>
+
+<p>这一则只有两句，但分量很重。</p>
+
+<p>百丈问：“如何是佛旨趣？”佛法的根本宗旨、最终指向，是什么？这是个很大的问题，也很像百丈这种认真的人会问的问题。</p>
+
+<p>马祖答：<strong>“正是汝放身命处。”</strong>正是你安放身家性命的地方。</p>
+
+<p>这个“放”字，可以有两种读法，我觉得两种都要。</p>
+
+<p>一种读作<strong>“安放”</strong>：佛法的旨趣，就是你能把这一身一命安顿下来的地方。我们今天说“安身立命”，就是这个意思。人活一辈子，总要找一个地方把自己放下，否则一直悬着、漂着。</p>
+
+<p>另一种读作<strong>“放舍”</strong>：佛法的旨趣，就是你肯把身家性命整个儿交出去、豁出去的地方。不再护着“我”，不再留后路。</p>
+
+<p>这两种读法看起来相反，一个是“安顿”，一个是“舍弃”，可它们在最深处是一回事：<strong>人真正能安放下来的地方，恰恰是他肯把自己放下的地方。</strong>你一直护着自己，就一直悬着；你肯放下了，反倒落了地。第四讲马祖说，“我”是那个最大的“滞”，就是这个道理。</p>
+
+<p>还要注意那个“汝”字。百丈问的是“佛”的旨趣，马祖答的是“汝”的放身命处。他把一个关于“佛”的大问题，原封不动地转回到了百丈自己身上。佛旨趣不在佛那儿，在你这儿。上一回第五讲最后那句“尽是自家体。若不然者，更是何人？”，在这里又落了一次地。</p>
+
+<p>后来百丈的一生，你可以看作是对这句话的回答。他给天下的禅僧建了一个“放身命处”：有规矩的丛林，一日的劳作，一日的饭食。“一日不作，一日不食”——身命就放在每一天的劳作里，这就是他找到的佛旨趣。</p>
+
+<div class="pi"><b>插一句</b>百丈和马祖之间，还有两则很有名的故事，你这份原文里没收，我顺带讲讲，好让你对这对师徒有个完整的印象。一则是“野鸭子”：师徒同行，一群野鸭飞过，马祖问：“是甚么？”百丈：“野鸭子。”“甚处去也？”“飞过去也。”马祖一把扭住百丈的鼻子，百丈疼得叫出声来，马祖说：“又道飞过去也！”——你不是说飞过去了吗？百丈当下有省。另一则说，百丈再参马祖时，被马祖一声大喝，“三日耳聋”。第一则被收进了《碧岩录》。你看，马祖对百丈，下手一点都不轻。</div>
+
+<h3><span class="n">七</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>“正恁么时如何”，照的是人。</strong>空的问题最难答，答什么都会暴露你站在哪儿。</li>
+<li><strong>别给此刻安用途。</strong>“正好供养”“正好修行”都好，可都从此刻里迈出了一步；南泉一步都没迈。</li>
+<li><strong>马祖认了三个人。</strong>恭敬、精进、超脱，三张面孔一个都不能少，只是超脱最难得。</li>
+<li><strong>学心，别学动作。</strong>学来的拂袖，就是造作。</li>
+<li><strong>不被问题拽走；把问题转回自己。</strong>南泉一句“合取口”，马祖一句“汝放身命处”，都是在把人放回此刻、放回自家。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>如果那天你也站在月下，马祖问你“正恁么时如何”，你脑子里最先冒出来的是哪一种回答？供养型、修行型，还是别的？</li>
+<li>你的日子里，有没有一个“行粥”的时刻：正做着一件很平常的事，却总被一个“这有什么意义”的念头拽出去？</li>
+<li>“放身命处”：你现在把身家性命放在哪儿？是安放着，还是悬着？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l8">
+<header>
+<p class="kicker brush">第八讲</p>
+<h2>一个被踢来踢去的僧人，和一条急水</h2>
+<p class="dek">原文：参问机缘 · 藏头白，海头黑；麻谷问大涅槃。</p>
+</header>
+
+<h3><span class="n">一</span>一个“不许用语言回答”的问题</h3>
+
+<div class="yuan">
+<p>僧问祖云：“请和尚离四句、绝百非，直指某甲西来意。”</p>
+</div>
+
+<p>这一回的第二位主角，不是三大士，而是一个无名僧人。他来问的问题，是精心设计过的：</p>
+
+<p>“请和尚离四句、绝百非，直指某甲西来意。”</p>
+
+<p>先说“西来意”。全称“祖师西来意”：达摩祖师从西边（印度）来到中国，到底是为了什么？在禅门里，这个问题就等于在问：禅的根本是什么？语录里问这个问题的人多得数不清，后面几回你还会反复碰到。</p>
+
+<p>再说“离四句，绝百非”。这是印度佛教论理的一个框架。对任何一件事，你能采取的立场，归纳起来就四种：</p>
+
+<div class="four">
+<div><b>有</b>肯定它</div>
+<div><b>无</b>否定它</div>
+<div><b>亦有亦无</b>既肯定又否定</div>
+<div><b>非有非无</b>既不肯定也不否定</div>
+</div>
+
+<p>这就是“四句”。前两句是常识的“是”与“不是”；后两句看起来违反了逻辑上的矛盾律和排中律，可印度的论师正是用它们，把一切可能的立场都包圆了。“百非”是在这四句的基础上层层否定、不断展开出来的上百种否定。</p>
+
+<p>所以这位僧人的意思是：<strong>请您别肯定，别否定，别亦肯定亦否定，也别非肯定非否定，把所有能说的路都封死——然后，直接告诉我禅是什么。</strong></p>
+
+<p>你看出来这个问题的“毒”了吗？它禁止了一切说法，又要求一个说法。这是一个设计好的陷阱：你开口说什么，都落在四句里；你不开口，又像答不上来。这位僧人大概读过不少经论，有备而来。</p>
+
+<h3><span class="n">二</span>踢皮球</h3>
+
+<div class="yuan">
+<p>祖云：“我今日无心情，汝去问取智藏。”</p>
+<p>其僧乃问藏，藏云：“汝何不问取和尚？”</p>
+<p>僧云：“和尚令某甲来问上座。”</p>
+<p>藏以手摩头云：“今日头痛，汝去问海师兄。”</p>
+<p>其僧又去问海，海云：“我这里却不会。”</p>
+<p>僧乃举似祖，祖云：“藏头白，海头黑。”</p>
+</div>
+
+<p>马祖怎么接这个陷阱？</p>
+
+<p>他说：<strong>“我今日无心情，汝去问取智藏。”</strong>我今天没心情，你去问智藏吧。</p>
+
+<p>僧人只好去找智藏。智藏说：“你干嘛不去问和尚？”僧人说：“是和尚叫我来问您的。”智藏用手摸摸脑袋：<strong>“今日头痛，汝去问海师兄。”</strong>我今天头疼，你去问怀海师兄吧。</p>
+
+<p>僧人又去找怀海。怀海说：<strong>“我这里却不会。”</strong>这个嘛，我不会。</p>
+
+<p>僧人转了一大圈，回来把经过告诉马祖。马祖说：<strong>“藏头白，海头黑。”</strong></p>
+
+<p>你把这个过程想成一部短片：一个拿着精心设计的难题的僧人，在三个人之间被踢来踢去，每一站都只换来一句推脱。没心情，头疼，不会。最后回到起点。</p>
+
+<p>表面上看，这三个人都在敷衍。可你要是这么看，就跟那个僧人一样，白跑了一圈。</p>
+
+<h3><span class="n">三</span>三句推脱，其实是三个回答</h3>
+
+<p>僧人要的是：离开一切言说，直接指出来。</p>
+
+<p>那么，怎样才算“离四句、绝百非”地回答？开口讲一番“离言绝虑”的大道理吗？那正好落进四句里。保持一个高深莫测的沉默吗？那也是一种姿态，一种“非有非无”。</p>
+
+<p>马祖、智藏、怀海给的，是第三种东西：<strong>最平常的推脱。</strong>没心情，头疼，不会。</p>
+
+<p>这三句话，不肯定，不否定，不玩亦有亦无，也不摆非有非无的架子。它们根本不在“四句”的棋盘上，是从棋盘外面走过来的，就像生活里随口说的一句话。这恰恰是“离四句、绝百非”：不是说出一个超越语言的真理，而是根本不进那个局。</p>
+
+<p>而且你注意，这三个推脱有多“平常”。不是什么神秘的沉默，是“今天没心情”“今天头疼”“我不会”。上一回刚读完“平常心是道”，在这里，平常心被演成了三句家常话。“说得亦是汝心，说不得亦是汝心”：马祖说不得，智藏说不得，怀海说不得，说不得的，也是心。</p>
+
+<div class="pi"><b>插一句</b>有人说，马祖那句“无心情”里，还藏着禅门常说的“无心”二字。这个读法有点巧，你当个彩蛋听就好；但它提醒你一件事：这三句推脱，句句都可以当真话听，不只是托词。</div>
+
+<h3><span class="n">四</span>“藏头白，海头黑”：一句俏皮的点赞</h3>
+
+<p>僧人回来汇报，马祖给了一句评语：“藏头白，海头黑。”</p>
+
+<p>字面意思：智藏的头是白的，怀海的头是黑的。和上一讲“经入藏、禅归海”一样，又是拿两个名字做文章。智藏刚才摸着脑袋说头疼，马祖就顺手说他“头白”。</p>
+
+<p>但这里还藏着一个古代的典故。民间传说里有两个出了名的机灵鬼，一个叫侯白，一个叫侯黑。侯白已经很会使诈，侯黑却更胜一筹，连侯白都被他算计了。后人解“藏头白，海头黑”，常拿这个故事来比：智藏是“白”，已经很滑头；怀海是“黑”，更滑头，连个“头疼”的理由都不给，干脆一句“不会”。</p>
+
+<p>所以这句话，表面是在说两个徒弟耍滑头，骨子里是在夸：<strong>好家伙，一个比一个高明。</strong>就像一个老师傅看着两个徒弟把难缠的客人打发走，笑骂一句：“这俩小子，一个比一个鬼。”</p>
+
+<p>这一则在后世非常有名，《碧岩录》把它列为第七十三则，题目就叫“马大师四句百非”。雪窦重显为它写的颂里，有一句“马驹踏杀天下人”——又是第二讲那匹马驹。</p>
+
+<h3><span class="n">五</span>那个僧人，错过了什么？</h3>
+
+<p>我想替这位无名僧人说几句，因为我们每个人都可能是他。</p>
+
+<p>他带着一个精心准备的问题来，想从马祖嘴里拿到“西来意”。马祖把他推给智藏，智藏把他推给怀海，怀海一句“不会”。他每到一处，都在等“那个人”给他答案。他始终相信，答案在别人那儿。</p>
+
+<p>这不就是第四讲马祖说的那句话吗：<strong>“更若向外驰求，转疏转远。”</strong>他跑了三个地方，离答案越来越远，最后绕回原点。</p>
+
+<p>其实答案每一站都在给他。马祖“无心情”，是在说：你那套“离四句绝百非”的精巧问法，我没兴趣陪你玩。智藏摸着头说“头痛”，是在说：你看，这就是活生生的一个人，此刻头疼，这就是。怀海说“不会”，是在说：这东西，本来就不是“会”得了的。</p>
+
+<p>如果他能在任何一站停下来，回头看看那个一路追着答案跑的自己——第四讲的“一念返照”——他就到了。可惜他只顾着跑。</p>
+
+<p>这一则在第一讲那个“图作佛”的年轻马祖身上，也能照见影子：拿着一个目标，到处去求。只不过马祖碰上了一块砖，这位僧人碰上了三句推脱。砖也好，推脱也好，都是“雨”，种子发不发芽，看他自己。</p>
+
+<h3><span class="n">六</span>麻谷问大涅槃：“急。”</h3>
+
+<div class="yuan">
+<p>麻谷宝彻禅师一日随祖行次，问：“如何是大涅槃？”</p>
+<p>祖云：“急。”</p>
+<p>彻云：“急个什么？”</p>
+<p>祖云：“看水。”</p>
+</div>
+
+<p>最后一则，短得像一首绝句，也美得像一首绝句。</p>
+
+<p>麻谷宝彻是马祖的另一位弟子，后来住在蒲州麻谷山。这一天，他陪着马祖走路，“随祖行次”。问：“如何是大涅槃？”</p>
+
+<p>涅槃，是佛教的终极境界：烦恼熄灭，生死止息。一提到涅槃，我们脑子里浮现的多半是：寂静，止息，一切都停下来了。“大涅槃”，就是最究竟的那种寂静。</p>
+
+<p>马祖答了一个字：<strong>“急。”</strong></p>
+
+<p>急？涅槃是寂静，马祖说“急”？</p>
+
+<p>麻谷也愣了：“急个什么？”</p>
+
+<p>马祖说：<strong>“看水。”</strong></p>
+
+<p>可以想见，他们正走在一条溪边或者河边，水流得很急。马祖不解释，只是指了指那条水。</p>
+
+<h3><span class="n">七</span>大涅槃，在急水里</h3>
+
+<p>这则对话，我给你几层读法。</p>
+
+<p><strong>第一层：涅槃不是死水。</strong>我们以为涅槃是一切都停下来，马祖偏说“急”，偏叫你看奔流的水。还记得第四讲吗？“沈空滞寂”，在菩萨眼里如同地狱；还有第六讲，“大寂灭”是“画水成文”：水面上一直有纹，却从不留痕。马祖的大涅槃，不是一潭静水，而是一条急流：念念不住，从不停滞。急，恰恰是因为它一刻也不“住”。</p>
+
+<p><strong>第二层：急，是“无常迅速”。</strong>禅门有句老话：“生死事大，无常迅速。”水流得急，日子也过得急。你还在慢条斯理地问“如何是大涅槃”，一转眼，这段路就走完了。马祖的“急”，也是在催你：别问了，此刻就看。这和“不待时节”是一个意思。</p>
+
+<p><strong>第三层：生死和涅槃，是同一条水。</strong>那条急水，不正是生死流转的样子吗？一刻不停，奔流而去。可马祖说，大涅槃就在这里，看水。龙树在《中论》里有一句很重的话：“涅槃之实际，及与世间际，如是二际者，无毫厘差别。”涅槃的边际和世间的边际，没有丝毫差别。不是离开这条急水，到岸上去找寂静；就在急水里，看清它，就是涅槃。</p>
+
+<p>说到看水，咱们中国人一定会想起另一位站在河边的人。《论语》里，孔子站在川上，说：“逝者如斯夫，不舍昼夜。”孔子看着流水，看到的是光阴一去不返，透着一份惜时的深情。马祖看着流水，指给学生的却是大涅槃。同一条河，两种眼光，各有各的深。你可以两个都留着。</p>
+
+<p>最后，请你看看马祖在这里扮演的角色。第一讲，是年轻的马祖追着怀让问了三个问题：“如何用心？”“云何能见？”“有成坏否？”现在，是麻谷追着马祖问：“如何是大涅槃？”“急个什么？”当年怀让回答得很耐心，有比喻，有偈子；现在马祖只说了三个字：“急”“看水”。这不是马祖不耐烦，而是他已经把怀让那首偈“活”成了一句话：不讲种子和雨了，直接叫你看。</p>
+
+<h3><span class="n">八</span>这一回五则，怎么演示众</h3>
+
+<p>回前小叙里我说，示众是“讲”的，机缘是“演”的。读完这一回五则，咱们对一对账：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>公案</th><th>马祖或弟子做了什么</th><th>演的是示众里哪句</th></tr></thead>
+<tbody>
+<tr><td class="h">玩月</td><td data-l="马祖或弟子做了什么">问“正恁么时如何”；南泉拂袖，被评“独超物外”</td><td class="q" data-l="演的是示众里哪句">趋向即是污染；不待时节</td></tr>
+<tr><td class="h">南泉行粥</td><td data-l="马祖或弟子做了什么">问“桶里是甚么”；南泉“合取口”，马祖便休</td><td class="q" data-l="演的是示众里哪句">应机接物，尽是道；不取诸法</td></tr>
+<tr><td class="h">百丈问旨趣</td><td data-l="马祖或弟子做了什么">“正是汝放身命处”</td><td class="q" data-l="演的是示众里哪句">尽是自家体，更是何人</td></tr>
+<tr><td class="h">藏头白海头黑</td><td data-l="马祖或弟子做了什么">三个人推脱：没心情，头痛，不会</td><td class="q" data-l="演的是示众里哪句">向外驰求，转疏转远；说不得亦是汝心</td></tr>
+<tr><td class="h">麻谷问涅槃</td><td data-l="马祖或弟子做了什么">“急。”“看水。”</td><td class="q" data-l="演的是示众里哪句">画水成文，是大寂灭；不住无为</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>你看，前三回读过的那些句子，在这一回里全都“动”起来了。以后每读一则机缘，你都可以自己试着问一句：<em>这是在演哪一句？</em>这个习惯，会让你读语录读出味道来。</p>
+
+<h3><span class="n">九</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>“离四句、绝百非”的问题，答案不在四句的棋盘上。</strong>三句家常推脱，从棋盘外面走了过来。</li>
+<li><strong>“藏头白，海头黑”是笑骂里的点赞。</strong>一个比一个高明。</li>
+<li><strong>别做那个被踢来踢去的僧人。</strong>答案每一站都在给你；你一直往外跑，就一直错过。</li>
+<li><strong>大涅槃在急水里。</strong>不是死寂，是念念不住；涅槃和世间，没有毫厘之差。</li>
+<li><strong>读机缘，问一句“这在演哪一句”。</strong>示众和机缘，从此可以对着读。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>你有没有过当那个“被踢来踢去的僧人”的经历？拿着一个问题，问遍了人、翻遍了书，最后发现答案其实一直在自己手里？</li>
+<li>“急”和“寂”，在你的经验里能不能同时成立？比如全神贯注做一件很快的事时，心里反倒很静？</li>
+<li>如果你是麻谷，马祖说完“看水”，你下一句会说什么？还是什么都不说？</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r5"><span class="brush">第五回</span><b>“即心是佛”怎么落地</b></div>
+
+<section class="lec" id="pre5">
+<header>
+<p class="kicker brush">回前小叙</p>
+<h2>一句话，五种落法</h2>
+<p class="dek">“即心是佛”是马祖最有名的一句话，也是最容易被说坏的一句话。</p>
+</header>
+
+<p>上一回读的是三大士，这一回把镜头对准马祖最有名的一句话：<strong>即心是佛。</strong></p>
+
+<p>这句话我们在第三讲就见过了，“汝等诸人，各信自心是佛，此心即佛”。当时我说，马祖开口第一个要紧字是“信”。可是，一句话说得多了，就容易变成口头禅。人人都会说“即心是佛”，说得越顺口，离它越远。</p>
+
+<p>这一回五则，就是看这一句话怎么落到五个不同的人身上：</p>
+
+<ul>
+<li>有人不信，跑到外面去找——马祖告诉他，宝藏就在你自己家里。（大珠）</li>
+<li>有人信了，但“实未能了”——马祖说，那个“没弄明白”的心就是。（汾州无业）</li>
+<li>有人拿“西来意”来问——马祖把它翻成“即今意”。（即今是甚么意）</li>
+<li>有人问马祖：你为什么老说即心即佛？——马祖自己揭了底。（即心即佛与非心非佛）</li>
+<li>有人一听就悟，在山里住了几十年，马祖派人去考他——考出了一颗“熟梅子”。（大梅）</li>
+</ul>
+
+<p>我把这五则分成两讲。第九讲读前三则，它们有一个共同点：马祖都把手指向了<strong>“此刻正在问的这个人”</strong>。第十讲读后两则，看马祖怎么给“即心是佛”这剂药定药方，又怎么夸一个“不肯换药”的弟子。</p>
+</section>
+
+<section class="lec" id="l9">
+<header>
+<p class="kicker brush">第九讲</p>
+<h2>宝藏就在问的人身上</h2>
+<p class="dek">原文：参问机缘 · 大珠自家宝藏；汾州无业；即今是甚么意。</p>
+</header>
+
+<h3><span class="n">一</span>大珠：从越州来“求佛法”</h3>
+
+<div class="yuan">
+<p>大珠初参祖，祖问曰：“从何处来？”</p>
+<p>曰：“越州大云寺来。”</p>
+<p>祖曰：“来此拟须何事？”</p>
+<p>曰：“来求佛法。”</p>
+<p>祖曰：“自家宝藏不顾，抛家散走作什么？我这里一物也无，求甚么佛法？”</p>
+</div>
+
+<p>一个年轻僧人，从越州（今天浙江绍兴）大云寺，千里迢迢来到江西。他法名慧海，俗姓朱。那时他还不叫“大珠”，这个外号是马祖后来给的，最后再说。</p>
+
+<p>马祖问：“从何处来？”从哪儿来？这是禅门见面的头一句，像我们问“您从哪儿来”，是客套，也是试探：看你怎么接。慧海老老实实答：“越州大云寺来。”</p>
+
+<p>马祖又问：“来此拟须何事？”到这儿来，打算要什么？</p>
+
+<p>“来求佛法。”</p>
+
+<p>答得很标准，也很诚恳，跟当年马祖答怀让“图作佛”一样，挑不出错。可马祖接下来一句，劈头盖脸：</p>
+
+<p><strong>“自家宝藏不顾，抛家散走作什么？”</strong>自己家里的宝藏你不管，丢下家业，到处乱跑，干什么？</p>
+
+<p><strong>“我这里一物也无，求甚么佛法？”</strong>我这儿什么都没有，你求什么佛法？</p>
+
+<p>这两句，一句往里推，一句往外推。</p>
+
+<p>第一句告诉他：宝贝在你自己家里。你还记得第三讲那个《法华经》的故事吗？醉汉衣服里缝着无价宝珠，他却四处讨饭。马祖这句“自家宝藏不顾”，几乎就是那个故事的白话版。</p>
+
+<p>第二句告诉他：别指望从我这儿拿到什么。“一物也无”，你一定听出了六祖那句“本来无一物”的回声。马祖不是谦虚，他是真没有一样东西可以“给”你。佛法不是一件货，可以从江西运到越州。</p>
+
+<p>两句一合，慧海的路就被堵死了：外面没有，师父这儿也没有。他还能往哪儿去找？只剩一个方向：回头。</p>
+
+<h3><span class="n">二</span>“阿那个是慧海自家宝藏？”</h3>
+
+<div class="yuan">
+<p>珠遂礼拜，问曰：“阿那个是慧海自家宝藏？”</p>
+<p>祖曰：“即今问我者是汝宝藏，一切具足，更无欠少，使用自在，何假向外求觅？”</p>
+<p>珠于言下自识本心，不由知觉，踊跃礼谢。</p>
+</div>
+
+<p>慧海礼拜，追问：“阿那个是慧海自家宝藏？”“阿那个”是唐代口语，就是“哪一个”。哪一个是我的宝藏？</p>
+
+<p>你看他这一问，还带着找东西的习惯。他把“宝藏”想成了一样东西，藏在自己身上某个地方，就问：是哪个？在哪儿？好让我把它找出来。</p>
+
+<p>马祖的回答，是整则故事的心：</p>
+
+<p><strong>“即今问我者是汝宝藏。”</strong>就是此刻正在问我的这一个，就是你的宝藏。</p>
+
+<p>你体会一下这句话有多妙。慧海在问“哪一个是我的宝藏”，马祖说：就是“问哪一个是宝藏”的这一个。他找的东西，正是那个在找的。</p>
+
+<p>我打个很家常的比方。一个人戴着眼镜，满屋子翻抽屉、掀枕头找眼镜，急得团团转。旁边人笑他：“你拿什么在找？”他一摸鼻梁，原来就架在那儿。他能“看着”满屋子找，恰恰因为眼镜一直戴着。慧海能千里迢迢来问、能在这里开口问马祖，恰恰因为那个宝藏一直在用着。</p>
+
+<p>然后马祖一口气给这个宝藏下了四个评语：<strong>“一切具足，更无欠少，使用自在，何假向外求觅？”</strong>什么都不缺，一点不少，用起来自由自在，何必向外去找？</p>
+
+<p>“使用自在”四个字特别要紧。马祖说的宝藏不是供在神龛里的，是一直在“用”的：在看，在听，在问，在走路，在千里迢迢来江西。这和第四讲那句“著衣吃饭，言谈祗对，六根运用，一切施为，尽是法性”，是同一个意思。</p>
+
+<p>“珠于言下自识本心，不由知觉，踊跃礼谢。”慧海当下认得了自己的本心。注意“不由知觉”四个字：不是经过推理、想通了一个道理，而是直接认出来了，像认出镜子里的自己，用不着推论。他高兴得跳起来，礼拜致谢。</p>
+
+<div class="pi"><b>实话实说</b>“即今问我者是汝宝藏”这样的说法，是马祖一系最鲜明的特色：把佛性直接指在眼前这个能问、能答、能动作的“活人”身上。后来临济讲“目前听法底人”，也是这一路。这个指法极有力，可也有风险：会不会把凡夫的一举一动都当成了佛？后来宗密的批评，正是冲着这一点来的。我们第八回细谈。</div>
+
+<h3><span class="n">三</span>一颗“大珠”</h3>
+
+<div class="yuan">
+<p>师事六载后归，自撰《顿悟入道要门论》一卷。</p>
+<p>祖见之，告众云：“越州有大珠，圆明光透，自在无遮障处也。”</p>
+</div>
+
+<p>又是一个“悟了还要待”的故事。慧海当下开悟，可他没有立刻走，又跟了马祖六年，才回越州。还记得马祖自己在怀让身边“侍奉十秋”吗？禅门的规矩一直是这样：悟是一瞬间的事，养是很多年的事。</p>
+
+<p>回到越州后，他写了一卷《顿悟入道要门论》，这部书今天还在。马祖读了，对大众说：<strong>“越州有大珠，圆明光透，自在无遮障处也。”</strong>越州出了一颗大珍珠，圆满明亮，通体透光，自在无碍。</p>
+
+<p>“大珠”又是一个双关：慧海俗姓朱，“朱”谐“珠”。从此大家都叫他“大珠和尚”。你看马祖起外号的本事：“经入藏，禅归海”“藏头白，海头黑”，到这里又是“越州有大珠”。他好像特别喜欢拿学生的名字开玩笑，可每个玩笑都是一张毕业证书。</p>
+
+<p>你再把开头和结尾连起来看：开头，马祖骂他“自家宝藏不顾”；结尾，马祖称他为“大珠”。宝藏，变成了宝珠。这颗珠子从来没离开过他，马祖只是让他自己摸到了。</p>
+
+<div class="pi"><b>插一句</b>大珠后来有一段很有名的对话，正好能当“平常心是道”的注脚。有位律师问他：“和尚修道，还用功否？”大珠说：“用功。”“如何用功？”“饥来吃饭，困来即眠。”律师说：那所有人都是这样，岂不都跟你一样用功？大珠说：“不同。他吃饭时不肯吃饭，百种须索；睡时不肯睡，千般计校。所以不同也。”——吃饭的时候不好好吃饭，心里百般挑剔索求；睡觉的时候不好好睡觉，心里千般盘算。这就是“平常心”和“凡夫心”的差别。</div>
+
+<h3><span class="n">四</span>汾州无业：“巍巍佛堂，其中无佛”</h3>
+
+<div class="yuan">
+<p>汾州无业禅师参祖，祖睹其状貌瓌伟，语音如钟，乃曰：“巍巍佛堂，其中无佛。”</p>
+<p>业礼跪而问曰：“三乘文学粗穷其旨，常闻禅门即心是佛，实未能了。”</p>
+</div>
+
+<p>第二位，汾州无业。他后来在汾州（今山西汾阳一带）弘法，所以叫汾州无业。参马祖之前，他是个读经讲经的学问僧，经论很熟。</p>
+
+<p>这个人长得极有气派：“状貌瓌伟，语音如钟”，身材魁梧，相貌堂堂，说话声音像洪钟。</p>
+
+<p>马祖一见他，开口就是：<strong>“巍巍佛堂，其中无佛。”</strong>好一座高大巍峨的佛堂，可惜里面没有佛。</p>
+
+<p>这话多损。拿人家的好身材打比方：房子盖得这么气派，里头却是空的。可你想想马祖为什么这么说。这是一个学问很好、仪表很好的人，外面的“堂”修得太好了，好到他自己可能都以为，堂修好了，佛自然就在里面了。马祖一句话，戳的就是这个。这跟第一讲那个长着一副“佛相”、却在山里“图作佛”的年轻马祖，是不是有点像？</p>
+
+<p>无业的反应很好：“礼跪而问”，跪下来恭恭敬敬地问。没有被激怒，也没有辩解。他说：<strong>“三乘文学粗穷其旨，常闻禅门即心是佛，实未能了。”</strong>三乘的经论，我大致都通了；常听说禅门讲“即心是佛”，实在是没弄明白。</p>
+
+<p>这是一句很诚实的话。一个学问僧，承认自己“实未能了”，不容易。</p>
+
+<h3><span class="n">五</span>“只未了底心即是”</h3>
+
+<div class="yuan">
+<p>祖曰：“只未了底心即是，更无别物。”</p>
+</div>
+
+<p>马祖答：<strong>“只未了底心即是，更无别物。”</strong>就是你这颗“没弄明白”的心，就是它，没有别的东西。</p>
+
+<p>这一句我在第三讲就预告过，你还记得吗？马祖说“此心即佛”，那个“此”，就是这个——不是另一颗更干净的心，就是这一颗。现在，这个“此”落到了一个具体的人身上：你说你“未了”，好，就是这颗“未了”的心。</p>
+
+<p>你体会一下这个回答的妙处。无业的问题里，藏着一个结构：有一个“我”，有一个“即心是佛”的道理，我还没弄懂它，我要去弄懂它。又是那个“图”的结构：现在的我不够，将来弄懂了才够。</p>
+
+<p>马祖不给他“弄懂”的路，直接把箭头掉回来：<strong>你不用去“了”那个道理；那个“未了”的你，就是。</strong>你正在困惑，困惑的这颗心，就是佛心。</p>
+
+<p>这句话对所有读书人都是一剂猛药。我们总以为，“懂了”才算数，没懂之前的那段困惑是废料，是要尽快熬过去的过渡期。马祖说：那段困惑，本身就是。</p>
+
+<h3><span class="n">六</span>“大德！”——那一回头</h3>
+
+<div class="yuan">
+<p>业又问：“如何是祖师西来密传心印？”</p>
+<p>祖曰：“大德正闹在，且去，别时来。”</p>
+<p>业才出，祖召曰：“大德！”</p>
+<p>业回首，祖云：“是什么？”</p>
+<p>业便领悟礼拜，祖云：“这钝汉礼拜作么？”</p>
+</div>
+
+<p>无业还没明白，接着问：“如何是祖师西来密传心印？”达摩祖师从西边来，秘密传下的心印，到底是什么？</p>
+
+<p>你注意这个“密传”。他心里还是觉得，有一样秘密的东西，师父手里攥着，没有交出来。只要问对了，师父就会把那个秘密“传”给他。</p>
+
+<p>马祖说：<strong>“大德正闹在，且去，别时来。”</strong>您这会儿正闹着呢，先走吧，改天再来。</p>
+
+<p>“闹”字用得极准。无业外面安安静静跪着，里面却闹得很：在求，在找，在等那个秘密，脑子里一刻不停。这种状态下，说什么都进不去。马祖干脆把他打发走。</p>
+
+<p>无业只好起身出门。就在他刚迈出门的那一刻——“业才出”——马祖在背后喊了一声：<strong>“大德！”</strong></p>
+
+<p>无业一回头。</p>
+
+<p>马祖问：<strong>“是什么？”</strong></p>
+
+<p>无业当下领悟，礼拜。</p>
+
+<p>这就是第四讲我埋下的那个伏笔。马祖说：“若能一念返照，全体圣心。”我当时说，后面你会看到这句话被演成一个动作。就是这里。</p>
+
+<p>我们一步一步拆开看，这一回头为什么管用：</p>
+
+<ol>
+<li><strong>时机。</strong>马祖偏偏挑在他“才出”的时候喊。被打发走了，无业心里那股“求”的劲，这一刻是松下来的：今天没戏了，走吧。那个“闹”，暂时停了。</li>
+<li><strong>回头。</strong>听见有人喊自己，人会回头。这一下，不经过思考，不经过求，是最直接、最当下的反应。没有“我要回头”的念头，头已经回了。这就是“使用自在”，就是那个“即今问我者”在用。</li>
+<li><strong>“是什么？”</strong>头回过来了，马祖马上问：是什么在回头？这一问，把无业的目光从外面（那个“密传心印”）掉转过来，照向那个刚刚回头的自己。这就是“返照”。</li>
+</ol>
+
+<p>你看，马祖没有告诉他任何“秘密”。他只是让无业亲手用了一次那个东西，然后指着它问：这是什么？无业一直在找的“西来密传心印”，就是刚才那一回头。没有密，也不用传，一直都在用。</p>
+
+<p>最后一句很有意思。无业领悟了，礼拜。马祖说：<strong>“这钝汉礼拜作么？”</strong>你这笨家伙，拜什么拜？</p>
+
+<p>为什么悟了还挨骂？因为“礼拜”这个动作，又把刚才那一刻变成了一件“事”：我悟了，我得了，我要感谢。马祖不让他在“悟”上停下来。第四讲说“悟已却迷”，第五讲说“建立亦得，扫荡亦得”：你刚立起一个“我开悟了”，马祖顺手就给你扫掉。这声“钝汉”，是在护着他那一刻的新鲜，别让它馊了。</p>
+
+<p>下一回你还会看到，马祖对一位讲经的座主用了几乎一模一样的手法，喊一声，那人一回头，然后也挨了一句“这钝根阿师，礼拜作么”。这是马祖的看家本事之一。</p>
+
+<h3><span class="n">七</span>“即今是甚么意？”</h3>
+
+<div class="yuan">
+<p>问：“如何是西来意？”</p>
+<p>祖曰：“即今是甚么意？”</p>
+</div>
+
+<p>这一则只有两句，正好拿来给这一讲收尾。</p>
+
+<p>有人问：“如何是西来意？”达摩西来，是什么意思？</p>
+
+<p>马祖反问：<strong>“即今是甚么意？”</strong>那么现在，是什么意思？</p>
+
+<p>这一问，四两拨千斤。“西来意”是几百年前、几万里外的事：达摩、印度、梁武帝、少林寺。问的人把禅的根本，放在了一个很远很远的地方。马祖不跟他去那么远，只问“即今”：此刻，你问这句话，是什么意思？</p>
+
+<p>这句反问可以有两层听法。一层是：你现在问这个，心里打的是什么主意？——叫他回头看自己这一问的动机，有点像怀让问马祖“坐禅图什么”。另一层是：西来意，就是即今意。达摩千辛万苦西来，要指给你的，就是你此刻的这一念。不在过去，不在远方。</p>
+
+<p>把这一讲三则连起来：大珠问“哪个是我的宝藏”——“即今问我者”；无业问“什么是密传心印”——“大德！……是什么？”；有人问“什么是西来意”——“即今是甚么意”。马祖三次出手，箭头都指向同一个地方：<strong>此刻，这个正在问的人。</strong></p>
+
+<h3><span class="n">八</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>你找的，正是那个在找的。</strong>“即今问我者是汝宝藏”：戴着眼镜找眼镜。</li>
+<li><strong>“未了”的心就是。</strong>不必等“弄懂了”才算数，困惑的这颗心，就是佛心。</li>
+<li><strong>一念返照，就是一回头。</strong>趁“闹”停下的那一刻喊一声，人一回头，问“是什么”。没有秘密，一直在用。</li>
+<li><strong>悟了也别停。</strong>“这钝汉礼拜作么”：刚立起的“我开悟了”，顺手扫掉。</li>
+<li><strong>西来意就是即今意。</strong>别把根本放在远方。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>下次有人叫你名字，你回头的那一刹那，留意一下：回头之前，有没有“我要回头”这个念头？</li>
+<li>你在读书、做研究时“实未能了”的那种困惑，如果它“本身就是”，你会怎么对待它？还会急着把它熬过去吗？</li>
+<li>大珠千里求法，马祖说“我这里一物也无”。如果这样，他这一趟算不算白跑？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l10">
+<header>
+<p class="kicker brush">第十讲</p>
+<h2>即心是佛，非心非佛，梅子熟也</h2>
+<p class="dek">原文：参问机缘 · 即心即佛与非心非佛；大梅即心是佛。马祖亲口说出这剂药的用法，又夸了一个不肯换药的人。</p>
+</header>
+
+<h3><span class="n">一</span>马祖自己揭底：“为止小儿啼”</h3>
+
+<div class="yuan">
+<p>僧问：“和尚为甚么说即心即佛？”</p>
+<p>祖曰：“为止小儿啼。”</p>
+</div>
+
+<p>有个僧人大概是听烦了，也可能是真好奇，直接问马祖：“和尚为甚么说即心即佛？”您为什么老说“即心即佛”？</p>
+
+<p>马祖的回答，坦白得惊人：<strong>“为止小儿啼。”</strong>为了让小孩子别哭。</p>
+
+<p>这个比方有出处，出自《涅槃经》。小孩子哭闹不止，父母就从杨树上摘几片黄叶子，哄他说：“别哭别哭，给你金子。”小孩一看，真以为是金子，就不哭了。这就是禅门常说的“黄叶止啼”。</p>
+
+<p>马祖的意思是：我说“即心即佛”，就是那片黄叶子。</p>
+
+<p>那“小儿啼”是什么？就是那些到处找佛、到处求法的人，那股急切的、向外的哭闹。大珠千里迢迢“来求佛法”，是啼；无业追问“密传心印”，是啼；上一回那个被三个人踢来踢去的僧人，也是啼。对这样的人，马祖递过去一片叶子：“即心即佛，佛就是你的心，别往外找了。”孩子一听，不哭了。</p>
+
+<p>你体会一下马祖这份坦白。他亲口承认，自己最有名的那句话，是一个“方便”，一片哄孩子的叶子。这不是自贬，而是很清醒：他知道这句话的用处在哪儿，也知道它的限度在哪儿。一个老师能对自己的教法这么清醒，太少见了。</p>
+
+<h3><span class="n">二</span>一剂药，四种用法</h3>
+
+<div class="yuan">
+<p>曰：“啼止时如何？”</p>
+<p>祖曰：“非心非佛。”</p>
+<p>曰：“除此二种人来，如何指示？”</p>
+<p>祖曰：“向伊道不是物。”</p>
+<p>曰：“忽遇其中人来时如何？”</p>
+<p>祖曰：“且教伊体会大道。”</p>
+</div>
+
+<p>那个僧人很会追问，一口气问到了底。马祖也一口气答到了底。这四问四答，等于马祖亲手写的一张“药方说明书”：</p>
+
+<div class="stair">
+<div><b>即心即佛</b><span>对：正在哭的孩子</span>用意：止住向外的求。佛不在外，就在你心。</div>
+<div><b>非心非佛</b><span>对：哭已止住的人</span>用意：收回那片叶子。别把“心”“佛”又当成一样东西抓着。</div>
+<div><b>不是物</b><span>对：两种都不是的人</span>用意：连“心”“佛”的框框也拆掉。它不是任何一样东西。</div>
+<div><b>体会大道</b><span>对：其中人</span>用意：不再给药，让他自己去活。</div>
+</div>
+
+<p>我们一级一级走。</p>
+
+<p><strong>“啼止时如何？”——“非心非佛。”</strong>孩子不哭了，怎么办？那片叶子就该收回来了。否则孩子会真以为黄叶是金子，攥着不放。“即心即佛”说久了，人就会把“心”当成一个宝贝，把“佛”当成一个目标，于是又开始抓“心”、求“佛”——换了个方向，还是在抓、在求。这时候就要说：非心，非佛。不是心，也不是佛。把刚给的药撤回来，免得药变成新的病。</p>
+
+<p><strong>“除此二种人来，如何指示？”——“向伊道不是物。”</strong>要是来的人，既不是哭闹的孩子，也不是刚止住哭的人呢？就告诉他：“不是物。”它不是任何一样东西。“即心即佛”也好，“非心非佛”也好，都还是在“心”和“佛”这两个词上打转。“不是物”，把整个棋盘都掀了。你还记得怀让当年参了八年，才对六祖说出“说似一物即不中”吗？说它像个什么东西，就已经不对了。马祖这三个字，就是那句话。</p>
+
+<div class="pi"><b>插一句</b>马祖的弟子南泉后来有一句话很有名：“不是心，不是佛，不是物。”你看，南泉把师父这里的第二、第三级合在一起，说成了一句。这一家的话，一代一代就这么接下去。</div>
+
+<p><strong>“忽遇其中人来时如何？”——“且教伊体会大道。”</strong>要是遇上一个“其中人”，一个已经在里面、已经到了的人，怎么办？马祖说：那就让他自己去体会大道吧。这一级没有药了。对一个已经到了的人，你给什么都是多余。只剩下“体会”：活出来，用起来。</p>
+
+<p>你看这四级，有一个方向：<strong>话越来越少，药越来越轻。</strong>从一句完整的“即心即佛”，到它的反面“非心非佛”，到三个字“不是物”，最后连话都没了，只剩“体会”。好医生用药就是这样，病重下重药，病轻下轻药，病好了就停药。</p>
+
+<h3><span class="n">三</span>过河拆桥？不，过河舍筏</h3>
+
+<p>这张药方让我想起两个很像的比方。</p>
+
+<p>一个出自《金刚经》，佛说：“知我说法，如筏喻者，法尚应舍，何况非法。”我说的法，像渡河的竹筏。过了河，就该把筏子放下，不必扛着走。正确的法尚且要放下，何况不正确的？</p>
+
+<div class="pi"><b>借个味道</b>另一个出自二十世纪的哲学家维特根斯坦。他在《逻辑哲学论》快结尾的地方说，读懂他这本书的人，会把书里的命题当作一架梯子：顺着它爬上去，然后把梯子扔掉。东西方两个相隔一千多年的人，都意识到同一件事：最好的说法，是那种用完了可以扔掉的说法。</div>
+
+<p>“即心即佛”，就是这样一只筏子、一架梯子。马祖的高明，在于他一边递给你，一边就告诉你：这是筏子，到时候要放下。</p>
+
+<p>可是，问题来了。如果有个人，马祖已经“非心非佛”了，他却还死守着“即心即佛”，这算不算没过河、还扛着筏子？</p>
+
+<p>这就是下面大梅的故事。它会把你刚学会的这张药方，狠狠地拧一下。</p>
+
+<h3><span class="n">四</span>大梅：一句话，一座山</h3>
+
+<div class="yuan">
+<p>大梅山法常禅师，初参祖，问：“如何是佛？”</p>
+<p>祖云：“即心是佛。”</p>
+<p>常即大悟。</p>
+</div>
+
+<p>法常，后来住在明州（今浙江宁波一带）的大梅山，所以叫大梅法常。</p>
+
+<p>他初见马祖，问：“如何是佛？”马祖答：“即心是佛。”法常当下大悟。</p>
+
+<p>就这么简单。没有磨砖，没有回头，没有挨打。一句话，就够了。</p>
+
+<p>你会不会觉得奇怪：同一句“即心是佛”，马祖对多少人说过，多少人听过，为什么偏偏法常一听就悟？</p>
+
+<p>这正好回到第一讲怀让说的：“汝缘合故，当见其道。”种子是本来就在的，雨也是常下的；可哪一滴雨让哪一颗种子发芽，要看时节因缘。法常的种子已经饱满了，就等这一滴。马祖那句话，在别人那里是一片叶子，在法常那里，正好是那滴雨。</p>
+
+<p>悟了以后，他就进了大梅山，一住就是几十年，不出来。</p>
+
+<div class="pi"><b>插一句</b>相传大梅住山时写过两句诗：“一池荷叶衣无尽，数树松花食有余。”池里的荷叶，穿不完；树上的松花，吃不完。还有一个故事说，有人进山迷了路，碰上他，问出山的路怎么走，他只说了三个字：“随流去。”顺着溪水走就是了。一个人活得这么简单，他心里那句“即心是佛”，是真的长到骨头里去了。</div>
+
+<h3><span class="n">五</span>马祖派人去“考”他</h3>
+
+<div class="yuan">
+<p>后居大梅山，祖闻师住山，乃令一僧到，问云：“和尚见马师得个什么，便住此山？”</p>
+<p>常云：“马师向我道即心是佛，我便向这里住。”</p>
+<p>僧云：“马师近日，佛法又别。”</p>
+<p>常云：“作么生别？”</p>
+<p>僧云：“近日又道非心非佛。”</p>
+</div>
+
+<p>马祖听说法常在山里住下了，就派了一个僧人去。</p>
+
+<p>你一定已经认出来了：这一招，马祖是从哪儿学的？第二讲，怀让听说马祖在江西开法，派了一个僧人去问“作么生”，带回来一句“三十年不少盐酱”。现在，马祖当了师父，派人去考他的徒弟。一模一样的套路。</p>
+
+<p>僧人问：“和尚见马师得个什么，便住此山？”您在马大师那里得了什么，就跑到这山里来住了？</p>
+
+<p>法常答得干脆：“马师向我道即心是佛，我便向这里住。”马大师跟我说即心是佛，我就在这儿住下了。</p>
+
+<p>你听这句话里的笃定。不需要更多，一句话就够他住一辈子。</p>
+
+<p>然后，考题来了。僧人说：“马师近日，佛法又别。”马大师最近的说法，又变了。</p>
+
+<p>法常问：“作么生别？”怎么个变法？</p>
+
+<p>“近日又道非心非佛。”最近又说“非心非佛”了。</p>
+
+<p>这一招很毒。它考的不是你懂不懂“即心是佛”，而是：<strong>当你的师父、你的权威、你赖以安身的那句话的来源，说他改主意了，你会怎么样？</strong></p>
+
+<p>一个靠师父的话活着的人，这时候会慌：啊？那我这些年住错了？我得赶紧下山，去学新的。一个靠自己的悟活着的人呢？</p>
+
+<h3><span class="n">六</span>“任汝非心非佛，我只管即心即佛”</h3>
+
+<div class="yuan">
+<p>常云：“这老汉惑乱人未有了日，任汝非心非佛，我只管即心即佛。”</p>
+</div>
+
+<p>法常说：<strong>“这老汉惑乱人未有了日，任汝非心非佛，我只管即心即佛。”</strong>这老头儿，迷惑人没个完。随他说什么非心非佛，我只管即心即佛。</p>
+
+<p>又是“这老汉”。上一回南泉叫马祖“这老汉合取口”，现在法常说“这老汉惑乱人未有了日”。马祖的徒弟们，好像都挺喜欢这么叫他。这是只有真正“得了”的弟子，才敢对师父用的口气：亲，也不怕。</p>
+
+<p>现在回到刚才那个问题：马祖都说“非心非佛”了，法常还死守“即心即佛”，这不正是“过了河还扛着筏子”吗？按马祖自己的药方，他应该升级到第二级才对啊。</p>
+
+<p>我的理解是：<strong>法常守的，不是一句话，而是他自己。</strong></p>
+
+<p>你看他那个“任汝”。随你，你爱怎么说怎么说。他不在乎马祖现在说什么。这恰恰说明，他心里那句“即心即佛”，早就不是从马祖那里借来的一句话了，而是他自己的东西。如果它还是一句“借来的话”，那么出借人一改口，他就得跟着改。可他不改，因为那已经是他自己亲眼见到的。</p>
+
+<p>再往深一层：“非心非佛”这剂药，是给谁吃的？是给那些把“即心即佛”当成一个东西攥在手里的人。法常攥着吗？他住在山里，穿荷叶，吃松花，“随流去”。他并没有把“心”和“佛”当宝贝供着，他只是活着。对一个没得那种病的人，那剂药本来就用不着。</p>
+
+<p>所以“我只管即心即佛”，听起来是“守”，其实是“不被转”。权威变了，他不变；风向变了，他不变。第四讲马祖说，修道人是“于善恶事中不滞”的人。法常连师父的新说法都不“滞”。</p>
+
+<h3><span class="n">七</span>“梅子熟也”</h3>
+
+<div class="yuan">
+<p>其僧回举似祖，祖云：“梅子熟也。”</p>
+</div>
+
+<p>僧人回去，把经过告诉马祖。马祖说：<strong>“梅子熟也。”</strong>梅子熟了。</p>
+
+<p>又是一个双关，你已经很熟悉马祖这一手了：大梅山的法常，就是那颗“梅子”。</p>
+
+<p>“熟”是什么意思？青梅是酸的、硬的，还挂在枝上，要靠树养着。熟了的梅子，甜了，软了，可以离开树了，自己就能落地生根，也能拿来给人吃。马祖是在说：这颗果子，已经不需要我这棵树了。</p>
+
+<p>你看，马祖拿“非心非佛”去考，要的恰恰不是法常改口。如果法常一听就慌了，赶紧改说“非心非佛”，那这颗梅子就还是青的：师父说什么，他跟什么。法常不改，马祖才说“熟也”。<strong>一个老师最高兴的，是学生终于不需要他了。</strong></p>
+
+<p>这颗熟梅子后来真的结了果。大梅的弟子天龙和尚，天龙的弟子是俱胝和尚。俱胝就是那个不管谁来问，都只竖起一根手指的人，“一指头禅”，后来也进了《无门关》和《碧岩录》。一句“即心是佛”，从马祖到大梅，到天龙，再到俱胝，最后简成了一根手指。</p>
+
+<div class="pi"><b>插一句</b>读到这里我忍不住想笑。第二讲，马祖用一句“三十年不少盐酱”，交了怀让的考卷；这一讲，大梅用一句“我只管即心即佛”，换来马祖一句“梅子熟也”。一个盐，一个梅。《尚书》里说：“若作和羹，尔惟盐梅。”要调一锅好羹，靠的就是盐和梅。这是我自己的联想，不是古人的注解，你就当茶边的一个小玩笑。可这三代人，调料是真的齐了。</div>
+
+<h3><span class="n">八</span>一句话，五种落法</h3>
+
+<p>这一回，“即心是佛”在五个人身上落了五次。摆在一起看：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>谁</th><th>他卡在哪儿</th><th>马祖怎么落</th></tr></thead>
+<tbody>
+<tr><td class="h">大珠</td><td data-l="他卡在哪儿">不信自家有，千里外求</td><td class="q" data-l="马祖怎么落">即今问我者是汝宝藏</td></tr>
+<tr><td class="h">汾州无业</td><td data-l="他卡在哪儿">信了，可“实未能了”，还想要“密传”</td><td class="q" data-l="马祖怎么落">只未了底心即是；“大德！”“是什么？”</td></tr>
+<tr><td class="h">问西来意者</td><td data-l="他卡在哪儿">把根本放在远方、过去</td><td class="q" data-l="马祖怎么落">即今是甚么意</td></tr>
+<tr><td class="h">问为何说者</td><td data-l="他卡在哪儿">想弄清这句话的底</td><td class="q" data-l="马祖怎么落">为止小儿啼；四级药方</td></tr>
+<tr><td class="h">大梅</td><td data-l="他卡在哪儿">（不卡了）</td><td class="q" data-l="马祖怎么落">派人考他，考出“梅子熟也”</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>你会发现，这五则里有一条很清楚的线：<strong>从“不信”到“信了但没了”，到“了了”，到“了了以后连师父都不需要”。</strong>这条线，正好是一个人从求法到成熟的全过程。马祖在每一站都用不同的话，可指向的，始终是同一颗“此心”。</p>
+
+<p>还有一件事值得你回味：第三讲马祖说“各信自心是佛”，开口第一个要紧字是“信”。到了大梅这里，“信”终于走完了它的全程：不是信马祖，是信自己；信到师父改口都动摇不了，信到可以说“任汝”。</p>
+
+<h3><span class="n">九</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>“即心即佛”是一片黄叶。</strong>马祖亲口承认：为止小儿啼。好老师清楚自己的话有什么用、到哪儿为止。</li>
+<li><strong>四级药方：话越来越少，药越来越轻。</strong>即心即佛 → 非心非佛 → 不是物 → 体会大道。</li>
+<li><strong>法尚应舍。</strong>筏子过河就放下，梯子爬上去就扔掉。</li>
+<li><strong>守住的若是自己，就不是执着。</strong>大梅不改口，不是扛着筏子，而是不被任何权威转动。</li>
+<li><strong>梅子熟了，就不需要树了。</strong>老师最高兴的，是学生终于不需要他。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>你手里有没有一句“黄叶”：一句曾经很管用、让你安下心来的话？它现在还在帮你，还是已经变成你攥着的东西了？</li>
+<li>“任汝非心非佛，我只管即心即佛”和“固执己见”，怎么区分？如果你是马祖，你从哪儿看出这是“熟”，而不是“倔”？</li>
+<li>马祖用“非心非佛”考大梅，用意是希望他改，还是希望他不改？如果大梅改了口，马祖会怎么评？</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r6"><span class="brush">第六回</span><b>打、蹋、召、画</b></div>
+
+<section class="lec" id="pre6">
+<header>
+<p class="kicker brush">回前小叙</p>
+<h2>马祖动手了：手段是真是演，怎么分？</h2>
+<p class="dek">这一回九则，公案最密。先把一个问题摆上桌。</p>
+</header>
+
+<p>前五回，马祖大多在“说”：说即心是佛，说平常心，说梅子熟了。这一回，他开始“动手”：一巴掌，往耳朵里吹气，当胸一脚，一棒；还有一声喊，地上一个圆圈，一道横线。</p>
+
+<p>后世说起禅宗，脑子里最先冒出来的往往就是这些：棒喝、机锋、莫名其妙的动作。很多人因此觉得禅宗神神叨叨，也有很多人觉得它酷，于是学。第七讲我就泼过冷水：南泉的拂袖好，是因为从他身上长出来；学来的拂袖，就是造作。</p>
+
+<p>这一回打、蹋、喝满天飞，我们正好认真谈一次：<strong>这些手段，凭什么不是表演？</strong></p>
+
+<p>我先给你三条看法，读的时候拿它们去对照：</p>
+
+<ol>
+<li><strong>它打破的是什么？</strong>每一次动手，都是冲着一个具体的“惯性”去的：求秘密的心、礼拜求法的姿态、自以为懂的聪明、对经论名相的依赖。看清楚它打的是哪个惯性，动作就不神秘了。</li>
+<li><strong>它比念头快。</strong>一巴掌、一脚、一声喊，落在身上的那一刹那，来不及想。“思量”被截断的那一下，那个本来就在的东西，会自己露出来。这就是“一念返照”的身体版。</li>
+<li><strong>同一招，结果不一定一样。</strong>这一回你会看到，马祖对两位讲经的座主用了一模一样的“召唤回首”，一个当场大悟，一个茫然无对。手段不是咒语，灵不灵要看“缘合”。这本身就说明它不是表演：表演的结果是固定的，接引的结果是活的。</li>
+</ol>
+
+<p>另外说一句实在话：今天的教育当然不会去扇学生巴掌、踹学生一脚。我们读这些公案，读的是那一下打破惯性的用意，不是提倡动手。马祖在唐代的丛林里，师徒之间有极深的信任，这些动作才成立；搬到别的场合，就是另一回事了。</p>
+
+<p>九则分两讲：第十一讲“打与蹋”，第十二讲“召与画”。</p>
+</section>
+
+<section class="lec" id="l11">
+<header>
+<p class="kicker brush">第十一讲</p>
+<h2>打与蹋：一巴掌、两口气、一脚、一棒</h2>
+<p class="dek">原文：参问机缘 · 泐潭法会；泐潭惟建；洪州水老；合道与西来意。</p>
+</header>
+
+<h3><span class="n">一</span>泐潭法会：“低声近前来”</h3>
+
+<div class="yuan">
+<p>泐潭法会禅师问祖云：“如何是西来祖师意？”</p>
+<p>祖曰：“低声近前来。”</p>
+<p>会便近前，祖打一掴云：“六耳不同谋，来日来。”</p>
+</div>
+
+<p>法会，后来住在泐潭，所以叫泐潭法会。他问的，又是那个问题：“如何是西来祖师意？”</p>
+
+<p>马祖说：<strong>“低声近前来。”</strong>小声点，凑近来。</p>
+
+<p>你想想法会听到这句话时的心情。哇，师父要悄悄告诉我了！那个大秘密，终于要传给我了。他赶紧凑过去，耳朵都竖起来了。</p>
+
+<p>“祖打一掴”：马祖一巴掌扇了过去。然后说：<strong>“六耳不同谋，来日来。”</strong></p>
+
+<p>“六耳不同谋”是句俗话：机密的事，只能两个人商量（四只耳朵），有了第三个人（六只耳朵），就谋不成了。马祖的意思是：这事儿不能当着六只耳朵说，你明天再来吧。</p>
+
+<p>这就怪了：明明只有师徒两个人，哪来的六只耳朵？</p>
+
+<p>这是马祖在逗他，也是在演给他看。你不是想听“秘密”吗？我就照着“说秘密”的样子来：低声，凑近，生怕第三个人听见。然后——一巴掌。<strong>这一巴掌，就是那个秘密。</strong>它火辣辣地落在脸上，比任何悄悄话都直接。可法会没接住，他还在等“话”。马祖就顺着他的期待再逗一句：这儿人多嘴杂，明天再说。</p>
+
+<p>你还记得第九讲无业问的“密传心印”吗？马祖那时就不给他秘密。这里，马祖干脆把“说秘密”的架势摆足了，再一巴掌拆穿。</p>
+
+<h3><span class="n">二</span>“谢大众证明”</h3>
+
+<div class="yuan">
+<p>会至来日，犹入法堂云：“请和尚道。”</p>
+<p>祖云：“且去！待老汉上堂时出来与汝证明。”</p>
+<p>会乃悟云：“谢大众证明。”</p>
+<p>乃绕法堂一帀便去。</p>
+</div>
+
+<p>第二天，法会真来了，而且是走进法堂，当着大众问：“请和尚道。”您昨天说今天告诉我，请说吧。</p>
+
+<p>你看，他还在等。昨天那一巴掌没打醒他，他认认真真地等着那个“秘密”。</p>
+
+<p>马祖说：<strong>“且去！待老汉上堂时出来与汝证明。”</strong>先回去！等我上堂说法的时候，你站出来，我当着大家的面给你证明。</p>
+
+<p>就是这一句，法会醒了。</p>
+
+<p>为什么？你把两天连起来看。昨天，马祖说这是“六耳不同谋”的机密，要私下讲；今天，马祖说要在“上堂时”，当着全体大众给他“证明”。从最私密，一下翻到了最公开。</p>
+
+<p>法会忽然明白了：<strong>根本就没有什么秘密。</strong>那个“西来意”，从来不是藏在师父肚子里、需要咬耳朵传的东西；它是完全公开的，法堂里的每一个人都有，都在用，都可以给你“证明”。昨天一巴掌是它，今天大家站在这里也是它。</p>
+
+<p>所以他说：<strong>“谢大众证明。”</strong>谢谢大家给我作证。他不等马祖上堂了，大众已经证明了：人人本具，何须私传。</p>
+
+<p>“乃绕法堂一帀便去。”绕着法堂走了一圈，走了。“帀”同“匝”，一圈。这一圈，有点像行礼，又有点像撒欢，一个人卸下了“求秘密”的担子，脚步一下子轻了。</p>
+
+<div class="pi"><b>插一句</b>孔子有句话，跟这则公案可以对着读：“二三子以我为隐乎？吾无隐乎尔。”——你们以为我对你们藏着什么吗？我什么都没藏。宋代黄庭坚参晦堂祖心禅师，晦堂就拿这句话问他，他怎么解释都不对。后来两人在山里走，正是木樨花开，晦堂问：“闻木樨华香么？”黄庭坚说：“闻。”晦堂说：“吾无隐乎尔。”黄庭坚当下释然。花香满山，谁也没藏着。</div>
+
+<h3><span class="n">三</span>泐潭惟建：吹两口气，送一碗茶</h3>
+
+<div class="yuan">
+<p>泐潭惟建禅师，一日在法堂后坐禅，祖见之，乃吹建耳两吹，建起定，见是祖，却复入定。祖归方丈，令侍者持一椀茶与建，建不顾，便自归堂。</p>
+</div>
+
+<p>这一则特别安静，也特别耐琢磨。</p>
+
+<p>惟建在法堂后面坐禅。马祖看见了，走过去，往他耳朵里“呼、呼”吹了两口气。</p>
+
+<p>你先别往下读，想一想这个画面：一个人在坐禅，老师走过来往他耳朵里吹气。是不是很像一个场景？对，第一讲。年轻的马祖在南岳坐禅，怀让拿块砖在他门口磨。几十年后，坐禅的人换成了马祖的徒弟，磨砖的人换成了马祖自己，只不过砖换成了两口气，轻了许多。</p>
+
+<p>惟建“起定，见是祖，却复入定”：从定里出来，一看是师父，又回到定里去了。</p>
+
+<p>马祖回到方丈（住持的居室），叫侍者端一碗茶给惟建。惟建“不顾”，看都不看，自己回僧堂去了。</p>
+
+<p>完了。没有评语，没有“梅子熟也”，也没有“这钝汉”。语录就把这个场景放在这儿，不下判断。</p>
+
+<p>那么，惟建是高明，还是不开窍？我老老实实告诉你，两种读法都有，而且都说得通：</p>
+
+<div class="duo">
+<div><b>读作“不动”</b>师父来逗，他知道是师父，不惊不慌，也不讨好，照样坐他的；师父送茶示好，他也不接这份“认可”，自己回堂。不被师父转，也不被师父的好意转。这就像大梅那句“任汝非心非佛”。</div>
+<div><b>读作“滞定”</b>师父吹气，是在叫他出来；他偏又回到定里去，这不正是第四讲说的“沈空滞寂”吗？师父送茶，是给他一个回到日常、回到“吃茶”的机会，他又拒绝了。年轻的马祖当年被一块砖叫出来了，惟建两口气都没叫出来。</div>
+</div>
+
+<p>我自己更倾向第一种：语录称他“泐潭惟建禅师”，把他列在得法弟子里；马祖也没有骂他。可我更想让你留意的，是这一则本身的教训：<strong>同一套外在的动作——回到定里、不接茶——可以是“不滞”，也可以是“滞”。</strong>从外面看，一模一样；分别全在里面。</p>
+
+<p>这正好接上回前小叙的问题：手段是真是演，怎么分？答案是，单看动作，分不出来。这就是为什么第七讲说“学心，别学动作”。</p>
+
+<h3><span class="n">四</span>洪州水老：一脚，笑了一辈子</h3>
+
+<div class="yuan">
+<p>洪州水老和尚初参祖，问：“如何是西来的的意？”</p>
+<p>祖云：“礼拜著。”</p>
+<p>老才礼拜，祖便与一蹋，老大悟，起来抚掌呵呵大笑云：“也大奇，也大奇，百千三昧、无量妙义，只向一毛头上便识得根源去。”</p>
+<p>便礼拜而退。</p>
+<p>后告众云：“自从一吃马师蹋，直至如今笑不休。”</p>
+</div>
+
+<p>第二讲那个伏笔，终于在这里收了。</p>
+
+<p>洪州水老和尚（别的书里多写作“水潦”）初参马祖，问：“如何是西来的的意？”“的的”是“确确实实”，他要的是那个最准确、最实在的西来意。</p>
+
+<p>马祖说：<strong>“礼拜著。”</strong>先拜！</p>
+
+<p>水老就拜。刚拜下去，“祖便与一蹋”：马祖一脚踹了过去。</p>
+
+<p>水老被踹翻在地，当场大悟。他爬起来，拍着手哈哈大笑：<strong>“也大奇，也大奇！百千三昧、无量妙义，只向一毛头上便识得根源去。”</strong>太奇妙了，太奇妙了！成百上千种三昧、无量无边的妙义，就在一根毫毛尖上，全都认得了根源。</p>
+
+<p>然后他规规矩矩拜了一拜，退下了。后来他对大众说：<strong>“自从一吃马师蹋，直至如今笑不休。”</strong>自从挨了马大师那一脚，我一直笑到现在，停不下来。</p>
+
+<p>我们一层层看，这一脚踹在了哪儿。</p>
+
+<p><strong>第一，马祖先让他拜。</strong>这很关键。拜，是一个求法者最标准的姿态：身体弯下去，心也低下去，“我在下，法在上，请赐给我”。马祖偏偏让他把这个姿态摆足，然后在这个姿态最满的那一刻，一脚踹翻。被踹翻的，不只是身体，是那整套“我来求、你来给”的架势。</p>
+
+<p><strong>第二，一脚比一念快。</strong>人被踹翻的那一刹那，什么都来不及想。“西来的的意”是什么？没空想了。那一瞬间，脑子里那台一直转个不停的机器，被一脚踢停了。机器停下来，那个本来就在、一直被机器的噪音盖住的东西，自己露了出来。</p>
+
+<p><strong>第三，“一毛头上”。</strong>水老悟到的是：百千三昧、无量妙义，不用一样一样去学、一部一部去读，“只向一毛头上”，一根毛尖上就全有了。你还记得第四讲的海印三昧吗？“如人在大海中浴，即用一切水。”一即一切。水老在被踹翻的那一刻，用了一切水。</p>
+
+<p><strong>第四，笑。</strong>我特别喜欢这个结尾。开悟不是庄严肃穆的，是“呵呵大笑”，是“笑不休”。一个人忽然发现，自己千辛万苦求的东西，原来一直在身上，那种感觉，除了笑还能怎样？就像戴着眼镜找了半天眼镜的人，一摸鼻梁，自己也会笑出声来。</p>
+
+<p>“马驹蹋杀天下人”——第二讲我说，这个“蹋”字后来会应验，还是字面意义上的。就在这里。被踹的那个“我”，“死”了；爬起来笑的那个人，活了。禅门说的“大死一番，再活现成”，就是这一脚。</p>
+
+<h3><span class="n">五</span>“我早不合道”</h3>
+
+<div class="yuan">
+<p>僧问：“如何得合道？”</p>
+<p>祖曰：“我早不合道。”</p>
+</div>
+
+<p>有僧问：“如何得合道？”怎样才能与道相合？</p>
+
+<p>马祖说：<strong>“我早不合道。”</strong>我早就不合道了。</p>
+
+<p>这一句很好玩，可以有好几层听法。</p>
+
+<p>表面上像是自谦：我自己都没合上道，怎么教你？可马祖不是在谦虚。你看这个问题的结构：有一个“我”，有一个“道”，两样东西，我要想办法跟它“合”起来。这又是“图作佛”的结构，又是“趋向”。</p>
+
+<p>马祖说“我早不合道”，等于是说：我早就不干“合道”这件事了。因为一想“合”，就先把自己和道分成了两个；本来没分开，何必去合？你会去“合”自己的手吗？</p>
+
+<p>南泉后来说“拟向即乖”，你一打算朝道走，就错了。马祖这句“我早不合道”，是同一个意思的更俏皮的说法。</p>
+
+<h3><span class="n">六</span>“我若不打汝，诸方笑我也”</h3>
+
+<div class="yuan">
+<p>问：“如何是西来意？”</p>
+<p>祖便打，曰：“我若不打汝，诸方笑我也。”</p>
+</div>
+
+<p>又一个人问：“如何是西来意？”</p>
+
+<p>马祖“便打”，一棒打了过去，还说了一句：<strong>“我若不打汝，诸方笑我也。”</strong>我要是不打你，天下各处的同行都要笑话我了。</p>
+
+<p>这一句，我觉得是全书最坦白、也最好笑的话之一。</p>
+
+<p>你想，“如何是西来意”这个问题，被问了多少遍？这一回、上一回、上上一回，我们已经碰到好几次了。每次马祖的回答都不一样：“即今是甚么意”“低声近前来”“礼拜著”……现在，又一个人来问。马祖要是正儿八经地回答一番，讲一套“达摩西来是为了传一心之法”的道理，那才真叫人笑话：拿一个现成的答案，去回答一个不该有现成答案的问题。</p>
+
+<p>所以马祖说：我只能打。不打，就得说；一说，就落了俗套，诸方的行家都会笑我。</p>
+
+<p>还有一层更妙。马祖在这里，等于当面拆了自己的“打”：<strong>我打你，一半是因为不能不打。</strong>他不把“打”神秘化，不装作这一棒里藏着天机。这和第十讲“为止小儿啼”一模一样：马祖一次又一次，主动揭开自己手段的底。这样的老师，才不会被自己的手段困住，也不会让学生把手段当成宝贝。</p>
+
+<p>可是，正因为他说了“诸方笑我”，你也能看见一个危险的苗头：当“问西来意就该挨打”成了一种行规，打，就开始变成表演了。后来的禅门，真的走到了这一步。临济义玄就抱怨过：你们都学我喝！他还出了一道题：有两个人从东西两堂同时走出来，同时大喝一声，你分得出谁是宾、谁是主吗？分不出来，以后就别学老僧喝。动作本身，什么也证明不了。</p>
+
+<h3><span class="n">七</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>没有秘密。</strong>“六耳不同谋”是逗，“谢大众证明”是醒：西来意是完全公开的，人人都在用。</li>
+<li><strong>同一个动作，里面可以完全不同。</strong>惟建回到定里、不接茶，可能是不动，也可能是滞定。单看外表，分不出来。</li>
+<li><strong>一脚比一念快。</strong>在“求法”的姿态最满时踹翻它；机器停下，本来的东西就露出来。“自从一吃马师蹋，直至如今笑不休。”</li>
+<li><strong>不去“合道”。</strong>一想合，就先分成了两个。</li>
+<li><strong>马祖自己拆穿自己的手段。</strong>“我若不打汝，诸方笑我也”：打也是方便，一旦成了行规，就成了表演。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>你心里有没有一个“等着别人悄悄告诉我”的秘密？比如某个领域的“诀窍”，总觉得高手们藏着不说？它会不会其实是完全公开的？</li>
+<li>惟建那一则，你倾向哪种读法？你凭什么判断？</li>
+<li>你有过被一件突如其来的事“踹”出惯性的经历吗？那一刻，脑子里是什么样的？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l12">
+<header>
+<p class="kicker brush">第十二讲</p>
+<h2>召与画：两个座主，一个圆圈，一道横线</h2>
+<p class="dek">原文：参问机缘 · 亮座主讲经；讲僧问传法；耽源画圆相；一画长，三画短；寄书径山。</p>
+</header>
+
+<h3><span class="n">一</span>亮座主：“将心讲”</h3>
+
+<div class="yuan">
+<p>亮座主参祖，祖问曰：“见说座主大讲得经论，是否？”</p>
+<p>亮云：“不敢。”</p>
+<p>祖曰：“将甚么讲？”</p>
+<p>亮云：“将心讲。”</p>
+<p>祖曰：“心如工伎儿，意如和伎者，争解得经？”</p>
+</div>
+
+<p>“座主”是对讲经法师的称呼：在讲堂上高高坐着、给大众讲经论的人。这位亮座主（后来人称“西山亮”），是位很有名的讲经师。</p>
+
+<p>马祖开口就挑明：“见说座主大讲得经论，是否？”听说您经论讲得极好，是吗？</p>
+
+<p>“不敢。”不敢当。客气话。</p>
+
+<p>马祖问：<strong>“将甚么讲？”</strong>拿什么讲？</p>
+
+<p>“将心讲。”用心讲。</p>
+
+<p>这个回答很好，也很“正确”：讲经不能光靠嘴，要用心。可马祖等的就是这个“心”字。他引了《楞伽经》里的一句来回敬：<strong>“心如工伎儿，意如和伎者，争解得经？”</strong>心像台上的演员，意像旁边伴奏的乐师，它们怎么能懂经呢？</p>
+
+<p>这一招很漂亮。亮座主讲的是经论，马祖就用经论来对付他。《楞伽经》原意是说：我们平常这颗分别心，就像个戏子，变出种种花样；意识在旁边敲锣打鼓地配合。这样一个“演员”，你拿它去“懂”佛经？它只会把经也演成一出戏。</p>
+
+<p>你想想，这正是讲经人最容易掉进去的坑：讲得越好，“演”得越好。台下掌声越多，台上那颗心就越像个“工伎儿”。</p>
+
+<h3><span class="n">二</span>“却是虚空讲得”</h3>
+
+<div class="yuan">
+<p>亮抗声云：“心既讲不得，虚空莫讲得么？”</p>
+<p>祖曰：“却是虚空讲得。”</p>
+<p>亮不肯，便出。</p>
+</div>
+
+<p>亮座主被说得火起来了，“抗声”，提高了嗓门：<strong>“心既讲不得，虚空莫讲得么？”</strong>心讲不得，难道虚空讲得？</p>
+
+<p>这是一句反讽：照你这么说，难不成要让空气来讲经？</p>
+
+<p>马祖接得极快，而且一本正经：<strong>“却是虚空讲得。”</strong>对，倒是虚空讲得。</p>
+
+<p>亮座主的反讽，被马祖当成了正话收下。这是马祖常用的手法：你扔过来一句气话，他接住，翻过来，变成真话。</p>
+
+<p>那“虚空讲得”是什么意思？不是真的让空气讲经。“虚空”在这里，是那个没有“演员”在演的、空空荡荡、无遮无碍的心。第六讲说法身“如空无所依”。真正能讲经的，不是那个在台上表演“我很懂”的分别心，而是那个什么都不抓、像虚空一样通透的东西。</p>
+
+<p>亮座主当然不服，“不肯，便出”，转身就走。</p>
+
+<h3><span class="n">三</span>“座主！”——第二次回头</h3>
+
+<div class="yuan">
+<p>将下阶，祖召云：“座主！”</p>
+<p>亮回首，豁然大悟，便礼拜。</p>
+<p>祖曰：“这钝根阿师，礼拜作么？”</p>
+<p>亮归寺，告听众曰：“某甲所讲经论，谓无人及得。今日被马大师一问，平生工夫冰消瓦解。”</p>
+<p>径入西山，更无踪迹。</p>
+</div>
+
+<p>亮座主气冲冲往外走，刚要下台阶——马祖在背后喊：<strong>“座主！”</strong></p>
+
+<p>亮回头。</p>
+
+<p>“豁然大悟”，当下大悟，礼拜。</p>
+
+<p>马祖说：<strong>“这钝根阿师，礼拜作么？”</strong>你这笨和尚，拜什么拜？</p>
+
+<p>你一定认出来了。第九讲的汾州无业，一模一样：被打发走，“才出”，马祖一喊“大德！”，回头，悟了，礼拜，挨一句“这钝汉礼拜作么”。</p>
+
+<p>为什么在这里管用？你把前后连起来看。亮座主刚刚说“虚空莫讲得么”，马祖说“却是虚空讲得”，他不服，走了。就在他满肚子不服、气还没消的时候，背后一声“座主！”。他一回头——那个回头的，是谁？不是“将心讲”的那颗心，那颗心正忙着生气呢；回头是在念头之前发生的，空空的，一叫就应。<strong>那一下回头，就是“虚空讲得”。</strong>马祖刚才说的那句话，在他身上亲自演了一遍。</p>
+
+<p>亮座主回到自己寺里，对他的听众说：“我讲的经论，自以为没人比得上。今天被马大师一问，一辈子的功夫，冰消瓦解。”然后，“径入西山，更无踪迹”，进了西山，再也没人见过他。</p>
+
+<p>“冰消瓦解”的是什么？不是他读过的经，经还在；消掉的，是“我讲得最好”的那个人。那个在台上演了一辈子的“工伎儿”，散场了。他走进山里，不留踪迹，就像第六讲那句“如天起云，忽有还无，不留碍迹”。</p>
+
+<h3><span class="n">四</span>另一位讲僧：狮子出窟，狮子在窟</h3>
+
+<div class="yuan">
+<p>有讲僧来问曰：“未审禅宗传持何法？”</p>
+<p>祖却问曰：“座主传持何法？”</p>
+<p>主曰：“忝讲得经论二十余本。”</p>
+<p>祖曰：“莫是狮子儿否？”</p>
+<p>主曰：“不敢。”</p>
+<p>祖作嘘嘘声，主曰：“此是法。”</p>
+<p>祖曰：“是甚么法？”</p>
+<p>主曰：“狮子出窟法。”</p>
+<p>祖乃默然，主曰：“此亦是法。”</p>
+<p>祖曰：“是甚么法？”</p>
+<p>主曰：“狮子在窟法。”</p>
+<p>祖曰：“不出不入是甚么法？”</p>
+<p>主无对。</p>
+</div>
+
+<p>又来了一位讲经的座主。这一位来势汹汹，开口就是质问：“未审禅宗传持何法？”你们禅宗不立文字，到底传的是什么法？</p>
+
+<p>马祖不答，反问：“座主传持何法？”那您传的是什么法？</p>
+
+<p>“忝讲得经论二十余本。”惭愧，讲得二十多部经论。</p>
+
+<p>马祖说：“莫是狮子儿否？”莫非您是一头小狮子？佛被称为“人中狮子”，说法叫“狮子吼”；“狮子儿”就是佛的真传弟子。这是一句高帽子。</p>
+
+<p>“不敢。”</p>
+
+<p>然后马祖“作嘘嘘声”，嘴里发出“嘘、嘘”的声音，像狮子喷气。</p>
+
+<p>讲僧反应极快：“此是法。”这是法！马祖问：“是甚么法？”他说：<strong>“狮子出窟法。”</strong>狮子出洞的法。</p>
+
+<p>马祖不吭声了，“默然”。讲僧又说：“此亦是法。”这也是法！“是甚么法？”<strong>“狮子在窟法。”</strong>狮子在洞里的法。</p>
+
+<p>你看这位讲僧多厉害。马祖出声，他说是“出窟”；马祖沉默，他说是“在窟”。不管马祖做什么，他都能立刻贴上一个标签，归进一个名目。这正是一个讲了二十多部经论的人练出来的功夫：<strong>什么都能分类，什么都能命名。</strong></p>
+
+<p>然后马祖出了一道他分不了类的题：<strong>“不出不入是甚么法？”</strong>不出洞，也不在洞里，是什么法？</p>
+
+<p>“主无对。”答不上来了。出窟、在窟，他都有名目；“不出不入”，在他的分类表里没有这一格。你想起上一回的“离四句”了吗？有、无他都会说，“非有非无”他接不住。</p>
+
+<h3><span class="n">五</span>同样一声喊，这一次，没有回头</h3>
+
+<div class="yuan">
+<p>遂辞出门。</p>
+<p>祖召曰：“座主！”</p>
+<p>主回首。</p>
+<p>祖曰：“是甚么？”</p>
+<p>主亦无对。</p>
+<p>祖曰：“这钝根阿师！”</p>
+</div>
+
+<p>讲僧告辞出门。马祖又是那一招，在背后喊：“座主！”</p>
+
+<p>讲僧回头。</p>
+
+<p>马祖问：“是甚么？”</p>
+
+<p><strong>“主亦无对。”</strong>他还是答不上来。</p>
+
+<p>马祖说：“这钝根阿师！”这笨和尚！这一次，后面没有“礼拜作么”了。这一声“钝根”，是真骂。</p>
+
+<p>这一则和亮座主那一则，放在一起读，特别有意思：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>亮座主</th><th>讲僧</th></tr></thead>
+<tbody>
+<tr><td class="h">身份</td><td data-l="亮座主">讲经论的名师</td><td data-l="讲僧">讲经论二十余本</td></tr>
+<tr><td class="h">被戳中的</td><td data-l="亮座主">“将心讲”：心如工伎儿</td><td data-l="讲僧">“不出不入是甚么法”</td></tr>
+<tr><td class="h">当时的反应</td><td data-l="亮座主">抗声反驳，不肯，气走</td><td data-l="讲僧">一路贴标签，最后无对</td></tr>
+<tr><td class="h">召唤回首后</td><td data-l="亮座主">豁然大悟，礼拜</td><td data-l="讲僧">亦无对</td></tr>
+<tr><td class="h">马祖一句</td><td data-l="亮座主">这钝根阿师，礼拜作么？</td><td data-l="讲僧">这钝根阿师！</td></tr>
+<tr><td class="h">后来</td><td data-l="亮座主">平生工夫冰消瓦解，入西山</td><td data-l="讲僧">语录没有再提</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>同样的身份，同样的手段，同样的一声“座主！”，同样的一回头，结果天差地别。为什么？</p>
+
+<p>我的看法是：<strong>亮座主是真被打痛了，讲僧一直在玩。</strong></p>
+
+<p>亮座主“抗声”“不肯”，他是动了真气的。“将心讲”被拆掉，他整个人是震动的，一辈子的自信裂了一道缝。所以那一声喊来的时候，裂缝里正好透进了光。</p>
+
+<p>讲僧呢？他从头到尾都很冷静、很聪明，马祖出声他命名，马祖沉默他也命名。他把马祖的每一个动作，都变成了一个“名相”收进自己的分类表。他的心一直在忙着贴标签，没有一刻停下来。所以回头的那一刹那，对他来说只是一个动作，他还在找这个动作该贴什么标签。找不到，就“无对”。</p>
+
+<p>你还记得回前小叙说的第三条吗？<strong>同一招，结果不一定一样。</strong>这一对公案，就是最好的证明。手段不是咒语，念了就灵。第一讲怀让说：“汝缘合故，当见其道。”雨是一样的雨，种子在不在、熟没熟，不一样。</p>
+
+<p>还有一层。这位讲僧的毛病，和第七讲我警告的“学语之流”，是一枚硬币的两面。学语之流，是把祖师的“名相”拿来当动作表演；这位讲僧，是把祖师的“动作”收回去当名相分类。一个把话演成戏，一个把戏贴成标签。两样都是在活生生的东西外面，又裹了一层。</p>
+
+<h3><span class="n">六</span>耽源画圆相：“某甲不解捏目”</h3>
+
+<div class="yuan">
+<p>有小师耽源行脚回，于祖前画个圆相，就上拜了立。</p>
+<p>祖曰：“汝莫欲作佛否？”</p>
+<p>曰：“某甲不解捏目。”</p>
+<p>祖曰：“吾不如汝。”</p>
+<p>小师不对。</p>
+</div>
+
+<p>从这一则开始，换成“画”。</p>
+
+<p>“小师”，是年轻的、资历浅的僧人。这位小师叫耽源，刚行脚回来。他在马祖面前的地上，画了一个圆圈——禅门叫“圆相”——然后站到圈上，拜了一拜，站着不动。</p>
+
+<p>圆圈是什么？圆满，完整，无始无终。禅门常用它来表示本心、真如、佛性。耽源画个圆，往上一站一拜，等于在说：我就在这圆满里。</p>
+
+<p>马祖问：<strong>“汝莫欲作佛否？”</strong>你莫非想成佛？</p>
+
+<p>这一问，你应该太熟悉了。第一讲，怀让问马祖“坐禅图什么”，马祖答“图作佛”，被一块砖拆了。现在，马祖拿同一个钩子，去钩他的小徒弟。</p>
+
+<p>耽源答：<strong>“某甲不解捏目。”</strong>我不会捏眼睛。</p>
+
+<p>“捏目”是个典故，佛经里常用：你用手指按压眼球，眼前就会出现虚幻的花，或者看见两个月亮。那花、那第二个月亮，都是你自己捏出来的。耽源的意思是：“作佛”这件事，就像捏着眼睛看出来的第二个月亮，我不干这种事。本来就圆满，何必再去“作”一个佛？</p>
+
+<p>这一答，干净利落。第一讲马祖用了几十年才过的那道关，这个小师一句话就过了。</p>
+
+<p>马祖说：<strong>“吾不如汝。”</strong>我不如你。</p>
+
+<p>“小师不对。”耽源没有接话。</p>
+
+<p>这最后两句，是这一则真正的考场。“吾不如汝”是什么？是师父夸你了，还是又一个钩子？如果耽源接一句“哪里哪里”，或者面露得意，或者赶紧礼拜谢恩，那就又上钩了：刚刚说不“作佛”，转眼就“作”了一个“被师父夸奖的我”。</p>
+
+<p>他“不对”，什么都没接。你还记得南泉吗？马祖问“桶里是甚么”，南泉叫他闭嘴，马祖“便休”。这里倒过来，马祖递过来一句夸奖，耽源“不对”。不接夸奖，跟不接问题，是一样的功夫：<strong>不取。</strong></p>
+
+<p>你看，这一回我们已经碰到了好几个“无对”：讲僧的无对，是卡住了；耽源的不对，是没上钩。字面几乎一样，里面完全不同。又一次：单看外表，分不出来。</p>
+
+<div class="pi"><b>实话实说</b>后来沩仰宗特别爱画圆相，相传这套“圆相”的家当，是从南阳慧忠国师那里，经他的侍者耽源应真，传给了仰山。这里马祖的小师耽源，和那位以圆相出名的耽源，是不是同一个人，史料说法不一，我们不必坐实。但“圆相”这个东西在禅门的分量，你从这里可以先感受到。</div>
+
+<h3><span class="n">七</span>一画长，三画短：马祖只画了一道</h3>
+
+<div class="yuan">
+<p>有僧于祖前作四画，上一画长，下三画短，曰：“不得道一画长，三画短，离四句、绝百非，请和尚答某甲。”</p>
+<p>祖乃画地一画，曰：“不得道长短，答汝了也。”</p>
+</div>
+
+<p>又一个出难题的人。他在马祖面前画了四道横线：上面一道长，下面三道短。然后说：不许说“一道长，三道短”；要离四句、绝百非，请和尚回答我。</p>
+
+<p>你一看就知道，这是上一回第八讲那个“离四句、绝百非”的升级版。上回那个僧人只用了嘴，这位还画了图。四道线，大概就是在暗示“四句”。而且他先堵死了最明显的那条路：你不许描述我画的是什么。</p>
+
+<p>马祖怎么办？他也在地上画了一道，只画了一道。然后说：<strong>“不得道长短，答汝了也。”</strong>不许说长短。我答完了。</p>
+
+<figure class="lines">
+<svg viewBox="0 0 400 130" role="img" aria-label="左边是僧人画的四道横线，上面一道长，下面三道短；右边是马祖画的一道横线">
+<path class="ink" d="M24 30 H176 M58 58 H142 M58 84 H142 M58 110 H142"/>
+<path class="zh" d="M232 70 H376"/>
+</svg>
+<figcaption><span>僧：四画，上长下短</span><span>马祖：一画</span></figcaption>
+</figure>
+
+<p>这一画，妙在哪儿？</p>
+
+<p>长和短，是比出来的。僧人画四道线，有长有短，就有了比较，有了比较就有了“长”“短”的分别，四句就从这里生出来：这道长，那道短，这道亦长亦短，那道非长非短……</p>
+
+<p>马祖只画一道。<strong>一道线，跟谁比？</strong>没有第二道，它就既不长也不短。长短的分别，在这一道线上根本生不出来。所以他说“不得道长短”：不是他禁止你说，而是在这一画上，长短本来就无从说起。</p>
+
+<div class="pi"><b>借个味道</b>学几何的人大概会会心一笑：在一个没有选定单位的平面上，单独一条线段谈不上长短，有意义的只是两条线段长度的比值。僧人画了四道，就逼出了比较；马祖只画一道，比较的前提就没了。四句生于分别，分别生于“二”；只剩“一”，四句便无处落脚。照例，只是借个味道。</div>
+
+<p>“答汝了也”：我答完了。用的不是话，是一画。上一回，马祖、智藏、怀海用三句推脱，从“四句”的棋盘外面走了过来；这一回，马祖干脆把棋盘缩成了一个点、一道线，棋就下不成了。</p>
+
+<h3><span class="n">八</span>寄书径山：一个圆，一个点</h3>
+
+<div class="yuan">
+<p>祖令僧驰书与径山钦和尚，书中画一圆相；径山才开见，索笔于中著一点。</p>
+<p>后有僧举似忠国师，国师云：“钦师犹被马师惑。”</p>
+</div>
+
+<p>最后一则，是一封“信”。</p>
+
+<p>马祖派人快马送了一封信给径山的道钦和尚（径山在今天杭州余杭，道钦是另一支禅门牛头宗的大德，在当时声望极高）。信里一个字都没有，只画了一个圆相。</p>
+
+<p>径山刚打开，就要来一支笔，在圆圈正中点了一点。</p>
+
+<figure class="lines">
+<svg viewBox="0 0 400 130" role="img" aria-label="左边是一个空的圆圈；右边是同样的圆圈，中心加了一个点">
+<circle class="ink" cx="110" cy="65" r="44"/>
+<circle class="ink" cx="300" cy="65" r="44"/>
+<circle class="dot" cx="300" cy="65" r="5"/>
+</svg>
+<figcaption><span>马祖寄去的</span><span>径山添的</span></figcaption>
+</figure>
+
+<p>这一来一回，像两位高手隔空过了一招。后来有僧人把这件事讲给南阳慧忠国师听（慧忠是六祖的弟子，做过两朝皇帝的国师，辈分和声望都极高）。国师说：<strong>“钦师犹被马师惑。”</strong>道钦禅师，还是被马大师给迷惑了。</p>
+
+<p>这句评语，怎么理解？</p>
+
+<p>马祖寄去一个圆。这个圆是什么？可以是一句问候，可以是一道考题，也可以什么都不是。它就是一个圆，圆满无缺。径山一看，提笔点了一点。这一点，可以读成“我知道了，要害在中心”，也可以读成“圆虽圆，还得有个主”。不管哪种读法，他都做了一件事：<strong>回应了。</strong>他把马祖那个圆，当成了一个需要回应的“东西”。</p>
+
+<p>慧忠说他“被惑”，惑就惑在这儿。圆本来圆满，添一点，就多了一点。第六讲的镜子：像来了，照见就好，不必去“取”。径山取了。</p>
+
+<p>那怎样才算不被惑？也许是什么都不添，把信收起来；也许是原样寄回；也许，任何一种“做法”，都会被人说成另一种惑。慧忠这句话，与其说是给径山判了错，不如说是在赞叹马祖：连径山这样的大德，都忍不住要接他这一招。</p>
+
+<p>你还记得大梅那句话吗？“这老汉惑乱人未有了日。”大梅说马祖“惑乱人”，慧忠说径山“被马师惑”。马祖这一生，就是个专门“惑乱人”的老汉：抛出一个砖，一声喊，一个圆，看你接不接、怎么接。被他惑住的，就卡在那儿；不被惑的，梅子就熟了。</p>
+
+<h3><span class="n">九</span>这一回九则，一张总表</h3>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>手段</th><th>公案</th><th>打破的惯性</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td class="h">打</td><td data-l="公案">泐潭法会</td><td data-l="打破的惯性">以为有秘密要私传</td><td data-l="结果">谢大众证明</td></tr>
+<tr><td class="h">吹</td><td data-l="公案">泐潭惟建</td><td data-l="打破的惯性">（坐禅之中）</td><td data-l="结果">复入定，不顾茶；两种读法</td></tr>
+<tr><td class="h">蹋</td><td data-l="公案">洪州水老</td><td data-l="打破的惯性">礼拜求法的姿态</td><td data-l="结果">大悟，笑不休</td></tr>
+<tr><td class="h">打</td><td data-l="公案">合道与西来意</td><td data-l="打破的惯性">把西来意当有现成答案</td><td data-l="结果">马祖自承“不打诸方笑我”</td></tr>
+<tr><td class="h">召</td><td data-l="公案">亮座主</td><td data-l="打破的惯性">“将心讲”的讲经人</td><td data-l="结果">冰消瓦解，入西山</td></tr>
+<tr><td class="h">召</td><td data-l="公案">讲僧</td><td data-l="打破的惯性">什么都贴标签</td><td data-l="结果">亦无对</td></tr>
+<tr><td class="h">问</td><td data-l="公案">耽源圆相</td><td data-l="打破的惯性">“作佛”之想，及被夸的得意</td><td data-l="结果">不解捏目；不对</td></tr>
+<tr><td class="h">画</td><td data-l="公案">一画长三画短</td><td data-l="打破的惯性">离四句的语言陷阱</td><td data-l="结果">一画，答汝了也</td></tr>
+<tr><td class="h">画</td><td data-l="公案">寄书径山</td><td data-l="打破的惯性">见相即应的习惯</td><td data-l="结果">添一点，被惑</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>回到回前小叙的那个问题：手段是真是演，怎么分？这一回给出的答案，我总结成一句话：<strong>看手段，永远看不出真假；真假只在被接引的那个人身上显出来。</strong>同一声“座主”，一个悟，一个呆；同样的“不对”，一个没上钩，一个卡住了；同样回到定里，可能是不动，也可能是死水。所以禅门从来不传“招式”，只传“眼睛”：一双能看出此刻这个人卡在哪儿的眼睛。马祖的打、蹋、召、画，都是从这双眼睛里出来的。</p>
+
+<h3><span class="n">十</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>“却是虚空讲得。”</strong>真正讲经的，不是台上那个演员，是回头时那一下空空的应答。</li>
+<li><strong>同一招，两样结果。</strong>亮座主被打痛了，裂缝里透进光；讲僧一直在贴标签，光进不来。</li>
+<li><strong>不解捏目，也不接夸奖。</strong>不去“作佛”，也不去“作”一个被夸的自己。</li>
+<li><strong>一道线，没有长短。</strong>分别生于比较；只剩“一”，四句无处落脚。</li>
+<li><strong>马祖是个“惑乱人”的老汉。</strong>抛出一个圆，看你添不添那一点。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>你在自己的专业里，有没有过“将心讲”的时候？讲得越熟练，越像台上的“工伎儿”？</li>
+<li>讲僧什么都能命名，命名本身有什么错？它在什么时候会变成障碍？</li>
+<li>如果马祖寄给你的是那封只画了一个圆的信，你会怎么回？</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r7"><span class="brush">第七回</span><b>奇人奇事</b></div>
+
+<section class="lec" id="pre7">
+<header>
+<p class="kicker brush">回前小叙</p>
+<h2>马祖的门，开得很宽</h2>
+<p class="dek">一个猎人，一个爱表演的，一个差点当了官的书生，一个富家居士，一个地方大员。</p>
+</header>
+
+<p>前面几回来见马祖的，大多是出家人：学问僧、讲经的座主、行脚的禅僧。这一回的五个人，来路都有点“野”：</p>
+
+<ul>
+<li>一个以打猎为生、见了和尚就烦的猎人；</li>
+<li>一个走到哪儿都要“露一手”的和尚，还推着土车从师父脚上碾了过去；</li>
+<li>一个本来要进京考官的书生，跑进僧堂骑在圣僧像的脖子上；</li>
+<li>一个把家财沉进江里、一家四口都参禅的居士；</li>
+<li>一个管着一方的地方大员，来问能不能吃酒肉。</li>
+</ul>
+
+<p>你看马祖的门开得有多宽。这也是他能“入室弟子一百三十九人”的原因之一：什么人来，他都接得住，而且用对方自己的语言去接。对猎人，就谈射箭；对官员，就谈俸禄。</p>
+
+<p>上一回我们得出一个结论：手段看不出真假，真假只在人身上显出来。这一回的“奇人”，正好拿来检验这个结论。他们一个比一个“野”，骑圣像、碾师脚，可哪一种“野”是真的，哪一种是演的？马祖又是怎么分的？</p>
+
+<p>还有一条暗线，你读的时候留意：这五个人里，有三个都和湖南的石头希迁打过交道。第二讲说过“江西主大寂，湖南主石头”，这一回，石头的影子会频频出现，为最后一回的“江西与湖南”铺路。</p>
+</section>
+
+<section class="lec" id="l13">
+<header>
+<p class="kicker brush">第十三讲</p>
+<h2>猎人与牧人，滑路与土车</h2>
+<p class="dek">原文：参问机缘 · 石巩射鹿与牧牛；邓隐峰问石头；已展不收，已进不退。</p>
+</header>
+
+<h3><span class="n">一</span>一个讨厌和尚的猎人</h3>
+
+<div class="yuan">
+<p>石巩慧藏禅师，本以弋猎为务，恶见沙门。因逐群鹿从祖庵前过，祖乃迎之。</p>
+<p>藏问：“和尚见鹿过否？”</p>
+<p>祖曰：“汝是何人？”</p>
+<p>曰：“猎者。”</p>
+</div>
+
+<p>石巩慧藏，出家以前是个猎人，“本以弋猎为务”，打猎为生。“恶见沙门”，最讨厌看见和尚。这也不难理解：和尚整天讲戒杀，猎人整天杀生，两边天然不对付。</p>
+
+<p>这一天，他追着一群鹿，从马祖住的草庵前跑过。“祖乃迎之”：马祖主动迎了出去。一个最讨厌和尚的人，碰上一个主动迎出来的和尚。</p>
+
+<p>猎人心里只有鹿，开口就问：“和尚见鹿过否？”看见鹿跑过去没有？</p>
+
+<p>马祖不答鹿的事，反问：<strong>“汝是何人？”</strong>你是什么人？</p>
+
+<p>你注意这个转向。猎人问的是“鹿”，马祖问的是“你”。第五回我们看了好几遍：大珠问宝藏，马祖说“即今问我者”；无业问心印，马祖喊“大德”。马祖的第一个动作，永远是把对方的目光，从外面那个东西，掉转到他自己身上。</p>
+
+<p>“猎者。”我是打猎的。</p>
+
+<h3><span class="n">二</span>“汝一箭射几个？”</h3>
+
+<div class="yuan">
+<p>祖曰：“汝解射否？”</p>
+<p>曰：“解射。”</p>
+<p>祖曰：“汝一箭射几个？”</p>
+<p>曰：“一箭射一个。”</p>
+<p>祖曰：“汝不解射。”</p>
+<p>曰：“和尚解射否？”</p>
+<p>祖曰：“解射。”</p>
+<p>曰：“和尚一箭射几个？”</p>
+<p>曰：“一箭射一群。”</p>
+</div>
+
+<p>马祖接下来的话，全是猎人的行话。“汝解射否？”你会射箭吗？“解射。”当然会。“汝一箭射几个？”你一箭能射几只？“一箭射一个。”</p>
+
+<p>马祖说：<strong>“汝不解射。”</strong>你不会射。</p>
+
+<p>这下猎人不服了。一箭一只，那是本事啊，你一个和尚懂什么？他反问：“和尚解射否？”你会射吗？“解射。”“和尚一箭射几个？”</p>
+
+<p>“一箭射一群。”</p>
+
+<div class="pi"><b>实话实说</b>原文这里写的是“曰：一箭射一群”，少了一个“祖”字，乍一看像是猎人说的。但从上下文看，这句显然是马祖的回答：猎人刚问“和尚一箭射几个”，下一句又是猎人在反驳“何用射他一群”。各种灯录里，这一句都是马祖说的。读语录常会碰到这种省略，顺着对话的来回去理，就不会乱。</div>
+
+<p>你看马祖多会说话。他没有一上来就讲戒杀，讲因果，讲众生平等。他要是那样讲，猎人扭头就走，“恶见沙门”嘛。他就跟猎人比射箭，比谁射得多。猎人一箭一只，马祖一箭一群。这一下，猎人的好胜心被勾起来了，也被逼到了一个地方。</p>
+
+<h3><span class="n">三</span>“彼此是命，何用射他一群？”</h3>
+
+<div class="yuan">
+<p>曰：“彼此是命，何用射他一群？”</p>
+<p>祖曰：“汝既知如是，何不自射？”</p>
+<p>曰：“若教某甲自射，即无下手处。”</p>
+<p>祖曰：“这汉旷劫无明烦恼，今日顿息。”</p>
+<p>藏当时毁弃弓箭，自以刀截发，投祖出家。</p>
+</div>
+
+<p>猎人脱口而出：<strong>“彼此是命，何用射他一群？”</strong>都是一条条性命，你干嘛射人家一群？</p>
+
+<p>你品品这句话从谁嘴里说出来。一个以杀生为业的猎人，一个讨厌和尚讲戒杀的人，在跟和尚较劲的时候，自己说出了“彼此是命”。马祖一句道理都没讲，猎人心里那份不忍，自己冒出来了。这就是第一讲怀让说的：“心地含诸种，遇泽悉皆萌。”慈悲的种子本来就在猎人心里，马祖只是逗了一场雨。</p>
+
+<p>马祖立刻接住：<strong>“汝既知如是，何不自射？”</strong>你既然懂得这个道理，为什么不射你自己？</p>
+
+<p>这一句千万别误会。马祖绝不是叫他去伤害自己。“自射”，是把箭头掉转过来，对准那个一直在追、在杀、在较劲的“自己”。你还记得“一念返照”吗？向外追鹿的那支箭，转过来，照一照拉弓的人。</p>
+
+<p>猎人的回答，是这一则最深的一句：<strong>“若教某甲自射，即无下手处。”</strong>要是叫我射我自己，我找不到下手的地方。</p>
+
+<p>为什么找不到？鹿是看得见的，有形有体，可以瞄准。可“自己”在哪儿？你瞄哪里？心吗？心在哪儿？第三讲二祖对三祖说“将罪来”，三祖“觅罪不可得”；达摩对二祖说“将心来”，二祖“觅心了不可得”。第十讲马祖说“不是物”。猎人用他自己的行话，说出了同一个发现：<strong>“自己”不是一个靶子。</strong>拉弓的那个，找不到可以瞄准的地方。</p>
+
+<p>马祖说：<strong>“这汉旷劫无明烦恼，今日顿息。”</strong>这家伙无数劫以来的无明烦恼，今天一下子止息了。</p>
+
+<p>所以“一箭射一群”是什么意思？现在你明白了：马祖这一问“何不自射”，就是他的那一箭。一箭下去，猎人心里“旷劫无明烦恼”那一整群，全倒了。这才叫一箭射一群。</p>
+
+<p>“藏当时毁弃弓箭，自以刀截发，投祖出家。”他当场毁了弓箭，自己拿刀割了头发，投到马祖门下出家。</p>
+
+<h3><span class="n">四</span>厨房里的牧牛人</h3>
+
+<div class="yuan">
+<p>一日，在厨作务次，祖问曰：“作什么？”</p>
+<p>曰：“牧牛。”</p>
+<p>祖曰：“作么生牧？”</p>
+<p>曰：“一回入草去，便把鼻孔拽来。”</p>
+<p>祖曰：“子真牧牛。”</p>
+</div>
+
+<p>第一讲埋下的那根“牛”的线，终于在这里收了。</p>
+
+<p>出家以后，石巩在厨房干活，“作务”，就是寺里的日常劳作。马祖走过来问：“作什么？”你在干什么？</p>
+
+<p>“牧牛。”放牛。</p>
+
+<p>他明明在厨房，哪来的牛？马祖当然懂，接着问：“作么生牧？”怎么个放法？</p>
+
+<p><strong>“一回入草去，便把鼻孔拽来。”</strong>它一往草里钻，我就揪着鼻子把它拽回来。</p>
+
+<p>马祖说：<strong>“子真牧牛。”</strong>你真会放牛。</p>
+
+<p>牛是什么？你一定还记得第一讲那辆不走的牛车：“打车即是？打牛即是？”牛就是心。年轻的马祖当时“无对”，他不知道该怎么对待这头牛。几十年后，他的徒弟在厨房里，一边干活，一边给出了一个答案。</p>
+
+<p>“入草”：牛跑进草丛里吃草，就是心跑到妄念、欲望、名相里去了。禅门把陷入言说概念叫“落草”，也是这个意思。“把鼻孔拽来”：牛鼻子是牵牛的地方，揪住鼻子，牛就回来了。心一跑开，就把它牵回来。这就是“返照”，一回又一回。</p>
+
+<p>我想让你注意三件事。</p>
+
+<p><strong>第一，没有打牛。</strong>第一讲我提醒过：“打牛”也不全对，狠狠地管住心、把念头摁死，那是换个地方打车。石巩不打，他只是“拽来”。牛去了，牵回来；又去了，又牵回来。不发火，不着急，不嫌牛笨。</p>
+
+<p><strong>第二，牧牛就在厨房里。</strong>他不是在禅堂里牧牛，是在切菜、烧火、洗锅的时候。“作务”和“牧牛”是同一件事。平常心是道，在这里有了一个最具体的画面。</p>
+
+<p><strong>第三，这是“行”的那只脚。</strong>第六讲说过，马祖的思想有两只脚：“道不用修”是见地，“戒行增薰”是行履；一悟永悟，可习气还要慢慢化。石巩“旷劫无明烦恼，今日顿息”，是顿悟；之后在厨房里一回回把牛牵回来，是悟后的保任。<strong>顿悟之后，牧牛还在继续。</strong>这和马祖自己“侍奉十秋”、大珠“师事六载”，是一回事。</p>
+
+<p>你再看石巩这一生的转身：以前是拉弓射鹿的猎人，现在是牵牛回家的牧人。同一双手，以前张弓，现在牵鼻。从杀一头畜生，到照看一头畜生。</p>
+
+<div class="pi"><b>插一句</b>“牧牛”后来成了禅门最重要的意象之一。到了宋代，廓庵师远画了一套《十牛图》，从寻牛、见迹、见牛、得牛、牧牛，一直画到骑牛归家、人牛俱忘、返本还源、入廛垂手，一共十幅，把修行的全过程画成了一个人找牛、驯牛、最后连牛带人都忘掉的故事。石巩在厨房里这一句，就是这套图的老祖宗之一。</div>
+
+<div class="pi"><b>再插一句</b>石巩后来自己开堂接人，弓箭又拿起来了，不过换了用法。有人来参，他就张弓搭箭，喊一声“看箭！”。据说他“三十年一张弓两只箭”。有个叫三平的僧人来，一见他拉弓，就敞开胸口说：“此是杀人箭，活人箭又作么生？”这是杀人的箭，救人的箭呢？石巩弹了三下弓弦，三平便礼拜。当年的猎具，成了接人的法器。</div>
+
+<h3><span class="n">五</span>邓隐峰：“石头路滑”</h3>
+
+<div class="yuan">
+<p>邓隐峰辞祖，祖曰：“甚处去？”</p>
+<p>云：“石头去。”</p>
+<p>祖曰：“石头路滑。”</p>
+<p>云：“竿木随身，逢场作戏。”</p>
+<p>便去。</p>
+</div>
+
+<p>第二位奇人，邓隐峰。俗姓邓，法名隐峰。这是一个个性极强、很爱“露一手”的人。</p>
+
+<p>他向马祖辞行。马祖问：“甚处去？”去哪儿？</p>
+
+<p>“石头去。”去石头那里。“石头”就是湖南的石头希迁，当时和马祖并称的另一位大宗师。</p>
+
+<p>马祖说：<strong>“石头路滑。”</strong>石头那条路，滑。</p>
+
+<p>这是一句双关。字面上说，石头路滑，容易摔跤；骨子里说，石头这个人的禅法滑溜溜的，你抓不住，小心栽跟头。这也是马祖对老对手的一句赞叹：那个人，不好对付。</p>
+
+<p>邓隐峰毫不在乎：<strong>“竿木随身，逢场作戏。”</strong>“竿木”是古代杂耍艺人走江湖用的长竿。意思是：我的家伙随身带着，到哪儿碰上场子，就耍一场。说完就走了。</p>
+
+<p>我们今天说的成语“逢场作戏”，一般认为最早就出在这里。你听这口气：自信，洒脱，有点玩世。他是带着一身本事去的，打算到石头那儿表演一番。</p>
+
+<h3><span class="n">六</span>一来一回，两次“无语”</h3>
+
+<div class="yuan">
+<p>才到石头，乃绕禅床一匝，振锡一下，问：“是何宗旨？”</p>
+<p>头曰：“苍天！苍天！”</p>
+<p>峰无语，却回举似祖，祖曰：“汝更去，见他道：‘苍天！苍天！’汝便嘘两声。”</p>
+<p>峰又去，一依前问，头乃嘘两声，峰又无语，归举似祖，祖曰：“向汝道，石头路滑。”</p>
+</div>
+
+<p>这一段像一场来回跑的戏，我给你画出来：</p>
+
+<ol class="pong">
+<li class="l"><b>湖南 · 石头</b>隐峰绕禅床一圈，振锡杖一下，问：“是何宗旨？”石头：“苍天！苍天！”隐峰无语。</li>
+<li class="r"><b>江西 · 马祖</b>隐峰回来汇报。马祖支招：他再说“苍天”，你就“嘘”两声。</li>
+<li class="l"><b>湖南 · 石头</b>隐峰照原样再问一遍。这回石头不说“苍天”了，先“嘘”了两声。隐峰又无语。</li>
+<li class="r"><b>江西 · 马祖</b>隐峰回来汇报。马祖：“向汝道，石头路滑。”早跟你说了，石头路滑。</li>
+</ol>
+
+<p>咱们一步步看。</p>
+
+<p>隐峰到了石头那儿，“绕禅床一匝，振锡一下”：绕着石头的禅座走一圈，把锡杖往地上一顿，锡环哗啦一响，然后问：“是何宗旨？”</p>
+
+<p>这个动作，熟悉禅宗故事的人一眼就认得：当年永嘉玄觉去见六祖，就是“绕祖三匝，振锡而立”。隐峰在照着一个有名的“剧本”演。“逢场作戏”，他真的作起戏来了。</p>
+
+<p>石头回他：<strong>“苍天！苍天！”</strong>老天哪，老天哪！这是一声哀叹，古人哭丧、痛惜时会这么喊。石头像是在为眼前这个人叹息：好好一个人，跑来演别人的戏。</p>
+
+<p>隐峰接不住，“无语”。他带去的“竿木”，第一场就没耍开。</p>
+
+<p>回来找马祖。马祖给他支了一招：再去，他说“苍天”，你就“嘘”两声。你会不会觉得马祖这是在帮他？我觉得马祖心里清楚得很，他是在给隐峰一个更大的教训。</p>
+
+<p>隐峰拿着师父给的新台词又去了，一字不差地再演一遍。这一次，石头根本不说“苍天”，抢先“嘘”了两声。隐峰准备好的台词，被石头先说了。他又“无语”。</p>
+
+<p>回来，马祖只说一句：<strong>“向汝道，石头路滑。”</strong>早就告诉过你了。</p>
+
+<p>这则公案说的是什么？我觉得非常清楚：<strong>带着现成的台词去，一定会滑倒。</strong>第一次，隐峰拿的是永嘉的剧本；第二次，他拿的是马祖的剧本。两次都是借来的，两次都被石头一眼看穿，轻轻一滑就让过去了。“路滑”滑在哪儿？滑就滑在，你抓不住任何现成的东西。只有从自己心里当下长出来的那一句，才站得住。</p>
+
+<p>这不就是第七讲说的“别学拂袖”、第十一讲临济说的“汝等总学我喝”吗？这一次是正面演给你看：学来的那一招，碰上真行家，一招都使不出来。</p>
+
+<p>顺便注意那个“嘘”。上一讲马祖对讲僧“作嘘嘘声”，讲僧说是“狮子出窟法”。这里，石头也“嘘”了两声。江西和湖南，用的是同一种“没有意思的声音”。它没有意思，所以你没法提前准备。</p>
+
+<h3><span class="n">七</span>“已展不收”“已进不退”</h3>
+
+<div class="yuan">
+<p>峰一日推土车次，祖展脚在路上坐，峰云：“请师收足。”</p>
+<p>祖云：“已展不收。”</p>
+<p>峰云：“已进不退。”</p>
+<p>乃推车碾过，祖脚损，归法堂，执斧子云：“适来碾损老僧脚底出来。”</p>
+<p>峰便出，于祖前引颈，祖乃置斧。</p>
+</div>
+
+<p>邓隐峰的第二则，可以说是他的“翻身仗”。</p>
+
+<p>一天，他推着一车土干活。马祖伸着两条腿，坐在路当中，正好挡住去路。</p>
+
+<p>隐峰说：“请师收足。”师父，请把脚收一收。</p>
+
+<p>马祖说：<strong>“已展不收。”</strong>已经伸出来了，不收。</p>
+
+<p>隐峰说：<strong>“已进不退。”</strong>已经推出来了，不退。</p>
+
+<p>然后，“乃推车碾过”：推着车从马祖的脚上碾了过去。马祖的脚被碾伤了。</p>
+
+<p>马祖回到法堂，拿起一把斧子，对着大众喊：“适来碾损老僧脚底出来！”刚才碾伤我脚的那个，给我出来！</p>
+
+<p>隐峰站了出来，走到马祖面前，“引颈”：把脖子伸了过去。</p>
+
+<p>“祖乃置斧。”马祖把斧子放下了。</p>
+
+<p>这一则看得人心惊肉跳，可它的结构很干净。马祖出了两道考题：</p>
+
+<p><strong>第一道：路上伸脚。</strong>“已展不收”，师父摆明了不让。你怎么办？一般的徒弟会怎样？绕开走，或者停下来等，或者赔个笑脸：师父您别闹了。这都是“退”，都是被师父的“展”给转了。隐峰不退：“已进不退”。你展你的，我进我的。</p>
+
+<p><strong>第二道：法堂执斧。</strong>碾都碾了，师父拎着斧子来算账了。你怎么办？躲起来？辩解“是您自己不收脚”？跪下认错求饶？隐峰都没有。他站出来，伸长脖子：是我碾的，要砍就砍。</p>
+
+<p>两道题，隐峰都没有一丝犹豫，也没有一丝后悔。进的时候全然进，担的时候全然担。马祖要看的，就是这个。“置斧”，就是认可。</p>
+
+<p>你把这一则和前面“石头路滑”放在一起，对比就出来了。在石头那儿，隐峰带着借来的台词，两次“无语”；在这条土路上，他推着自己的车，干着自己的活，一句“已进不退”，是从他自己身上长出来的。<strong>演别人的戏，滑倒；走自己的路，碾得过去。</strong></p>
+
+<p>还有一个小小的反讽，你可能会会心一笑：第二讲说“马驹蹋杀天下人”，第十一讲马祖一脚踹翻了水老。这一回，倒是这匹“马驹”自己的脚，被徒弟的车给碾了。马祖伸着脚让人碾，然后拎斧子吓唬人，最后把斧子一放。这位老师，对自己也是毫不客气的。</p>
+
+<p>当然，我还是那句话：这是唐代丛林里师徒之间、建立在极深信任上的一场“演习”，不是叫人莽撞行事。它演的是一个“不退转”的心：认准了，就全然地进，全然地担。</p>
+
+<div class="pi"><b>插一句</b>邓隐峰一生都是这么“出格”。传说他最后在五台山金刚窟前圆寂，走的时候是倒立着走的，头朝下，脚朝天，衣服都还顺顺地贴在身上。众人抬他去火化，抬不动。他有个出家的妹妹，走过来骂了一句：“老兄畴昔不循法律，死更荧惑于人！”你活着不守规矩，死了还要糊弄人！一推，他才倒下。这家人，个个都是角色。</div>
+
+<h3><span class="n">八</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>先问“你是谁”。</strong>猎人问鹿，马祖问人。目光从外面转回自己，永远是第一步。</li>
+<li><strong>用对方的语言。</strong>对猎人就谈射箭，一句道理都不讲，“彼此是命”从他自己嘴里冒出来。</li>
+<li><strong>“自己”不是靶子。</strong>“若教某甲自射，即无下手处”：拉弓的那个，找不到瞄准的地方。</li>
+<li><strong>牧牛，不打牛。</strong>一回入草，便把鼻孔拽来。顿悟之后，牧牛还在继续，就在厨房里。</li>
+<li><strong>借来的台词会滑倒，自己的路碾得过去。</strong>“石头路滑”与“已进不退”，是邓隐峰的两面。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>你的“牛”最常往哪片草里钻？你一般是怎么把它“拽回来”的，是揪着鼻子牵，还是抡起鞭子打？</li>
+<li>你有没有过带着“现成台词”去见一个高手，结果一句都用不上的经历？</li>
+<li>“已进不退”和“一意孤行”，界线在哪里？马祖凭什么判断隐峰是前者？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l14">
+<header>
+<p class="kicker brush">第十四讲</p>
+<h2>骑圣僧，吸西江，酒肉禄福</h2>
+<p class="dek">原文：参问机缘 · 丹霞天然；庞居士问道；洪州廉使。</p>
+</header>
+
+<h3><span class="n">一</span>丹霞：从“选官”到“选佛”</h3>
+
+<p>先认认这个人。丹霞天然，本来是个读书人，准备进京赶考，求个官做。路上住店，碰到一个禅僧，问他去哪儿。他说：“选官去。”禅僧说：“选官何如选佛？”考官哪比得上考佛？他问：“选佛当往何所？”去哪儿考佛？禅僧说：“今江西马大师出世，是选佛之场。”江西的马大师出世了，那里就是考佛的考场。</p>
+
+<p>他就真的不考了，直奔江西。马祖看了看他，把他打发到湖南石头那里去。他在石头那儿干了三年杂活，才被剃度出家。所以严格说，丹霞的剃度师父是石头，法脉上也常算在石头门下。这一则，是他从湖南回来“再参”马祖。</p>
+
+<h3><span class="n">二</span>骑在圣僧脖子上</h3>
+
+<div class="yuan">
+<p>丹霞天然禅师再参祖，未参礼，便入僧堂内，骑圣僧颈而坐。时大众惊愕，遽报祖。</p>
+<p>祖躬入堂，视之曰：“我子天然。”</p>
+<p>霞即下地礼拜曰：“谢师赐法号。”</p>
+<p>因名天然。</p>
+</div>
+
+<p>丹霞回到江西，“未参礼”，还没去拜见马祖，就径直进了僧堂，“骑圣僧颈而坐”，骑在圣僧像的脖子上坐着。</p>
+
+<p>“圣僧”是僧堂正中供奉的一尊像，通常是文殊菩萨或者某位圣者，大众坐禅、吃饭都对着他。丹霞爬上去，两腿一跨，骑在了圣像的脖子上。</p>
+
+<p>“时大众惊愕，遽报祖。”僧众全吓呆了，赶紧跑去报告马祖。</p>
+
+<p>你想象一下那个场面。一群和尚慌慌张张地跑来：“不得了了，有个人骑到圣僧头上去了！”换了别的住持，大概要气得发抖，叫人把他拖下来赶出去。</p>
+
+<p>马祖亲自走进僧堂，看了看，说：<strong>“我子天然。”</strong>我这孩子，天然得很。</p>
+
+<p>丹霞立刻从圣像上下来，礼拜说：<strong>“谢师赐法号。”</strong>谢谢师父给我取法号。</p>
+
+<p>“因名天然。”他从此就叫天然了。</p>
+
+<h3><span class="n">三</span>是“天然”，还是“表演”？</h3>
+
+<p>这一则，正好拿来检验上一回那个结论：手段看不出真假。骑圣像，比拂袖、比甩手走人，出格得多。马祖凭什么说他是“天然”，而不是在表演？</p>
+
+<p>我的看法是：<strong>看他下来的样子。</strong></p>
+
+<p>马祖一句“我子天然”，丹霞立刻“下地礼拜”，接着顺口一句“谢师赐法号”，把马祖的评语当场接成了自己的名字。上得去，下得来；骑得上圣像，也拜得下师父；不黏在“我很出格”上，也不黏在“我要恭敬”上。一上一下，来去自如。</p>
+
+<p>如果他是在表演“我不拘一格”，被马祖一说，他会怎样？多半要硬撑：继续骑着，或者说一句更狂的话，好把“出格”的戏演完。那就是黏住了，那就是造作。丹霞没有，他骑的时候就骑，该下的时候就下，该拜的时候就拜。这才叫“天然”。</p>
+
+<p>你还记得第五讲平常心的五个“无”吗？最后一个是“无凡无圣”。圣僧像是“圣”，骑在上面的人是“凡”。丹霞这一骑，把凡圣的高低一下子抹平了；下来一拜，又不是故意要羞辱圣，只是不把“圣”当成高不可攀的东西。<strong>无凡无圣，在这里被演成了一上一下。</strong></p>
+
+<p>还有，马祖又在起名字了。“经入藏，禅归海”，“越州有大珠”，“梅子熟也”，现在是“我子天然”。马祖起的每一个名字，都是一张毕业证书。而这一张，被丹霞当场接了过去，变成了自己一辈子的名字。</p>
+
+<div class="pi"><b>插一句</b>丹霞后来还有一件更出名的事。有年冬天，他在洛阳慧林寺挂单，天冷得厉害，他把殿里的木头佛像劈了烧火取暖。院主大惊，骂他。他拿根棍子拨着灰说：“吾烧取舍利。”我在烧舍利呢。院主说：“木佛何有舍利？”木头佛哪来的舍利？丹霞说：“既无舍利，更取两尊烧。”既然没有舍利，那再拿两尊来烧。这则“丹霞烧佛”，后世传为美谈，也被无数人拿去学。可你现在已经知道了，学丹霞烧佛、骑圣僧的，多半只学到了动作。丹霞自己，烧完了佛，也照样礼拜。</div>
+
+<h3><span class="n">四</span>庞居士：“不与万法为侣者是甚么人？”</h3>
+
+<div class="yuan">
+<p>庞居士问祖云：“不与万法为侣者是甚么人？”</p>
+<p>祖曰：“待汝一口吸尽西江水，即向汝道。”</p>
+</div>
+
+<p>庞居士，名蕴，是唐代最有名的在家修行人。“居士”就是不出家、在家修行的佛弟子。他原本家境富裕，据说后来把家财装上船，沉进了湘江，带着妻子儿女过清贫的日子，一家四口个个参禅，个个有出息。他有一首偈子特别有名，最后两句是：“神通并妙用，运水及搬柴。”挑水砍柴，就是神通妙用。你一听就知道，这是“平常心是道”的同道。</p>
+
+<p>这个问题，他先问过湖南的石头。石头一听，伸手捂住了他的嘴，他当时就有所省悟。然后，他又来江西问马祖：<strong>“不与万法为侣者是甚么人？”</strong>不和万事万物作伴的，是什么人？</p>
+
+<p>“万法”就是一切事物。“不与万法为侣”，就是那个独立于一切之外、不依靠任何东西、谁也不陪的。这是在问那个终极的主人公：在万物之上、之外，独自站着的那一个，是谁？</p>
+
+<p>马祖答：<strong>“待汝一口吸尽西江水，即向汝道。”</strong>等你一口把西江水全喝干了，我再告诉你。</p>
+
+<p>西江，就是马祖所在的江西那条大江。一口喝干？不可能。所以表面上，这是一个拒绝：这个问题我不回答，你等到猴年马月吧。</p>
+
+<p>可这句话里，其实已经把答案给了。你想：一个人要是真能“一口吸尽西江水”，那他和那条江是什么关系？整条江都在他肚子里了，他和江还分得开吗？<strong>能一口吸尽万法的，正是那个“不与万法为侣”的。</strong>不与万法为侣，不是因为他站在万物之外，而是因为他和万物没有“两个”，没有“两个”，就谈不上“作伴”。你自己会和自己作伴吗？</p>
+
+<p>这一下，又让我们想起第四讲的海印三昧：“如人在大海中浴，即用一切水。”马祖说“吸尽西江水”，跟“用一切水”，是同一个意思的两种说法。</p>
+
+<p>庞居士听了这句话，当下大彻大悟。石头捂嘴，马祖吸江，一个用手堵住你的问题，一个用一条江淹没你的问题。江西和湖南，又一次一左一右，把同一个人送了过去。</p>
+
+<h3><span class="n">五</span>没弦琴，与“弄巧成拙”</h3>
+
+<div class="yuan">
+<p>又问祖云：“不昧本来人，请师高著眼。”</p>
+<p>祖直下觑，士云：“一种没弦琴，唯师弹得妙。”</p>
+<p>师直上觑，士乃作礼。</p>
+<p>祖归方丈，士随后入，曰：“适来弄巧成拙。”</p>
+</div>
+
+<p>庞居士又说：<strong>“不昧本来人，请师高著眼。”</strong>那个从来不昏昧的本来面目，请师父高看一眼。</p>
+
+<p>马祖“直下觑”，眼睛直直地往下一看。</p>
+
+<p>庞居士说：<strong>“一种没弦琴，唯师弹得妙。”</strong>一张没有弦的琴，只有您弹得妙。</p>
+
+<p>马祖又“直上觑”，眼睛直直地往上一看。</p>
+
+<p>庞居士就礼拜了。</p>
+
+<p>“没弦琴”有个典故。陶渊明不太懂音律，家里放着一张没有弦的琴，每次喝酒高兴了，就抚弄一番，说：“但识琴中趣，何劳弦上声？”懂得琴里的趣味就行了，何必弹出声音？庞居士借这个典故，夸马祖那一眼：不说一个字，一低眼，就弹出了一曲无声之乐。</p>
+
+<p>你看这一来一往：居士请他“高著眼”，他偏往下看；居士夸他弹得妙，他又往上看。上下两眼，不接对方给的方向，也不接对方给的夸奖。这和上一回耽源“不对”是同一种功夫：不被转。</p>
+
+<p>然后有意思的来了。马祖回到方丈，庞居士跟着进去，说：<strong>“适来弄巧成拙。”</strong>刚才，弄巧成拙了。</p>
+
+<p>谁弄巧成拙？我倾向于读成庞居士在说自己。他刚才那句“一种没弦琴，唯师弹得妙”，说得很漂亮，用典也巧。可是马祖那一眼本来干干净净，他偏要给它配上一个“没弦琴”的注解。马祖不说话的地方，他替马祖说了。这不就是第十二讲径山在圆圈里添的那一点吗？</p>
+
+<p>庞居士了不起的地方在于，他自己察觉到了，而且跟进方丈，老老实实说出来。一个会说漂亮话的人，能回头承认“刚才那句漂亮话多余了”，这本身就是功夫。</p>
+
+<h3><span class="n">六</span>“这里无水亦无舟”</h3>
+
+<div class="yuan">
+<p>又问：“如水无䈥骨，能胜万斛舟，此理如何？”</p>
+<p>祖曰：“这里无水亦无舟，说甚么䈥骨？”</p>
+</div>
+
+<p>庞居士又问：<strong>“如水无筋骨，能胜万斛舟，此理如何？”</strong>（原文“䈥骨”就是“筋骨”。）水没有筋没有骨，软绵绵的，却能托起载重万斛的大船，这是什么道理？</p>
+
+<p>这个问题有道家的味道。《老子》里说：“天下莫柔弱于水，而攻坚强者莫之能胜。”天下没有比水更柔弱的，可攻坚克强，什么都胜不过它。庞居士是想借水和船，问一个“柔能载重”“无形胜有形”的大道理。</p>
+
+<p>马祖说：<strong>“这里无水亦无舟，说甚么筋骨？”</strong>这里既没有水，也没有船，你说什么筋骨？</p>
+
+<p>马祖不接这个比方。你要问道理，就问；别拿水和船来绕。此时此地，你我面对面坐着，哪来的水？哪来的船？比方是比方，此刻是此刻。你借了一个比方来问，就已经离开了此刻，跑到那条想象中的江上去了。</p>
+
+<p>我读到这一句，自己也脸红了一下。这一路，我给你打了多少比方：蝴蝶标本、戴着眼镜找眼镜、健康、灯和光、两条一样长的线……要是马祖坐在咱们这张茶桌边，听我讲了这么一大堆，他大概也要敲敲桌子说一句：<strong>“这里无水亦无舟。”</strong>比方是筏子，过了河就放下。别把我的比方，当成你的河。</p>
+
+<h3><span class="n">七</span>洪州廉使：酒肉，吃还是不吃？</h3>
+
+<div class="yuan">
+<p>洪州廉使问曰：“吃酒肉即是，不吃即是？”</p>
+<p>祖曰：“若吃是中丞禄，不吃是中丞福。”</p>
+</div>
+
+<p>最后一则，主角是一位官员。“廉使”是观察使一类的地方大员，管着一方的军政，也监察官吏。“中丞”是他带的朝官头衔，马祖用来尊称他，就像今天称“某某部长”。</p>
+
+<p>这位大人问：<strong>“吃酒肉即是，不吃即是？”</strong>吃酒肉对呢，还是不吃对？</p>
+
+<p>这是一个很实际、也很“危险”的问题。对一位手握权柄的官员，你说“吃不得”，他可能不高兴，觉得和尚管得太宽；你说“吃也无妨”，那你这个佛门领袖就是在纵容杀生。是和非，两头都不好说。</p>
+
+<p>马祖答：<strong>“若吃是中丞禄，不吃是中丞福。”</strong>您要是吃，那是您的俸禄；您要是不吃，那是您的福分。</p>
+
+<p>这个回答，妙在几个地方。</p>
+
+<p><strong>第一，无是非。</strong>马祖没说“吃是错的”，也没说“吃是对的”。他没有坐上道德法官的位子。第五讲的“无是非”，在这里落到了一个具体的饭桌上。</p>
+
+<p><strong>第二，可他也没有含糊。</strong>“禄”和“福”，你细品，是不一样的。禄是俸禄，是你凭着官位享受的东西，享一分，就用掉一分。福是福德，是你积攒下来的东西，不吃，就多存一分。马祖把两条路各自的分量，平平静静地摆在了大人面前，不加评判，但一清二楚。往哪边走，大人自己掂量。</p>
+
+<p><strong>第三，用他的语言。</strong>跟猎人谈射箭，跟官员谈俸禄。“禄”这个字，对一位朝廷命官再熟悉不过了。马祖没有跟他讲戒律、讲因果，就用他每个月领的那份“禄”，把道理说进去了。</p>
+
+<p>还有一层：马祖对出家人，讲的是“戒行增薰”，戒律是清楚的；对一位在家的官员，他不拿出家人的戒律去压人，而是尊重对方的身份，把选择交还给他。第二讲我们说过，马祖走进洪州城，得到地方长官支持。这一则让你看到，他是怎么和官员打交道的：不攀附，不讨好，也不说教。</p>
+
+<h3><span class="n">八</span>这一回五个人，一张表</h3>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>人物</th><th>来路</th><th>“野”在哪里</th><th>马祖怎么认</th><th>和石头的关系</th></tr></thead>
+<tbody>
+<tr><td class="h">石巩慧藏</td><td data-l="来路">猎人，恶见沙门</td><td data-l="“野”在哪里">追鹿闯到庵前</td><td data-l="马祖怎么认">旷劫无明，今日顿息；子真牧牛</td><td data-l="和石头的关系">—</td></tr>
+<tr><td class="h">邓隐峰</td><td data-l="来路">爱露一手的禅僧</td><td data-l="“野”在哪里">逢场作戏；碾过师脚</td><td data-l="马祖怎么认">石头路滑；置斧</td><td data-l="和石头的关系">两度往返，两次无语</td></tr>
+<tr><td class="h">丹霞天然</td><td data-l="来路">弃官选佛的书生</td><td data-l="“野”在哪里">骑圣僧颈</td><td data-l="马祖怎么认">我子天然</td><td data-l="和石头的关系">石头为他剃度</td></tr>
+<tr><td class="h">庞居士</td><td data-l="来路">散尽家财的居士</td><td data-l="“野”在哪里">问“不与万法为侣者”</td><td data-l="马祖怎么认">吸尽西江水；无水亦无舟</td><td data-l="和石头的关系">先问石头，被掩口</td></tr>
+<tr><td class="h">洪州廉使</td><td data-l="来路">一方大员</td><td data-l="“野”在哪里">（不野，问得实在）</td><td data-l="马祖怎么认">吃是禄，不吃是福</td><td data-l="和石头的关系">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>回到回前小叙的问题：这些“野”，哪种是真的？读完五个人，我想你已经有了自己的判断标准。我替你归纳一句：<strong>真的“野”，放得下；演的“野”，放不下。</strong>丹霞骑得上也下得来，隐峰碾了脚也伸得出脖子，庞居士说了漂亮话也承认得了“弄巧成拙”。他们的“野”，没有一样黏在身上。而邓隐峰在石头那儿的两次“逢场作戏”，就是放不下的那种：带着一身准备好的本事，一样也没用上。</p>
+
+<p>还有那条暗线：五个人里，三个都在江西和湖南之间来回。邓隐峰在两家之间跑了两趟；丹霞被马祖送去石头那里剃度，又回来让马祖赐名；庞居士先被石头捂嘴，再被马祖用西江水淹没。两位大宗师，一个在江西，一个在湖南，像是在接力。下一回，我们就专门来读这两家的往来。</p>
+
+<h3><span class="n">九</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>看他下来的样子。</strong>骑上圣僧不难，难的是一句“谢师赐法号”就下来礼拜。天然，是来去自如。</li>
+<li><strong>无凡无圣，演成了一上一下。</strong>不把圣当作高不可攀，也不故意去踩它。</li>
+<li><strong>能一口吸尽西江水的，就是不与万法为侣的。</strong>没有“两个”，就谈不上作伴。</li>
+<li><strong>漂亮话也是添的那一点。</strong>庞居士自己说“弄巧成拙”，这份回头的功夫，比那句漂亮话更难得。</li>
+<li><strong>这里无水亦无舟。</strong>比方是筏子，别把我的比方当成你的河。</li>
+<li><strong>吃是禄，不吃是福。</strong>不坐道德法官的位子，也不含糊；用对方的语言，把分量摆清楚。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>你身边有没有那种“野”得很真的人？你从哪里看出他的“野”是放得下的？</li>
+<li>“待汝一口吸尽西江水，即向汝道”：如果有人问你一个你没法用话回答的问题，你会怎么回？</li>
+<li>这一路的比方里，哪一个你最容易“当成河”？不妨试试把它放下，直接看那件事本身。</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r8"><span class="brush">第八回</span><b>江西与湖南，总复盘</b></div>
+
+<section class="lec" id="pre8">
+<header>
+<p class="kicker brush">回前小叙</p>
+<h2>最后一壶茶：两条河，一个湖</h2>
+<p class="dek">先读完最后四则，再合上书，把八回的线头一起收拢。</p>
+</header>
+
+<p>最后一壶茶了，我泡得浓一点。</p>
+
+<p>这一回分两讲。第十五讲把原文剩下的四则读完：石臼、药山、慧朗、东湖。第十六讲合上书，做一次总复盘：画一张马祖的思想全图，把八回里埋下、收回的线头摆在一起，认真听一听唐代宗密对马祖这一系的批评，最后看看马祖之后，这条河流向了哪里。</p>
+
+<p>上一回我说，江西和湖南像在接力。这一回的四则里，有三则都发生在两家之间：药山从石头那里被送到马祖这里；慧朗从南岳来，又被马祖送回南岳；一个湖南来的僧人被马祖问“东湖水满也未”，几十年后，替他答话的，是湖南石头一系的三代传人。</p>
+
+<p>你记一下这两位宗师的样子：<strong>江西马祖</strong>，热闹，出手快，打、蹋、喊、起外号，门庭若市；<strong>湖南石头</strong>，据说住在南岳一块大石头上搭的庵里，所以叫“石头”，话少，路滑，写过一篇《参同契》。一个像急流，一个像深潭。这一回，你会看到两家是怎么互相送人、互相成全的。</p>
+</section>
+
+<section class="lec" id="l15">
+<header>
+<p class="kicker brush">第十五讲</p>
+<h2>蚊子上铁牛，东湖水满未</h2>
+<p class="dek">原文：参问机缘 · 石臼初参；药山惟俨；潭州慧朗；东湖水满。</p>
+</header>
+
+<h3><span class="n">一</span>石臼：茫然与悄然</h3>
+
+<div class="yuan">
+<p>石臼和尚初参祖，祖问：“什么处来？”</p>
+<p>臼云：“乌臼来。”</p>
+<p>祖云：“乌臼近日有何言句？”</p>
+<p>臼云：“几人于此茫然在？”</p>
+<p>祖云：“茫然且置，悄然一句作么生？”</p>
+</div>
+
+<p>先读一则马祖自家门里的小故事，热热身。</p>
+
+<p>乌臼和尚是马祖的弟子。石臼和尚从乌臼那里来，看样子是在乌臼门下学习。也就是说，站在马祖面前的，差不多是他的“徒孙”。</p>
+
+<p>马祖问：“什么处来？”“乌臼来。”马祖又问：<strong>“乌臼近日有何言句？”</strong>乌臼最近说些什么？</p>
+
+<p>你一定觉得耳熟。第二讲，怀让派人去江西，问的就是马祖“作么生”，要人“持个消息来”。现在马祖当了师祖，也想听听徒弟那边的“消息”。一代一代，都在这样互相打听。</p>
+
+<p>石臼答：<strong>“几人于此茫然在？”</strong>有几个人，在这里茫然不知所措？</p>
+
+<p>这句话可以看成乌臼常说的话，也可以看成石臼自己的回答：您问乌臼说了什么？乌臼说的那个东西，多少人对着它茫然无措啊。不管哪种，他抛出了一个“茫然”。</p>
+
+<p>马祖接得极巧：<strong>“茫然且置，悄然一句作么生？”</strong>“茫然”先放一边，“悄然”的那一句，怎么说？</p>
+
+<p>“茫然”和“悄然”，一字之差。茫然，是摸不着头脑；悄然，是无声无息。马祖的意思是：别跟我说谁茫然了，你把那句“没有声音的话”拿出来看看。</p>
+
+<div class="yuan">
+<p>臼乃近前三步，祖云：“我有七棒寄打乌臼，你还甘否？”</p>
+<p>臼云：“和尚先吃，某甲后甘。”</p>
+<p>却回乌臼。</p>
+</div>
+
+<p>石臼不说话，往前走了三步。</p>
+
+<p>这就是他的“悄然一句”。没有声音，只有三步。你想起第十二讲马祖在地上画的那一道了吗？不用嘴答，用身体答。</p>
+
+<p>马祖又出一招：<strong>“我有七棒寄打乌臼，你还甘否？”</strong>我有七棒，托你捎回去打乌臼，你肯不肯？</p>
+
+<p>这一问很坏。打你的师父，你肯不肯捎？说“肯”，对不起自己的老师；说“不肯”，就是被“师父的师父”给压住了。</p>
+
+<p>石臼答：<strong>“和尚先吃，某甲后甘。”</strong>和尚您先吃了这七棒，我再心甘情愿地捎。</p>
+
+<p>一句话把七棒原样踢了回来。跟南泉说“这老汉合取口”、大梅说“这老汉惑乱人”，是同一种口气：不被辈分压住。然后“却回乌臼”，回自己老师那里去了，不留恋马祖这座大庙。</p>
+
+<p>这个小故事让你看到，马祖的家风已经传到了第三代：徒孙来见师祖，师祖照样出招，徒孙照样接招、还招。“马驹”的蹄印，已经印到孙子辈了。</p>
+
+<h3><span class="n">二</span>药山在石头那里：“恁么也不得”</h3>
+
+<div class="yuan">
+<p>药山惟俨禅师初参石头，便问：“三乘十二分教，某甲粗知，常闻南方直指人心，见性成佛，实未明了；伏望和尚慈悲指示。”</p>
+<p>头曰：“恁么也不得，不恁么也不得；恁么不恁么总不得，子作么生？”</p>
+<p>山罔措。</p>
+<p>头曰：“子因缘不在此，且往马大师处去。”</p>
+</div>
+
+<p>现在是这一回的重头戏，药山惟俨。他后来住在湖南澧州的药山，是禅宗史上极重要的人物。</p>
+
+<p>药山也是学问僧出身。他先去见石头，开口就说：“三乘十二分教，某甲粗知，常闻南方直指人心，见性成佛，实未明了。”佛教的经论，我大致都懂；常听说南方禅门讲“直指人心，见性成佛”，实在是没弄明白，请和尚慈悲指点。</p>
+
+<p>你会心一笑了吧？这几乎和第九讲汾州无业的话一模一样：“三乘文学粗穷其旨，常闻禅门即心是佛，实未能了。”学问僧来参禅，开场白都差不多。</p>
+
+<p>石头怎么答？<strong>“恁么也不得，不恁么也不得；恁么不恁么总不得，子作么生？”</strong>这样不行，不这样也不行，这样不这样都不行，你怎么办？</p>
+
+<p>你看这个结构，是不是很像第八讲那个“离四句”？肯定不行，否定不行，又肯定又否定也不行。石头把所有路都封死了，然后问你：你走哪条？</p>
+
+<p>“山罔措。”药山手足无措，答不上来。</p>
+
+<p>接下来，是我觉得整部语录里最动人的一句话之一。石头说：<strong>“子因缘不在此，且往马大师处去。”</strong>你的因缘不在我这里，去马大师那儿吧。</p>
+
+<p>你想想，这是什么气度。石头是当时和马祖齐名的大宗师，两家常被拿来并称、比较。一个学生来了，他没教明白，他不硬留，不说“再待几年就好了”，而是直截了当：你的缘在江西，去找马祖吧。</p>
+
+<p>上一回你看到了反方向的事：丹霞先去江西，马祖看了看他，把他送到了湖南石头那里。现在，石头把药山送到江西。<strong>两位大宗师互相送学生。</strong>他们心里装的不是“我的门下有多少人”，而是“这个人的种子，哪一场雨能下透”。第一讲怀让说“汝缘合故，当见其道”，两位老人家都深深懂得这句话。</p>
+
+<h3><span class="n">三</span>药山在马祖这里：扬眉瞬目</h3>
+
+<div class="yuan">
+<p>山禀命恭礼祖，仍伸前问。</p>
+<p>祖曰：“我有时教伊扬眉瞬目，有时不教伊扬眉瞬目；有时扬眉瞬目者是，有时扬眉瞬目者不是，子作么生？”</p>
+<p>山于言下契悟，便礼拜。</p>
+<p>祖曰：“你见甚么道理，便礼拜？”</p>
+<p>山曰：“某甲在石头处，如蚊子上铁牛。”</p>
+<p>祖曰：“汝既如是，善自护持。”</p>
+<p>侍奉三年。</p>
+</div>
+
+<p>药山遵命来到江西，恭恭敬敬拜见马祖，把那个问题又问了一遍。</p>
+
+<p>马祖答：<strong>“我有时教伊扬眉瞬目，有时不教伊扬眉瞬目；有时扬眉瞬目者是，有时扬眉瞬目者不是，子作么生？”</strong></p>
+
+<p>我有时叫“他”扬扬眉毛、眨眨眼睛，有时不叫“他”扬眉眨眼；有时那个扬眉眨眼的就是，有时那个扬眉眨眼的不是。你怎么办？</p>
+
+<p>“伊”是“他”。哪个“他”？就是那个本来的主人公，那个“即今问我者”。“扬眉瞬目”，是禅门接人常用的动作：一挑眉，一眨眼，就是在指点。</p>
+
+<p>这句话的意思，我拆成两半。</p>
+
+<p>前半句：“有时教伊扬眉瞬目，有时不教”，说的是马祖的手段。有时我用动作指给你看，有时不用。打、蹋、喊、画、挑眉眨眼，都是“有时”，没有一定。</p>
+
+<p>后半句：“有时扬眉瞬目者是，有时扬眉瞬目者不是”，这才是要命的。同样是挑眉眨眼，有时候那就是“它”，有时候不是。你还记得第六回的结论吗？“看手段，永远看不出真假。”讲僧回头了，可他“亦无对”；惟建回到定里，可能是不动，也可能是滞。马祖在这里，一句话把这整件事说透了：动作本身不是答案。是不是，在于那个挑眉眨眼的是不是“它”。</p>
+
+<p>“山于言下契悟。”药山当下就悟了。</p>
+
+<p>你可能会问：石头那句“恁么也不得，不恁么也不得”，和马祖这句“有时是，有时不是”，结构其实很像，都是两头说、四面堵。为什么药山在石头那儿“罔措”，在马祖这儿“契悟”？</p>
+
+<p>我有两个看法。一是石头说的“恁么”，是一个很抽象的“这样”，你抓不到它指的是什么；马祖说的是“扬眉瞬目”，挑眉毛、眨眼睛，就在你脸上，就是你现在正在做的事。药山一听，那个“伊”，原来就是此刻在我脸上挑眉眨眼的这一个。抽象的路堵死了，具体的门一下子开了。</p>
+
+<p>二是，也许根本没那么多道理可讲：就是“因缘”。石头早就说了：“子因缘不在此。”同一场雨，落在不同的地上；同一种道理，在这块地上没发芽，到那块地上就发了。两位老人家都承认这一点，才会互相送人。</p>
+
+<p>药山礼拜。马祖问：“你见甚么道理，便礼拜？”你看见了什么，就拜？</p>
+
+<p>药山说：<strong>“某甲在石头处，如蚊子上铁牛。”</strong>我在石头那里，就像一只蚊子叮在铁牛上。</p>
+
+<p>这句话太妙了。蚊子叮铁牛，怎么叮？无处下嘴。石头的法，像一头铁铸的牛，浑然一体，没有一点缝隙，我这只小蚊子，叮不进去。</p>
+
+<p>你注意，这不是在说石头不好。铁牛是坚实，是浑然无缝，是太完整了，完整到没有一个入口给初学者。药山是在老老实实说自己当时的状态：我那时太小了，咬不动。</p>
+
+<p>你还听到了什么？对，又是一头牛。从第一讲“牛行虎视”、那辆打车还是打牛的牛车，到石巩厨房里牵回来的那头牛，现在，湖南石头那里，有一头铁牛。还有第十三讲那个猎人说的“若教某甲自射，即无下手处”，跟“蚊子上铁牛”，是同一种经验：<strong>对着那个东西，找不到下手、下嘴的地方。</strong>只不过猎人说的是“自己”不是靶子，药山说的是石头的法没有缝。</p>
+
+<p>马祖说：“汝既如是，善自护持。”既然这样，好好护持它。然后药山在马祖身边“侍奉三年”。马祖在怀让身边十年，大珠在马祖身边六年，药山三年。悟了，都要再养一养。</p>
+
+<h3><span class="n">四</span>“皮肤脱落尽，唯有一真实”</h3>
+
+<div class="yuan">
+<p>一日，祖问之曰：“子近日见处作么生？”</p>
+<p>山曰：“皮肤脱落尽，唯有一真实。”</p>
+<p>祖曰：“子之所得，可谓协于心体，布于四肢；既然如是，将三条篾来束取肚皮，随处住山去。”</p>
+</div>
+
+<p>三年后的一天，马祖问他：“子近日见处作么生？”你最近的见地怎么样？又是“作么生”。从怀让到马祖，这三个字问了一辈子。</p>
+
+<p>药山答：<strong>“皮肤脱落尽，唯有一真实。”</strong>皮肤都脱落干净了，只剩下一个真实。</p>
+
+<p>这是禅宗史上的名句。你想象一棵老树，经年累月，树皮一层层干裂、剥落，枝叶也凋尽了，最后剩下的，是那根坚实的树心。佛经里也有相近的比喻。“皮肤”是什么？是那些附在外面的东西：学问、名相、自我的形象、“我是个学问僧”的身份、“我要开悟”的念头。三年里，这些一层层掉光了，剩下的，就是那一个本来的东西。</p>
+
+<p>你把它跟第一回那个“磨砖作镜”对照一下：怀让说，别想着把砖“磨”成镜，那是往上加。药山的路，正好是反过来的：不是磨出一样新东西，而是一层层“脱落”，脱到最后，本来就在的那个露出来。<strong>不是加法，是减法。</strong>这就是“道不用修，但莫污染”的样子。</p>
+
+<p>马祖说：<strong>“子之所得，可谓协于心体，布于四肢。”</strong>你所得到的，可以说是和心体合一，又遍布到四肢。“协于心体”是见地到了；“布于四肢”是行履也到了。第六讲说马祖的思想有两只脚，见地和行履。药山两只脚都站稳了。</p>
+
+<p>“既然如是，将三条篾来束取肚皮，随处住山去。”既然这样，拿三根竹篾把肚子勒紧，随便找座山住下去吧。“束肚皮”，是勒紧肚子挨饿的意思：山里清苦，没得吃，你要准备好过苦日子。马祖在说：你可以出师了，去独当一面。</p>
+
+<h3><span class="n">五</span>“宜作舟航，无久住此”</h3>
+
+<div class="yuan">
+<p>山曰：“某甲又是何人，敢言住山？”</p>
+<p>祖曰：“不然，未有常行而不住，未有常住而不行；欲益无所益，欲为无所为，宜作舟航，无久住此。”</p>
+<p>山乃辞祖。</p>
+</div>
+
+<p>药山推辞：“某甲又是何人，敢言住山？”我算什么，敢说去住山当家？</p>
+
+<p>马祖说：<strong>“不然。”</strong>不对。然后是四句话，句句有分量：</p>
+
+<p><strong>“未有常行而不住，未有常住而不行。”</strong>没有一直走着而不停下的，也没有一直停着而不走的。行和住，是连在一起的。你在我这儿“住”了三年，该“行”了；你出去“行”了，也会在某座山上“住”下来。第六讲的“不尽有为，不住无为”：不永远停在师父身边，也不永远漂泊。</p>
+
+<p><strong>“欲益无所益，欲为无所为。”</strong>想再给你增加点什么，已经没有可增加的了；想再为你做点什么，已经没有可做的了。这是一个老师对学生最高的评价：我没什么能再教你的了。也正是“道不用修”：到了这一步，再加什么都是多余。</p>
+
+<p><strong>“宜作舟航，无久住此。”</strong>你该去做一条渡船了，别在我这儿久留。</p>
+
+<p>“舟航”这两个字，你一定要和第十讲连起来读。《金刚经》说，法如筏子，过了河就该放下。药山自己过了河，马祖说：现在，<strong>你去当别人的筏子吧。</strong>被渡的人，变成了渡人的船。这就是“无尽灯”：一盏灯点燃另一盏灯。</p>
+
+<p>“山乃辞祖。”药山就告辞了。后来他住进澧州药山，门下出了云岩昙晟、道吾宗智这些人；云岩再传洞山良价，就是后来曹洞宗的开山祖师之一。</p>
+
+<p>你看马祖对药山，和对大梅，是同一颗心。大梅“梅子熟也”，马祖高兴的是他不需要自己了；药山“宜作舟航”，马祖是主动把他往外推。<strong>好老师的最后一课，是让学生离开。</strong></p>
+
+<div class="pi"><b>实话实说</b>药山到底算谁的法嗣，历史上有过争论。传统灯录把他列在石头门下，曹洞宗的法脉就是从“石头→药山→云岩→洞山”这一线来的；但也有早期材料，把他和马祖联系得更紧。你这份原文的写法，是“在石头处罔措，在马祖处契悟”。我们读的是这个故事想说的东西，不去替古人断这桩家务事。何况你已经看到了：在石头和马祖眼里，学生是谁的，本来就没那么要紧。</div>
+
+<div class="pi"><b>插一句</b>药山后来有一则很美的故事。唐代的大文人李翱当朗州刺史，去山里拜访他，问：“如何是道？”药山用手往上指指，又往下指指，问：“会么？”李翱说：“不会。”药山说：<strong>“云在青天水在瓶。”</strong>李翱当下欢喜，写了一首诗，最后两句就是：“我来问道无余说，云在青天水在瓶。”你还记得第十四讲马祖对庞居士“直下觑”“直上觑”吗？一个往下看又往上看，一个往上指又往下指。药山在马祖身边那三年，学到的东西，就在这一指里。</div>
+
+<h3><span class="n">六</span>潭州慧朗：“知见乃魔”</h3>
+
+<div class="yuan">
+<p>潭州慧朗禅师初参祖，祖问：“汝来何求？”</p>
+<p>曰：“求佛知见。”</p>
+<p>祖曰：“佛无知见，知见乃魔耳。汝自何来？”</p>
+<p>曰：“南岳来。”</p>
+<p>曰：“汝从南岳来，未识曹溪心要。汝速归彼，不宜他往。”</p>
+</div>
+
+<p>慧朗后来住在潭州（今湖南长沙一带）。他初见马祖，马祖问：“汝来何求？”你来求什么？</p>
+
+<p>“求佛知见。”求佛的知见。</p>
+
+<p>“佛知见”是个有来头的词，出自《法华经》：佛之所以出现在世上，就是为了让众生“开、示、悟、入佛之知见”。慧朗用的是经里最正统、最体面的说法：我来求佛的见识。</p>
+
+<p>马祖一句话把它掀了：<strong>“佛无知见，知见乃魔耳。”</strong>佛没有什么知见，有知见，那就是魔。</p>
+
+<p>这话听起来像在跟《法华经》唱反调，其实不是。马祖反的是那个“求”字，和那个被当成“东西”的“知见”。你要是把“佛知见”当成一套可以学到手、装进脑子的见解，那它就成了你又一样要抓住的东西，抓住就是“取”，取就是生灭，就成了障碍，所以说是“魔”。第六讲：“若心取法，即是生灭义；不取诸法，即是真如义。”佛之所以是佛，正因为他什么见解都不抓。</p>
+
+<p>然后马祖问：“汝自何来？”“南岳来。”</p>
+
+<p>马祖说：<strong>“汝从南岳来，未识曹溪心要。汝速归彼，不宜他往。”</strong>你从南岳来，还没认得六祖曹溪的心要。快回南岳去，别往别处跑了。</p>
+
+<p>“曹溪”指六祖慧能。马祖这句话的意思是：六祖的心要，在南岳就有，你不用跑来江西。南岳那时有谁？石头希迁。马祖又一次，把一个学生送回了石头那里。</p>
+
+<div class="pi"><b>插一句</b>慧朗回到南岳，真去见了石头，问：“如何是佛？”石头说：“汝无佛性。”你没有佛性。慧朗问：“蠢动含灵又作么生？”那些蠕动的小虫子呢？石头说：“蠢动含灵，却有佛性。”虫子倒有佛性。慧朗急了：“慧朗为甚么却无？”我为什么偏偏没有？石头说：<strong>“为汝不肯承当。”</strong>因为你不肯承担。慧朗当下信入。你看，这不就是第三讲马祖开口第一个字吗？“各信自心是佛。”江西说“信”，湖南说“承当”。慧朗缺的，从来不是“佛知见”，而是一个“信”字。马祖把他送回去，石头替马祖把这堂课上完了。</div>
+
+<h3><span class="n">七</span>“东湖水满也未？”</h3>
+
+<div class="yuan">
+<p>祖问僧：“什么处来？”</p>
+<p>云：“湖南来。”</p>
+<p>祖云：“东湖水满也未？”</p>
+<p>云：“未。”</p>
+<p>祖云：“许多时雨水，尚未满。”</p>
+<p>（道吾云：“满也。”云岩云：“湛湛地。”洞山云：“甚么劫中曾欠少？”）</p>
+</div>
+
+<p>原文的最后一则，短短几句，我却觉得是全书最好的收尾。</p>
+
+<p>马祖问一个僧人：“什么处来？”“湖南来。”</p>
+
+<p>马祖问：<strong>“东湖水满也未？”</strong>东湖的水，满了没有？</p>
+
+<p>“未。”还没满。</p>
+
+<p>马祖说：<strong>“许多时雨水，尚未满。”</strong>下了这么久的雨，还没满啊。</p>
+
+<p>表面上，像两个人在聊天气、聊水情。可你现在已经是读了八回马祖的人了，你一听“雨水”，脑子里会响起什么？</p>
+
+<p>第一讲，怀让对马祖说：“汝学心地法门，如下种子。我说法要，譬彼天泽。”我说法，就像天上下雨。那首偈：“心地含诸种，遇泽悉皆萌。”</p>
+
+<p><strong>雨，就是法。</strong>马祖问的“东湖”，不是哪一片湖，是你心里那片湖。“许多时雨水，尚未满”：法雨下了这么久，你那片湖，还没满吗？这是一声叹，也是一句逗。僧人老老实实答“未”，他在答水情，没听出这场雨。</p>
+
+<p>然后，原文用括号附了三句话。这是禅门的一个传统，叫“代语”或“别语”：后来的禅师读到一则公案，觉得当时那人没答好，就替他另答一句。替这位湖南僧人答话的三个人，都是药山门下的：道吾和云岩是药山的弟子，洞山是云岩的弟子。也就是说，<strong>替湖南僧人回答江西马祖的，正是湖南石头这一系的三代传人。</strong></p>
+
+<p>我们一句一句听：</p>
+
+<div class="trio">
+<div><b>道吾</b><span class="serif">“满也。”</span>满了。直接把“未”改成“满”。</div>
+<div><b>云岩</b><span class="serif">“湛湛地。”</span>清清深深、满满当当的。不说满不满，直接描出那片水的样子。</div>
+<div class="me"><b>洞山</b><span class="serif">“甚么劫中曾欠少？”</span>哪一劫里，它曾经少过？不是“现在满了”，而是从来就没缺过。</div>
+</div>
+
+<p>三句话，一句比一句深。</p>
+
+<p>道吾说“满也”，是纠正：你答错了，它满了。可“满了”还隐含着“以前没满，现在满了”。</p>
+
+<p>云岩说“湛湛地”，不再跟你争满不满，直接把那片水呈现出来，清澈，深沉，盈盈的。</p>
+
+<p>洞山说“甚么劫中曾欠少”，把整个问题翻了过来：问“满了没有”，就已经错了，好像这片湖曾经是空的、要靠雨一点一点灌满。<strong>它在哪一劫里少过一滴？</strong></p>
+
+<p>洞山这一句，你一定听出来了，就是马祖自己的话：第九讲对大珠说的“一切具足，更无欠少”；第四讲示众说的“自性本来具足”。湖南石头一系的徒孙，用江西马祖的话，替一个湖南来的僧人，回答了马祖的问题。</p>
+
+<p>第四讲马祖说：“如百千异流，同归大海，都名海水。”江西一条河，湖南一条河，流到这一句“甚么劫中曾欠少”，汇成了一片湖。湖水从来没有少过。</p>
+
+<h3><span class="n">八</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>茫然且置，悄然一句。</strong>别说谁茫然，拿出那句无声的话来；石臼往前走了三步。</li>
+<li><strong>两位宗师互相送学生。</strong>“子因缘不在此，且往马大师处去”；“汝速归彼，不宜他往”。心里装的是这个人的种子，不是自己的门庭。</li>
+<li><strong>有时扬眉瞬目者是，有时不是。</strong>动作本身不是答案，是不是“它”，才是。</li>
+<li><strong>皮肤脱落尽，唯有一真实。</strong>不是磨出新东西，是一层层脱落。然后：宜作舟航，去当别人的筏子。</li>
+<li><strong>知见乃魔，不肯承当。</strong>缺的不是更多见解，是一个“信”字。</li>
+<li><strong>甚么劫中曾欠少？</strong>法雨下了这么久，那片湖，从来就是满的。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>你有没有遇到过“蚊子上铁牛”的时刻：一门学问、一个人、一个问题，你怎么都咬不进去？后来是换了地方、换了老师，还是换了自己？</li>
+<li>“欲益无所益，欲为无所为”：如果你是老师，你最希望在什么时候对学生说出这句话？</li>
+<li>道吾、云岩、洞山三句，你最喜欢哪一句？如果让你也替那位湖南僧人答一句，你会说什么？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l16">
+<header>
+<p class="kicker brush">第十六讲</p>
+<h2>总复盘：一张全图，一份批评，一条河</h2>
+<p class="dek">合上原文，把八回的东西摆到一张桌上。</p>
+</header>
+
+<h3><span class="n">一</span>回到茶桌</h3>
+
+<p>原文我们读完了。从第一讲那块砖，到第十五讲那片湖，一共十五讲，三段示众、三十来则机缘，一句一句过了一遍。</p>
+
+<p>这最后一讲，不再读新的原文。我想做四件事：先画一张马祖的思想全图，看看这么多零零碎碎的话，背后是一个什么样的整体；再把八回埋下、收回的线头列一张表；然后认真听一个反对的声音，唐代宗密对马祖这一系的批评；最后，看看马祖之后，这条河流向了哪里。</p>
+
+<h3><span class="n">二</span>马祖思想全图</h3>
+
+<p>如果只许用一张图来装下马祖，我会这么画。从下往上，是“根”；往外长，是“见”和“行”；伸出去接人，是“用”；还有一圈篱笆，防着这一切被说坏，是“防”。</p>
+
+<div class="atlas">
+<div><b class="brush">根</b><p><strong>此心即佛。</strong>各信自心是佛；即今问我者是汝宝藏；只未了底心即是。不是另一颗更干净的心，就是此刻正在问、在听、在回头的这一个。开头一个字是<em>信</em>。</p></div>
+<div><b class="brush">见</b><p><strong>道不用修，但莫污染。</strong>污染不是坏念头，是生死心、造作、趋向。心如明镜，像来即照，<em>不取</em>即真如，取即生灭。立处即真，月影就是月光。一悟永悟，因为悟的不是一个修出来的果位。</p></div>
+<div><b class="brush">行</b><p><strong>平常心是道。</strong>无造作、无是非、无取舍、无断常、无凡无圣。行住坐卧、应机接物、著衣吃饭，不待时节。悟后还要养：侍奉十秋，师事六载，侍奉三年，厨房里牧牛，戒行增薰。</p></div>
+<div><b class="brush">用</b><p><strong>接人，先认人，用对方的语言。</strong>一句“作么生”验人；一声“大德！”叫人回头；一巴掌、一脚、一画、一个圆；给学生起外号当毕业证书；最后把学生推出门：宜作舟航。</p></div>
+<div><b class="brush">防</b><p><strong>建立亦得，扫荡亦得。</strong>即心即佛是黄叶止啼，止了就说非心非佛；悟了礼拜，就骂一句“钝汉礼拜作么”；打人也说穿“我若不打汝，诸方笑我”；扬眉瞬目，有时是，有时不是。每立一句，就预备好拆它的那一句。</p></div>
+</div>
+
+<p>这五层里，我想特别提醒你看最后一层。很多人讲马祖，只讲前四层，讲他多么自在、多么“平常”、多么会打人喊人。可是马祖最了不起的地方，恰恰是第五层：<strong>他对自己的每一句话，都留着一个拆掉它的后手。</strong>他不让任何一句话，包括他自己最有名的“即心是佛”，变成一块可以供起来的牌位。</p>
+
+<p>如果再压缩，压到一句话，我会这么说：<strong>你本来就是，别去弄脏；日子照常过，过得干干净净；谁要是把这句话当成了宝贝，就再把它拿走。</strong></p>
+
+<h3><span class="n">三</span>八回的线头，一张总表</h3>
+
+<p>这一路，我埋了不少伏笔，有的隔了好几回才收。摆在一起，你会发现这本语录本身，就是一张网：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>线头</th><th>起点</th><th>回收</th><th>一句话</th></tr></thead>
+<tbody>
+<tr><td class="h">砖与跏趺</td><td data-l="起点">第一讲 磨砖作镜</td><td data-l="回收">第二讲 跏趺入灭；第六讲 不修不坐</td><td data-l="一句话">拆的是“图”，不是“坐”</td></tr>
+<tr><td class="h">镜</td><td data-l="起点">第一讲 磨作镜，神秀慧能</td><td data-l="回收">第六讲 明镜照像；本讲 宗密的宝珠</td><td data-l="一句话">像不是尘，取才是尘</td></tr>
+<tr><td class="h">牛</td><td data-l="起点">第一讲 牛行虎视，打车打牛</td><td data-l="回收">第十三讲 牧牛；第十五讲 铁牛</td><td data-l="一句话">认牛，牧牛，不打牛</td></tr>
+<tr><td class="h">雨</td><td data-l="起点">第一讲 我说法要，譬彼天泽</td><td data-l="回收">第十五讲 许多时雨水，尚未满</td><td data-l="一句话">法如雨，湖本满</td></tr>
+<tr><td class="h">马驹</td><td data-l="起点">第二讲 蹋杀天下人</td><td data-l="回收">第八讲 雪窦颂；第十一讲 水老；第十三讲 碾脚</td><td data-l="一句话">踏死的是旧的自己</td></tr>
+<tr><td class="h">作么生</td><td data-l="起点">第二讲 怀让派僧验马祖</td><td data-l="回收">第七讲 正恁么时；第十讲 验大梅；第十五讲 乌臼、药山</td><td data-l="一句话">空的问题，照的是人</td></tr>
+<tr><td class="h">大寂</td><td data-l="起点">第二讲 谥号</td><td data-l="回收">第六讲 画水成文，是大寂灭</td><td data-l="一句话">活的寂，动而不留</td></tr>
+<tr><td class="h">此心 · 返照</td><td data-l="起点">第三讲 此心；第四讲 一念返照</td><td data-l="回收">第九讲 无业回首；第十二讲 亮座主</td><td data-l="一句话">你找的，正是那个在找的</td></tr>
+<tr><td class="h">筏</td><td data-l="起点">第十讲 筏喻，黄叶</td><td data-l="回收">第十四讲 无水亦无舟；第十五讲 宜作舟航</td><td data-l="一句话">过了河，去当别人的筏子</td></tr>
+<tr><td class="h">起名字</td><td data-l="起点">第七讲 经入藏，禅归海</td><td data-l="回收">大珠，藏头白海头黑，梅子熟，我子天然</td><td data-l="一句话">每个外号都是一张毕业证书</td></tr>
+<tr><td class="h">这老汉</td><td data-l="起点">第七讲 南泉“合取口”</td><td data-l="回收">第十讲 大梅“惑乱人”；第十二讲 慧忠“被马师惑”；第十五讲 石臼“和尚先吃”</td><td data-l="一句话">得了的弟子，才敢这样叫</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>你看，语录看上去是一堆零散的片段，其实前后呼应得很紧。编语录的人未必有意经营每一条线，可马祖这个人的气象是一以贯之的，所以不管从哪一则读进去，都能摸到同一副骨架。</p>
+
+<h3><span class="n">四</span>马祖画像：一个“惑乱人”的老汉</h3>
+
+<p>读完这么多，你心里的马祖，是个什么样的人？我说说我的。</p>
+
+<p>他是个<strong>很能折腾人</strong>的老师。磨砖的故事，他是被折腾的那个；后来他折腾了一辈子别人：说即心是佛，又说非心非佛；说你明天来，明天又说等我上堂；寄一封信，只有一个圈。大梅骂他“这老汉惑乱人未有了日”，慧忠说连径山都“被马师惑”。他的“惑”，是故意的：把你搅浑，看你自己澄不澄得清。</p>
+
+<p>他也是个<strong>很坦白</strong>的老师。他从不把自己的手段神秘化：“即心即佛”是“为止小儿啼”，打你是因为“不打诸方笑我”，扬眉瞬目“有时是，有时不是”。一个敢把自己的底牌亮给学生看的人，是真不怕学生学走什么，因为他知道，能学走的都不是那个东西。</p>
+
+<p>他还是个<strong>很宽</strong>的老师。猎人、书生、官员、居士、讲经的座主、爱表演的和尚，他都接得住；学生在他这里没缘分，他就送去湖南；徒弟叫他“老汉”、叫他闭嘴、推车碾他的脚，他“便休”“置斧”。</p>
+
+<p>最后，他是个<strong>很平常</strong>的人。三十年不少盐酱；讲完最深的道理，说一句“久立，珍重”；病了，说日面佛月面佛；走之前，自己挑好一块平地，洗个澡，坐下，走了。</p>
+
+<p>一个折腾了天下人一辈子的人，自己活得一点都不折腾。这大概就是马祖。</p>
+
+<h3><span class="n">五</span>一个反对的声音：宗密的批评</h3>
+
+<p>读一个人，不能只听他自己和他徒弟的话。我们来听一个分量很重的批评者。</p>
+
+<p>宗密（780–841），唐代的大学问僧，既是华严宗的祖师，又在禅门里属于六祖弟子神会一系（荷泽宗）。他对当时各家禅法做过系统的比较，对马祖这一系（他称为“洪州宗”）有一句很有名的概括：<strong>“触类是道而任心。”</strong>碰到什么都是道，于是任心而行。</p>
+
+<p>他担心的是什么？他打过一个比方，大意如下。一颗摩尼宝珠，本身圆净明亮，没有颜色；因为它明，所以能映出外面的各种颜色。当它映出黑色的时候，各家怎么看：</p>
+
+<div class="four">
+<div><b>北宗</b>见黑，认为黑不是珠，要把黑揩拭干净，珠才明。（这就是“时时勤拂拭”。）</div>
+<div><b>洪州</b>说这黑就是明珠，青黄种种也都是珠。（宗密认为：这样一来，人就会把黑当成珠。）</div>
+<div><b>牛头</b>说黑是空的，珠也是空的，一切皆空。</div>
+<div><b>荷泽</b>认得那个能映现一切、自身莹净圆明的“明”，才是珠体。（宗密自己的立场。）</div>
+</div>
+
+<p>你一定发现了：这个宝珠的比方，跟我们第一讲开始的那面镜子，是同一个东西。宗密对马祖的担忧，翻成我们这一路的话就是：<strong>如果“即今问我者”就是宝藏，如果起心动念、扬眉瞬目、一切作为都是佛性之用，那贪心、嗔心、懒惰、放纵，是不是也是佛性？</strong>如果什么都是道，还修什么？还守什么戒？“平常心是道”，会不会变成“随心所欲是道”？</p>
+
+<p>这个担心，一点都不多余。</p>
+
+<h3><span class="n">六</span>我们怎么看这个批评</h3>
+
+<p>我想分三层说。</p>
+
+<p><strong>第一，宗密的担心，是对的。</strong>“即心是佛”“平常心是道”“触类是道”，这些话太顺口了，顺口到很容易被学成一种放任：反正都是佛，干什么都行。禅宗后来的历史里，确实出现过不少这样的“狂禅”，满嘴“即心是佛”，行为上什么都不在乎。宗密在马祖身后不久就看到了这个苗头，很有眼光。第二讲我留过一道题：马祖从山林走进都会官寺，是福还是隐忧？福，是这门禅法一下子传遍天下；隐忧，就是传得越广，越容易被学成口号。</p>
+
+<p><strong>第二，可马祖本人，不是这样说的。</strong>你回头看我们读过的原文，马祖处处设了防线：</p>
+<ul>
+<li>他说“道不用修”，紧接着说“但莫污染”，而且把污染定义得很严：生死心、造作、趋向。</li>
+<li>他说心如明镜，但分得很清楚：“若心取法，即是生灭；不取诸法，即是真如。”不是一切都是真如，<em>取与不取</em>天差地别。</li>
+<li>他说“性无有异，用则不同。在迷为识，在悟为智。”同一个本性，迷时的“用”和悟时的“用”，不是一回事。</li>
+<li>他说“戒行增薰，积于净业”，“不造诸业”。对官员，他说吃酒肉是“禄”，不吃是“福”，分量清清楚楚。</li>
+<li>最直接的一条：他对药山说，“有时扬眉瞬目者是，有时扬眉瞬目者不是。”<strong>马祖亲口否认了“一切作用都是佛性”。</strong>讲僧回头了，马祖骂他钝根；他没把那一回头当成开悟。</li>
+</ul>
+<p>所以，宗密批评的，与其说是马祖本人，不如说是马祖的话被学成口号以后的样子。而且宗密自己属于另一个法系，他的比较也难免带着本家的立场。</p>
+
+<p><strong>第三，两边都留着，最好。</strong>马祖给了这门禅法一股活气：不用等，不用往外跑，就在此刻，就在你身上。宗密给了它一道警钟：此刻的每一个念头，并不自动就是佛；“平常”不是“随便”。一个学禅的人，心里要是只有马祖，容易飘；只有宗密，容易僵。马祖自己其实两样都有，只是他的活气太耀眼，后人常常只看见了一半。</p>
+
+<p>这也是为什么，我在这一路上反复提醒你：别学拂袖，别学喝，别学骑圣僧、烧木佛。马祖的东西，学心，不学动作。</p>
+
+<h3><span class="n">七</span>马祖之后，这条河流向了哪里</h3>
+
+<p>最后，我们站远一点，看看从江西、湖南流出去的这两条河。禅宗后来有所谓“五家”，你会看到它们是怎么分出来的：</p>
+
+<div class="rivers">
+<div>
+<b>江西 · 马祖道一</b>
+<ul>
+<li>百丈怀海 → 黄檗希运 → 临济义玄 → <strong>临济宗</strong>（宋代分出黄龙、杨岐两派，后传入日本）</li>
+<li>百丈怀海 → 沩山灵祐 → 仰山慧寂 → <strong>沩仰宗</strong>（爱画圆相）</li>
+<li>南泉普愿 → 赵州从谂（“吃茶去”“狗子无佛性”）</li>
+<li>西堂智藏 → 新罗诸僧 → 朝鲜半岛“九山禅门”的几座山头</li>
+<li>大珠、大梅（→ 天龙 → 俱胝一指）、汾州无业、石巩、丹霞……</li>
+</ul>
+</div>
+<div>
+<b>湖南 · 石头希迁</b>
+<ul>
+<li>药山惟俨 → 云岩昙晟 → 洞山良价 → <strong>曹洞宗</strong>（洞山与曹山，后传入日本）</li>
+<li>天皇道悟 → 龙潭崇信 → 德山宣鉴 → 雪峰义存 → 云门文偃 → <strong>云门宗</strong></li>
+<li>雪峰义存 → 玄沙师备 → 罗汉桂琛 → 法眼文益 → <strong>法眼宗</strong></li>
+<li>丹霞天然（石头剃度，马祖赐名）、潭州慧朗……</li>
+</ul>
+</div>
+</div>
+
+<p>五家里，江西出了两家，湖南出了三家。可你已经知道，这条分界线并没有那么清楚：药山在马祖那里契悟，丹霞两边都待过，云岩年轻时在百丈门下待了二十年，才去药山那里。两条河一直在互相灌注。后人分宗立派，难免把线画得太直。</p>
+
+<p>马祖身后的影响，远不止禅门。禅门有句老话，“马祖建丛林，百丈立清规”：禅宗从此有了自己的道场和生活方式，不必寄住在别宗的寺院里。临济、曹洞两家在宋代传入日本，一直传到今天，西方人后来所知的“Zen”，根子就在这里。思想上，第五讲说过，朱熹讲“理一分殊”时引过“月印万川”；也有很多人觉得，明代王阳明讲“心即理”，他的弟子说“满街都是圣人”，和马祖的“即心是佛”“无凡无圣”声气相通。一个四川来的和尚，在江西说的几句话，就这样流进了中国思想的大河。</p>
+
+<h3><span class="n">八</span>最后几句话</h3>
+
+<p>茶快凉了。</p>
+
+<p>马祖在示众里说过一句：“汝等诸人各达自心，莫记吾语。”你们各自去通达自己的心，别记我的话。第十四讲，他又对庞居士说：“这里无水亦无舟。”我这一路讲了十六讲，打了无数比方。现在请允许我借马祖的口气说一句：<strong>我的话，别记；我的比方，过了河就放下。</strong></p>
+
+<p>如果你愿意，我给你三个小建议：</p>
+
+<ol>
+<li><strong>把原文从头到尾，出声读一遍，不看我的讲义。</strong>看看哪一句会忽然亮一下。亮的那一句，就是你自己的，不是我的。</li>
+<li><strong>挑一则公案，带在身上一阵子。</strong>不用天天想，就像揣着一颗梅子，走路、吃饭、等车的时候，偶尔摸一摸。</li>
+<li><strong>回到第一讲那个问题。</strong>怀让问马祖：“大德坐禅图什么？”换成你：你读书、做学问、过日子，图什么？这个问题，读完马祖以后再问一次，答案可能会不一样。</li>
+</ol>
+
+<p>要是还想接着读，马祖之后，最顺的路是同一部《四家语录》的后三家：《百丈广录》《黄檗传心法要》《临济录》，一代一代往下走。想看后人怎么嚼马祖这些公案，可以读《碧岩录》和《无门关》，里面好多则你现在都认得了。想看湖南那条河，可以读石头的《参同契》和《洞山语录》。哪一本你想读，我们再开一本新的讲义。</p>
+
+<p>最后，用原文最后那一则，给这八回收个尾吧。马祖问：东湖水满也未？</p>
+
+<p>你现在怎么答？</p>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<ul>
+<li>如果只能从这八回里带走一句话，你带哪一句？为什么是它？</li>
+<li>马祖和宗密，你心里更靠近谁？你自己的“防线”在哪里？</li>
+<li>东湖水满也未？</li>
+</ul>
+</div>
+
+</section>
+
+<!--NEXT-ROUND-->
+
+<section class="lec" id="words">
+<header>
+<p class="kicker brush">词语表</p>
+<h2>读的时候卡住了，回这里查</h2>
+<p class="dek">按回次排列，每回续添。</p>
+</header>
+<h3><span class="n">第一回</span>一块砖，一匹马驹</h3>
+<dl class="gloss">
+<div><dt>法器</dt><dd>能承受、盛得住佛法的人才，就像能装得住水的器皿。</dd></div>
+<div><dt>大德</dt><dd>对僧人的敬称，相当于“您这位师父”。</dd></div>
+<div><dt>坐禅 · 禅</dt><dd>禅是梵文 dhyāna 的音译，本义静虑。慧能以后，禅指心的状态，不限于坐姿。</dd></div>
+<div><dt>无住</dt><dd>不停留、不黏着于任何一处。出自《金刚经》“应无所住而生其心”。</dd></div>
+<div><dt>醍醐</dt><dd>乳制品中最精纯的一层。《涅槃经》以乳、酪、生酥、熟酥、醍醐为五味，醍醐最上。</dd></div>
+<div><dt>三昧 · 无相三昧</dt><dd>三昧是梵文 samādhi，心专注一境。无相三昧，离一切相的定境。</dd></div>
+<div><dt>心地法门</dt><dd>把心比作大地，佛性如种子本来具足，故称“心地”。</dd></div>
+<div><dt>偈</dt><dd>佛教的韵文，多为四句，便于记诵。</dd></div>
+<div><dt>谶</dt><dd>预言。“般若多罗谶”即般若多罗尊者的预言。</dd></div>
+<div><dt>般若多罗</dt><dd>印度禅宗所传第二十七祖，菩提达摩的师父。</dd></div>
+<div><dt>心印</dt><dd>以心传心、印可证明。不靠文字，师徒心心相契。</dd></div>
+<div><dt>连帅</dt><dd>统辖数州的地方长官，这里指江西观察使路嗣恭。</dd></div>
+<div><dt>作么生</dt><dd>唐宋口语，“怎么样”“怎么着”。语录里极常见。</dd></div>
+<div><dt>举似</dt><dd>把某事拿来告诉、转述给某人。“举似让”即说给怀让听。</dd></div>
+<div><dt>院主 · 尊候</dt><dd>院主：寺中主管事务的僧职。尊候：对长辈起居身体的敬称。</dd></div>
+<div><dt>跏趺 · 谥</dt><dd>跏趺：结跏趺坐，即双盘。谥：身后朝廷追赐的称号。</dd></div>
+</dl>
+<h3><span class="n">第二回</span>心就是佛，道不属修</h3>
+<dl class="gloss">
+<div><dt>示众 · 上堂</dt><dd>禅师登法堂对大众说法。示众是记录下来的这类开示。</dd></div>
+<div><dt>一心之法</dt><dd>以一心为根本的法门，马祖说是达摩所传。</dd></div>
+<div><dt>楞伽经</dt><dd>四卷本为刘宋求那跋陀罗所译，早期禅门用它“印心”。品名“一切佛语心品”。</dd></div>
+<div><dt>依怙</dt><dd>依靠、倚仗。</dd></div>
+<div><dt>自性 · 无自性</dt><dd>自性指独立不变的本体。无自性：一切因缘而生，没有这样的本体。</dd></div>
+<div><dt>三界</dt><dd>欲界、色界、无色界，众生轮回的全部世界。</dd></div>
+<div><dt>色</dt><dd>一切有形相、能被经验的现象，不单指颜色。</dd></div>
+<div><dt>事 · 理</dt><dd>事是具体现象，理是普遍的道理、空性。“即事即理”：事就是理。</dd></div>
+<div><dt>圣胎</dt><dd>比喻悟后须在日常中慢慢保养的道心。</dd></div>
+<div><dt>任运</dt><dd>顺其自然，不加造作。不是放任。</dd></div>
+<div><dt>只宁</dt><dd>唐代口语，大意“也就是这样”。</dd></div>
+<div><dt>声闻</dt><dd>闻佛声教而悟者；大乘语境中多指循阶修证、求自身解脱的修行人。</dd></div>
+<div><dt>造作</dt><dd>人为营造一个状态，即“有为”。</dd></div>
+<div><dt>心量</dt><dd>心的计较、分别、度量。</dd></div>
+<div><dt>海印三昧</dt><dd>出自《华严经》：如大海平静，万象都印现其上而海不动。</dd></div>
+<div><dt>祗对</dt><dd>应对、回答。</dd></div>
+<div><dt>权教 · 三藏</dt><dd>权教：方便施设的教法。三藏：经、律、论。</dd></div>
+<div><dt>久立 · 珍重</dt><dd>上堂结束时的话：“站久了，各自保重。”</dd></div>
+</dl>
+<h3><span class="n">第三回</span>平常心是道</h3>
+<dl class="gloss">
+<div><dt>污染</dt><dd>马祖的定义：生死心、造作、趋向。不是指“坏念头”，而是“想变好”的那股急劲。</dd></div>
+<div><dt>平常心</dt><dd>无造作、无是非、无取舍、无断常、无凡无圣之心。平是不起高低，常是本来如此。</dd></div>
+<div><dt>断常</dt><dd>两种边见。常见：执有永恒实体；断见：执一切断灭归无。</dd></div>
+<div><dt>应机接物</dt><dd>随情境应对，与人与事打交道。</dd></div>
+<div><dt>法界</dt><dd>一切事物的总体，也指诸法的真实本性。</dd></div>
+<div><dt>无尽灯</dt><dd>出自《维摩经》：一灯燃百千灯，暗处皆明，而本灯之光不减。</dd></div>
+<div><dt>沙门</dt><dd>出家修行人。《四十二章经》：识心达本，方名沙门。</dd></div>
+<div><dt>真如</dt><dd>诸法如其本然的真实样子，不生不灭。</dd></div>
+<div><dt>建立 · 扫荡</dt><dd>建立：肯定、安立名相。扫荡：否定、扫除名相。马祖说两者都是妙用。</dd></div>
+<div><dt>立处即真</dt><dd>出自僧肇《不真空论》：所立之处就是真，不必离此求真。</dd></div>
+<div><dt>能仁</dt><dd>释迦牟尼意译为“能仁寂默”，能仁即佛。</dd></div>
+<div><dt>在缠 · 出缠</dt><dd>被烦恼缠缚时称如来藏，脱出缠缚时称清净法身。同一物，两种状态。</dd></div>
+<div><dt>有为 · 无为</dt><dd>有为：有造作、有生灭的事。无为：不生不灭的寂然。</dd></div>
+<div><dt>体 · 用</dt><dd>本体与作用。《坛经》：灯是光之体，光是灯之用。</dd></div>
+<div><dt>心真如 · 心生灭</dt><dd>出自《大乘起信论》“一心二门”。马祖解为：心不取诸法是真如，取法是生灭。</dd></div>
+<div><dt>闻见 · 眼见</dt><dd>《涅槃经》语。闻见是听说而知，眼见是亲见。</dd></div>
+<div><dt>识 · 智</dt><dd>同一本性，迷时为分别之识，悟时为明了之智。</dd></div>
+<div><dt>无生法忍</dt><dd>彻底认可诸法本来不生，并安住其中。“忍”是认可，不是忍耐。</dd></div>
+<div><dt>如来清净禅</dt><dd>不假修造、本来清净的禅。宗密后来以此名最上一等的禅。</dd></div>
+<div><dt>一衣一衲 · 戒行增薰</dt><dd>衣食简朴；持戒的功夫如香熏衣，日积月累。</dd></div>
+</dl>
+<h3><span class="n">第四回</span>门下三大士</h3>
+<dl class="gloss">
+<div><dt>机缘</dt><dd>学人的根器、状态（机）与老师的接引（缘）相遇的那一刻；语录中记载师徒问答的部分。</dd></div>
+<div><dt>侍 · 次</dt><dd>“侍”是陪侍；“次”是“……的时候”。“侍祖玩月次”即陪马祖赏月时。</dd></div>
+<div><dt>恁么</dt><dd>唐宋口语，“这样”。“正恁么时”：就在此刻。</dd></div>
+<div><dt>供养</dt><dd>以香、花、灯、饮食或恭敬心礼敬三宝。</dd></div>
+<div><dt>拂袖</dt><dd>甩一下袖子，表示不屑或离去。</dd></div>
+<div><dt>物外</dt><dd>万物之外，不为外物所拘。</dd></div>
+<div><dt>藏 · 大藏经</dt><dd>“藏”指收藏经卷之所，佛典总集称大藏经。“经入藏”双关智藏之名。</dd></div>
+<div><dt>行粥</dt><dd>斋堂中提桶给僧众盛粥的执事。</dd></div>
+<div><dt>合取口</dt><dd>闭上嘴。“取”是唐宋口语中动词后的助字。</dd></div>
+<div><dt>便休</dt><dd>就此作罢。在机缘中常表示老师认可。</dd></div>
+<div><dt>旨趣</dt><dd>根本宗旨与指归。</dd></div>
+<div><dt>放身命处</dt><dd>安放身家性命之处；亦可读作放舍身命之处。</dd></div>
+<div><dt>离四句 · 绝百非</dt><dd>四句：有、无、亦有亦无、非有非无。百非：层层展开的种种否定。意即不落任何言说立场。</dd></div>
+<div><dt>西来意</dt><dd>“祖师西来意”：达摩西来所为何事，即禅的根本。</dd></div>
+<div><dt>上座 · 师兄</dt><dd>上座：对资深僧人的敬称。师兄：同门中先入门者。</dd></div>
+<div><dt>侯白 · 侯黑</dt><dd>民间传说中两个善使诈的机灵人，侯黑更胜一筹。用来解“藏头白，海头黑”。</dd></div>
+<div><dt>涅槃 · 大涅槃</dt><dd>烦恼熄灭、生死止息的境界；大涅槃指最究竟的涅槃。</dd></div>
+<div><dt>无常迅速</dt><dd>禅门常语“生死事大，无常迅速”，催人当下用心。</dd></div>
+</dl>
+<h3><span class="n">第五回</span>“即心是佛”怎么落地</h3>
+<dl class="gloss">
+<div><dt>参</dt><dd>参访、参学。“初参”即第一次去见老师。</dd></div>
+<div><dt>拟须</dt><dd>打算要、想要。“来此拟须何事”：到这里想要什么。</dd></div>
+<div><dt>抛家散走</dt><dd>丢下家业，四处奔走。喻舍本逐末、向外求。</dd></div>
+<div><dt>阿那个</dt><dd>唐代口语，“哪一个”。</dd></div>
+<div><dt>不由知觉</dt><dd>不经推理思量，直接认得。</dd></div>
+<div><dt>顿悟入道要门论</dt><dd>大珠慧海所著，阐述顿悟法门，今存。</dd></div>
+<div><dt>瓌伟</dt><dd>魁梧奇伟。“瓌”同“瑰”。</dd></div>
+<div><dt>三乘</dt><dd>声闻乘、缘觉乘、菩萨乘，泛指佛教全部经教。</dd></div>
+<div><dt>未了底</dt><dd>“底”同“的”。“未了底心”：还没弄明白的心。</dd></div>
+<div><dt>密传心印</dt><dd>以为祖师秘密传授的心法印记。马祖示其本无秘密。</dd></div>
+<div><dt>闹</dt><dd>此指内心求索不停、纷扰不安。</dd></div>
+<div><dt>召 · 回首</dt><dd>老师在背后唤人名，学人回头，即时点破。马祖常用的接引手法。</dd></div>
+<div><dt>钝汉 · 钝根</dt><dd>笨家伙。禅师常用的呵斥语，多带反讽或爱护。</dd></div>
+<div><dt>黄叶止啼</dt><dd>出自《涅槃经》：以杨树黄叶哄小儿为金，令其止哭。喻方便说法。</dd></div>
+<div><dt>非心非佛</dt><dd>不是心，也不是佛。用以破除对“即心即佛”的执着。</dd></div>
+<div><dt>不是物</dt><dd>它不是任何一样东西。呼应怀让“说似一物即不中”。</dd></div>
+<div><dt>其中人</dt><dd>已在道中、已经到了的人。</dd></div>
+<div><dt>筏喻</dt><dd>《金刚经》：法如渡河之筏，过河应舍。</dd></div>
+<div><dt>梅子熟也</dt><dd>双关大梅之名，喻其见地已成熟，可以独立。</dd></div>
+</dl>
+<h3><span class="n">第六回</span>打、蹋、召、画</h3>
+<dl class="gloss">
+<div><dt>一掴</dt><dd>一巴掌。</dd></div>
+<div><dt>六耳不同谋</dt><dd>俗语：机密之事只可两人商议，有第三人（六只耳朵）便谋不成。</dd></div>
+<div><dt>证明</dt><dd>作证、印可。“与汝证明”：给你作证。</dd></div>
+<div><dt>一帀</dt><dd>一圈。“帀”同“匝”。</dd></div>
+<div><dt>起定 · 入定</dt><dd>从禅定中出来；进入禅定。</dd></div>
+<div><dt>方丈</dt><dd>住持的居室，也代指住持本人。</dd></div>
+<div><dt>的的</dt><dd>确确实实、真切无误。“的的意”：最确切的意旨。</dd></div>
+<div><dt>抚掌</dt><dd>拍手。</dd></div>
+<div><dt>一毛头</dt><dd>一根毫毛的尖端，喻极微小处。</dd></div>
+<div><dt>诸方</dt><dd>各地的禅林、各处的同行。</dd></div>
+<div><dt>座主</dt><dd>对讲经论法师的称呼。</dd></div>
+<div><dt>工伎儿 · 和伎者</dt><dd>出自《楞伽经》：心如演员，意如伴奏，喻分别心的造作。</dd></div>
+<div><dt>阿师 · 钝根</dt><dd>阿师：对僧人的称呼。钝根：根器迟钝。</dd></div>
+<div><dt>狮子儿</dt><dd>佛称人中狮子，“狮子儿”喻佛的真传弟子。</dd></div>
+<div><dt>出窟 · 在窟</dt><dd>狮子出洞、在洞。讲僧以之分别比附马祖的出声与沉默。</dd></div>
+<div><dt>小师 · 行脚</dt><dd>小师：年轻、资历浅的僧人。行脚：云游参学。</dd></div>
+<div><dt>圆相</dt><dd>禅门所画的圆圈，表本心、真如之圆满。后为沩仰宗所重。</dd></div>
+<div><dt>捏目</dt><dd>按压眼球而见空花、第二月，喻妄见所生。</dd></div>
+<div><dt>驰书 · 国师</dt><dd>驰书：快马送信。国师：朝廷尊奉的高僧，此指南阳慧忠。</dd></div>
+</dl>
+<h3><span class="n">第七回</span>奇人奇事</h3>
+<dl class="gloss">
+<div><dt>弋猎</dt><dd>射猎。“弋”是用带绳的箭射鸟。</dd></div>
+<div><dt>沙门</dt><dd>出家修行人，泛指僧人。</dd></div>
+<div><dt>旷劫 · 无明</dt><dd>旷劫：极久远的时间。无明：根本的迷昧，不明真相。</dd></div>
+<div><dt>作务</dt><dd>寺院中的日常劳作。</dd></div>
+<div><dt>入草 · 落草</dt><dd>牛钻进草丛；喻心落入妄念名相之中。</dd></div>
+<div><dt>鼻孔</dt><dd>牵牛之处；禅门也用来喻人的本来面目、要害。</dd></div>
+<div><dt>十牛图</dt><dd>宋代廓庵师远所作，以寻牛、牧牛至人牛俱忘十图喻修行次第。</dd></div>
+<div><dt>竿木随身</dt><dd>杂耍艺人随身带着长竿。喻本事在身，随处可用。</dd></div>
+<div><dt>逢场作戏</dt><dd>遇到场子就表演一番。一般认为出自邓隐峰此语。</dd></div>
+<div><dt>振锡</dt><dd>摇动锡杖，使锡环作响。</dd></div>
+<div><dt>苍天</dt><dd>“老天哪”，哀叹之声，古时哭丧痛惜时用。</dd></div>
+<div><dt>引颈</dt><dd>伸长脖子，表示甘愿受戮。</dd></div>
+<div><dt>圣僧</dt><dd>僧堂中央供奉的圣者像，多为文殊菩萨。</dd></div>
+<div><dt>法号</dt><dd>出家后的名号。</dd></div>
+<div><dt>居士</dt><dd>在家修行的佛弟子。</dd></div>
+<div><dt>万法为侣</dt><dd>与一切事物为伴。“不与万法为侣者”：独立于万物的那个主人公。</dd></div>
+<div><dt>西江</dt><dd>此指江西境内的大江。</dd></div>
+<div><dt>没弦琴</dt><dd>陶渊明蓄无弦琴，“但识琴中趣，何劳弦上声”。喻无言之妙。</dd></div>
+<div><dt>万斛舟</dt><dd>载重万斛的大船。斛是容量单位。</dd></div>
+<div><dt>廉使 · 中丞</dt><dd>廉使：观察使一类地方长官。中丞：其所带朝官衔，用作尊称。</dd></div>
+<div><dt>禄 · 福</dt><dd>禄：俸禄，享用即消耗。福：福德，积累而增长。</dd></div>
+</dl>
+<h3><span class="n">第八回</span>江西与湖南，总复盘</h3>
+<dl class="gloss">
+<div><dt>言句</dt><dd>禅师说过的话、开示。“有何言句”：说了些什么。</dd></div>
+<div><dt>茫然 · 悄然</dt><dd>茫然：摸不着头脑。悄然：无声无息。马祖以一字之差相对。</dd></div>
+<div><dt>寄 · 甘</dt><dd>寄：托人捎带。甘：甘心、情愿承受。</dd></div>
+<div><dt>三乘十二分教</dt><dd>三乘之教与佛经十二种体裁，泛指全部佛典。</dd></div>
+<div><dt>直指人心，见性成佛</dt><dd>禅宗宗旨：不经文字阶次，直接指向本心，见性即成佛。</dd></div>
+<div><dt>恁么 · 不恁么</dt><dd>这样、不这样。石头以“恁么不恁么总不得”封尽一切路。</dd></div>
+<div><dt>罔措</dt><dd>不知所措。</dd></div>
+<div><dt>扬眉瞬目</dt><dd>挑眉、眨眼。禅门常用的指点动作，也泛指一切日常作用。</dd></div>
+<div><dt>蚊子上铁牛</dt><dd>蚊子叮铁牛，无处下嘴。喻无从入手。</dd></div>
+<div><dt>护持</dt><dd>保护、守持悟境，即悟后保任。</dd></div>
+<div><dt>皮肤脱落</dt><dd>如老树皮叶脱尽，唯余坚实之心。喻名相习气剥落。</dd></div>
+<div><dt>篾 · 束肚皮</dt><dd>篾：竹片。束肚皮：勒紧肚子，喻安于清苦。</dd></div>
+<div><dt>住山</dt><dd>入山住持一方道场，独立接人。</dd></div>
+<div><dt>舟航</dt><dd>渡船。喻度人之人。</dd></div>
+<div><dt>佛知见</dt><dd>出自《法华经》：佛为令众生开示悟入佛之知见而出世。</dd></div>
+<div><dt>曹溪</dt><dd>六祖慧能弘法之地，代指六祖。</dd></div>
+<div><dt>承当</dt><dd>承担、认下。石头对慧朗：“为汝不肯承当。”</dd></div>
+<div><dt>代语 · 别语</dt><dd>后世禅师替公案中未答或答得不好的人另作一答。</dd></div>
+<div><dt>湛湛</dt><dd>水深而清、盈满的样子。</dd></div>
+<div><dt>劫</dt><dd>极长的时间单位。“甚么劫中曾欠少”：哪一劫里曾经少过。</dd></div>
+<div><dt>触类是道而任心</dt><dd>宗密对洪州宗的概括：触目皆道，因而任心而行。</dd></div>
+<div><dt>摩尼珠</dt><dd>如意宝珠。宗密以珠映黑色的不同看法，比较北宗、洪州、牛头、荷泽四家。</dd></div>
+</dl>
+</section>
+
+</div>
+</main>
+
+<section class="next" id="next">
+<div class="in">
+<p class="kicker brush" style="color:#e2694f">结业</p>
+<h2>八回读完，茶也凉了</h2>
+<p>从南岳庵前的一块砖，读到一片从来不缺水的湖。马祖说“莫记吾语”，那么这份讲义里的话，也请你记个大概就好，原文才是你的。</p>
+<p>如果想接着读，可以往下走同一部《四家语录》：《百丈广录》《黄檗传心法要》《临济录》；也可以去《碧岩录》《无门关》里，看后人怎么嚼马祖的公案；或者转向湖南那条河，读石头《参同契》和《洞山语录》。告诉我想读哪一本，我们再开一本新的讲义。</p>
+<p class="q">“东湖水满也未？”</p>
+<p>——甚么劫中曾欠少。</p>
+</div>
+</section>
+
+<footer>马祖语录 · 茶边细读　｜　全八回完　｜　十六讲，一壶茶</footer>
+</body>
+</html>

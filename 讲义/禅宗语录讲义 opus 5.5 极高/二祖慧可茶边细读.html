@@ -1,0 +1,3262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二祖慧可茶边细读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a teacher talking over tea, calm, warm, unhurried; third notebook after the 马祖、百丈 ones
+   IDEA a hand-kept lecture notebook: ink-slab band on top, 原文 set like a woodblock page under a cinnabar seal, 校改 marked in red brackets the way a reader corrects a Dunhuang copy
+   PICTURE the six-round course as a route of stations across the ink band; inside, the sun disc behind 五阴重云, a lineage chain, a life line, a three-copy table of the verse
+   COLOUR ink-black band, white paper, cinnabar seal red as the one sharp accent, warm grey for quiet text
+   TYPE Ma Shan Zheng brush for title and round numbers, Noto Serif SC for headings and 原文, system sans for the talk
+   LAYOUT laptop: full-bleed ink band (title, then 6 stations in 3 columns), sticky section row, one 740px reading column; phone: title, stations stacked, reading column */
+:root{color-scheme:light dark;
+--bg:light-dark(#fcfbf8,#141514);
+--ink:light-dark(#1d1b18,#e9e5dc);
+--soft:light-dark(#5f584e,#b4ab9c);
+--panel:light-dark(#f2eee6,#1e1f1d);
+--line:light-dark(#e1dbcf,#33342f);
+--zhu:light-dark(#b3301c,#e2694f);
+--band:light-dark(#1b1d1c,#0c0d0c);
+--bandink:#f2eee5;
+--bandsoft:#a9a294}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.serif,h1,h2,h3,.yuan,.verse{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+.band{background:var(--band);color:var(--bandink);padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(28px,4vw,48px)}
+.band .in{max-width:1100px;margin:0 auto}
+.brush{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-weight:400}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0;letter-spacing:.02em;text-wrap:balance}
+.round{font-size:clamp(20px,3vw,26px);margin:14px 0 6px;color:var(--bandink)}
+.lead{color:var(--bandsoft);max-width:42em;margin:0 0 30px;font-size:16px}
+.maptitle{font-size:15px;color:var(--bandsoft);margin:0 0 10px}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+.route li{position:relative;padding:28px 18px 0 0}
+.route li::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:1.5px solid #4a4c48}
+.route li:nth-child(3n)::before{right:50%}
+.route .no{font-style:normal;position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:var(--band);border:1.5px solid #6b6d68;display:grid;place-items:center;font-size:19px;line-height:1;color:var(--bandink)}
+.route .now .no{background:#c23a24;border-color:#c23a24;color:#fff}
+.route .done .no{border-color:#c23a24;color:#e8806a}
+.route b{display:block;font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;line-height:1.35;margin-top:10px}
+.route span{display:block;font-size:13.5px;line-height:1.6;color:var(--bandsoft);margin-top:4px}
+.route .now b::after{content:"本回";font-family:system-ui,sans-serif;font-size:12px;font-weight:600;background:#c23a24;color:#fff;border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.route.fin .now b::after{content:"终回"}
+nav.toc{background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);z-index:5}
+nav.toc .in{max-width:1100px;margin:0 auto;display:flex;gap:4px 20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:10px 0;font-size:15px}
+nav.toc a{flex:none;color:var(--soft);text-decoration:none;white-space:nowrap;padding:4px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--zhu)}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+main{padding:0 max(5vw,16px) 40px}
+.col{max-width:740px;margin:0 auto}
+section.lec{padding-top:clamp(36px,6vw,72px)}
+.lec>header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:8px}
+.kicker{color:var(--zhu);font-size:22px;margin:0}
+h2{font-size:clamp(30px,4.6vw,42px);line-height:1.15;margin:4px 0 10px;font-weight:700;text-wrap:balance}
+.dek{color:var(--soft);margin:0;font-size:16px}
+h3{font-size:22px;line-height:1.4;margin:44px 0 6px;font-weight:700}
+h3 .n{color:var(--zhu);margin-right:.4em}
+p{margin:.85em 0}
+strong{font-weight:700}
+em{font-style:normal;color:var(--zhu)}
+.yuan{position:relative;background:var(--panel);border-radius:6px;padding:22px 22px 14px;margin:26px 0 20px;font-size:18px;line-height:2}
+.yuan::before{content:"原文";position:absolute;top:-11px;left:18px;background:var(--zhu);color:#fff;font-family:system-ui,sans-serif;font-size:13px;line-height:1;padding:5px 7px;border-radius:2px;letter-spacing:.1em}
+.yuan[data-l]::before{content:attr(data-l)}
+.yuan.can{background:transparent;border:1px solid var(--line)}
+.yuan.can::before{background:var(--soft)}
+.yuan p{margin:.2em 0}
+.yuan .src{font-family:system-ui,sans-serif;font-size:13.5px;color:var(--soft);margin-top:8px;line-height:1.6}
+.yuan i.z,.yuan i.b{font-style:normal;color:var(--zhu);font-size:.82em}
+.yuan i.z::before{content:"〔"}.yuan i.z::after{content:"〕"}
+.yuan i.b::before{content:"〈"}.yuan i.b::after{content:"〉"}
+.yuan .x{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--zhu)}
+.legend{font-size:13.5px;color:var(--soft);margin:-10px 0 18px;line-height:1.6}
+.legend i{font-style:normal;color:var(--zhu)}
+.verse{font-size:20px;line-height:2;text-align:left;padding:6px 0 6px 1.5em;margin:14px 0}
+.verse span{display:block}
+.yuan .verse{font-size:19px;padding-left:1em;margin:6px 0}
+.pi{border:1px solid color-mix(in srgb,var(--zhu) 40%,transparent);border-radius:6px;padding:12px 18px;margin:22px 0;font-size:16px;line-height:1.85}
+.pi b{color:var(--zhu);margin-right:.4em}
+.pi.jiao{border-style:dashed}
+.think{background:color-mix(in srgb,var(--zhu) 7%,var(--bg));border-radius:6px;padding:16px 20px 8px;margin:28px 0}
+.think h4{margin:0 0 4px;font-size:17px;color:var(--zhu);font-family:"Noto Serif SC",serif}
+.think ul{margin:6px 0;padding-left:1.2em}
+.think li{margin:.5em 0}
+.take{counter-reset:t;list-style:none;padding:0;margin:16px 0}
+.take li{counter-increment:t;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+.take li::before{content:counter(t,cjk-ideographic);position:absolute;left:0;top:8px;font-family:"Ma Shan Zheng",serif;font-size:26px;color:var(--zhu);line-height:1.4}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 10px}
+.duo div{border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:16px;line-height:1.75}
+.duo b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:4px}
+.duo .serif{display:block;font-size:16.5px;line-height:1.8;margin:4px 0 6px}
+.verdict{text-align:center;font-family:"Noto Serif SC",serif;font-size:18px;padding:12px;border-radius:6px;background:var(--panel);margin:0 0 22px}
+.verdict::before{content:"↓ ";color:var(--zhu)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.7;margin:20px 0}
+th{text-align:left;font-weight:700;font-family:"Noto Serif SC",serif;border-bottom:1.5px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td.q{font-family:"Noto Serif SC",serif}
+td.h small{display:block;font-family:system-ui,sans-serif;font-weight:400;font-size:12.5px;color:var(--soft);white-space:nowrap;margin-top:2px}
+td.h{font-family:"Noto Serif SC",serif;font-weight:700;white-space:nowrap;color:var(--zhu)}
+td mark,.duo mark{background:color-mix(in srgb,var(--zhu) 16%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.chain{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;padding:14px 0 6px;margin:22px 0 0;border-top:2px solid var(--ink)}
+.chain li{font-family:"Noto Serif SC",serif;font-weight:700;font-size:18px;white-space:nowrap}
+.chain li+li::before{content:"→";color:var(--soft);font-weight:400;margin:0 .55em}
+.chain .me{color:var(--zhu)}
+.chain small{font-family:system-ui,sans-serif;font-weight:400;font-size:13px;color:var(--soft);margin-left:.3em}
+.chain+.chain{border-top:1px solid var(--line);margin-top:0}
+.chainlab{font-size:14px;color:var(--soft);margin:2px 0 0}
+.trip{list-style:none;margin:24px 0;padding:0}
+.trip li{display:grid;grid-template-columns:9.5em 22px minmax(0,1fr);column-gap:12px}
+.trip .pl{font-family:"Noto Serif SC",serif;font-weight:700;text-align:right;line-height:1.5;padding:4px 0 18px}
+.trip .pl small{display:block;font-family:system-ui,sans-serif;font-weight:400;font-size:13px;color:var(--soft)}
+.trip .dot{position:relative}
+.trip .dot::before{content:"";position:absolute;left:10px;top:0;bottom:0;border-left:1.5px solid var(--line)}
+.trip li:first-child .dot::before{top:12px}
+.trip li:last-child .dot::before{bottom:auto;height:12px}
+.trip .dot::after{content:"";position:absolute;left:4px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--soft)}
+.trip .key .dot::after{background:var(--zhu);border-color:var(--zhu)}
+.trip .leg .dot::after{border-style:dashed}
+.trip .ev{font-size:15.5px;line-height:1.6;padding:4px 0 18px}
+.fig{margin:26px 0 22px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-family:"Noto Serif SC",serif;font-size:15.5px;color:var(--soft);margin-top:8px;text-align:center;line-height:1.7}
+.fig .ink{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fig .soft{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-linecap:round}
+.fig .sun{fill:var(--zhu)}
+.fig .cloud{fill:color-mix(in srgb,var(--soft) 30%,var(--bg));stroke:var(--soft);stroke-width:1.2}
+.fig .lab{font-family:"Noto Serif SC",serif;font-size:15px;fill:var(--ink)}
+.fig .lab.s{font-size:13px;fill:var(--soft)}
+.fig .lab.z{fill:var(--zhu)}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:18px 0}
+.gloss div{border-top:1px solid var(--line);padding:10px 0;font-size:15.5px;line-height:1.7}
+.gloss dt{font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px}
+.gloss dd{margin:2px 0 0;color:var(--soft)}
+.rdiv{margin:clamp(56px,8vw,96px) 0 0;padding-top:14px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+.rdiv:first-child{margin-top:clamp(36px,5vw,56px)}
+.rdiv .brush{font-size:34px;color:var(--zhu);line-height:1.2}
+.rdiv b{font-family:"Noto Serif SC",serif;font-size:22px}
+.rdiv+section.lec{padding-top:20px}
+.go{font-family:"Noto Serif SC",serif;color:var(--soft);text-align:center;margin:36px 0 0}
+.next{background:var(--band);color:var(--bandink);margin-top:64px;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.next .in{max-width:740px;margin:0 auto}
+.next h2{color:var(--bandink)}
+.next p{color:#d9d3c6}
+.next ul{color:#d9d3c6;padding-left:1.2em}
+.next li{margin:.4em 0}
+.next .q{font-family:"Noto Serif SC",serif;font-size:19px;color:var(--bandink);padding:10px 0}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:28px 16px 40px}
+@media(max-width:860px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route li:nth-child(3n)::before{right:0}.route li:nth-child(2n)::before{right:50%}}
+@media(max-width:600px){
+body{font-size:16.5px}
+.route{grid-template-columns:minmax(0,1fr);row-gap:0}
+.route li{padding:0 0 18px 48px}
+.route li::before,.route li:nth-child(2n)::before,.route li:nth-child(3n)::before{left:15px;right:auto;top:0;bottom:0;border-top:0;border-left:1.5px solid #4a4c48}
+.route li:last-child::before{bottom:auto;height:16px}
+.route b{margin-top:2px}
+.duo,.gloss{grid-template-columns:minmax(0,1fr)}
+.yuan{padding:22px 16px 12px;font-size:17px}
+.verse{padding-left:.5em;font-size:18px}
+.yuan .verse{font-size:16.5px;padding-left:0}
+.trip li{grid-template-columns:6.5em 22px minmax(0,1fr);column-gap:8px}
+table{font-size:14px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-family:system-ui,sans-serif;font-weight:400}
+.chain li{font-size:16px}
+}
+.fig .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig .ray{stroke:var(--zhu);stroke-width:2.2;stroke-linecap:round}
+@media(max-width:600px){.fig .pair{grid-template-columns:minmax(0,1fr)}}
+.fig .wall{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.fig .glow{fill:color-mix(in srgb,var(--zhu) 13%,var(--bg))}
+.fig .dim{fill:color-mix(in srgb,var(--soft) 16%,var(--bg));stroke:var(--soft);stroke-width:1.2;stroke-dasharray:3 3}
+.fig .lit{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.nw th,.nw td:nth-child(2),.nw td:last-child{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="band" id="map">
+<div class="in">
+<h1 class="brush">二祖慧可 · 茶边细读</h1>
+<p class="round brush">第六回　东方入定，西方出定</p>
+<p class="lead">六回十二讲，全部讲完。从净觉那几行小传读到《华严经》那一大段，又对过向居士的信和慧可的回偈。最后一讲合上书：云要扫，扫到后来，看见天从来没脏过；道宣替慧可留下的原话，一百来个字，两个调子：不分两边，别把话当成那个东西。</p>
+<p class="maptitle">六回课程地图 · 《略说修道明心要法》与《答向居士书》</p>
+<ol class="route fin">
+<li class="done"><i class="no brush">一</i><b>一个人，两份文献</b><span>开场闲话 · 师资记小传与续高僧传里的慧可 · 四卷《楞伽》与“不因坐禅”</span></li>
+<li class="done"><i class="no brush">二</i><b>日与云</b><span>金刚佛性犹如日轮 · 瓶内灯与八方云雾 · 冰与水 · 风中灯与密室灯</span></li>
+<li class="done"><i class="no brush">三</i><b>自己度自己</b><span>心源清净 · 识心自度，佛不度众生 · 佛性灯与涅槃镜 · 炼金、泥团、波浪</span></li>
+<li class="done"><i class="no brush">四</i><b>说与不说</b><span>画饼与说食 · 贫人数宝 · 诸佛或说说 · 向居士来书：形影与声响</span></li>
+<li class="done"><i class="no brush">五</i><b>一首偈，一条臂</b><span>答偈三本对读 · 摩尼与瓦砾 · 雪过于膝：断臂的两种说法</span></li>
+<li class="now"><i class="no brush">六</i><b>东方入定，西方出定</b><span>华严贤首品：入正受，三昧起 · 两篇合看的总复盘</span></li>
+</ol>
+</div>
+</header>
+
+<nav class="toc" aria-label="目录">
+<div class="in">
+<a href="#map">课程地图</a>
+<a href="#r1">第一回</a>
+<a href="#open">开场闲话</a>
+<a href="#l1">第一讲 · 第三</a>
+<a href="#l2">第二讲 · 楞伽与坐禅</a>
+<a href="#r2">第二回</a>
+<a href="#l3">第三讲 · 日轮与重云</a>
+<a href="#l4">第四讲 · 冰与灯</a>
+<a href="#r3">第三回</a>
+<a href="#l5">第五讲 · 识心自度</a>
+<a href="#l6">第六讲 · 灯与镜</a>
+<a href="#r4">第四回</a>
+<a href="#l7">第七讲 · 画饼</a>
+<a href="#l8">第八讲 · 形与影</a>
+<a href="#r5">第五回</a>
+<a href="#l9">第九讲 · 摩尼与瓦砾</a>
+<a href="#l10">第十讲 · 雪过于膝</a>
+<a href="#r6">第六回</a>
+<a href="#l11">第十一讲 · 入正受</a>
+<a href="#l12">第十二讲 · 总复盘</a>
+<a href="#words">词语表</a>
+<a href="#next">结业</a>
+</div>
+</nav>
+
+<main>
+<div class="col">
+
+<div class="rdiv" id="r1"><span class="brush">第一回</span><b>一个人，两份文献</b></div>
+
+<section class="lec" id="open">
+<header>
+<p class="kicker brush">开场闲话</p>
+<h2>先泡壶茶：雪地里那个人，到底说过什么</h2>
+<p class="dek">进正文之前，先认人、认书，交个底，再说说这两篇该怎么读。</p>
+</header>
+
+<p>来，坐，茶刚泡上。这一壶，咱们往上游走，一直走到禅宗这条河的源头附近：二祖慧可。</p>
+
+<p>一提慧可，你脑子里多半立刻冒出一幅画。腊月的夜里，嵩山下着大雪，一个人站在雪地里一动不动，天亮时雪埋过了膝盖；达摩还是不理他，他抽出刀，砍下自己的左臂，放到达摩面前。然后是那段一千多年来被人讲了无数遍的对话：</p>
+
+<div class="verse"><span>“我心未宁，乞师与安。”</span><span>“将心来，与汝安。”</span><span>“觅心了不可得。”</span><span>“我与汝安心竟。”</span></div>
+
+<p>这幅画太有名了。日本的画僧雪舟，七十多岁时还画过一幅《慧可断臂图》，今天是日本的国宝。</p>
+
+<p>可我得先泼你一点凉水，这也是这一路要交的第一个底：<strong>这些最出名的场面，大多是慧可去世几百年后，在五代、宋初的灯录里才写成今天这个样子的。</strong>慧可自己留下来的话，少得可怜。</p>
+
+<p>唐初的道宣替他叹过一口气，说慧可“发言入理，未加铅墨”：开口就在理上，可从来没有落成文章；后来有人零零碎碎替他集过，“具如别卷”，可那一卷早就找不到了。</p>
+
+<h3><span class="n">·</span>手上就这两小篇</h3>
+
+<div class="duo">
+<div><b>《答向居士书》</b>一位隐居山林的向居士写信给慧可，慧可回了一首十句的偈，一句七个字。道宣（596—667）把这段往来收进了《续高僧传》的慧可传。这部书初稿写到贞观十九年（645），后来一直补到六六〇年代，离慧可去世不过几十年。连信带偈两百五十来字，<strong>最早，也最靠得住</strong>。</div>
+<div><b>《略说修道明心要法》</b>出自《楞伽师资记》的慧可章。这本书是净觉（683—约750）大约在七一三到七一六年间编的，比道宣晚了半个多世纪。一千一百来字，引经多，比喻多。书在中国失传了一千多年，二十世纪二十年代才从敦煌写本里重新找出来。</div>
+</div>
+<p class="verdict">一篇近乎慧可的原声，一篇是“一个门派记忆里的慧可”</p>
+
+<p>“略说修道明心要法”这个题目，先卖个关子：读第一讲你就会发现，它原本不是题目。</p>
+
+<p>《楞伽师资记》这个书名也值得掰开说。“楞伽”是《楞伽经》；“师资”就是老师和弟子，“资”是“取资于师”的人。合起来，就是“靠一部《楞伽经》一代代传心的师徒记”。净觉是神秀一系的人，他写的，是北方禅门心目中的家谱。这份家谱跟后来大家熟悉的“东土六祖”排法不太一样，第一讲一开头就会碰上。</p>
+
+<h3><span class="n">·</span>交个底：里面不全是慧可的话</h3>
+
+<p>这里有件事，我得在一开始就跟你说清楚，否则后面读着读着你会犯嘀咕。</p>
+
+<p>《略说修道明心要法》里有好几大段，跟另一部书几乎一字不差，那就是题名五祖弘忍的《最上乘论》，又叫《修心要论》。“金刚佛性犹如日轮”“五阴重云”“瓶内灯光”“云雾八方俱起”“众生识心自度，佛不度众生”……这些话，两边都有。项目里另一份讲义正在读《最上乘论》，你要是两边对着看，会时不时冒出一句“咦，这话我见过”。</p>
+
+<p>更有意思的是，净觉在同一本书的弘忍章里特意写了一句：</p>
+
+<div class="yuan can" data-l="楞伽师资记 · 弘忍章">
+<p>其忍大师，萧然净坐，不出文记，口说玄理，默授与人。在人间有禅法一本，云是忍禅师说者，谬言也。</p>
+</div>
+
+<p>他说弘忍从不著书，世上流传的那本“弘忍禅法”是假托的。可他自己编慧可章时，用的恰恰是跟那本书相通的话。到底谁抄谁，还是两边都出自一个更早的共同源头？学者看法不一。有人把它看作早期禅门师徒一代代口传下来的同一套说法，正好证明这条线是连着的；也有人怀疑，是净觉手头慧可的材料太少，就拿东山法门（道信、弘忍一系）的话填了进去。</p>
+
+<p>这桩公案咱们断不了，也用不着断。读法是：<strong>把这些段落当成“从慧可到弘忍这一路人共用的话”来读。</strong>它未必句句出自慧可之口，却实实在在是初期禅门怎么理解“慧可这一路”的。读马祖时说过一句，咱们读的是“禅门千年记忆里的马祖”；这里也一样，只是这份记忆更早、更朴素，有时候也更笨拙。</p>
+
+<div class="pi"><b>实话实说</b>敦煌写本是一笔一笔抄出来的，抄手未必懂行，这一篇错字特别多：“广大”抄成了“庆大”，“愍”抄成了“敏”，“画饼”抄成了“昼日饼”，“密室”抄成了“蜜室”……你手上这份现代阅读本保留了写本原样，这是对的。咱们读的时候随手校：原文框里保留原字，在后面用朱色〔 〕写上校改，用〈 〉补上漏掉的字。别嫌麻烦，有好几处，改对一个字，整句话的意思一下子就亮了。</div>
+
+<h3><span class="n">·</span>三根线头</h3>
+
+<p>跟读马祖、百丈时一样，我先递给你三根线头，后面每一讲都会绕回来：</p>
+<ol>
+<li><strong>日与云。</strong>“众生身中有金刚佛性，犹如日轮……只为五阴重云覆障。”太阳从来没坏过，只是被云遮住了。这是《略说》前半篇的底子。</li>
+<li><strong>自己度自己。</strong>“众生识心自度，佛不度众生。”过去遇见过恒河沙那么多的佛，为什么我还是我？因为这件事谁也替不了谁。</li>
+<li><strong>本来不二。</strong>“无明智慧等无异……观身与佛不差别，何须更觅彼无余？”这是慧可那首偈的话，也是《答向居士书》的心。</li>
+</ol>
+
+<p>三根线头放在一起，你会发现一个疙瘩：第一根说云要散，要“默然净坐”；第三根却说无明和智慧“等无异”，本来就没有两样。<strong>那云，到底要不要扫？</strong>这个疑问请你一路揣着。我不急着给答案，第三回起会慢慢松动，到第五回、第六回才收口。</p>
+
+<h3><span class="n">·</span>读这两篇的三个心法</h3>
+
+<p><strong>第一，带着校勘的眼。</strong>上面说过了：碰到读不通的地方，先别急着往深里解，先问一句“是不是字抄错了”。古人有句话，“书三写，鱼成鲁，帝成虎”。这一篇里的鲁鱼亥豕，咱们一个个抓出来。</p>
+
+<p><strong>第二，分清是谁在说话。</strong>这篇东西里至少有三种声音交替出现：净觉在讲故事、引经；东山法门共用的话（跟《最上乘论》重合的那些）；慧可自己的声音，最可靠的就是那首偈。读到一句，先听听是哪一种声音。</p>
+
+<p><strong>第三，把比方当成小机器拆。</strong>慧可这一篇几乎全是比喻：日轮、重云、瓶里的灯、冰和水、风里的灯、密室里的灯、炉中的金、泥团、波浪、画出来的饼、数别人家钱的穷人、煮开水找雪、形和影、声和响、摩尼宝珠和瓦砾，还有齐膝的雪。每个比方都是一台小机器，它在哪儿管用、在哪儿就不管用了，拆开来看，比记住一句结论有用得多。</p>
+
+<h3><span class="n">·</span>这一路怎么走</h3>
+
+<p>两篇合起来，我排成六回十二讲，每回两讲。前三回半顺着《略说》往下读：先认人认书，再读日与云、冰与灯，再读“识心自度”和涅槃镜，然后是画饼说食那一段文字与自证。读到那首偈的门口，咱们先拐个弯，去看它的老家：向居士那封来信（第八讲），再把慧可的回偈和《略说》里那个抄走了样的版本逐字对上（第九讲）。接着是《略说》里慧可自述的截臂立雪（第十讲），最后一回读《华严经》“东方入正受，西方三昧起”那一大段，再合上书总复盘。</p>
+
+<p>为什么不先读向居士？因为那首偈在《略说》里也出现了，署名“大师”，却抄得错漏百出。等咱们顺着《略说》走到它面前，再回头找它的老家，那份“原来如此”会更足。</p>
+
+<p>项目里同时还有几份讲义在读道信《入道安心要方便法门》、弘忍《最上乘论》和《少室六门》，都是这条河的上下游。碰到相通的地方，我会顺手点一下。</p>
+
+<p>好，茶倒上了。咱们从净觉写的那几行小传开始。</p>
+
+</section>
+
+<section class="lec" id="l1">
+<header>
+<p class="kicker brush">第一讲</p>
+<h2>第三：一个四十岁才拜师的人</h2>
+<p class="dek">原文：惠可承法。净觉写的五十来字小传，再加上道宣笔下那个处处碰壁的慧可。</p>
+</header>
+
+<p>净觉给慧可写的小传，一共五十来个字，像一张履历表。可就这么一张表，里头至少藏着三处值得停下来的地方：一个“第三”，一个“十四”，还有最后那句“略说修道，明心要法”。咱们照老规矩，一句一句来。</p>
+
+<h3><span class="n">一</span>“第三”：一本以经为祖的家谱</h3>
+
+<div class="yuan">
+<p>第三，齐朝邺中沙门惠可，承达摩禅师后。</p>
+<p class="src">《楞伽师资记》慧可章开头（大正藏第八十五册，1285 页中栏）</p>
+</div>
+
+<p>你要是熟悉后来的禅宗史，头两个字就会觉得不对劲：慧可明明是“二祖”，怎么成了“第三”？</p>
+
+<p>因为《楞伽师资记》排的是另一本家谱。它的第一位不是达摩，是求那跋陀罗，一位中天竺来的译经三藏，南朝宋元嘉年间坐船到广州，翻译了四卷本《楞伽经》。第二位才是达摩，第三位是慧可。把两本家谱并排一放，你就看出门道了：</p>
+
+<ol class="chain">
+<li>求那跋陀罗<small>第一</small></li><li>菩提达摩<small>第二</small></li><li class="me">慧可<small>第三</small></li><li>僧璨<small>第四</small></li><li>道信<small>第五</small></li><li>弘忍<small>第六</small></li><li>神秀 · 玄赜 · 老安<small>第七</small></li><li>普寂等<small>第八</small></li>
+</ol>
+<p class="chainlab">《楞伽师资记》的排法：谁把《楞伽经》带来，谁就是第一代。</p>
+<ol class="chain">
+<li>般若多罗<small>二十七祖</small></li><li>菩提达摩<small>东土初祖</small></li><li class="me">慧可<small>东土二祖</small></li><li>僧璨</li><li>道信</li><li>弘忍</li><li>慧能<small>六祖</small></li>
+</ol>
+<p class="chainlab">后来灯录的排法：上接印度二十八祖，达摩是东土初祖。宋代以后通行的就是这一本。</p>
+
+<p>求那跋陀罗死于公元 468 年，跟达摩未必见过面。所以“承达摩禅师后”“承求那跋陀罗三藏后”里的这个“承”，承的不一定是一个人，是一部经。净觉的老师玄赜写过一部《楞伽人法志》，净觉就在它的基础上编了这本书。在他们眼里，这一门的命根子就是《楞伽经》：经从谁手里来，谁就排第一。</p>
+
+<p>这个排法本身就是一句话：<strong>初期禅门是背着一部经走路的。</strong>后来人说禅宗“不立文字”，听惯了，容易以为禅师们都不读经。你看这开头的“第三”，就知道早期的情形不是这样。下一讲咱们就去看看，达摩到底把一部什么样的经交到了慧可手里。</p>
+
+<div class="pi"><b>插一句</b>两本家谱最大的分歧在下游。净觉是神秀一系的人，他的第七代是神秀、玄赜、老安，第八代是普寂等人。六祖慧能在这本书里只露了一次面：弘忍临终点了十个能传法的弟子，里头有一位“韶州惠能”，评语是“此并堪为人师，但一方人物”，可以当老师，不过是一方的人物。后来南宗兴起，慧能成了六祖，神秀反倒成了旁支。家谱是谁执笔，谁就站在中间。咱们读《楞伽师资记》，要记得它是从哪一边看过去的。</div>
+
+<h3><span class="n">二</span>齐朝邺中，姓姬，武牢人</h3>
+
+<div class="yuan">
+<p>其可禅师，俗姓姬，武牢人。</p>
+</div>
+
+<p>先补上一句的“齐朝邺中沙门”。“齐朝”是北齐（550—577），“邺”是邺城，在今天河北临漳和河南安阳交界一带，东魏、北齐的都城。慧可后半辈子主要在这里。称他“齐朝邺中沙门”，说的是他待得最久、也最出名的地方。</p>
+
+<p>“惠可”，惠、慧两个字古书里常通用。道宣叫他“僧可，一名慧可”，可见当时也叫“僧可”。人们平常称他“可禅师”，就一个“可”字。至于“本名神光”，那是宋代灯录添的，后面说到传说时再提。</p>
+
+<p>“俗姓姬”。姬是周天子的姓，算是很古老的姓氏，不过到南北朝时早就散入民间了，不必往贵族身上想。</p>
+
+<p>“武牢人”，就是虎牢人。虎牢在今天河南荥阳西北，就是《三国演义》里“三英战吕布”的那个虎牢关。唐朝人为什么写成“武牢”？避讳。唐高祖李渊的祖父叫李虎，唐人写字要避开“虎”，就改成了“武”。道宣的《续高僧传》今天的通行本作“虎牢”，净觉这里作“武牢”，八世纪的《历代法宝记》也作“武牢”。<strong>一个字，就把这份文献的唐代身份露出来了。</strong>读古书常有这种乐趣：作者没想告诉你的，字自己告诉你了。</p>
+
+<h3><span class="n">三</span>十四岁，还是四十岁？</h3>
+
+<div class="yuan">
+<p>年十四<i class="z">四十</i>，遇达摩禅<i class="b">师</i>游化嵩洛，</p>
+</div>
+<p class="legend">读法：<i>〔 〕</i>里的朱字是校改，前面的黑字是敦煌写本原样；<i>〈 〉</i>里是补上的脱字。全篇都这样标。</p>
+
+<p>照字面读，慧可十四岁就遇上达摩，跟了他六年。一个少年出家、追随异国高僧的故事，很动人。</p>
+
+<p>可这里多半是抄倒了。道宣的原话是：</p>
+
+<div class="yuan can" data-l="续高僧传">
+<p>年登四十，遇天竺沙门菩提达摩游化嵩洛，可怀宝知道，一见悦之，奉以为师，毕命承旨。从学六载，精究一乘，理事兼融，苦乐无滞。</p>
+</div>
+
+<p>“年登四十”。宋代的《景德传灯录》说他三十二岁回香山，又“终日宴坐”八年，才去见达摩，算下来也是四十。八世纪的《历代法宝记》也说“时年四十”。三家都说四十，净觉这里的“十四”，是“四十”两个字前后颠倒了，校书的人管这叫“倒文”。顺手还有一处：“遇达摩禅游化”，“禅”后面明明少了个“师”字，这叫“脱字”。</p>
+
+<p>你可能觉得，十四还是四十，不过差一段年纪。我倒觉得差别很大。<strong>四十岁的慧可，是一个已经读了半辈子书、心里早有一番见地的人。</strong>道宣写他见达摩之前的样子：</p>
+
+<div class="yuan can" data-l="续高僧传">
+<p>外览坟素，内通藏典。末怀道京辇，默观时尚，独蕴大照，解悟绝群。虽成道非新，而物贵师受，一时令望咸共非之。</p>
+</div>
+
+<p>“外览坟素，内通藏典”：外典读遍了，三坟五典这些中国古书；佛经也读通了。“末怀道京辇”：后来到京城一带，“默观时尚”，冷眼看当时的佛教风气。“独蕴大照，解悟绝群”：他自己心里已经有了一片光，见解高出众人。</p>
+
+<p>然后是很要紧的一句：“虽成道非新，而物贵师受，一时令望咸共非之。”他悟到的东西本来就是古来的道，不是什么新发明；可世人看重的是“师承”，你说你悟了，你师父是谁？于是当时有名望的人都来非议他。</p>
+
+<p>你品品这个处境。一个人已经看见了点什么，却因为没有师承、没人给他“盖章”，被一圈名流指指点点。四十岁那年，他在嵩山、洛阳一带遇见了一个印度来的老和尚，“一见悦之，奉以为师，毕命承旨”：一见就欢喜，拜他为师，把这条命都交给他的教导。这不是少年人的崇拜，是一个中年读书人的转身。他明明“独蕴大照”，偏偏还要低下头去拜师；后来他教人“识心自度，佛不度众生”，自己却先老老实实找了一个老师。这里头的分寸，咱们第三回再细说。</p>
+
+<div class="pi"><b>插一句</b>道宣只说达摩“游化嵩洛”，在嵩山、洛阳一带走动教化，没说他住在少林寺，也没说面壁九年。把达摩安进少林寺、让他对着石壁一坐九年，是后来的禅门文献一点点添上去的。读初期材料，最好先把这些熟悉的画面放一放。</div>
+
+<h3><span class="n">四</span>奉事六载，精究一乘，附于玄理</h3>
+
+<div class="yuan">
+<p>奉事六载，精究一乘，附于玄理。</p>
+</div>
+
+<p>“奉事六载”，侍奉了六年。数字有点晃：道宣在慧可传里说“从学六载”，在达摩传里说“经四五载”，《楞伽师资记》自己的达摩章又说“奉事五年”。四五年也好，六年也好，总之是实打实跟了好几年，不是见一面、听一句就走。</p>
+
+<p>“精究一乘”，精心参究一乘的道理。“一乘”出自《法华经》：佛说法时虽有声闻、缘觉、菩萨三乘，其实“唯有一佛乘”，所有的路最后都通到成佛这一处。不过在这一门里，“一乘”还有一层专门的意思。道宣写另一位楞伽师法冲时提到，有人“依南天竺一乘宗讲之”。达摩是南天竺人，传的是《楞伽经》，所以他们这一路，当时就叫“南天竺一乘宗”。</p>
+
+<p>“附于玄理”，这四个字是净觉从道宣那里搬来的。道宣的原文是：达摩把四卷《楞伽》交给慧可，说“我观汉地惟有此经，仁者依行，自得度世”，接着一句“可专附玄理”。附，是依附、贴着走；玄理，是深奥的理。意思是慧可一心贴着这部经所说的那个深理走。</p>
+
+<p>顺带你也看出来了，净觉这段小传，基本是把道宣的慧可传缩写了一遍。他在书里也老实交代过，僧璨章开头就是“按《续高僧传》曰”。所以凡是两处对不上的地方，像“十四”，多半是抄写出了岔子，不是净觉另有所本。</p>
+
+<h3><span class="n">五</span>“略说修道，明心要法”：原来不是书名</h3>
+
+<div class="yuan">
+<p>略说修道，明心要法，真登佛果。</p>
+</div>
+
+<p>好，关子揭底。</p>
+
+<p>你手上这一篇题作《略说修道明心要法》。可你看原文，这八个字本来是一句话的一部分：“略说修道，明心要法，真登佛果。”是净觉在介绍慧可：他简略地讲修道，讲明心的要紧法门，（照着做）真能登上佛果。</p>
+
+<p>也就是说，<strong>慧可并没有写过一部叫《略说修道明心要法》的书。</strong>是今天整理的人从净觉这句话里截出八个字，给下面这段文字安了个题目。这个题目安得不坏，“修道”“明心”确实是下面的两件事。只是你心里要清楚：下面那一千多字，是净觉替慧可“略说”的，不是慧可亲手写定的文章。</p>
+
+<p>还有最后四个字，“真登佛果”，分量很重。净觉没说“可以渐渐接近佛果”，他说“真登”，真的登上去。这跟下一讲那句“十方诸佛，若有一人不因坐禅而成佛者，无有是处”是一个口气：这一门的人说话不打折扣，他们是真相信这条路走得通的。</p>
+
+<h3><span class="n">六</span>道宣笔下：一个处处碰壁的慧可</h3>
+
+<p>净觉的小传很平顺。可你要是去读道宣的原传，会看到一个一路不太顺的人。几段原文我挑出来，你听听：</p>
+
+<div class="yuan can" data-l="续高僧传">
+<p>而解非方便，慧出神心，可乃就境陶研，净秽埏埴，方知力用坚固，不为缘陵。</p>
+</div>
+
+<p>他的理解不是从方便法门里学来的，是从心里直接透出来的；于是他“就境陶研”：拿日常碰到的境界来烧炼自己，干净的、肮脏的都拿来当泥巴揉捏。“埏埴”是和泥做陶，老子说“埏埴以为器”。烧炼久了，“方知力用坚固，不为缘陵”：这才知道这份力量是结实的，外缘欺负不了它。你看，<strong>他悟了以后，是拿生活来验货的。</strong>马祖开悟后“侍奉十秋”，慧可也一样，不是一下就完事。</p>
+
+<div class="yuan can" data-l="续高僧传">
+<p>达摩灭化洛滨，可亦埋形河涘。而昔怀嘉誉，传檄邦畿，使夫道俗来仪，请从师范。可乃奋其奇辩，呈其心要，故得言满天下，意非建立；玄籍遐览，未始经心。</p>
+</div>
+
+<p>达摩在洛水边去世，慧可也把自己藏在河边。可他早年的名声传开了，出家在家的人都找上门来，请他做老师。他这才开口，口才很好，“言满天下”，可是“意非建立”：心思不在建立一套学说。书读得很广，“未始经心”：从不往心里搁。这八个字，跟后面《略说》里“读者暂看，急须并却”是一个脾气，第四回再碰面。</p>
+
+<div class="yuan can" data-l="续高僧传">
+<p>后以天平之初，北就新邺，盛开秘苑，滞文之徒是非纷举。时有道恒禅师，先有定学王宗邺下，徒侣千计；承可说法，情事无寄，谓是魔语，乃遣众中通明者来殄可门。既至闻法，泰然心服，悲感盈怀，无心返告。……他日遇恒，恒曰：“我用尔许功夫开汝眼目，何因致此诸使？”答曰：“眼本自正，因师故邪耳！”恒遂深恨谤恼于可，货赇俗府，非理屠害。初无一恨，几其至死。</p>
+</div>
+
+<p>“天平之初”是公元 534 年前后，东魏把都城迁到邺，慧可也跟着北上新邺，大开法门。“滞文之徒是非纷举”：守着文字的人七嘴八舌，说长道短。</p>
+
+<p>接着是一出很有戏的事。邺城有位道恒禅师，修禅定、讲禅学，是当地的宗主，徒众上千。他听说慧可说法“情事无寄”，不落在任何事相上，认定是“魔语”，就派门下最聪明的弟子去“殄可门”，去把慧可这一家灭掉。结果派去的人一听，心服了，感动得不想回来。派一个，留一个；派一批，留一批。</p>
+
+<p>后来道恒碰见其中一个，质问他：“我花了那么多功夫开你的眼，你怎么搞成这样？”那弟子答了一句，我每次读都想拍桌子：</p>
+
+<p class="verdict">“眼本自正，因师故邪耳！”眼睛本来是正的，是因为您，才歪了。</p>
+
+<p>这句话可以说是整篇《略说》的一个预告：眼本自正，就是“佛性犹如日轮”；因师故邪，就是“攀缘妄念诸见”遮住了它。老师给你装上的那副眼镜，有时候恰恰是云。</p>
+
+<p>道恒恨透了，就花钱打通官府，“非理屠害”，差点把慧可害死。可慧可“初无一恨”，自始至终没有一点怨恨。</p>
+
+<div class="yuan can" data-l="续高僧传">
+<p>恒众庆快，遂使了本者绝学浮华，谤黩者操刀自拟。始悟一音所演，欣怖交怀。海迹蹄瀅，浅深斯在。</p>
+</div>
+
+<p>道恒那边的人拍手称快。可这件事也把人分了开来：明白根本的人，从此不再追逐浮华的学问；毁谤的人，反倒拿起刀子对准了自己。道宣在这里下了一个很漂亮的判语：“始悟一音所演，欣怖交怀。”同一个声音说出来，有人欢喜，有人恐惧。这是用《维摩经》的典：“佛以一音演说法，众生随类各得解”，下面还有一句正对得上，“佛以一音演说法，或有恐畏或欢喜”。同一句话落到不同的耳朵里，就成了不同的话。“海迹蹄瀅，浅深斯在”：大海留下的痕迹，和牛蹄印里积的一洼水，都叫水，深浅可差得远。</p>
+
+<p>这几句你先存着。后面读到“精诚不内发……口说得，心不得”，读到慧可“愍此二见之徒辈”，你会想起这一洼蹄印水。</p>
+
+<div class="yuan can" data-l="续高僧传">
+<p>可乃纵容顺俗，时惠清猷，乍托吟谣。……遂流离邺卫，亟展寒温，道竟幽而且玄，故末绪卒无荣嗣。</p>
+</div>
+
+<p>经过这一场，慧可的姿态变了：“纵容顺俗”，从容随俗过日子；“时惠清猷”，时不时给人一点清明的指点；“乍托吟谣”，有时候把要说的话寄在诗歌里。你记住“吟谣”这两个字：第八、第九讲那首答向居士的偈，就是慧可的一首“吟谣”。</p>
+
+<p>最后一句最叫人感慨：他在邺城、卫州一带漂泊，跟人寒暄往来，“道竟幽而且玄，故末绪卒无荣嗣”：他的道太幽深了，到头来没有显赫的继承人。<strong>后世尊为“二祖”的人，在离他最近的史家笔下，是一个没有像样传人的人。</strong>历史跟后人的记忆之间，常常隔着这样一道缝。</p>
+
+<h3><span class="n">七</span>一条时间线</h3>
+
+<p>把能找到的线索排一排。实线圆点是道宣说的，比较可靠；虚线圈是后世的说法，姑且听之。</p>
+
+<ol class="trip">
+<li class="leg"><div class="pl">约 487 年<small>传统说法</small></div><div class="dot"></div><div class="ev">生于虎牢（今河南荥阳西北），俗姓姬。这个生年是从宋代灯录“寿一百零七”倒推出来的。</div></li>
+<li><div class="pl">四十岁以前</div><div class="dot"></div><div class="ev">外览坟素，内通藏典；在京城一带独有所悟，却因没有师承被名流非议。</div></li>
+<li class="key"><div class="pl">四十岁</div><div class="dot"></div><div class="ev">在嵩山、洛阳一带遇达摩，奉以为师，从学六年；达摩授以四卷《楞伽》。</div></li>
+<li><div class="pl">达摩去世后</div><div class="dot"></div><div class="ev">“埋形河涘”，隐在洛水边；后来道俗来请，开口说法，“言满天下”。</div></li>
+<li class="key"><div class="pl">534 年前后<small>东魏天平初</small></div><div class="dot"></div><div class="ev">随东魏迁都北上新邺。道恒禅师门人归心，道恒买通官府加害，几乎致死。</div></li>
+<li class="key"><div class="pl">550 年代<small>北齐天保初</small></div><div class="dot"></div><div class="ev">隐士向居士来信“道味相师”，慧可回偈。（第八、九讲）</div></li>
+<li><div class="pl">577 年前后<small>北周灭佛及于齐地</small></div><div class="dot"></div><div class="ev">与林法师一同护持经像；“无臂林”的故事在这时前后。（第十讲）</div></li>
+<li class="leg"><div class="pl">593 年<small>宋代灯录</small></div><div class="dot"></div><div class="ev">《景德传灯录》说他晚年混迹酒肆屠门，被人诬告，受刑而死，年一百零七。道宣对他的死一字未提。</div></li>
+</ol>
+
+<h3><span class="n">八</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是以为慧可少年出家、一辈子跟着达摩。其实他四十岁才拜师，前半生是个读书人，后半生大半在邺城漂泊。二是以为“略说修道明心要法”是慧可的著作。它是净觉的一句介绍，下面的文字也夹着后来人的话。三是以为二祖生前就门庭兴旺。道宣说的恰恰相反：“末绪卒无荣嗣”。</div>
+
+<h3><span class="n">九</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>“第三”是一本以经为祖的家谱。</strong>初期禅门是背着《楞伽经》走路的；“不立文字”是后来的口号，不是一开始的样子。</li>
+<li><strong>四十岁才拜师。</strong>心里已有一片光，还肯低头找老师，“一见悦之，毕命承旨”。见地和谦虚，在他身上不打架。</li>
+<li><strong>悟了以后拿日子验货。</strong>“就境陶研，净秽埏埴”，好的坏的都当泥巴揉，揉到“不为缘陵”。</li>
+<li><strong>眼本自正，因师故邪。</strong>先记住这句，下一回的“日轮与重云”，说的就是它。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>“虽成道非新，而物贵师受。”你自己有没有过这样的时候：心里明白一件事，却因为没有头衔、没有出处，说出来没人当真？那时候你是怎么做的？</li>
+<li>“眼本自正，因师故邪。”你身上有没有哪副“眼镜”，是别人早年替你戴上的，戴久了，你以为那就是眼睛本身？</li>
+<li>道恒害他，他“初无一恨”。这跟下一回要读的“默然净坐”，是不是一回事的两面？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l2">
+<header>
+<p class="kicker brush">第二讲</p>
+<h2>一部楞伽，一句坐禅</h2>
+<p class="dek">原文：“《楞伽经》云：牟尼寂静观……不因坐禅而成佛者，无有是处。”达摩递过来的一部经，和一句说得极硬的话。</p>
+</header>
+
+<p>上一讲留了个尾巴：达摩到底把一部什么样的经，交到了这个四十岁的读书人手里？</p>
+
+<p>这一讲的正文只有两句。一句引经，引的正是那部《楞伽》；一句是断语，斩钉截铁：“十方诸佛，若有一人不因坐禅而成佛者，无有是处。”一句连着这一门的“经”，一句连着这一门的“座”。初期禅门就是靠这两条腿走路的。咱们先看经，再看座，最后看看这句硬话，怎么跟后来一块有名的砖头撞到一起。</p>
+
+<h3><span class="n">一</span>达摩递过来的一部经</h3>
+
+<div class="yuan can" data-l="续高僧传 · 慧可传">
+<p>初，达摩禅师以四卷《楞伽》授可曰：“我观汉地惟有此经，仁者依行，自得度世。”</p>
+</div>
+
+<p>这三句话，句句有分量。</p>
+
+<p>“我观汉地惟有此经”。你想想那时候的汉地：《法华》《涅槃》《华严》《维摩》、大小品《般若》，早都翻译过来了，讲经的法师一个比一个有名。道宣写达摩初来时的风气：“于时合国盛弘讲授，乍闻定法，多生讥谤。”举国上下都在讲经，忽然听说有人教禅定，不少人冷嘲热讽。就在这一片讲经声里，这位南天竺来的老和尚环顾一圈，只挑出一部，四卷，递了过去。</p>
+
+<p>“仁者依行”。不是“依讲”，是“依行”：照着它去做。“自得度世”，这个“自”字你记一笔，第五讲那句“众生识心自度，佛不度众生”，根子就在这里。</p>
+
+<p>这部经全名《楞伽阿跋多罗宝经》。“楞伽”是山名，经一开头就说“佛住南海滨楞伽山顶”，旧说就在今天的斯里兰卡；“阿跋多罗”是梵文 avatāra 的音译，意思是“入”。合起来，是佛入楞伽山说法的宝经。刘宋元嘉二十年（443），求那跋陀罗译出，慧观执笔。后来北魏菩提流支译过十卷本（513），唐代实叉难陀译过七卷本（704 年译成）。达摩这一路认准的，始终是最早、最朴素的四卷本。道宣夸它：“文理克谐，行质相贯，专唯念惠，不在话言。”文字和道理合拍，修行和实质贯通，一门心思在念和慧上，不在嘴皮子上。</p>
+
+<p>这部经不好读。苏东坡就说它“文字简古，读者或不能句”，读的人连句子都断不开。整整四卷只有一品，叫“一切佛语心品”：一切佛所说之话的那颗“心”。经里讲到“第一义心”的地方，夹着一条刘宋译场留下的小注，说这个“心”梵文叫“肝栗大”，“如树木心，非念虑心”：是树干正中那一圈木心，不是脑子里转来转去的念头。品名里的“心”，也是这个意思。读马祖时碰到过一句“楞伽经云：佛语心为宗，无门为法门”，你翻遍四卷也找不到这句原话，它是马祖从这个品名里化出来的。</p>
+
+<p>四卷里翻来覆去讲的东西很多，跟咱们这两篇最近的，有三样：</p>
+<ol>
+<li><strong>自心所现。</strong>你看见的种种境界，都是自己心里现出来的，经里叫“自心现量”。</li>
+<li><strong>如来藏。</strong>每个众生里头都藏着如来，“如大价宝，垢衣所缠”：一颗价值连城的宝珠，裹在一团脏衣服里。下一回的“日轮被云遮”，第九讲的“摩尼当瓦砾”，画的都是它。</li>
+<li><strong>离言说。</strong>“如为愚夫以指指物，愚夫观指，不得实义”：拿手指指东西给人看，那人盯着手指头。经里还让佛说，从成道那一夜到涅槃那一夜，“于其中间乃至不说一字”。第四回读“说与不说”，就从这里接。</li>
+</ol>
+
+<p>道宣说，这部经由达摩传到南北，“后行中原，惠可禅师创得纲纽，魏境文学多不齿之”。“纲纽”是渔网的总绳和绳扣，提起它，整张网就起来了。头一个把这部经的总绳抓在手里的，是慧可；可北方的读书人大多瞧不上。慧可门下的那禅师、慧满，“常赍四卷《楞伽》以为心要，随说随行”：随身总揣着这四卷，当作心的要领，说到哪儿，做到哪儿。</p>
+
+<p>你脑子里可以有这么一幅画：一个衣衫破旧的行脚僧，包袱里一只钵，一部四卷的经。<strong>早期的“楞伽师”就是这样：背着一部经，找个地方坐下来。</strong>一部经，一个座。下面这两句原文，正好一句说经，一句说座。</p>
+
+<h3><span class="n">二</span>牟尼寂静观：从经里剪下来的半首偈</h3>
+
+<div class="yuan">
+<p>《楞伽经》云：牟尼寂静观，是则远离生死，是名为不取，今世后世净。</p>
+</div>
+
+<p>这四句，是从《楞伽经》最开头剪下来的。经一开场，佛在楞伽山顶，大慧菩萨起身合掌，念了一长串偈子赞佛。末尾十句是这样的：</p>
+
+<div class="yuan can" data-l="四卷楞伽 · 卷一 大慧赞佛偈">
+<p>一切无涅槃，无有涅槃佛，无有佛涅槃，远离觉所觉。若有若无有，是二悉俱离，牟尼寂静观，是则远离生，是名为不取，今世后世净。</p>
+</div>
+
+<p>有意思的是，净觉把这十句一劈两半，分给了两个人。前半截，从“一切无涅槃”到“是二悉俱离”，放进了第一代求那跋陀罗那一章；后半截，从“牟尼寂静观”到“今世后世净”，放在第三代慧可这一章的开头。</p>
+
+<div class="duo">
+<div><b>求那跋陀罗章引的</b><span class="serif">一切无涅槃，无有涅槃佛，无有佛涅槃，远离觉所觉。若有若无有，是二悉俱离。</span>讲的是“见”：没有一个叫涅槃的东西摆在那里，有、无两边都离开。</div>
+<div><b>慧可章引的</b><span class="serif">牟尼寂静观，是则远离生死，是名为不取，今世后世净。</span>讲的是“行”：这样去看，就叫不取；不取，此世后世都清净。</div>
+</div>
+<p class="verdict">半首在师祖那里，半首在徒孙这里，合起来才是一首</p>
+
+<p>像古人的符节，一片竹子劈成两半，各拿一半，合得上才算数。净觉是不是有意这么安排，我不敢说死，也可能只是顺手。可这么一对，味道就出来了：前半截说“看见”，后半截说“做到”。光有前半截，是一套漂亮的见解；接上后半截，才是一条路。</p>
+
+<p>现在一句一句读。前半首先垫个底：“一切无涅槃，无有涅槃佛，无有佛涅槃”，没有一个叫“涅槃”的东西摆在那儿等你去拿，也没有一个“进了涅槃的佛”；“远离觉所觉”，连“能知的我”和“被知的东西”这一对也离开了；“若有若无有，是二悉俱离”，说有、说无，两头都不站。</p>
+
+<p>“牟尼寂静观”。“牟尼”是梵文 muni，本义是圣者，旧译“寂默”；释迦牟尼，就是释迦族的圣者。“寂静观”，是圣者那种安安静静的看法。<strong>注意，它是一种“观”，一种看法，不是一种坐姿。</strong>静在哪儿？静在不往“有”那头跑，也不往“无”那头跑。</p>
+
+<p>“是则远离生”。这样看，就远离了“生”。《楞伽》全经最要紧的字眼之一就是“无生”：念头也好，万法也好，你细细地看，找不到它真正“生起”的那一刻。</p>
+
+<p>“是名为不取”。这是整首偈的眼。不取，就是不去抓：不抓有，不抓无，不抓涅槃，连“我要成佛”这个念头也不抓。这三个字请你揣好，这一讲最后劝架，全靠它。</p>
+
+<p>“今世后世净”。这一辈子清净，往后也清净。</p>
+
+<div class="pi jiao"><b>校一校</b>两处。第一处在字上：经里是“是则远离生”，五个字，跟前后句一样齐；这里多了个“死”字，成了“远离生死”。偈是五言，多一字就破了格，多半是抄的人顺手添的，或者是照自己的理解改的。可这一字之差，意思挪了窝：“远离生”是看穿念头和万法本来不生，是一种看；“远离生死”是逃出轮回，像一个目的地。咱们照经读，一个“生”字就够了。第二处在标点上：大正藏的断句是“今世后世。净十方诸佛……”，把“净”字拽进了下一句，成了“净化十方诸佛”，怎么讲都不通。你手上那份阅读本断作“今世后世净。十方诸佛……”，是对的。韩愈《师说》讲，孩子开蒙，老师头一件事是“授之书而习其句读”。断句是读书的第一步，这一步点错了，整段话就歪了。</div>
+
+<h3><span class="n">三</span>一句说得极硬的话</h3>
+
+<div class="yuan">
+<p>十方诸佛，若有一人不因坐禅而成佛者，无有是处。</p>
+</div>
+
+<p>“无有是处”是佛经里的老套话，意思是“绝没有这回事”“断无此理”。“若……者，无有是处”，经里专门用来说铁定的道理。</p>
+
+<p>你掂掂这句话的分量：十方，所有的方向；诸佛，所有的佛。这么多佛里头，只要找出一个不是靠坐禅成佛的，就算我说错了。一个例外都不留。</p>
+
+<p>这句话，《最上乘论》里也有，模子一模一样，只换了两个零件：</p>
+
+<div class="duo">
+<div><b>《楞伽师资记》慧可章</b><span class="serif">十方诸佛，若有一人<mark>不因坐禅</mark>而成佛者，无有是处。</span></div>
+<div><b>《最上乘论》</b><span class="serif">三世诸佛无量无边，若有一人<mark>不守真心</mark>得成佛者，无有是处。</span></div>
+</div>
+<p class="verdict">在这一门里，“坐禅”和“守真心”是一件事的两种说法</p>
+
+<p>开场说过，慧可章跟《最上乘论》有大段文字重合。这就是你碰上的第一处，“咦，这话我见过”。十方换成三世，空间换成时间；坐禅换成守真心。<strong>两句叠起来看，就知道这一门说“坐禅”，心里想的不是腿怎么盘，是守住那颗本来的真心。</strong>坐是形式，守心是内容。</p>
+
+<p>不过也别一下子把“坐”说虚了。这一门是真坐的，还坐得很讲究。《楞伽师资记》道信章，这样教初学的人：</p>
+
+<div class="yuan can" data-l="楞伽师资记 · 道信章">
+<p>初学坐禅看心，独坐一处，先端身正坐，宽衣解带，放身纵体，自按摩七八翻，令心腹中嗌气出尽，即滔然得性清虚恬净。</p>
+</div>
+
+<p>一个人找个地方，先把身子坐端正，衣带松开，全身放下来，自己按摩七八遍，把胸腹里憋着的浊气吐干净，人一下子就清清爽爽的了。多实在，像老师傅手把手地教。</p>
+
+<p>《最上乘论》说得更具体：“若有初心学坐禅者，依《观无量寿经》，端坐正念，闭目合口，心前平视，随意近远，作一日想。”初学的人端坐，闭眼，在心前方不远不近的地方，观想一轮太阳。《观无量寿经》的十六观，第一观就是“日想”：正坐西向，对着将落的太阳看，看熟了，闭上眼也在。<strong>记住这轮太阳。</strong>下一讲开头那句“众生身中有金刚佛性，犹如日轮”，至少到了弘忍那一代，就不只是一个比方，还是坐下来真要观的那一轮。</p>
+
+<p>再往上推，达摩那里叫“壁观”。道宣写达摩教人：“如是安心，谓壁观也。”达摩讲“理入”，要人“凝住壁观，无自无他，凡圣等一，坚住不移”（道宣本和《楞伽师资记》本各有抄误，这里是两本合校的读法）。“壁观”是对着墙坐，还是心像墙壁一样立得住、风吹不进，古今说法不一。不管哪一种，“安心”两个字已经在这儿了。开场那段“将心来，与汝安”是很晚才写定的，可“安心”这个题目，道宣那里就有。</p>
+
+<p>这一门为什么把“坐”说得这么硬？要看当时的风气。慧可在邺城那些年，有位林法师讲《胜鬘经》，光挑能通三部经的听众，就挑出七百人。道宣在《习禅篇》末尾写了段议论，说达摩的“大乘壁观功业最高，在世学流归仰如市”，跟着学的人像赶集一样；紧接着一句：“然而诵语难穷，厉精盖少。”背诵谈论的多得数不清，真下苦功的少得可怜。</p>
+
+<p>把这个背景放进去，再读“若有一人不因坐禅而成佛者，无有是处”，就听得出它冲着谁：<strong>冲着那些说得天花乱坠、从来不肯坐下来的人。</strong>这是一剂药，专治“诵语难穷，厉精盖少”。</p>
+
+<h3><span class="n">四</span>两句话打架</h3>
+
+<p>好，现在把读马祖时那块砖头拿过来。</p>
+
+<div class="yuan can" data-l="景德传灯录 · 南岳怀让章">
+<p>开元中有沙门道一，住传法院，常日坐禅。师知是法器，往问曰：“大德坐禅图什么？”一曰：“图作佛。”师乃取一塼，于彼庵前石上磨。一曰：“师作什么？”师曰：“磨作镜。”一曰：“磨塼岂得成镜耶？”“坐禅岂得成佛耶？”</p>
+</div>
+
+<p>这段你熟。年轻的马祖天天坐禅，怀让问他图什么，他说图成佛；怀让就拿块砖在他庵前的石头上磨，说要磨成镜子。马祖说砖哪能磨成镜子，怀让回他一句：坐禅又哪能成佛？</p>
+
+<p>一边是“不因坐禅而成佛者，无有是处”，一边是“坐禅岂得成佛耶”。两句摆在一块儿，像两个人当面顶上了。</p>
+
+<p>顶的还不止怀让一个。敦煌本《坛经》里，慧能说：“又见有人教人坐，看心看净，不动不起，从此置功。迷人不悟，便执成颠，即有数百般如此教道者，故知大错。”有人教人坐着看心、看净，一动不动，在这上头下功夫；迷的人不明白，执着成了颠倒，这样教的有好几百家，所以知道是大错。他还给“坐禅”重下了定义：“外于一切境界上念不起为坐，见本性不乱为禅。”对着一切境界念头不起，叫坐；见到本性不乱，叫禅。人在不在蒲团上，已经不要紧了。</p>
+
+<p>慧能的弟子神会更凶。公元 732 年滑台大会上，有人提起普寂、降魔藏这些北宗大师教人“凝心入定，住心看净，起心外照，摄心内证”，神会当场一条条驳了回去。普寂，正是《楞伽师资记》排在第八代的人。</p>
+
+<p>再往前，经里也有。《维摩经》里，舍利弗在林中树下宴坐，维摩诘走过来说：“不必是坐，为宴坐也……不断烦恼而入涅槃，是为宴坐。”不是这样坐着才叫宴坐。</p>
+
+<p>这么一看，好像是两大阵营：一路说“非坐不可”，一路说“坐什么坐”。教科书上也常常这么画。可我请你先别急着站队，回到上一节那三个字。</p>
+
+<h3><span class="n">五</span>劝架：两句话其实站在一边</h3>
+
+<p>怀让问马祖的第一句话是什么？“大德坐禅图什么？”马祖答：“图作佛。”</p>
+
+<p>“图”，就是想要、想得到。<strong>坐在那儿，心里揣着一个“我要成佛”，这正是“取”。</strong>而慧可这一章开头引的那半首偈，落脚在哪里？“是名为不取”。</p>
+
+<p>你看，砖头砸的不是“坐”，是“坐着取”。怀让后面的话说得明明白白：“汝学坐禅，为学坐佛？若学坐禅，禅非坐卧；若学坐佛，佛非定相。于无住法，不应取舍。”最后落在“不应取舍”上，跟“是名为不取”是一个意思。</p>
+
+<p>再看慧可章这一头。净觉把“牟尼寂静观……是名为不取”放在那句硬话的正前面，这一门所说的坐禅，里头装的就是寂静观，就是不取，就是《最上乘论》的守真心。把这个意思代进去，那句话说的其实是：<strong>不经过“不取”而成佛的，十方诸佛里一个也没有。</strong>这话，怀让会反对吗？慧能会反对吗？不会。他们反对的，是有人把“不取”换成了一个盘腿的样子，换成了一个盯着看的“净相”，换成了一个“图作佛”的念头。</p>
+
+<p>所以这不是两句话打架，是两位大夫对着两种病，开了两张方子。慧可那个时代，病在说得多、做得少，药方是：坐下来。到了怀让、慧能的时代，坐禅已经成了显学，病变成了把坐当本事、把看心当功夫，药方就成了：别把坐当成佛。《楞伽经》自己就说过：“彼彼诸病人，良医随处方，如来为众生，随心应量说。”什么病，开什么方。</p>
+
+<p>把这几百年里关于“坐”的话排一排，就是一张药方单子：</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>谁</th><th>眼前的病</th><th>开的药</th></tr></thead>
+<tbody>
+<tr><td class="h">维摩诘</td><td>舍利弗把宴坐当成躲进林子</td><td class="q">不必是坐，为宴坐也</td></tr>
+<tr><td class="h">达摩、慧可</td><td>合国盛弘讲授；诵语难穷，厉精盖少</td><td class="q">如是安心，谓壁观也；不因坐禅而成佛者，无有是处</td></tr>
+<tr><td class="h">慧满</td><td>把“心”当成一个样子去抓</td><td class="q">诸佛说心，令知心相是虚妄法</td></tr>
+<tr><td class="h">《最上乘论》</td><td>坐不出境界就发慌</td><td class="q">若不得定……亦不须怪，但于行住坐卧中常了然守本真心</td></tr>
+<tr><td class="h">慧能、神会</td><td>看心看净，不动不起</td><td class="q">念不起为坐，见本性不乱为禅</td></tr>
+<tr><td class="h">怀让</td><td>坐禅图作佛</td><td class="q">禅非坐卧，佛非定相</td></tr>
+<tr><td class="h">苏轼</td><td>得一句一偈，自谓了证</td><td class="q">回头老老实实读四卷《楞伽》</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>单子的最后一行，离慧可已经五百多年了。北宋元丰八年（1085），苏东坡亲手写了一部四卷《楞伽》，金山的佛印禅师请人刻了版，东坡为它写了篇题记。他说那时学禅的人“务从简便，得一句一偈，自谓了证”，抓住一句半句就说自己悟了，弄得妇人孩子都拍着手说说笑笑地争着谈禅。病又翻到了另一头：这回是不读也不坐，光剩一张嘴。东坡开的药，正是达摩当年递过去的那部经。<strong>所以你要问哪句话对，先得问它是对着什么病说的。</strong></p>
+
+<div class="pi"><b>插一句</b>还有几件小事，可以给这场架作证。被砖头敲醒的马祖，后来还坐不坐？《景德传灯录》写他临终，“沐浴讫，跏趺入灭”，洗了澡，盘腿坐着走的。怀让从没叫他别坐，只叫他别“图”。反过来，说“非坐不可”的这一门，自己也早就在敲“坐相”了。同在《楞伽师资记》里，弘忍问弟子：“汝正在寺中坐禅时，山林树下亦有汝身坐禅不？一切土木瓦石亦能坐禅不？”你在寺里坐禅的时候，山林树下也有你在坐吗？土木瓦石也会坐禅吗？第七代神秀那一章里也有一问：“汝向……树枝头坐禅去时得不？”你到树枝梢上去坐禅，行不行？再往前，慧可的再传弟子慧满早就说过：“诸佛说心，令知心相是虚妄法。今乃重加心相，深违佛意。”佛说心，是要你知道心的样子是虚妄的；如今倒好，又往上加一层心的样子，这跟佛意正相反。道宣在七世纪中叶就记下了这句话，比敦煌本《坛经》批“看心看净”，早了一百多年。</div>
+
+<h3><span class="n">六</span>慧可自己坐不坐？</h3>
+
+<p>说了半天别人，回到慧可本人。老实说，他怎么坐、坐多久，最早的材料一个字也没留下。能摸到的，只有几道侧影。</p>
+
+<p>一道是那禅师。道宣写他跟慧可出家以后，“惟服一衣一钵，一坐一食，以可常行，兼奉头陀”：只有一件衣、一只钵，一天只在一个座位上吃一顿。“以可常行”，多半是说这本是慧可平常的样子，那禅师照着做，还兼修头陀苦行。这里的“一坐一食”说的是吃饭的规矩，不是坐禅；可你看得出这一门过的是什么日子：简单到了骨头里。</p>
+
+<p>一道是慧满。他“一衣一食，但畜二针，冬则乞补，夏便通舍”，冬天衣服破了讨块布补上，夏天连那点衣物也舍掉；“住无再宿”，同一个地方不住第二晚。贞观十六年（642），他在洛阳南边会善寺旁的柏树坟地里过夜，碰上雪深三尺。第二天一早进寺，昙旷法师吃了一惊，问他从哪儿来，派人去找他坐过的地方：“四边五尺许，雪自积聚，不可测也。”四周五尺来宽，雪自己堆在那里，谁也说不清是怎么回事。慧满最后“无疾坐化”，没病没痛，坐着走了。</p>
+
+<p>这两位都是慧可的徒子徒孙。从他们身上倒推回去，慧可这一门的“坐”，不像寺院里定时定点的功课，更像一种活法：一衣一钵，到处走，在哪儿都能坐下来，坐完又走。第一讲读过道宣那句“就境陶研，净秽埏埴”，拿日常的境界来烧炼自己。坐和走，在他们那里本来就连着。</p>
+
+<p>还有一处，就在这一章的末尾。慧可章从“不因坐禅而成佛”开头，却在《华严经》那一大段“东方入正受，西方三昧起”里收尾：在东方入定，在西方出定；“童子身入正受，于壮年身三昧起”，小时候入的定，长大了才出来。<strong>一章文字，开头是一个座，结尾是满世界的座。</strong>这个首尾呼应，咱们留到第十一讲细看。</p>
+
+<h3><span class="n">七</span>“此经四世之后变成名相”</h3>
+
+<p>最后说一句让人心里发沉的话。道宣写道，慧可每回说完法，都要叹一声：</p>
+
+<div class="yuan can" data-l="续高僧传 · 慧可传">
+<p>每可说法竟，曰：“此经四世之后变成名相，一何可悲。”</p>
+</div>
+
+<p>“名相”，名称和概念。一部本来叫人去“行”的经，传过四代，会变成一堆名词术语，供人分析、讲解、背诵。八世纪的《历代法宝记》把这句话放到慧可临刑前，说他讲“我法至第四祖，化为名相”，“语已悲泪”，说完流下泪来。</p>
+
+<p>这话应验得很快。道宣在法冲传里排过一张楞伽师的名单：慧可往下，有一批人“并口说玄理，不出文记”，只在嘴上讲，不写书；可紧跟着另一批，名字后面都挂着小注：“出抄四卷”“出疏五卷”“疏八卷”“疏十卷”。我粗粗加了一下，光慧可一脉往下两三代，给这部四卷的经写的抄、疏，就有五十多卷。</p>
+
+<p>最妙的是法冲本人。学生苦苦求他把经义写出来，他说：“义者道理也。言说已麁，况舒在纸，麁中之麁矣。”道理一说出口就已经粗了，再写到纸上，是粗上加粗。话说得多好。然后呢？道宣接着写：“事不获已，作疏五卷，题为《私记》，今盛行之。”实在推不掉，还是写了五卷，叫《私记》，如今正流行。</p>
+
+<p>你别笑他，咱们这一壶茶，说到底也在做“名相”。一句“牟尼寂静观”，被我掰成了这么多段。所以慧可那声叹息，我每读一回，脸上都有点发烫。补救的办法只有一个，也是这一章后面要说的“读者暂看，急须并却”：看完了，放下讲义，自己坐一会儿。</p>
+
+<h3><span class="n">八</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是以为“不因坐禅而成佛者，无有是处”说的是盘腿坐够了时辰就能成佛。这一门的坐，里头装的是寂静观、不取、守真心，腿只是门口。二是以为南宗“不教人坐”就是不坐。怀让没叫马祖站起来，马祖临终还是盘腿坐着走的；慧能批的是“看心看净，不动不起”的执着。三是以为禅宗一开始就不读经。达摩亲手递了一部经，那禅师、慧满随身揣着它。四是把“牟尼寂静观”想成找个清静地方闭眼观想。寂静静在离开有无两边，是一种看法；找清静地方是另一回事，第四讲读“密室灯”时再说。</div>
+
+<h3><span class="n">九</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>一部经，一个座。</strong>初期禅门两条腿走路：经告诉你往哪儿看，座让你真的去看。</li>
+<li><strong>寂静观就是不取。</strong>坐禅的分量在不取，不在腿；“图作佛”的坐，恰恰是取。</li>
+<li><strong>同一件事，看病下药。</strong>慧可的硬话治“说多做少”，怀让的砖头治“坐着求佛”。两句话站在一边。</li>
+<li><strong>名相会自己长出来。</strong>读得再透，也记得放下讲义，自己去坐一坐。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>“诵语难穷，厉精盖少。”有没有哪个道理，你说起来头头是道，却一次也没真做过？</li>
+<li>“大德坐禅图什么？”你做一件好事、练一门功夫的时候，心里是不是也在等一个“成了”？那个“图”，是推着你走，还是拴着你？</li>
+<li>今天找五分钟，什么也不图，就坐一坐。坐完问问自己：刚才那五分钟里，我“取”了什么没有？</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r2"><span class="brush">第二回</span><b>日与云</b></div>
+
+<section class="lec" id="l3">
+<header>
+<p class="kicker brush">第三讲</p>
+<h2>金刚佛性，犹如日轮</h2>
+<p class="dek">原文：“《十地经》云：众生身中有金刚佛性……大涅槃日，自然明净。”一轮日，几层云，一阵风，还有一盏关在瓶里的灯。</p>
+</header>
+
+<p>第二回开讲。开场时递给你的三根线头，第一根“日与云”，就在这一讲。</p>
+
+<p>这一段是整篇《略说》的底子，也是慧可章跟《最上乘论》重合得最长的一段。字面不难懂，难的是它抄得乱：一百五十来个字里，有四五处要校。咱们照老规矩，原文切成小块，先把字校干净，再把比方一样一样拆开看。开场那个疑团，“云到底要不要扫”，这一讲会第一次正面碰上它。</p>
+
+<h3><span class="n">一</span>众生身中有金刚佛性</h3>
+
+<div class="yuan">
+<p>《十地经》云：众生身中有金刚佛<i class="b">性</i>，犹如日轮，体明圆满，庆<i class="z">广</i>大无边。</p>
+</div>
+
+<p>先校两个字。“金刚佛”后面漏了一个“性”：《最上乘论》同一句作“金刚佛性”，下文也说“佛性圆照”。“庆大无边”是“广大无边”：繁体的“慶”和“廣”都顶着一个“广”字头，草草一写就混了。紧跟着的《华严经》引文，“庆大如法界”又错了一次。同一个错在一页里出现两回，多半是抄手的手惯，或者他照着抄的那个底本就是这样。</p>
+
+<p>字校好了，一个词一个词看。</p>
+
+<p>“众生身中”。不是“众生心中”，是“身中”，就在这副身体里头。这个说法朴素得近乎笨拙，可它有它的力气：佛性不在天上，不在经里，也不在老师那儿。第七讲会读到“坐禅有功，身中自证”，又是“身中”。这一门说话，总把东西落在身上。</p>
+
+<p>“金刚”，梵文 vajra，最坚硬、打不坏的东西。《涅槃经》有一品叫《金刚身品》，说“如来身者，是常住身、不可坏身、金刚之身”。<strong>“金刚佛性”，就是打不坏的佛性。</strong>这三个字是整段的地基：后面说云遮、说雾障，说得再凶，都碰不着这个“打不坏”。</p>
+
+<div class="pi"><b>插一句</b>《涅槃经》里还有个故事，正好拿来给“金刚佛性”作注。王家有个大力士，眉心长着一颗金刚珠。一次跟人摔跤，被人一头撞在额上，珠子陷进了皮肉里，他一点不知道，只觉得那里长了个疮。医生一看就明白，问他：你额上的珠子呢？力士大惊，以为珠子丢了，哭了起来。医生说珠子就在你皮里，他不信。医生便拿起一面镜子照他的脸，“珠在镜中，明了显现”。经里说，众生的佛性也是这样，被烦恼盖住了，就以为没有。你记住这面镜子，第六讲会读到“涅槃镜”。</div>
+
+<p>“犹如日轮，体明圆满，广大无边”。像一轮太阳：本身是亮的，这叫“体明”；一点不缺，这叫“圆满”；大到没有边，这叫“广大无边”。上一讲说过，东山门下教初学的人坐禅，要“作一日想”，在心前观一轮太阳。到这里你就明白，他们为什么偏偏挑太阳来观：在这一门的话里，佛性本来就是一轮日。</p>
+
+<p>这轮太阳落到日子里，是个什么？我用一个笨办法帮自己体会“体明”。你生气的时候，心里有时会闪过一下“我在生气”；走神走了半天，忽然回过神来，“刚才走神了”。那个“知道”，本身没在生气，也没在走神；气来了它知道，气走了它也知道。<strong>它像太阳：不跟着云跑，可云来云去，都在它的光里。</strong>这只是我借来帮你体会的一道门缝，别当成定论；可从这道门缝往里看，“体明圆满”就不再只是天上的一句漂亮话了。</p>
+
+<h3><span class="n">二</span>这句“经”，经里找不到</h3>
+
+<p>说是《十地经》，我就去翻了。罗什译的《十住经》，竺法护译的《渐备一切智德经》，六十卷和八十卷《华严经》里的《十地品》，尸罗达摩译的《十地经》，还有世亲的《十地经论》，全翻了一遍，都没有“众生身中有金刚佛性，犹如日轮”这句话。项目里读《最上乘论》的那份讲义，也碰到了同一个结果。</p>
+
+<p>那它从哪儿来？翻的过程里，倒碰上一处很巧的地方。《十地经论》开卷不久，有一句解释：</p>
+
+<div class="yuan can" data-l="十地经论 · 卷一（大正藏第二十六册 126 页上栏）">
+<p>此真如观内智圆满普照法界，犹如日轮光遍世界故。</p>
+</div>
+
+<p>“圆满”，“犹如日轮”，都在这儿了。再往后看几行，同一页的中栏，金刚藏菩萨从定中起来，开口第一段话里有这么两句：</p>
+
+<div class="yuan can" data-l="十地经论 · 卷一（同页中栏）">
+<p>是诸菩萨愿善决定无杂不可见，广大如法界，究竟如虚空。</p>
+</div>
+
+<p>“广大如法界，究竟如虚空”，正是慧可章紧接着引的那句“《华严经》云”。<strong>一句“十地经云”，一句“华严经云”，在原书里是同一页上的邻居。</strong>我的猜想是：说这段话的人，对《十地经》开头那一片烂熟于心，凭记忆把论里的日轮和经里的广大揉在一起，又添上“佛性”“五阴重云”这些自己的话，说成了“《十地经》云”。这是猜想，你听听就好。可它至少提醒咱们一件事：早期禅门引经，常常是凭记忆、取大意，“经云”两个字后面，未必是原文。</p>
+
+<p>还有一层背景。慧可后半生待的邺城，正是当时研究《十地经论》的重镇，人称“地论师”。东魏、北齐两朝的僧官首领法上，北齐时做到昭玄大统，“所部僧尼二百余万”，一管将近四十年。道宣说他“讲《十地》《地持》《楞伽》《涅槃》等部，轮次相续，并著文疏”。<strong>同一部《楞伽》，在大统手里是讲席上的课本，配着文疏；在慧可手里，是包袱里的“心要”。</strong>上一讲那声“此经四世之后变成名相”，放回这样一座城里去听，味道就更重了。</p>
+
+<h3><span class="n">三</span>两本并排读</h3>
+
+<p>先别往下拆比方，把这一整段跟《最上乘论》并排放一回。不同的地方我用朱色衬出来：</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>《楞伽师资记》慧可章（校后）</th><th>《最上乘论》</th></tr></thead>
+<tbody>
+<tr><td class="q">《十地经》云：众生身中有金刚佛性，犹如日轮，体明圆满，广大无边。</td><td class="q">《十地经》云：众生身中有金刚佛性，犹如日轮，体明圆满，广大无边。</td></tr>
+<tr><td class="q">只为五阴<mark>重云覆障，众生不见</mark>。</td><td class="q">只为五阴<mark>黑云之所覆</mark>，</td></tr>
+<tr><td class="q"><mark>若逢智风，飘荡五阴，重云灭尽，佛性圆照，焕然明净。</mark></td><td>（无）</td></tr>
+<tr><td class="q"><mark>《华严经》云：广大如法界，究竟如虚空。</mark></td><td>（无）</td></tr>
+<tr><td class="q">亦如瓶内灯光，不能<mark>照外</mark>；</td><td class="q">如瓶内灯光不能<mark>照辉</mark>。</td></tr>
+<tr><td class="q">亦如世间云雾，八方俱起，天下阴暗，<mark>日光岂得明净</mark>？</td><td class="q">譬如世间云雾八方俱起，天下阴闇，<mark>日岂烂也，何故无光</mark>？</td></tr>
+<tr><td class="q"><mark>日光</mark>不坏，只为云雾<mark>障</mark>。</td><td class="q"><mark>光元</mark>不坏，只为云雾<mark>所覆</mark>；</td></tr>
+<tr><td class="q">一切众生清净<mark>性</mark>，亦复如是。</td><td class="q">一切众生清净<mark>之心</mark>亦复如是，</td></tr>
+<tr><td class="q">只为攀缘妄念诸见，烦恼重云，<mark>覆障圣道，不能显了</mark>。</td><td class="q">只为攀缘妄念烦恼诸见<mark>黑云所覆</mark>。</td></tr>
+<tr><td class="q">若妄念不生，<mark>默然净坐</mark>，<mark>大涅槃日</mark>，自然<mark>明净</mark>。</td><td class="q">但能<mark>凝然守心</mark>，妄念不生，<mark>涅槃法</mark>自然<mark>显现</mark>。</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>摆出来，三件事一眼就看见。</p>
+
+<p>第一，这是同一段文字，连那句找不到出处的“十地经云”都一模一样。两边不大可能各自碰巧引错同一句经，要么一边抄了另一边，要么两边都从一个更早的本子来。</p>
+
+<p>其实还有第三个证人。《少室六门》第二门《破相论》，敦煌本题作《观心论》，学者多认为是神秀的作品，里头也引了这句“《十地经》云”，连“如瓶内灯光，不能显现”都一并搬了过去。<strong>三本书引同一句查不到的经，说明它在弘忍、神秀这一路人里，是一句人人会背的话。</strong>项目里读《少室六门》的那份讲义，碰到它时可以回头对一对。</p>
+
+<p>第二，慧可章多出两句：“智风”那一句，和《华严经》那一句。《最上乘论》这一段是问答体，学生问“何知自心本来清净”，老师拿这段话作答，文气很顺。慧可章像是在同一个底本上又添了几笔。谁添给谁，光凭这一段断不了，咱们照开场说的，当作这一路人共用的话来读。</p>
+
+<p>第三，最后一行。慧可章说“默然净坐”，《最上乘论》说“凝然守心”。<strong>上一讲那对零件又出现了：这边是“坐”，那边是“守心”。</strong>两本书在“坐”和“守心”之间来回换，换得这么顺手，说明在他们心里，这本来就是一件事。</p>
+
+<h3><span class="n">四</span>五阴重云，一阵智风</h3>
+
+<div class="yuan">
+<p>只为五荫重云覆障，众生不见。若逢智风，飘荡五荫，重云灭尽，佛性圆照，焕然明净。</p>
+</div>
+
+<figure class="fig">
+<div class="pair">
+<svg viewBox="0 0 320 250" role="img" aria-label="太阳被几层云遮住，地上一片阴暗">
+<text class="lab" x="160" y="24" text-anchor="middle">只为五阴重云覆障</text>
+<circle class="sun" cx="160" cy="118" r="46"/>
+<path class="cloud" transform="translate(112,132)" d="M-80,20 a25,25 0 0 1 20,-35 a32,32 0 0 1 55,-12 a28,28 0 0 1 50,8 a28,28 0 0 1 35,39 z"/>
+<path class="cloud" transform="translate(212,114)" d="M-80,20 a25,25 0 0 1 20,-35 a32,32 0 0 1 55,-12 a28,28 0 0 1 50,8 a28,28 0 0 1 35,39 z"/>
+<path class="cloud" transform="translate(166,164) scale(.9)" d="M-80,20 a25,25 0 0 1 20,-35 a32,32 0 0 1 55,-12 a28,28 0 0 1 50,8 a28,28 0 0 1 35,39 z"/>
+<line class="soft" x1="20" y1="212" x2="300" y2="212"/>
+<text class="lab s" x="160" y="240" text-anchor="middle">天下阴暗，众生不见</text>
+</svg>
+<svg viewBox="0 0 320 250" role="img" aria-label="一阵风把云吹散，太阳照亮天下">
+<text class="lab" x="160" y="24" text-anchor="middle">若逢智风，重云灭尽</text>
+<g class="ray">
+<line x1="216" y1="118" x2="230" y2="118"/><line x1="208.5" y1="90" x2="220.6" y2="83"/><line x1="188" y1="69.5" x2="195" y2="57.4"/><line x1="160" y1="62" x2="160" y2="48"/><line x1="132" y1="69.5" x2="125" y2="57.4"/><line x1="111.5" y1="90" x2="99.4" y2="83"/><line x1="104" y1="118" x2="90" y2="118"/><line x1="111.5" y1="146" x2="99.4" y2="153"/><line x1="132" y1="166.5" x2="125" y2="178.6"/><line x1="160" y1="174" x2="160" y2="188"/><line x1="188" y1="166.5" x2="195" y2="178.6"/><line x1="208.5" y1="146" x2="220.6" y2="153"/>
+</g>
+<circle class="sun" cx="160" cy="118" r="46"/>
+<path class="soft" d="M12,82 Q44,68 78,80"/><path class="soft" d="M70,74 L78,80 L70,86"/>
+<path class="soft" d="M12,156 Q44,170 78,158"/><path class="soft" d="M70,152 L78,158 L70,164"/>
+<text class="lab z" x="40" y="124" text-anchor="middle">智风</text>
+<path class="cloud" transform="translate(282,62) scale(.38)" d="M-80,20 a25,25 0 0 1 20,-35 a32,32 0 0 1 55,-12 a28,28 0 0 1 50,8 a28,28 0 0 1 35,39 z"/>
+<path class="cloud" transform="translate(290,176) scale(.32)" d="M-80,20 a25,25 0 0 1 20,-35 a32,32 0 0 1 55,-12 a28,28 0 0 1 50,8 a28,28 0 0 1 35,39 z"/>
+<line class="soft" x1="20" y1="212" x2="300" y2="212"/>
+<text class="lab s" x="160" y="240" text-anchor="middle">佛性圆照，焕然明净</text>
+</svg>
+</div>
+<figcaption>日光不坏，只为云雾障。左右两幅，是同一轮太阳。</figcaption>
+</figure>
+
+<p>“五荫”就是“五阴”，写本把“阴”写成了带草字头的“荫”。这不算错字，古写本里常这样写，敦煌本《坛经》也作“五荫”。而且写得巧：荫，是树荫，是遮盖。</p>
+
+<p>五阴，后来玄奘新译叫“五蕴”：色、受、想、行、识。色是身体和一切有形的东西，受是苦乐的感受，想是印象和概念，行是种种心念的造作，识是分别了知。老译为什么用“阴”字？比慧可晚一辈的智顗，在《摩诃止观》里解释过：“阴者，阴盖善法。”阴，就是把好东西盖住。你看，<strong>遮太阳的云，不是从外头飘来的，就是“我”自己这一身一心。</strong>身体的累，情绪的起伏，脑子里的概念，一层一层，叠成了“重云”。</p>
+
+<p>“众生不见”。注意措辞：不是“佛性不在”，是“众生不见”。太阳好好的，是地上的人看不见。</p>
+
+<p>“若逢智风”。这个“逢”字要多看一眼：风是碰上的，不是自己造出来的。《坛经》说得更明白：“忽遇惠风吹散卷尽云雾……遇善知识，开真正法，吹却迷妄。”惠风从哪儿来？从善知识那里来。刚才那个力士的故事，经里也说众生“不能亲近善知识故，虽有佛性皆不能见”。慧可自己，四十岁那年“遇”达摩，碰上的就是这一阵风。</p>
+
+<p>不过风也不是人人都得等。第五代道信说过一段很宽厚的话：有人细细一看，心就明净了；有人要一年，有人要三五年；“或可因人为说，即悟解；或可永不须说得解”，有人要别人点一句才明白，有人一辈子用不着谁来说。风从哪儿来，什么时候来，没有定规。</p>
+
+<p>可这里要留一个心眼。<strong>老师能给你一阵风，给不了你一个太阳。</strong>太阳本来是你的。这句话先放在这里，第五讲读“众生识心自度，佛不度众生”，它会再站出来。</p>
+
+<p>“飘荡五阴，重云灭尽，佛性圆照，焕然明净”。风一吹，云散尽了，佛性的光四面八方照开，一下子明亮起来。“焕然”两个字有声音，像天一下子放晴了。</p>
+
+<h3><span class="n">五</span>瓶里的灯，八方的雾</h3>
+
+<div class="yuan">
+<p>亦如瓶内灯光，不能照外；亦如世间云雾，八方俱起，天下阴暗，日光起<i class="z">岂</i>得明净？日光不坏，只为云雾障。</p>
+</div>
+
+<p>又换了两个比方。</p>
+
+<p>先说瓶里的灯。灯是好好点着的，光一分不少，可它在一只瓶子里，照不到外面去。毛病不在灯，在瓶。这瓶子是什么，文里没说。我自己读，它像那层“我”的壳子：光在里头好好的，就是透不出来，照不到别人，也照不亮自己脚下的路。云雾是天气，来了会走；瓶子却是随身带着的。两个比方，一个说遮蔽是暂时的，一个说遮蔽有时候是一副结构。</p>
+
+<p>顺便记一笔：再往下读几行，会碰到“密室中灯”。同样是把灯关起来，瓶里的灯是坏事，照不出去；密室里的灯却是好事，风吹不着。一章文字里，同一个零件被拿来干了两件相反的活。这正是开场说的，要把比方当小机器拆，看它在哪儿管用。第四讲咱们细看。</p>
+
+<p>再说云雾。“八方俱起，天下阴暗”，四面八方都起了雾，天底下一片阴暗。下面一句，写本作“日光起得明净”，读不通。《最上乘论》这里是“日岂烂也，何故无光”，太阳难道烂掉了吗，为什么没有光？对照一看，“起”是“岂”的同音错字。“日光岂得明净？”这时候阳光哪里明亮得起来？是一句反问。</p>
+
+<p>“天下阴暗”四个字也值得停一停。云遮的是太阳，暗下来的却是整个天下：山是灰的，路是灰的，人的脸也是灰的。你心里压着一片云的时候，看什么都不顺眼，这时候人最容易以为是天下出了毛病。其实天下什么也没变，变的只是头顶那一片。</p>
+
+<p>然后是这一段里我最看重的一句：</p>
+
+<p class="verdict">日光不坏，只为云雾障</p>
+
+<p>阳光没有坏，只是被云雾挡住了。你仔细体会这个“障”：云挡在太阳和人之间，它碰不着太阳，更弄不脏太阳。《楞伽师资记》达摩章里有一句，把这层意思说得更透：“空中云雾，终不能染污虚空，然能翳虚空，不得明净。”云雾永远染不脏虚空，只能遮住它，让它看着不明净。<strong>“翳”和“染”是两回事：翳是隔着，染是弄脏。</strong>云对太阳，只能翳，不能染。</p>
+
+<h3><span class="n">六</span>三代人，同一片云</h3>
+
+<div class="yuan">
+<p>一切众生清净性，亦复如是。只为攀缘妄念诸见，烦恼重云，覆障圣道，不能显了。</p>
+</div>
+
+<p>比方说完，落到人身上。</p>
+
+<p>“攀缘”，攀是往上爬，缘是缠着东西。心像一根藤，见什么缠什么，缠上了就往上爬。“妄念”，虚妄的念头。“诸见”，种种见解、主张、成见。第一讲那句“眼本自正，因师故邪”，老师给你装上的那副眼镜，就算在“诸见”里头。<strong>连“我懂了”“我有见地”，也可能是一片云。</strong></p>
+
+<p>“覆障圣道，不能显了”。往前翻两代，同一片云早就飘着了。第一代求那跋陀罗说：</p>
+
+<div class="yuan can" data-l="楞伽师资记 · 求那跋陀罗章">
+<p>大道本来广遍，圆净本有，不从因得。如似浮云底日光，云雾灭尽，日光自现。</p>
+</div>
+
+<p>第二代达摩说，连“不能显了”四个字都一模一样：</p>
+
+<div class="yuan can" data-l="楞伽师资记 · 达摩章">
+<p>深信含生凡圣同一真性，但为客尘妄覆，不能显了。</p>
+</div>
+
+<p>求那跋陀罗说“浮云底日光”，云底下的太阳，云散了自己就出来；达摩说“客尘妄覆”，客尘，是做客的灰尘，不是主人，来了还要走。到慧可这里，是“烦恼重云，覆障圣道，不能显了”。三代人，一片云，一轮日。净觉编这本家谱，大概就是想让你看见这条线：一代传一代的，不是一套说法，是同一幅画。</p>
+
+<h3><span class="n">七</span>大涅槃日，自然明净</h3>
+
+<div class="yuan">
+<p>若忘<i class="z">妄</i>念不生，默然净坐，大涅槃日，自然明净。</p>
+</div>
+
+<p>“忘”是“妄”的错字，两个字下面都是一个“亡”，读音也近。“若妄念不生”，要是虚妄的念头不再生起。</p>
+
+<p>“默然净坐”。默然，不出声；净坐，清清静静地坐着。你留意，它没说“看心”，没说“观净”，没说要盯着什么。就是安静地坐。</p>
+
+<p>安静地坐，到底怎么个坐法？还是道信，在《楞伽师资记》里有一段话，正好给这四个字作注。有人问他怎样才能“心得明净”，他一口气说了一串“不”：</p>
+
+<div class="yuan can" data-l="楞伽师资记 · 道信章">
+<p>亦不念佛，亦不捉心，亦不看心，亦不计心，亦不思惟，亦不观行，亦不散乱，直任运，亦不令去，亦不令住，独一清净，究竟处心自明净。</p>
+</div>
+
+<p>不念佛，不抓心，不看心，不盘算，不思量，不观想，也不散乱；就这么任它运行，不赶它走，也不留它住。最后一句“心自明净”，跟慧可章的“自然明净”是一个意思。你看，连“看心”都在这张“不”的单子上。上一讲劝的那场架，道信这里早有了答案。</p>
+
+<p>“大涅槃日，自然明净”。涅槃在这里不是一个要去的地方，是一轮太阳，本来就挂在那儿。最要紧的是“自然”两个字：<strong>太阳是自己亮的，不是你坐亮的。</strong>你能做的只是一件“减法”：不再往天上添云。添云的手停了，天自己会晴。这跟上一讲的“不取”是一个道理，你连“让太阳快点出来”这个念头也别去抓，抓的那一下，又是一片云。</p>
+
+<h3><span class="n">八</span>那么，云要不要扫？</h3>
+
+<p>好，现在可以正面碰一碰开场那个疑团了。</p>
+
+<p>读到这里，你会觉得这一段分明是“扫云派”：要智风吹，要重云灭尽，要妄念不生，要默然净坐。可同一段里又说“日光不坏”“金刚佛性”，太阳从来没坏过。那到底是要扫，还是不用扫？</p>
+
+<p>你大概已经想起那两首有名的偈了。《坛经》里，神秀在南廊墙上写：“身是菩提树，心如明镜台，时时勤拂拭，莫使有尘埃。”慧能请人在旁边写了一首，敦煌本的原文是：</p>
+
+<div class="verse"><span>菩提本无树，明镜亦无台，</span><span>佛性常清净，何处有尘埃？</span></div>
+
+<p>今天大家熟悉的“本来无一物”，是后来的本子改出来的。最早的敦煌本，第三句是“佛性常清净”。你把它跟这一讲对一对：“佛性常清净”，不就是“日光不坏”吗？而“时时勤拂拭”，不就是“若逢智风……重云灭尽”吗？<strong>后来分成两派吵了一千年的两首偈，在慧可章这一段里，是挨着坐的。</strong>还有个巧事：神秀题偈的那面南廊墙，弘忍本来是请了画师，要在上面画《楞伽经》的变相图的。</p>
+
+<p>这个疑团，这一讲我不替你解开，只给你两条线索，揣着往下走。一条就在刚才那两个字，“自然”：太阳从来不靠扫，扫的人顶多是不再添云。另一条在“五阴”：云是“我”自己这一身一心叠出来的，那么扫云的又是谁？</p>
+
+<p>再透一点风给你：到了黄檗，比方又挪了一步。项目里读《传心法要》的那份讲义里有这么一段：“如大日轮照四天下，日升之时，明遍天下，虚空不曾明；日没之时，暗遍天下，虚空不曾暗。”黄檗说，心不像太阳，像虚空；明和暗都是来来去去的天气，虚空从来不曾明，也不曾暗。从“日”挪到“空”，这一步怎么迈出去的，第五回、第六回咱们慢慢走到。</p>
+
+<h3><span class="n">九</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是把佛性想成身体里一团发光的东西，像胸口揣着个小太阳。“日轮”是比方，说的是它本来明白、本来完整；东山门下观日，是拿它当门，不是当家。二是把云当成外来的敌人。云是五阴，是自己这一身一心；而且云只能翳，不能染，用不着恨它。三是把“妄念不生”做成硬压念头。压，是又往天上添了一片更厚的云；这里说的是不添。四是把“《十地经》云”当成原文照录。早期禅门引经常凭记忆、取大意，碰到读着别扭的引文，先查一查。</div>
+
+<h3><span class="n">十</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>日光不坏，只为云雾障。</strong>最糟糕的日子里，也只是阴天，不是太阳没了。</li>
+<li><strong>云只能翳，不能染。</strong>烦恼挡得住光，弄不脏光。</li>
+<li><strong>风是碰上的，太阳是自己的。</strong>好老师、好书、一句话，能给你一阵风；太阳从来不在他们那里。</li>
+<li><strong>自然明净。</strong>你不用把太阳弄亮，只要停下往天上添云的手。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>最近一次心里“天下阴暗”的时候，你是觉得太阳没了，还是觉得太阳被遮住了？这两种想法，日子过起来一样吗？</li>
+<li>你的“五阴重云”里，哪一层最厚？是身体的累，是一种情绪，还是一个怎么也放不下的想法？</li>
+<li>下回烦躁的时候，试一次“不添云”：不去压它，也不再往上添一句话、一个念头。看看会怎么样。</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l4">
+<header>
+<p class="kicker brush">第四讲</p>
+<h2>冰与水，风中灯</h2>
+<p class="dek">原文：“俗书云：冰生于水而冰遏水……如密室中灯，则解破暗，昭物分明。”一块冰，两盏灯，还有那堵墙该砌在哪儿。</p>
+</header>
+
+<p>上一讲停在“大涅槃日，自然明净”。这一讲的原文很短，统共八十个字：一句“俗书”上的老话，说冰和水；一对灯，一盏在风里，一盏在密室里。字少，可这是整章里最耐拆的两台小机器。咱们拆慢一点，看它们在哪儿管用，在哪儿会卡住，零件又是从哪儿搬来的。</p>
+
+<h3><span class="n">一</span>“俗书云”：一句来路不明的老话</h3>
+
+<div class="yuan">
+<p>俗书云：冰生于水而冰遏水，冰伴<i class="z">泮</i>而水通；妄起于真而妄迷真，妄尽而真现。</p>
+</div>
+
+<p>先校一个字。“冰伴而水通”，“伴”当作“泮”。泮，是冰化开，《诗经》里有“迨冰未泮”，趁着冰还没化。“伴”“泮”右边都是一个“半”，读音一样，偏旁一个单人、一个三点水，抄手一走神就换了。</p>
+
+<p>“俗书”，就是佛经以外的世间书。第一讲说过，慧可“外览坟素，内通藏典”，四十岁以前是个饱读外典的人，开口引一句俗书，倒很像他。可这句话出自哪部书，我得老实交代：没找到。中国古书里说冰和水的，最有名的是《荀子·劝学》：“冰，水为之，而寒于水。”冰是水变的，却比水还冷。可荀子是拿它夸学生胜过老师，跟这里不是一个意思。我又去翻了几部最爱收罗名言的大书，早些的《弘明集》《广弘明集》，晚些的《宗镜录》《万善同归集》，都没有这一句。也许只有前半截“冰生于水而冰遏水，冰泮而水通”是俗书上的话，后半截“妄起于真”云云，是引的人顺手接上的佛理。这都是猜，咱们先读它说了什么。</p>
+
+<h3><span class="n">二</span>冰就是水</h3>
+
+<p>一句一句来。</p>
+
+<p>“冰生于水”。冰是水结成的，不是从外头搬来的另一种东西。对下半句：“妄起于真”，妄念也不是外来的，是真心自己冻住了。</p>
+
+<p>“而冰遏水”。遏，是挡住。冰结成了，反过来挡住了水：河一封冻，就不流了。对下半句：“而妄迷真”，妄念是从真心起的，起来了，反倒把真心迷住了。</p>
+
+<p>“冰泮而水通”。冰一化，水就通了。“妄尽而真现”，妄念尽了，真心就现出来。</p>
+
+<p>你把这台机器跟上一讲那台比一比。日和云是两样东西：云是云，日是日，云散了，日露出来。冰和水却是一样东西的两种样子。<strong>冰化开，什么也没扔掉，冰自己就变成了你要的水。</strong>这一步挪得可不小。开场那个疑团，“云到底要不要扫”，到了冰这里松动了一下：冰用不着扫出门去，化开就是。第三根线头“本来不二”，在这块冰上露了个头。</p>
+
+<p>那冰怎么化？这台机器还藏着一层意思，原文没说，可你一想就明白：拿锤子砸冰，砸出来的是一地冰碴，还是冰。化冰得靠暖，靠日头慢慢晒。上一讲说，硬压念头，是往天上又添了一片更厚的云；在冰这里，是同一个道理：<strong>砸不化，只能暖化。</strong></p>
+
+<p>那点暖从哪儿来？把两台机器摆在一块儿就明白了：化冰的，正是上一讲那轮太阳。上一讲说，太阳一直在，只是被云遮着；这一讲说，冰本来是水，只是冻住了。一个说“本来有”，一个说“本来是”，两台机器在这儿咬上了：日头一出来，冰自己就化。用不着另找一把锤子，也用不着另生一个火炉，你要的那点暖，就是你本来有的那点光。</p>
+
+<p>紧接着一句：</p>
+
+<div class="yuan">
+<p>即心海澄清，法身空净也。</p>
+</div>
+
+<p>“即”，就是说。冰化水通，说的就是心海澄清，法身空净。“心海”这个说法，《楞伽经》里有一首偈：“藏识海常住，境界风所动，种种诸识浪，腾跃而转生。”心像一片海，外境的风一吹，起了种种念头的浪。风停了，海自己澄下来。“法身空净”，法身空空净净，什么也不缺，也什么都不沾。第六讲读“波浪灭，水性不坏”，这片海还会回来。</p>
+
+<h3><span class="n">三</span>一块冰的家谱</h3>
+
+<p>冰和水这个比方，不是慧可章的独家货。从慧可那个时代往后，一千多年里，好几位大师都拿它说过话。我把查到的几条排成一张单子，你顺着往下看：</p>
+
+<div class="scroll">
+<table class="stack nw">
+<thead><tr><th>谁说的</th><th>大约什么时候</th><th>原话</th><th>冰比什么</th></tr></thead>
+<tbody>
+<tr><td class="h" data-l="谁说的">俗书（慧可章引）</td><td data-l="大约什么时候">六世纪</td><td class="q" data-l="原话">冰生于水而冰遏水，冰泮而水通</td><td data-l="冰比什么">妄念</td></tr>
+<tr><td class="h" data-l="谁说的">智顗《摩诃止观》</td><td data-l="大约什么时候">594年开讲</td><td class="q" data-l="原话">无明转，即变为明，如融冰成水，更非远物，不余处来</td><td data-l="冰比什么">无明</td></tr>
+<tr><td class="h" data-l="谁说的">净觉《楞伽师资记》序</td><td data-l="大约什么时候">八世纪初</td><td class="q" data-l="原话">以水况冰，体何有异？冰由质碍，喻众生系缚；水性虚通，等佛性之圆净</td><td data-l="冰比什么">众生的系缚</td></tr>
+<tr><td class="h" data-l="谁说的">《悟性论》（托名达摩）</td><td data-l="大约什么时候">年代不明</td><td class="q" data-l="原话">若舍却冰，即无别水；若弃却众生，则无别菩提</td><td data-l="冰比什么">众生</td></tr>
+<tr><td class="h" data-l="谁说的">南阳慧忠</td><td data-l="大约什么时候">八世纪</td><td class="q" data-l="原话">譬如寒月，水结为冰；及至暖时，冰释为水。众生迷时结性成心，众生悟时释心成性</td><td data-l="冰比什么">迷时的心</td></tr>
+<tr><td class="h" data-l="谁说的">延寿《宗镜录》</td><td data-l="大约什么时候">十世纪</td><td class="q" data-l="原话">遇冷成冰而有硬用……虽成硬用而不失濡性……暖融成濡</td><td data-l="冰比什么">本识</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>这张单子，我挑四处跟你细说。</p>
+
+<p>头一处，智顗。他比慧可小五十来岁，两人的晚年叠在一块儿，一个在北，一个在南，用的却是同一块冰。智顗还多说了半句：“更非远物，不余处来。”明，不是从远处搬来的，也不是从别的地方来的，就是这块冰自己化开。</p>
+
+<p>第二处，净觉。编这部《楞伽师资记》的人，自己在全书的序里就用了这块冰：冰是众生的系缚，水是佛性的圆净，“体何有异”，本体哪里有两样？这就是说，当年拿到这部书的人，在序里先见了一回冰，翻到慧可章又见一回。编书的人，大概很喜欢这个比方。</p>
+
+<p>第三处，《悟性论》。这篇收在《少室六门》里，挂着达摩的名字，学者大都认为是后人写的，年代说不准。它把话说得最干脆：“若舍却冰，即无别水。”你要是把冰扔了，就再也没有别的水了。<strong>想把妄念整个扔掉、另找一颗干净心的人，扔掉的正是自己要找的那点水。</strong>它说完冰，隔几句就是“众生度佛，佛度众生，是名平等”。这个话头先记下，第五讲读“众生识心自度，佛不度众生”时再接。</p>
+
+<p>第四处，慧忠和延寿，正好替上面那句“暖化”作证。慧忠说“及至暖时，冰释为水”，靠的是暖，不是锤。延寿把水的好处数了十条，其中三条说冰：遇冷成冰，有了硬的用处；“虽成硬用而不失濡性”，冰再硬，水那点湿润的本性一点没丢；“暖融成濡”，暖一融，又软回来。<strong>冰冻得再结实，也没有一刻不是水。</strong>这跟上一讲的“日光不坏”是一个意思，换了个季节说。</p>
+
+<div class="pi"><b>插一句</b>这块冰后来一直化到了日本。十八世纪的白隐禅师写《坐禅和赞》，开头四句的大意是：众生本来是佛，好比水和冰；离了水就没有冰，离了众生就没有佛。原文是日文，这里译的是意思。日本的禅堂里，至今还常常唱它。</div>
+
+<h3><span class="n">四</span>这台机器在哪儿会卡住</h3>
+
+<p>好，夸完了，该找毛病了。把比方当机器拆，最要紧的就是找它卡住的地方。</p>
+
+<p>冰化成水，水还会不会再结冰？会。天一冷，又冻上了。那么妄尽真现以后，妄会不会再起来？要是“妄起于真”，真心既然起过一回妄，凭什么不会起第二回？</p>
+
+<p>这个问题，唐代真有人当众问过。武则天时有位复礼法师，写了一首偈，“问天下学士”：</p>
+
+<div class="yuan can" data-l="宗镜录 · 引复礼法师真妄偈">
+<p>真法性本净，妄念何由起？从真有妄生，此妄安可止？无初即无末，有终应有始。无始而无终，长怀懵兹理。</p>
+</div>
+
+<p>真心本来清净，妄念从哪儿来？要是妄念是从真心生出来的，那它怎么止得住？没有开头，就该没有结尾；有了结尾，就该有个开头。这一问问得狠，一百多年以后，华严宗的澄观、宗密还在接着答。宗密答了一首还不放心，又补一首，前头交代为什么要补：“人多谓真能生妄，故疑妄不穷尽。”好多人以为真心能生出妄念，所以疑心妄念永远断不干净。这不就是咱们这块冰会不会再冻的问题吗？他补的那首，开头两句正好拿来给这句俗书挑刺：</p>
+
+<p class="verdict">不是真生妄，妄迷真而起</p>
+
+<p>不是真心生出了妄念，是妄念迷了真心才起来的。你拿它跟俗书对一对：俗书说“妄起于真而妄迷真”，宗密把前半截“起于真”删了，只留后半截“迷真”。一删，冰水这台机器的毛病就躲过去了：妄不是真结成的冰，只是一场看错。</p>
+
+<p>《楞严经》里富楼那也问过同一件事：佛已经觉悟了，山河大地这些有为的东西，什么时候还会再生出来？佛先打了个比方：一个人在村子里迷了路，把南当成北。这迷是从哪儿来的？富楼那自己答得好：“迷本无根”，迷没有根。有人一指，他明白了。“此人纵迷，于此聚落更生迷不？”他还会在这个村子里再迷一回吗？不会。经里接着又换了两台机器：“如金矿杂于精金，其金一纯，更不成杂；如木成灰，不重为木。”金子炼纯了，不会再变回矿石；木头烧成灰，不会再长回木头。</p>
+
+<p>你看，冰水机器卡住的地方，经论就换一台金矿机器、一台灰烬机器顶上去。<strong>没有哪个比方能一口气跑到底。</strong>慧可这一章为什么比方一个接一个，日、云、灯、冰、镜、金、泥团、波浪，一样还没说完又换一样？道理就在这里：每台机器只管一段路。</p>
+
+<h3><span class="n">五</span>一块冰，四种脾气</h3>
+
+<p>再多看冰一眼。同一块冰，在不同人手里，脾气完全不同。</p>
+
+<p>在这句俗书里，冰是坏的：它挡住水，是妄。</p>
+
+<p>可《大智度论》最后一卷里，冰是好的：“如水，寒风未至，未成为冰，则无坚用；若成冻冰，能有所蹈。”水没冻上的时候软塌塌的，什么也托不住；冻结实了，人可以在上面走。那里是拿冰比三昧：散乱的心像水，收摄住了，像冰，有了承重的力气。</p>
+
+<p>到了唐代的寒山，冰和水谁也不坏：“欲识生死譬，且将冰水比。水结即成冰，冰消返成水。已死必应生，出生还复死。冰水不相伤，生死还双美。”冰是死，水是生，冰水不相伤，生死两样都好。</p>
+
+<p>最妙的是第四种，就在慧可章自己后头。读到“画饼”那一段，又冒出来一回冰：“读者暂看，急须并却。若不舍还，同文字学，则何异煎流水以求冰，煮沸汤而觅雪。”书看一看就得放下；不放下，就成了文字之学，好比把流水放在锅里煎，想煎出冰来；把开水接着煮，想煮出雪来。这一回，冰成了你要找的东西，文字之学倒成了一锅越煮越烫的水。同一章里，冰换了个座位。第七讲咱们细看这口锅。</p>
+
+<p>一块冰，一回是妄，一回是定，一回是生死，一回是煮不出来的好东西。所以读比方，别把它的好坏钉死了，要看人家拿它说什么。</p>
+
+<h3><span class="n">六</span>两盏灯</h3>
+
+<div class="yuan">
+<p>故学人依文字语言为道者，如风中灯，不能破暗，焰焰谢灭；若净坐无事，如蜜<i class="z">密</i>室中灯，则解破暗，昭物分明。</p>
+</div>
+
+<p>又一个同音字：“蜜室”是“密室”。蜜是蜂蜜，抄手大概是听写或默写时写岔了。</p>
+
+<p>“学人依文字语言为道者”。学人，学道的人。依文字语言为道，把文字语言当成道本身。这半句有来头。《楞伽经》卷四说：“诸菩萨摩诃萨依于义，不依文字。若善男子、善女人依文字者，自坏第一义，亦不能觉他。”菩萨靠的是义，不是文字；靠文字的人，自己把第一义弄坏了，也没法叫别人觉悟。慧可这个“依文字”，跟《楞伽》那句“依文字者”，连字眼都一样。</p>
+
+<p>这样的人，“如风中灯，不能破暗，焰焰谢灭”：像风口上点的灯，照不破黑暗，火苗一跳一跳，一朵一朵地灭下去。“谢”是花谢的谢。这四个字写得真好，你几乎看得见那火苗。替慧可写传的道宣，在《续高僧传·习禅篇》的总论里，骂过一种光在嘴上谈定的风气，有八个字正好跟这盏风中灯配对：“神用没于词令，定相腐于唇吻。”心的妙用淹死在辞令里，禅定的样子烂在嘴皮子上。</p>
+
+<p>“若净坐无事”。净坐，上一讲说过了。“无事”，不是闲得没事干，是心里不揣着事，不忙着抓什么。后来临济说“无事是贵人”，是这个“无事”长大了的样子。</p>
+
+<p>“如密室中灯，则解破暗，昭物分明”。“解”字要留意，在唐人嘴里是“会”“能”的意思，李白“月既不解饮”，就是月亮不会喝酒。“则解破暗”，就能破开黑暗；“昭物分明”，把屋里的东西照得清清楚楚。</p>
+
+<p>这两盏灯，也有来历。《大智度论》卷十七讲禅定，说的几乎就是这一句：</p>
+
+<div class="yuan can" data-l="大智度论 · 卷十七">
+<p>譬如然灯，灯虽能照，在大风中不能为用；若置之密宇，其用乃全。散心中智慧亦如是，若无禅定静室，虽有智慧，其用不全；得禅定则实智慧生。</p>
+</div>
+
+<p>你注意龙树这里的配法：灯是智慧，密室是禅定。智慧本身是亮的，可心一散乱，就像灯摆在大风口上，有光也用不上；得了禅定，等于给灯围上一间屋子，光才用得全。<strong>所以“密室”原来不是一间真屋子，是定。</strong></p>
+
+<p>更巧的是《大智度论》最后一卷。那一段说，有人听法时“句句解说，散乱心中，但有智慧，不名三昧”，一句一句地讲解，心却是散的，那只是知解，算不得三昧；接着就是：“如风中灯不能照明，在静室闭门，明乃遍照。”再往下一句，就是刚才那块“若成冻冰，能有所蹈”的冰。<strong>慧可章这两台机器，冰和灯，在《大智度论》里就是挨着摆的。</strong>只是冰的脾气在两边正好反过来。慧可章是不是从这里化出来的，我不敢断定，可“句句解说”对“依文字语言为道”，对得实在太齐了。</p>
+
+<p class="verdict">一句话，两部书：“依文字”像《楞伽》，两盏灯像《大智度论》</p>
+
+<div class="pi"><b>插一句</b>《大智度论》最后一卷这一段，讲的是萨陀波仑菩萨，汉译又叫常啼菩萨。他为了求般若，等老师昙无竭出定，站了整整七年；为了供养老师，拿刀刺左臂出血，割下右腿上的肉。第十讲读“雪过于膝”，读慧可那条左臂，咱们还要请这位菩萨出来。</div>
+
+<h3><span class="n">七</span>那堵墙，该砌在哪儿</h3>
+
+<p>现在回到上一讲留下的那个小疑问。</p>
+
+<p>上一讲读“瓶内灯光，不能照外”，关起来的灯是坏事；这一讲读“密室中灯，昭物分明”，关起来的灯却是好事。同一个零件，一章之内干了两件相反的活。怎么回事？</p>
+
+<p>你看墙砌在哪儿。瓶子的墙，砌在灯和外面的东西之间，风是挡住了，光也出不去，所以“不能照外”。密室的墙，砌在风和灯之间，风进不来；屋子里头，灯和东西之间什么也没隔着，所以“昭物分明”。</p>
+
+<figure class="fig">
+<div class="pair">
+<svg viewBox="0 0 320 250" role="img" aria-label="灯关在瓶子里，风进不来，光也出不去，瓶外的东西一片昏暗">
+<text class="lab" x="160" y="24" text-anchor="middle">瓶内灯光，不能照外</text>
+<path class="soft" d="M10,100 Q30,90 52,100"/><path class="soft" d="M45,95 L52,100 L45,106"/>
+<path class="soft" d="M10,140 Q30,130 52,140"/><path class="soft" d="M45,135 L52,140 L45,146"/>
+<text class="lab s" x="30" y="178" text-anchor="middle">风</text>
+<circle class="glow" cx="140" cy="160" r="42"/>
+<g class="ray"><line x1="157" y1="166" x2="171" y2="166"/><line x1="123" y1="166" x2="109" y2="166"/><line x1="125.3" y1="157.5" x2="113.2" y2="150.5"/><line x1="131.5" y1="151.3" x2="124.5" y2="139.2"/><line x1="140" y1="149" x2="140" y2="135"/><line x1="148.5" y1="151.3" x2="155.5" y2="139.2"/><line x1="154.7" y1="157.5" x2="166.8" y2="150.5"/></g>
+<path class="wall" d="M124,58 L156,58 L156,82 C196,94 206,128 202,162 C198,192 178,206 140,206 C102,206 82,192 78,162 C74,128 84,94 124,82 Z"/>
+<path class="ink" d="M118,184 Q140,198 162,184 Z"/>
+<path class="sun" d="M140,150 C132,162 133,174 140,180 C147,174 148,162 140,150 Z"/>
+<path class="dim" d="M232,184 L254,184 L251,207 L235,207 Z"/>
+<rect class="dim" x="262" y="196" width="34" height="11"/><rect class="dim" x="266" y="185" width="28" height="11"/>
+<line class="soft" x1="20" y1="208" x2="304" y2="208"/>
+<text class="lab s" x="160" y="238" text-anchor="middle">墙在灯和万物之间</text>
+</svg>
+<svg viewBox="0 0 320 250" role="img" aria-label="灯放在密室里，墙挡住了风，屋里的东西照得清清楚楚">
+<text class="lab" x="160" y="24" text-anchor="middle">密室中灯，昭物分明</text>
+<path class="soft" d="M10,100 Q30,90 52,100"/><path class="soft" d="M45,95 L52,100 L45,106"/>
+<path class="soft" d="M10,140 Q30,130 52,140"/><path class="soft" d="M45,135 L52,140 L45,146"/>
+<text class="lab s" x="30" y="178" text-anchor="middle">风</text>
+<rect class="glow" x="74" y="58" width="232" height="150"/>
+<g class="ray"><line x1="169" y1="166" x2="208" y2="166"/><line x1="166.5" y1="175.5" x2="200.2" y2="195"/><line x1="133.5" y1="175.5" x2="99.8" y2="195"/><line x1="131" y1="166" x2="92" y2="166"/><line x1="133.5" y1="156.5" x2="99.8" y2="137"/><line x1="140.5" y1="149.5" x2="121" y2="115.8"/><line x1="150" y1="147" x2="150" y2="108"/><line x1="159.5" y1="149.5" x2="179" y2="115.8"/><line x1="166.5" y1="156.5" x2="200.2" y2="137"/></g>
+<path class="wall" d="M72,208 L72,56 L308,56 L308,208"/>
+<path class="ink" d="M128,184 Q150,198 172,184 Z"/>
+<path class="sun" d="M150,150 C142,162 143,174 150,180 C157,174 158,162 150,150 Z"/>
+<path class="lit" d="M232,184 L254,184 L251,207 L235,207 Z"/>
+<rect class="lit" x="262" y="196" width="34" height="11"/><rect class="lit" x="266" y="185" width="28" height="11"/>
+<line class="soft" x1="20" y1="208" x2="304" y2="208"/>
+<text class="lab s" x="160" y="238" text-anchor="middle">墙在风和灯之间</text>
+</svg>
+</div>
+<figcaption>同是把灯关起来，要看墙砌在哪儿。</figcaption>
+</figure>
+
+<p class="verdict">墙要砌在风和灯之间，不能砌在灯和万物之间</p>
+
+<p>你要是较真，会问：密室的墙，不也把屋外的东西挡在外头了吗？问得好。你看龙树那段灯的话，前后是怎么接的：世间的快乐都是无常的，菩萨“因此发大悲心，欲以常乐涅槃利益众生”；常乐涅槃从实智慧生，实智慧从禅定生；然后才是那盏灯；灯说完了，才说“以是故，菩萨虽离众生，远在静处，求得禅定”。进屋，是为了把灯养稳，好提着它出来。<strong>密室是一段路，不是一个家。</strong></p>
+
+<p>这话落到日子里，就是“静”的分寸。找一段安静的时间、一个清净的地方坐下来，是为了挡风，不是为了跟世界断开。道宣在《习禅篇》的议论里替静处说过话：“托静求心，则散心易摄”，借着安静去找心，散乱的心容易收回来。这是实在话，初学的人尤其需要一间密室。可要是坐得越久越嫌人吵，越来越看不惯外面的事，那间密室就悄悄变成了一只瓶子。延寿在《宗镜录》的自序里说过这种人：“唯欲厌喧斥动……虽云味静冥空，不知埋真拒觉。”一心只想躲开吵闹、排斥动静，嘴上说品味寂静、冥合虚空，不知道自己正在把真心埋起来，把觉悟挡在门外。他打的比方，又是一块冰：“不异足水助冰，投薪益火。”大冷天往冰上浇水，冰只会越冻越厚。《维摩经》里维摩诘说舍利弗“不必是坐，为宴坐也”，《坛经》说“道须通流，何以却滞”，敲的都是这只瓶子。</p>
+
+<h3><span class="n">八</span>从密室，到风口，到灯本身</h3>
+
+<p>墙的事还没完。慧可以后，这堵墙又挪过两回。</p>
+
+<p>头一回挪，在《最上乘论》里。上一讲咱们对过，《最上乘论》跟慧可章共用日轮、重云、瓶内灯那一段，可冰和这两盏灯，它一句也没有。它不讲密室，讲风口：</p>
+
+<div class="duo">
+<div><b>慧可章</b><span class="serif">若净坐无事，如密室中灯，则解破暗，昭物分明。</span>先找一间屋，把风挡在外头。</div>
+<div><b>《最上乘论》</b><span class="serif">能于行住坐卧及对五欲、八风不失此心者……此是行人磨炼佛性处。</span>风口就是磨刀石，八风正是用功的地方。</div>
+</div>
+
+<p>八风，是利、衰、毁、誉、称、讥、苦、乐：得了好处，吃了亏，背后挨骂，背后受夸，当面被捧，当面被讥，吃苦，享乐。《最上乘论》说：“八风吹不动者，真是珍宝山也。”这不是跟慧可章唱反调，《最上乘论》照样教初学的人“端坐正念，闭目合口”；可它把落脚点放到了风口上：屋里养稳的灯，要拿到风里去试。</p>
+
+<p>第二回挪，在《坛经》里。同是灯的比方，配法又变了：</p>
+
+<div class="duo">
+<div><b>《大智度论》</b><span class="serif">灯虽能照，在大风中不能为用；若置之密宇，其用乃全。</span>灯是慧，屋是定：定是护着慧的一间屋子，是两样东西。</div>
+<div><b>敦煌本《坛经》</b><span class="serif">如灯光，有灯即有光，无灯即无光。灯是光之体，光是灯之用。</span>灯是定，光是慧：定是灯，慧是它的光，名有两个，体只一个。</div>
+</div>
+<p class="verdict">从“屋里的灯”到“灯和它的光”：定和慧，从两样变成了一样</p>
+
+<p>慧能那里，房子不见了，墙化进了灯本身。灯自己稳，就不怕风，也用不着屋子。这一步怎么走过去的，第六回读《华严》“东方入正受，西方三昧起”时，你会看见慧可章自己就在往这边走。</p>
+
+<div class="pi"><b>插一句</b>你有没有留意，“风”也有好几种脾气。上一讲的“智风”是好风，吹散重云；这一讲的大风是坏风，吹灭灯火；《楞伽》的“境界风”吹在心海上，掀起念头的浪；到了《最上乘论》，八风成了磨炼佛性的地方。风还是那阵风，要看它吹的是什么，也要看你站在哪儿。</div>
+
+<h3><span class="n">九</span>风不在字里，在“依”字里</h3>
+
+<p>最后替文字说句公道话，也替咱们自己说一句。“依文字语言为道者，如风中灯”，那咱们这一壶茶，一个字一个字地读，岂不就是在风口上点灯？</p>
+
+<p>我是这么读的：风不在“文字语言”里，在那个“依”字里。把文字当成道本身，靠它、指望它、在上面安家，这才是风。拿文字当火柴，点着了灯，就把火柴放下，那它是帮忙的。</p>
+
+<p>这个读法，有达摩给我撑腰。《楞伽师资记》达摩章讲“理入”，头一句就是“藉教悟宗”：借着经教，悟到宗旨。你看，达摩用的是“藉”，不是“依”。藉是借，借来用一用；依是靠，靠上去就不起来了。同一段后头还有半句：“更不随于言教”，悟了以后，就不再跟着言教跑。<strong>藉，是过河用船；依，是上了岸还把船扛在肩上。</strong>《最上乘论》也说：“要须了四依乃穷实相，若依文执则失真宗。”南阳慧忠那段冰水的话，开口第一句也是数落对方“汝但依语而不依义”。一千多年里，大家盯着的都是这个“依”字：该依的是义，不是语。</p>
+
+<p>《楞伽》说的“如为愚夫以指指物，愚夫观指，不得实义”，毛病也不在手指，在盯着手指不放。这件事，第四回读“画饼”“数宝”“读者暂看，急须并却”，咱们要整整花一回来说。</p>
+
+<h3><span class="n">十</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是把这句“俗书”当成经文，或者当成慧可自己的话。它的出处至今没查到，照实说就好。二是把冰当成坏东西，恨不得砸碎。冰就是水，舍了冰，就没有别的水；砸，只能砸出一地冰碴。三是把“密室”想成关起门来与世隔绝。墙是挡风的，不是挡人的；挡了人，密室就成了瓶子。四是把“依文字语言为道者，如风中灯”读成不要读书。病在“依”，不在“字”。五是以为每个比方都能一路说到底。冰会再冻，灯会再灭，比方卡住了，就换一台机器。</div>
+
+<h3><span class="n">十一</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>冰就是水。</strong>你要找的那个“真”，不在妄念之外；化开就是。</li>
+<li><strong>砸不化，只能暖化。</strong>跟念头较劲，只会结出更多冰碴；那点暖，就是你本来有的光。</li>
+<li><strong>墙砌在风和灯之间。</strong>静是为了挡风，不是为了跟世界断开。</li>
+<li><strong>密室是一段路，不是一个家。</strong>屋里养稳的灯，终归要提到风里去。</li>
+<li><strong>病在“依”，不在“字”。</strong>文字是火柴，是渡船，用完了就放下。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>你心里有没有一块冻了很久的冰，一个结了好些年的念头，你一直想把它砸碎？要是换成“暖”，它会怎么样？</li>
+<li>你一天里有没有一间“密室”：一段时间、一个地方，风吹不进来？它最近有没有悄悄变成一只瓶子？</li>
+<li>八风里头，哪一阵最容易把你的灯吹得一跳一跳？</li>
+<li>读这份讲义的时候，你是在“依”着文字，还是在拿它当火柴点灯？</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r3"><span class="brush">第三回</span><b>自己度自己</b></div>
+
+<section class="lec" id="l5">
+<header>
+<p class="kicker brush">第五讲</p>
+<h2>众生识心自度</h2>
+<p class="dek">原文：“若了心源清净，一切愿足……口说得，心不得，终不免逐业受形。”一句狠话：佛不度众生。还有一句更扎心的：口说得，心不得。</p>
+</header>
+
+<p>第二回咱们看了两台机器：太阳一直在，冰本来是水。说到这儿，你心里大概会冒出一个不太客气的问题：既然什么都是现成的，我怎么还在这儿？这件事到底谁来办？第三回就回答这个问题，答得很干脆：你自己。这一讲的原文一百二十来个字，里头有整章最硬的一句话：“众生识心自度，佛不度众生。”</p>
+
+<h3><span class="n">一</span>一个“了”字，办完四件事</h3>
+
+<div class="yuan">
+<p>若了心源清净，一切愿足，一切行满，一切皆辨<i class="z">办</i>，不受后有。</p>
+</div>
+
+<p>先校一个字。“一切皆辨”的“辨”当作“办”。繁体的“辨”和“辦”长得很像，两边都是“辛”，中间一个是刀，一个是力。《最上乘论》同一句正作“辦”。</p>
+
+<p>“若了心源清净”。了，是明白、看透，不是“了结”，也不是“做到”。心源，心的源头，就是第三讲那轮日。看透了这个源头本来清净，下面四件事一口气就办完了。</p>
+
+<p>哪四件？“一切愿足”，发过的愿都满了，比如“众生无边誓愿度”那四句大愿。“一切行满”，该修的行都修圆了，比如六度万行。“一切皆办”，该做的事都做完了。“不受后有”，不再有下一生。你细看，后两句是老话。阿含经里，比丘证了阿罗汉，常说这么四句：“我生已尽，梵行已立，所作已作，自知不受后有。”有的译本把“所作已作”译成“所作已办”。<strong>慧可把菩萨的“愿”和“行”、阿罗汉的“办”和“不受后有”捆在一起，全挂在一个“了”字上。</strong></p>
+
+<p>这听起来太便宜了吧？一个“了”就顶得上千生万劫的修行？你先别急着皱眉。《楞严经》里有个演若达多，一天早上照镜子，爱煞了镜子里那张有眉有眼的脸，回头一想，我自己的头怎么看不见眉眼，一定是妖怪，吓得满城狂跑。他的头丢了吗？没丢。他要的不是一颗新头，是停下来。经里说：“狂性自歇，歇即菩提……不从人得，何藉劬劳肯綮修证？”狂劲一歇，就是菩提，不是从别人那里得来的。<strong>“了”就是这一歇。</strong>不是凭空多得了什么，是不再跑了。</p>
+
+<p>项目里另一份讲义读黄檗，他把这话推得更远：“设使恒沙劫行六度万行，得佛菩提，亦非究竟。”就算你恒河沙那么多劫修六度万行，修成了佛菩提，也不是究竟。慧可是说“了”了就满了，黄檗是说不“了”，修多少也不满。两句话一正一反，说的是一件事。</p>
+
+<h3><span class="n">二</span>两本又并排</h3>
+
+<p>照老规矩，先把这一段跟《最上乘论》摆在一块儿。不同的地方用朱色衬出来：</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>《楞伽师资记》慧可章（校后）</th><th>《最上乘论》</th></tr></thead>
+<tbody>
+<tr><td class="q">若了<mark>心源清净</mark>，一切愿足，一切行满，一切皆办，不受后有。</td><td class="q">若了<mark>此心源者，一切心义自现</mark>、一切愿<mark>具</mark>足、一切行满、一切皆办，不受后有。</td></tr>
+<tr><td class="q"><mark>得此法身者</mark>，恒沙<mark>众生</mark>，莫过有一；行<mark>亿亿劫中，时有一人，与此相应耳</mark>。</td><td class="q"><mark>闻而能行者</mark>，恒沙<mark>众中</mark>莫过有一；行<mark>而能到者，亿叉劫中希有一人</mark>。</td></tr>
+<tr><td>（紧接着）</td><td>（中间隔着一大段讲“无记心”的问答）</td></tr>
+<tr><td class="q">若<mark>精诚</mark>不内发，三世中纵值恒沙诸佛，无所为。</td><td class="q"><mark>《经》云：众生若情诚</mark>不内发者，于三世纵值恒沙诸佛，无所<mark>能</mark>为。</td></tr>
+<tr><td class="q"><mark>是知</mark>众生识心自度，佛<mark>不</mark>度众生。</td><td class="q"><mark>《经》云：</mark>众生识心自度，佛<mark>不能</mark>度众生。</td></tr>
+<tr><td class="q">佛若能度众生，过去逢无量恒沙诸佛，何故<mark>我</mark>不成佛？</td><td class="q">若佛能度众生者，过去诸佛恒沙无量，何故<mark>我等</mark>不成佛也？</td></tr>
+<tr><td class="q">只是精诚不内发，<mark>口说得，心不得，终不免逐业受形</mark>。</td><td class="q">只是情诚不<mark>自</mark>内发，<mark>是故沉没苦海</mark>。</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>这回能看出四件事。</p>
+
+<p>第一，又是同一段文字，只是在《最上乘论》里拆成了两截，中间隔着一大段问答；在慧可章里，两截是连着的。</p>
+
+<p>第二，<strong>《最上乘论》把那两句标作“经云”，慧可章没有“经云”，用的是“是知”。</strong>一个是引经为证，一个是自己下结论。是哪部经？我没查到，跟第三讲那句“十地经云”一样，这一路人引经常常凭记忆、取大意。可这一字之差，味道就变了：“是知”，是说这道理用不着翻经去证，前面那句一摆，你自己就该知道了。</p>
+
+<p>第三，几个小字。《最上乘论》的“佛不能度”，这边是“佛不度”；“我等”，这边是“我”；“情诚”，这边是“精诚”。这三处，咱们下面一处一处说。</p>
+
+<p>第四，最后一句。《最上乘论》说“是故沉没苦海”，慧可章说“口说得，心不得，终不免逐业受形”。<strong>“口说得，心不得”这六个字，是慧可章自己的。</strong>这一讲最扎心的话，就在这六个字里。</p>
+
+<h3><span class="n">三</span>恒沙众生，莫过有一</h3>
+
+<div class="yuan">
+<p>得此法身者，恒沙众生，莫过有一；行亿亿劫中，时有一人，与此相应耳。</p>
+</div>
+
+<p>先说断句。写本连着写，“莫过有一行，亿亿劫中”，读起来别扭。对照《最上乘论》就清楚了：那边是三级台阶，“闻而能行者，恒沙众中莫过有一；行而能到者，亿叉劫中希有一人”。听到的人里，能去做的，恒河沙里挑不出一个；去做的人里，能走到的，亿劫里难得一人。慧可章这里只剩两级，那个“行”字就落在后半句的头上。</p>
+
+<ol class="chain">
+<li>闻<small>听得到</small></li><li>行<small>恒沙里难有一个</small></li><li class="me">到<small>亿劫里难得一人</small></li>
+</ol>
+<p class="chainlab">《最上乘论》的三级台阶。慧可章这里只剩两级，“行”字落在了后半句。</p>
+
+<p>这话吓人不吓人？吓人。上一回刚说人人都有一轮太阳，这一回又说恒河沙那么多人里挑不出一个，岂不是自相矛盾？</p>
+
+<p>不矛盾。你注意它用的词：“与此相应”。难的不是“有”，是“相应”。“相应”这个词，在佛经里常常是“瑜伽”的意译，就是对上、合上、调到一个频道上。打个比方，电台一直在播，满屋子都是电波，可收音机的旋钮没拧到那个频道，你就只听见一片沙沙声。电波不稀罕，拧对的人稀罕。</p>
+
+<p>那为什么拧对的人这么少？下一句就说了：精诚不内发。</p>
+
+<h3><span class="n">四</span>精诚：一个从《庄子》里来的词</h3>
+
+<div class="yuan">
+<p>若精诚不内发，三世中纵值恒沙诸佛，无所为。</p>
+</div>
+
+<p>“精诚”，《最上乘论》作“情诚”，就差一个偏旁，一个米字旁，一个竖心旁。两个都讲得通：情诚，是情意真；精诚，是专一到了头的真。慧可章这个“精诚”，我觉得有来头。慧可年轻时“外览坟素”，灯录说他“博览群书，善谈玄理”，还常叹气：“庄易之书，未尽妙理。”《庄子》他是读熟了的，只是嫌它没说到头。《庄子·渔父》里，孔子问一个打鱼的老人，什么叫“真”，老人答：</p>
+
+<div class="yuan can" data-l="庄子 · 渔父">
+<p>真者，精诚之至也。不精不诚，不能动人。故强哭者虽悲不哀，强怒者虽严不威，强亲者虽笑不和。……真在内者，神动于外，是所以贵真也。</p>
+</div>
+
+<p>真，就是精诚到了头。不精不诚，动不了人。硬哭出来的，再悲也不哀；硬发的火，再凶也不威；硬装的亲热，笑着也不和。<strong>“真在内者，神动于外”，这不就是慧可说的“内发”吗？</strong>他嫌《庄子》“未尽妙理”，这个词倒留下了，还往前推了一步：庄子说真在内才能动人，慧可说精诚内发才能自度。顺便提一句，第八讲读向居士那封信，还会在这篇《渔父》里碰上一个怕自己影子的人。</p>
+
+<p>这段话有一层要紧的意思：<strong>精诚是装不出来的。</strong>上一讲说冰“砸不化，只能暖化”，精诚也一样，咬着牙硬撑出来的“精诚”，就是《庄子》说的“强哭”，看着悲，里头不哀。那真的精诚是什么样子？像渴。真渴了，用不着谁劝你喝水。第十讲读慧可站在雪里那一夜，你会看见渴到了头是什么样子。</p>
+
+<p>“三世中纵值恒沙诸佛，无所为”。三世，过去、现在、未来。值，碰上。就算你三世里碰上恒河沙那么多的佛，也什么都做不成。第三讲说“若逢智风”，风是碰上的。这里补了一句：光碰上还不够。风吹来了，你得自己把窗子打开。</p>
+
+<h3><span class="n">五</span>佛不度众生</h3>
+
+<div class="yuan">
+<p>是知众生识心自度，佛不度众生。</p>
+</div>
+
+<p>“识心”。这个“识”不是八识的识，是动词，认得。识心，就是认得自己的心。《坛经》说“识自本心，是见本性”，《最上乘论》说“若能自识本心……即自见佛性也”，都是这个“识”。</p>
+
+<p>“自度”。度，就是渡，从此岸到彼岸。自度，自己把自己渡过去。</p>
+
+<p>“佛不度众生”。刚才表里那个小字，在这儿要停一停：《最上乘论》说佛“不能”度，慧可章说佛“不”度。</p>
+
+<div class="duo">
+<div><b>佛不能度</b>说的是本事。好比医生医术再高，药得你自己吃，饭得你自己咽。不是佛不想，是这件事没法替。</div>
+<div><b>佛不度</b>说的是这件事本来的样子。《金刚经》：“汝等勿谓如来作是念：我当度众生……实无有众生如来度者。”佛心里压根没有“我在度你”这回事。</div>
+</div>
+
+<p>“不能度”这一层，《法华经》里有个现成的故事。一位良医出门在外，孩子们误喝了毒药，在地上打滚。他赶回来，配好了色香味都好的药。中毒浅的，一吃就好了；中毒深的，“失本心故”，见了父亲也欢喜，也求救，可药递到嘴边就是不肯吃，说不好喝。父亲没办法，只好说：“是好良药，今留在此，汝可取服，勿忧不差。”药我留在这儿了，你们自己吃，别担心好不了。说完出了远门，又派人回来报信，说父亲死了。孩子们一听，没了依靠，心里一痛，人反倒醒了，自己把药吃了。<strong>药是父亲配的，可得孩子自己咽下去。</strong>这就是“不能度”。你留意经里那三个字：“失本心”。病根不在药不好，在失了本心；跟慧可说的“识心”，正好一反一正。</p>
+
+<p>“不度”那一层更深。《金刚经》那句后头还有半句：“若有众生如来度者，如来即有我、人、众生、寿者。”佛要是觉得自己在度谁，佛就有了“我”和“你”的分别，那就不是佛了。所以“佛不度众生”，不是佛偷懒，也不是佛没本事，是“我度你”这个架子，在佛那里根本搭不起来。</p>
+
+<p>这句话，后来的人一代一代接着说。项目里读《宛陵录》的那份讲义也会碰到：《宛陵录》开头不远，黄檗刚说完“达摩来此土，至梁、魏二国，秖有可大师一人密信自心”，只有慧可一个人真正信得过自己的心，紧跟着就有人问：“佛度众生否？”黄檗答：“实无众生如来度者。”<strong>一提慧可，就问到“佛度不度众生”，在黄檗心里，这两件事是连着的。</strong></p>
+
+<p>《坛经》讲四弘誓愿，第一句“众生无边誓愿度”，慧能马上补一句：“不是惠能度。”怎么度？“各于自身自性自度……邪来正度，迷来悟度，愚来智度，恶来善度，烦恼来菩提度。如是度者，是名真度。”你看，自度不是空话，有具体的做法：邪念来了，拿你自己的正见去渡它；迷了，拿你自己的明白去渡它。渡船和船夫，都在你自己身上。</p>
+
+<p>上一讲提过的《悟性论》，说得更绕一点：“众生度佛，佛度众生，是名平等。众生度佛者，烦恼生悟解；佛度众生者，悟解灭烦恼。”在它那里，“佛”和“众生”都搬进了一个人心里：烦恼逼出了明白，叫众生度佛；明白化掉了烦恼，叫佛度众生。<strong>说来说去，渡口在你自己心里。</strong></p>
+
+<h3><span class="n">六</span>达摩也没替他安心</h3>
+
+<p>还记得开场那段对话吗？“我心未宁，乞师与安。”“将心来，与汝安。”“觅心了不可得。”“我与汝安心竟。”开场说过，这段对话是慧可去世几百年后的灯录里写定的。可写它的人，显然把“佛不度众生”这句话读懂了。你看达摩替他做了什么？什么也没做，只是叫他自己去找。找来找去找不着，心就安了。《景德传灯录》里，这段对话前头，达摩还先说了一句：“诸佛法印，匪从人得。”佛法的印，不是从别人手里接过来的。跟《楞严》那句“不从人得”，一个意思。</p>
+
+<p>到了慧可自己当老师，用的还是这一招。灯录里，一个四十多岁、不肯说姓名的居士来见他：“弟子身缠风恙，请和尚忏罪。”我一身病，请师父替我忏悔罪业。慧可说：“将罪来，与汝忏。”把罪拿来，我替你忏。居士想了好久：“觅罪不可得。”慧可说：“我与汝忏罪竟。”这个居士，就是后来的三祖僧璨。</p>
+
+<p>再下一代还是这样。道信十四岁去见僧璨：“愿和尚慈悲，乞与解脱法门。”僧璨问：“谁缚汝？”谁绑着你了？道信说：“无人缚。”没人绑我。僧璨说：“何更求解脱乎？”那还求什么解脱？道信当下就明白了。<strong>三代人，一个动作：学生伸手要，老师把手推回去。</strong></p>
+
+<p>那老师还有什么用？后来元代刻的《坛经》里，有一段很动人的话。五祖弘忍连夜送慧能到九江驿，上了船，五祖亲自摇橹。慧能说：“请和尚坐，弟子合摇橹。”五祖说：“合是吾渡汝。”该我渡你。慧能答：“迷时师度，悟了自度。度名虽一，用处不同。”这段话敦煌本里没有，是后来添的，可添得好。敦煌本在这里只说五祖送到九江驿就分了手；不过它前头讲传法，有八个字说的是同一件事：“法以心传心，当令自悟。”</p>
+
+<p class="verdict">老师能替你摇一段橹，不能替你上岸</p>
+
+<p>第三讲埋下的那句话，到这儿接上了：老师能给你一阵风，给不了你一个太阳。风是老师的情分，太阳是你自己的。</p>
+
+<h3><span class="n">七</span>何故我不成佛</h3>
+
+<div class="yuan">
+<p>佛若能度众生，过去逢无量恒沙诸佛，何故我不成佛？</p>
+</div>
+
+<p>这是一个推理。佛经里说，咱们生生世世，早已碰上过无量无数的佛。佛要是能把人度过去，这么多佛，早该把我度过去了，我怎么还在这儿？可见不是佛的事。</p>
+
+<p>你留意那个“我”字。《最上乘论》说“我等”，我们大家；慧可章说“我”，就是我自己。一字之差，口气全变了：“我等”像是在讲台上给大家讲道理，“我”像是一个人半夜里问自己。</p>
+
+<p>我总觉得这一句里有慧可自己的影子。他四十岁以前“外览坟素，内通藏典”，经书读得比谁都多，经里的佛，他碰上过多少回？关于他见达摩时心里是什么光景，有两种写法。灯录写他开口就是“我心未宁”，读了一肚子经，心还是不安。道宣写的却是另一个人：第一讲读过，他见达摩以前已经“独蕴大照，解悟绝群”，自己心里有了一片光，反倒因为“物贵师受”，没有师承，被名流们指指点点；见了达摩，是“怀宝知道，一见悦之”。</p>
+
+<p>两幅画，一个心里不安，一个心里有光，可落在同一个地方。灯录里，心是他自己去找的；道宣笔下，宝是他自己揣着的。<strong>两种写法都没说达摩给了他什么。</strong>这是我的读法，你听听就好。可它至少提醒咱们：这句话不是指着别人说的。还有一层：一个已经“独蕴大照”的人，照样拜师，照样“毕命承旨”，跟了六年。自度，从来不等于不要老师。</p>
+
+<p>放到日子里，这句话专治一种病：换。这个老师不灵，换一个；这本书不对，换一本；这个法门不相应，再换一个。换了十年，还在原地。慧可这一句是说：别再往外找原因了，过去那么多佛都没把你度过去，不是因为他们不够好。</p>
+
+<h3><span class="n">八</span>口说得，心不得</h3>
+
+<div class="yuan">
+<p>只是精诚不内发，口说得，心不得，终不免逐业受形。</p>
+</div>
+
+<p>“口说得，心不得”，嘴上说得出，心里没得着。这六个字，我读一回脸红一回，因为每个读书人都对得上号。你能把“冰就是水”讲得头头是道，可一碰上事，冰还是冰。</p>
+
+<p>唐代有个很出名的小故事。白居易在杭州做刺史，进山去见鸟窠禅师，问：“如何是佛法大意？”禅师说：“诸恶莫作，众善奉行。”坏事别做，好事去做。白居易说，这话三岁小孩也会说。禅师说：“三岁孩儿虽道得，八十老人行不得。”三岁小孩说得出，八十岁的老人做不到。白居易听了，起身作礼。<strong>“道得”和“行得”之间，就是“口说得”和“心得”之间那段路。</strong></p>
+
+<p>后来的人也一再说这件事。《坛经》讲般若：“此法须行，不在口念。口念不行，如幻如化。”又说：“迷人口念，智者心行。”讲定慧时又说：“口说善，心不善，惠定不等。”黄檗在《宛陵录》开头，裴休问山里四五百人有几个得了他的法，他说：“道在心悟，岂在言说？言说只是化童蒙耳！”说话，只是哄小孩子入门的。</p>
+
+<p>《最上乘论》从反面说了一句，很有意思：“但能著破衣、飱麁食，了然守本真心，佯痴不解语，最省气力而能有功，是大精进人也。”穿破衣，吃粗饭，心里明明白白守着，外头装傻，不会说话，这样的人最省力，也最有功夫，是大精进的人。<strong>一个是口说得、心不得；一个是心得了、口说不得。</strong>东山门下夸的，是后一种。</p>
+
+<p>“终不免逐业受形”。业，是你做过的事留下的力量；受形，是投生受身。口说得心不得的人，到头来还是被业力推着，一个身子换一个身子。往小处说，这四个字每天都在发生：一个老习惯，一天天把人捏成它的形状。爱发火的人，脸上慢慢长出发火的纹路。这是我顺着字面的引申，原文说的是生死轮回。</p>
+
+<p>这一句跟上一讲“依文字语言为道者，如风中灯”是一对。风中灯说的是光照不远，口说得心不得说的是光根本没点着。</p>
+
+<h3><span class="n">九</span>这句狠话底下的那点温度</h3>
+
+<p>“佛不度众生”，乍一听冷冰冰的：谁也不管你了，你自己看着办。可你换个方向想：<strong>谁也度不了你，也就是说，谁也拿不走你的。</strong>心源是你自己的，太阳是你自己的，冰化开的水也是你自己的。别人给不了，也就夺不去。</p>
+
+<p>还有一层。佛不度你，是因为佛信得过你。达摩讲“理入”，要人“深信含生凡圣同一真性”，深深相信一切众生，凡夫和圣人是同一个真性。黄檗夸慧可那一段，用的正是这句话：“深信含生同一真性。”一个老师肯把手推回去，是因为他看得起你手里本来就有的东西。</p>
+
+<p>所以这句话不是叫你孤零零地去拼命。不是咬牙，是暖化；不是强哭，是渴。精诚一内发，那些碰上过的佛、读过的经、遇过的风，一下子全都派上了用场。</p>
+
+<h3><span class="n">十</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是把“佛不度众生”读成用不着老师、用不着经。慧可自己奉事达摩六年；迷时师度，这一段船是要坐的。二是把“自度”读成靠意志力硬撑。精诚装不出来，咬牙咬出来的是强哭。三是把“恒沙众生，莫过有一”读成自己没指望。难的是相应，不是有；太阳人人都有。四是把“口说得，心不得”读成不该说话、不该读书。毛病在“心不得”，不在“口说”；这一路的祖师自己也都开口。五是把“何故我不成佛”读成对佛不敬。它是把找原因的手，从外头收回到自己身上。</div>
+
+<h3><span class="n">十一</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>“了”是一歇。</strong>不是多得了什么，是不再跑了。</li>
+<li><strong>难的是相应，不是有。</strong>电波一直都在，旋钮要自己拧。</li>
+<li><strong>精诚装不出来。</strong>硬撑的是强哭；真的精诚像渴。</li>
+<li><strong>老师能替你摇一段橹，不能替你上岸。</strong>风是老师给的，太阳是你自己的。</li>
+<li><strong>口说得，心不得。</strong>能把道理讲出来，跟心里真得着，是两回事。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>你有没有一件事，道理讲得比谁都清楚，可一碰上就还是老样子？那就是你的“口说得，心不得”。</li>
+<li>这些年，你换过几个老师、几本书、几种方法？每一回换的时候，心里那个“为什么还不行”，是往外找，还是往里找？</li>
+<li>你这辈子有没有过一回真渴，渴到用不着谁来劝的时候？那时候的劲儿，是从哪儿来的？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l6">
+<header>
+<p class="kicker brush">第六讲</p>
+<h2>佛性灯，涅槃镜</h2>
+<p class="dek">原文：“故佛性犹如天下有日月，水中有火……亦如波浪灭，水性不坏；众生生死相灭，法身不坏。”一盏灯，一面镜，还有三样烧不掉、摔不碎、灭不了的东西。</p>
+</header>
+
+<p>上一讲说，这件事得你自己办。办什么？这一讲回过头来，把“自己”那块底子再亮一回。慧可不给佛性下定义，他连着打比方：日月，水中的火，灯，镜，炼金，泥团，波浪。原文九十来个字，比方倒有七八个。读完这一讲，略说的前半篇就读完了，这一章的比方也差不多到齐了，最后咱们盘一盘账。还得先交代一句：这一整段，《最上乘论》里没有。前两讲咱们一直两本并排，到这儿，慧可章自己往前走了。</p>
+
+<h3><span class="n">一</span>天下有日月，水中有火，人中有佛性</h3>
+
+<div class="yuan">
+<p>故佛性犹如天下有日月，水中有火，人中有佛性。</p>
+</div>
+
+<p>“故”，承上。正因为众生要自己识心、自己度，所以要知道你手里到底有什么。三句排在一起：天下有日月，这个谁都知道；人中有佛性，这是要你信的；夹在中间的“水中有火”，最古怪。</p>
+
+<p>水里哪来的火？这三个字，我琢磨了好一阵，摆三种读法给你。</p>
+
+<p>头一种，抄错了，原来是“木中有火”。“木”和“水”在行草里样子挺近，抄手看走眼不奇怪。木头里藏着火，钻一钻就出来，这是古人最常用的比方。《大乘起信论》就说“如木中火性”；延寿《宗镜录》引过一段论，说把木头拆开来找，“不得火相”，找不着火，可“实不无木中火性”，钻一钻，火就出来了。</p>
+
+<p>第二种，照字面读，不改。《宗镜录》引过一位古德的话：“觉性是理，觉了属事。如无情中但有觉性，而无觉了。如水中但有火性，亦无火照。”觉悟的本性是理上本有的，真觉悟了是事上的事；好比水里只有火的本性，却没有火光。可见“水里有火性”，古人确实这么说过。照这个读法，水中有火，说的就是：有，可是看不见，也用不上。</p>
+
+<p>第三种，当一句反话读。《大智度论》说：“譬如水中无火，火中无水，性相违故。”水里没有火，这是常识。那么慧可偏说“水中有火”，等于说：凡夫身上有佛性，就跟水里有火一样，按常理讲不通，可它就是有。</p>
+
+<p>三种读法，我倾向于不改字，第二种最稳，第三种最有味道。原先我也疑心是“木中有火”，查到《宗镜录》那条才改了主意。你记住这三个字的意思就行：<strong>有，藏得深，常理想不到。</strong></p>
+
+<p>“人中有佛性”，在慧可以前，真有人因为这句话吃过大亏。东晋末、刘宋初，竺道生读法显带回的六卷本《泥洹经》，那个本子说一阐提，断了善根的人，没有佛性。道生偏说：“阿阐提人皆得成佛。”那时候大本《涅槃经》还没传到南方，梁代慧皎的《高僧传》写他“孤明先发，独见忤众”，一个人先看见了，跟所有人都拧着。老学者们说他是邪说，当众把他赶了出去。后来大本《涅槃》传到建康，里头果然说一阐提也有佛性，“与前所说合若符契”。你看，连断了善根的人身上都有，这才是真正的“水中有火”。</p>
+
+<p>不过“木中火”那一路，还有一段话不能不说，正好替上一讲收个尾。《起信论》说：</p>
+
+<div class="yuan can" data-l="大乘起信论">
+<p>如木中火性是火正因，若无人知，不假方便能自烧木，无有是处。众生亦尔，虽有正因熏习之力，若不值遇诸佛菩萨善知识等以之为缘，能自断烦恼入涅槃者，则无是处。若虽有外缘之力，而内净法未有熏习力者，亦不能究竟厌生死苦、乐求涅槃。</p>
+</div>
+
+<p>木头里有火，可没人去钻，它自己烧不起来；钻燧的人再卖力，钻的是块石头，也钻不出火。两头都要。<strong>上一讲的“精诚内发”是木头里的火，“迷时师度”是那根钻子。</strong>慧可说“佛不度众生”，是把话说在要紧的一头；《起信论》这段，把另一头也补上了。</p>
+
+<h3><span class="n">二</span>佛性灯，涅槃镜</h3>
+
+<div class="yuan">
+<p>亦名佛性灯，亦名涅槃镜。是故大涅槃镜，明于日月，内外圆净，无边无际。</p>
+</div>
+
+<p>佛性又有两个名字：佛性灯，涅槃镜。</p>
+
+<p>灯，第四讲咱们看了两盏，一盏在风里，一盏在密室里。那时候灯像是你提在手里的东西，要找个地方安放它。到这里，灯就是佛性本身了。<strong>不是你提着一盏灯，是你就是那盏灯。</strong></p>
+
+<p>灯这个字，后来成了禅门传法的代称，“传灯”。这部书里也这么用：僧璨章说道信“奉事粲十二年，写器传灯，灯成就”。可传灯不是把一盏灯递到你手里，是拿我的火，点你的灯。《维摩经》有个“无尽灯”法门：“譬如一灯，燃百千灯，冥者皆明，明终不尽。”一盏灯点亮了百千盏，自己一点没少。你看这里头的分寸：火是从那盏灯借来的，可烧的是你自己的灯芯、你自己的油。上一讲说佛不度众生，又说迷时师度，在一个“点”字里就都说通了。</p>
+
+<p>镜，是新来的。灯和镜不一样：灯是自己发光，镜是照别人。一个管“明”，一个管“照”。慧可把两样都给了佛性：它自己是亮的，万物到它跟前，又都清清楚楚地现出来。</p>
+
+<p>“明于日月”。比日月还亮。你注意，这一句把开头的比方超过去了：刚说佛性像日月，转眼又说这面镜子比日月还明。日月有昼夜，有阴晴；这面镜子没有。</p>
+
+<p>“内外圆净”。里头外头都干净圆满。你把这四个字放回第三、四讲去看：瓶内灯，光只在里头；密室灯，墙砌在风和灯之间；到了这面镜子，<strong>根本没有墙了，里外是一回事。</strong>那堵墙砌在哪儿的问题，到这儿不用再问了。</p>
+
+<p>“无边无际”。这一句又把镜子的比方撑破了。世上的镜子都有个边框，这一面没有。比方说到这儿，自己把自己拆了，慧可用比方，常常是这样：用到哪儿算哪儿，到了地方就松手。</p>
+
+<p>镜子这个比方，在这部书里是一脉传下来的。翻到后面道信章，有人问：如来法身既然这样清净，怎么又有相好庄严的身子出来说法？道信答：</p>
+
+<div class="yuan can" data-l="楞伽师资记 · 道信章">
+<p>正如来法性之身，清净圆满，一切类悉于中现。而法性身，无心起作。如颇梨镜悬在高堂，一切像悉于中现。镜亦无心，能现种种。</p>
+</div>
+
+<p>一面水晶镜挂在高堂上，什么影像都在里头现出来，镜子自己却没有心，不挑不拣。道信章这一篇，就是单行的《入道安心要方便法门》，项目里读道信的那份讲义，还会碰到这面镜子。</p>
+
+<p>上一讲说慧可熟读《庄子》，《庄子·应帝王》里正好也有一面镜子：“至人之用心若镜，不将不迎，应而不藏。”镜子不追着送走的，不迎着要来的，来了就照，走了不留。丑脸来了它不躲，好看的脸走了它不留。《起信论》讲觉性，也说“犹如净镜”，头两层意思是：镜子本身空空的，“无法可现”，里头什么也不存；可一切世间的境界又都在里面现出来，“不出不入，不失不坏”。<strong>空，所以什么都能照；照了，什么也不留。</strong></p>
+
+<div class="pi"><b>插一句</b>同一个镜子，《最上乘论》用的是另一种口气：“譬如磨镜，尘尽明自然现。”要磨，尘磨尽了，明才现。慧可章这里一个“磨”字也没有，只说这面镜子“内外圆净”。两种口气都对，一个说的是功夫，一个说的是镜子本来的样子。第三讲读神秀那首偈的时候，咱们已经碰过这个分歧。</div>
+
+<h3><span class="n">三</span>炼金：火烧完了，金还在</h3>
+
+<div class="yuan">
+<p>犹如炼金，金质火尽，金性不坏；众生生死相灭，法身不坏。</p>
+</div>
+
+<p>“金质火尽，金性不坏”。照字面说：含金的料子扔进炉子，一直烧到火灭，能烧掉的都烧掉了，金子一点没坏。火烧得掉的是杂质，烧不掉的是金。老百姓有句话，“真金不怕火炼”，说的就是这个。第四讲《楞严》说“其金一纯，更不成杂”，讲的是炼纯了不会变回矿石；这里讲的是另一面：还没炼的时候，金子就已经在那块矿石里了。</p>
+
+<p>你把这个火跟第四讲的暖放在一块儿看，挺有意思：化冰用暖，炼金用火。冰是本来的水冻住了，暖一暖就化；矿里是金子跟杂质搅在一起，得大火烧。一个化开，一个烧掉，用的都是热，都不是锤子。</p>
+
+<p>“众生生死相灭，法身不坏”。注意，灭的是“生死相”，生死的样子；不坏的是法身。慧可没说“众生灭”，也没说“生死灭”，他说的是“相”灭。这个“相”字，下面还要用。还要留意，这里的法身不是佛才有的，是众生的：第四讲说“心海澄清，法身空净”，那片海就是你的。</p>
+
+<p>金子这个比方，根子在《楞伽》卷一：“譬如泥团微尘，非异非不异；金、庄严具，亦复如是。”金子和打成的首饰，说一样也不一样，说不一样也一样。一只金镯子熔了，镯子没了，金子还在。<strong>镯子是“相”，金是“性”。</strong></p>
+
+<p>说到炉火，你别急着把它想成受苦。这个比方不是说受的苦越多越好，是说火烧到最后，你会知道什么东西是烧不掉的。日子里的难处也像一把火：烧掉的是你以为离不了的东西，留下的，才看清是自己本来的。</p>
+
+<h3><span class="n">四</span>泥团坏了</h3>
+
+<div class="yuan">
+<p>亦如埿团坏，</p>
+</div>
+
+<p>“埿”就是“泥”，异体字。慧可只说了半句“泥团坏”，后半句没说，留给熟读《楞伽》的人自己接。刚才引的那句接着往下读：</p>
+
+<div class="yuan can" data-l="楞伽经 · 卷一">
+<p>若泥团微尘异者，非彼所成；而实彼成，是故不异。若不异者，则泥团微尘应无分别。如是，大慧！转识藏识真相若异者，藏识非因；若不异者，转识灭，藏识亦应灭，而自真相实不灭。是故，大慧！非自真相识灭，但业相灭。</p>
+</div>
+
+<p>泥团是微尘捏成的，所以泥团和微尘不是两样；可泥团摔碎了，微尘还在，所以又不是一样。心也是这样：念头起起灭灭，灭的是“业相”，那个“自真相”并没有灭。</p>
+
+<p class="verdict">《楞伽》说“非自真相识灭，但业相灭”；慧可说“众生生死相灭，法身不坏”</p>
+
+<p>两句一对，你就看出来了：<strong>慧可那句来回说了两遍的话，是把《楞伽》这一句翻成了自己的口气。</strong>金子和泥团，也正是《楞伽》这一段里挨着的两个比方。慧可章看着是随手拈来，底下压着的，还是那一部经。</p>
+
+<p>泥这个东西，跟慧可还有一段缘分。道宣写他跟达摩学道，“理事兼融，苦乐无滞”，接着说：“可乃就境陶研，净秽埏埴，方知力用坚固，不为缘陵。”陶研，是烧窑磨器；埏埴，是和泥做坯，《老子》说“埏埴以为器”。慧可在日子里的种种境遇里头，干净的、不干净的，都拿来当泥揉，当坯烧，这才知道自己的力气是结实的，不会被外缘压倒。泥团不只是经里的比方，也是他自己的功夫。</p>
+
+<p>可泥团这台机器也有卡住的地方：泥团碎了，剩下的微尘，还是一粒一粒的“东西”。法身可不是一粒最小的微尘。所以慧可紧跟着又换了一台。</p>
+
+<h3><span class="n">五</span>波浪灭，水性不坏</h3>
+
+<div class="yuan">
+<p>亦如波浪灭，水性不坏；众生生死相灭，法身不坏。</p>
+</div>
+
+<p>第四讲那片心海，在这儿回来了。《楞伽》的偈说：“藏识海常住，境界风所动，种种诸识浪，腾跃而转生。”风一吹，起了浪；风停了，浪灭了，水还是水。</p>
+
+<p>跟慧可差不多同一个时候出现的《大乘起信论》，有一段几乎一样的话：</p>
+
+<div class="yuan can" data-l="大乘起信论">
+<p>如大海水因风波动，水相风相不相舍离，而水非动性，若风止灭，动相则灭，湿性不坏故。如是众生自性清净心，因无明风动……若无明灭，相续则灭，智性不坏故。</p>
+</div>
+
+<p>“湿性不坏”，慧可说“水性不坏”；“智性不坏”，慧可说“法身不坏”。两边连句子的骨架都一样：什么什么相灭了，什么什么性不坏。</p>
+
+<p>为什么说波浪是这一串里最顺手的一台机器？你跟泥团比一比。泥团碎了，剩下微尘，像是还“剩”了点什么；浪灭了，水并没有“剩下来”，水本来就在，浪从头到尾都是水。<strong>浪不是盖在水上的一层东西，浪就是水在动。</strong>你回想一下昨天发的那一场火：当时浪头多高，好像整个人都是它；今天它去哪儿了？没有地方去，它本来就是你这片水动了一下。浪灭了，用不着给它找个去处，也用不着为它找个来处。这跟第四讲那块冰是一路的：冰是水冻住了，浪是水动起来了，水自己没变过。一冻，一动，一静，三样都是水。第四讲延寿说冰“不失濡性”，《起信论》说浪“湿性不坏”，说的是同一点湿。</p>
+
+<p>翻过一页，僧璨章引了一篇《详玄传》，又是这两样：“若水之为波澜，金之为器体。金为器体，故无器而不全；波为水用，亦无波而异水也。”金子打成器，没有哪件器不是十足的金；波浪是水在动，没有哪一朵浪跟水两样。<strong>金和浪，在这部书里一章一章往下传。</strong></p>
+
+<h3><span class="n">六</span>法身不坏，是不是灵魂不死</h3>
+
+<p>读到“众生生死相灭，法身不坏”，你心里可能会冒出一个念头：这不就是说，人死了，还有个东西不死吗？灵魂不灭？</p>
+
+<p>这一问，在慧可那个时代可不是闲话。往前一百多年，庐山慧远写过“形尽神不灭”，打了个比方：“火之传于薪，犹神之传于形；火之传异薪，犹神之传异形。”火从这根柴传到那根柴，神从这个身子传到那个身子。慧远是大德，他打这个比方，是要替因果轮回讲道理；只是火一传，听起来就像有个东西在搬家。往前几十年，范缜写《神灭论》，说“神之于质，犹利之于刀”，精神跟身体的关系，就像锋利跟刀的关系，刀没了，哪儿还有锋利？梁武帝发动了一大批朝臣写文章驳他。慧可在北方说“法身不坏”，听的人很容易就往这场争论上想。</p>
+
+<p>可你仔细看慧可用的比方，跟慧远的火不是一路。<strong>慧远的火是会走的：从这根柴走到那根柴。慧可的金和水是不走的：金性就在镯子里，水性就在浪里，哪儿也没去。</strong>法身不是一个小小的“我”，从这个身子搬到下一个身子。它是“性”，像金之所以是金、水之所以是水，不是一样可以装进装出的东西。</p>
+
+<p>《楞伽》自己就把这条路堵上了。卷二大慧问：您说如来藏常住不变，这跟外道说的“我”有什么两样？佛说：“我说如来藏，不同外道所说之我。”接着打的比方又是泥：陶匠拿一团泥，靠手、水、木轮、绳子，做出种种器皿；如来说法也是这样，有时说如来藏，有时说无我，看来的人需要什么。说如来藏，是为了把执着有“我”的外道引进门来，“为离外道见故，当依无我如来之藏”。卷一另一头也堵着：要是说那个真相也灭了，“不异外道断见论议”，就跟断灭论一样了。</p>
+
+<p class="verdict">不坏的不是一个“我”，是“性”：浪灭了，没有一朵小浪偷偷溜走，水本来就在</p>
+
+<p>所以“法身不坏”，既不是说有个灵魂换着身子住，也不是说死了一了百了。浪起浪落，水一直是水。往日子里落一句：你这一辈子的种种样子，得意的、狼狈的、年轻的、老了的，都是浪；你用不着守住哪一朵浪，也用不着怕哪一朵浪落下去。</p>
+
+<h3><span class="n">七</span>一章的比方，到齐了</h3>
+
+<p>略说的前半篇到这儿就读完了。下一回，慧可要掉过头来说文字的事。趁这个当口，把这几讲碰到的比方摆在一张单子上：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>比方</th><th>原话</th><th>管哪一段</th><th>卡在哪儿</th></tr></thead>
+<tbody>
+<tr><td class="h" data-l="比方">日与云</td><td class="q" data-l="原话">金刚佛性，犹如日轮；只为五荫重云覆障</td><td data-l="管哪一段">本来有，只是被遮住</td><td data-l="卡在哪儿">日云是两样，容易想成要把云扫掉</td></tr>
+<tr><td class="h" data-l="比方">瓶内灯</td><td class="q" data-l="原话">瓶内灯光，不能照外</td><td data-l="管哪一段">光在，出不来</td><td data-l="卡在哪儿">墙砌错了地方</td></tr>
+<tr><td class="h" data-l="比方">冰与水</td><td class="q" data-l="原话">冰生于水而冰遏水，冰泮而水通</td><td data-l="管哪一段">本来是，化开就是</td><td data-l="卡在哪儿">冰还会再冻</td></tr>
+<tr><td class="h" data-l="比方">风中灯 · 密室灯</td><td class="q" data-l="原话">如风中灯，不能破暗；如密室中灯，昭物分明</td><td data-l="管哪一段">定护着慧</td><td data-l="卡在哪儿">密室会悄悄变成瓶子</td></tr>
+<tr><td class="h" data-l="比方">灯与镜</td><td class="q" data-l="原话">亦名佛性灯，亦名涅槃镜</td><td data-l="管哪一段">自己亮，照万物，内外圆净</td><td data-l="卡在哪儿">镜子有框，这一面没有</td></tr>
+<tr><td class="h" data-l="比方">炼金</td><td class="q" data-l="原话">金质火尽，金性不坏</td><td data-l="管哪一段">烧不掉的那一样</td><td data-l="卡在哪儿">好像非得先挨一遍火</td></tr>
+<tr><td class="h" data-l="比方">泥团</td><td class="q" data-l="原话">亦如埿团坏</td><td data-l="管哪一段">样子坏了，底子还在</td><td data-l="卡在哪儿">剩下的微尘还是个“东西”</td></tr>
+<tr><td class="h" data-l="比方">波浪</td><td class="q" data-l="原话">波浪灭，水性不坏</td><td data-l="管哪一段">浪本来就是水，灭了也没“剩下”</td><td data-l="卡在哪儿">最顺手；只是浪还会再起</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>你看，没有一台机器是完美的，可一台接一台，正好接成一圈：日云说“本来有”，冰水说“本来是”，灯镜说“自己亮”，金泥浪说“坏不了”。每台机器卡住的地方，下一台正好接上。</p>
+
+<p>还有个小发现：这一章地、水、火、风四样全用上了。泥团是地，冰和浪是水，灯和炼金是火，智风是风。佛性不在哪一样里头，又在哪一样里都比得出来。</p>
+
+<h3><span class="n">八</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是把“法身不坏”读成灵魂不死，有个“我”换着身子住。不坏的是性，不是一个会搬家的东西。二是反过来，读成死了一了百了。《楞伽》说那叫断见。三是为“水中有火”钻牛角尖。改不改字，意思都在：有，藏得深，常理想不到。四是把“炼金”读成受苦越多越好。火是炉子，不是目的。五是把比方当成定义，以为佛性就是一面镜子、一盏灯。比方用到哪儿算哪儿，慧可自己都一个接一个地换。</div>
+
+<h3><span class="n">九</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>有，藏得深。</strong>像水中的火、木中的火，看不见，可它在；要点着，内因外缘两头都要。</li>
+<li><strong>你就是那盏灯，也是那面镜。</strong>自己亮，照万物，内外没有墙。</li>
+<li><strong>灭的是相，不坏的是性。</strong>镯子熔了金还在，浪落了水还在。</li>
+<li><strong>浪就是水在动。</strong>不用守住哪一朵浪，也不用怕哪一朵浪落下去。</li>
+<li><strong>每台机器只管一段路。</strong>比方一台接一台，接成一圈，才把那个说不出的东西围出来。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>你这些年有没有一段日子像进了炉子？火烧完以后，你发现什么东西是烧不掉的？</li>
+<li>你现在最放不下的那一朵“浪”是什么？一个身份，一段关系，一个年纪？要是把它看成水在动，它还那么可怕吗？</li>
+<li>这一章的比方里，哪一台机器最合你的手？哪一台你用着总觉得卡？</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r4"><span class="brush">第四回</span><b>说与不说</b></div>
+
+<section class="lec" id="l7">
+<header>
+<p class="kicker brush">第七讲</p>
+<h2>画饼不充饥</h2>
+<p class="dek">原文：“坐禅有功，身中自证……《法华经》云：非实非虚，非如非异。”一张画出来的饼，一个数别人家宝贝的穷人，一锅怎么煮也煮不出冰的水。</p>
+</header>
+
+<p>第四回开讲。从第三讲起，慧可一路在打比方：日轮，瓶灯，冰和水，风中灯，灯和镜，炼金，泥团，波浪。上一讲末了咱们把这些比方排成一张单子，刚觉得齐全了，他就掉过头来，冲着这些比方，也冲着读比方的人，说了一段很不客气的话：画出来的饼，吃不饱。</p>
+
+<p>这一段我欠了你两回，第一讲和第四讲都说过，要整整花一回来说，现在到了。这一段《最上乘论》里也没有，慧可章又自己走了一程。原文一百三十个字，一句一句来。</p>
+
+<h3><span class="n">一</span>坐禅有功，身中自证</h3>
+
+<div class="yuan">
+<p>坐禅有功，身中自证。</p>
+</div>
+
+<p>八个字，是这一整段的地基。后面的画饼、数宝、煎水、煮雪，都是从这八个字反过来说的。</p>
+
+<p>“坐禅有功”。功，是功夫，也是功效。第二讲那句硬话你还记得：“十方诸佛，若有一人不因坐禅而成佛者，无有是处。”这里换个口气再说一遍：功夫落在坐禅上。</p>
+
+<p>“身中自证”，要拆开看。“身中”，你翻回第三讲，开头就是“众生身中有金刚佛性”。佛性在身中，验它也在身中，不在纸上，也不在别人嘴里。“自证”，自己验到。《楞伽》把通达佛法分成两种：宗通，是自己证到的，“远离言说文字妄想”；说通，是讲给人听的，“随众生心之所应”。卷三有一首小偈，说得最干脆：</p>
+
+<div class="yuan can" data-l="楞伽经 · 卷三">
+<p>谓我二种通，宗通及言说。说者授童蒙，宗为修行者。</p>
+</div>
+
+<p>说出来的那一种，是教小孩子的；宗通，是给真修行的人的。第五讲黄檗说“言说只是化童蒙耳”，“童蒙”两个字，这首偈里早就有了。慧可手里捧的就是这部《楞伽》，他说“身中自证”，说的就是宗通。</p>
+
+<p>多闻和自证隔着多远，佛经里有个现成的人：阿难。阿难给佛当了二十多年侍者，佛说过的经他全记得，号称多闻第一。佛灭度后，大迦叶挑了一千人结集经典，除了阿难，个个是阿罗汉。按说最离不开的就是他。可《大智度论》卷二写，大迦叶当着大众，“手牵阿难出”，对他说：“断汝漏尽，然后来入；残结未尽，汝勿来也！”说完，自己把门关上了。满肚子的经，进不了那扇门。那一夜，阿难是这么过的：</p>
+
+<div class="yuan can" data-l="大智度论 · 卷二">
+<p>其夜坐禅经行，殷勤求道。是阿难智慧多，定力少，是故不即得道；定智等者，乃可速得。后夜欲过，疲极偃息，却卧就枕，头未至枕，廓然得悟。</p>
+</div>
+
+<p>“智慧多，定力少”，这六个字，就是“坐禅有功”的反面注脚。他坐了一夜，走了一夜，累极了，想躺一躺，头还没挨着枕头，豁然开了。你留意那一下：不在用力最猛的时候，在松手的那一刻。他连夜去敲门，大迦叶不开，说你从钥匙孔里进来吧；阿难真就从钥匙孔里进去了。大迦叶摸着他的头说：“我故为汝，使汝得道……以汝自证。”我那样对你，是为了让你得道；这一回，是你自己证到的。“自证”两个字，原样在这里。</p>
+
+<h3><span class="n">二</span>一张画出来的饼</h3>
+
+<div class="yuan">
+<p>故昼日<i class="z">画</i>饼尚未堪餐，说食焉能使饱？</p>
+</div>
+
+<div class="pi jiao"><b>校一校</b>原本作“昼日饼”，白天的饼，读不通。“昼”的繁体是“晝”，“画”的繁体是“畫”，上头一模一样，下头一个是“日”，一个是“田”，写得潦草一点就分不清。再看对仗：“画饼尚未堪餐”对“说食焉能使饱”，六个字对六个字，一个画，一个说，正好一对。多出来的那个“日”字，我猜是抄手把“畫”看成“晝”以后，嫌“昼饼”不成话，顺手补成了常说的“昼日”。巧的是，下面引《华严》，经本是“日夜数他宝”，这里也写成了“昼夜”。这几行里，“昼”和“日”好像一直在抄手眼前晃。开场闲话里提过这个错字，现在把账交了。</div>
+
+<p>“故”，承上：功夫在坐禅上，验证在身中，所以光看光说不顶用。画出来的饼尚且吃不下去，嘴上说的饭，哪能叫人饱？</p>
+
+<p>画饼这个说法，比慧可早三百年就有了。《三国志·卢毓传》里，魏明帝讨厌那些浮名在外的人，下诏选官说：“选举莫取有名，名如画地作饼，不可啖也。”选人别看名气，名气就像在地上画个饼，不能吃。慧可把这张饼挪了个地方：魏明帝说的是名声虚，慧可说的是道理虚。道理讲得再圆，没在身上验过，就是地上画的那张饼。</p>
+
+<p>说食，跟下面要引的那串《华严》偈子几乎是一家人。偈子里有一句：“譬人大惠施，种种诸肴膳，不食自饿死，多闻亦如是。”摆了一桌好菜请客，自己一口不吃，饿死了。同一串里还有一句：“譬如盲瞽人，本习故能画，示彼不自见。”一个盲人，凭着手上的老习惯还会画画，画给别人看，自己看不见。一个吃，一个画，都在这串偈子里。慧可的“画饼”“说食”，像是从这里顺手拈出来的。</p>
+
+<p>画饼最有名的故事在晚唐。香严智闲在沩山会下，沩山看他是块好料，想激一激他，有一天说：我不问你平生学的、经卷册子上记的，“汝未出胞胎、未辨东西时，本分事试道一句来”。你还没出娘胎、还分不清东西那会儿，你本来的事，说一句来。香严懵了，说了几句自己的见解，沩山一句也不认。他求沩山替他说破，沩山说：“吾说得是吾之见解，于汝眼目何有益乎？”我说出来的是我的见解，对你的眼睛有什么用？香严回到僧堂，把平日抄集的诸方语句翻了个遍，没有一句对得上，长叹一声：</p>
+
+<div class="yuan can" data-l="景德传灯录 · 卷十一">
+<p>画饼不可充饥。</p>
+</div>
+
+<p>他把那些本子一把火烧了，说这辈子不学佛法了，做个吃粥吃饭的和尚算了，哭着辞了沩山，到南阳慧忠国师的旧居住下。有一天在山里除草，随手扔出一块瓦砾，打在竹子上，“啪”的一声，他失笑之间，豁然开了。回去沐浴焚香，遥拜沩山：“和尚大悲，恩逾父母。当时若为我说却，何有今日事也？”您当时要是给我说破了，哪有今天这一下？</p>
+
+<p>这个故事里，三样东西全齐了：一堆画饼，烧了；一位不肯说破的老师；一下身中自证。第五讲说，老师能替你摇一段橹，不能替你上岸。沩山连那段橹都不肯多摇，香严后来谢他的，偏偏就是这个。</p>
+
+<h3><span class="n">三</span>前塞，后榍</h3>
+
+<div class="yuan">
+<p>虽欲去其前塞，翻令后榍弥坚。</p>
+</div>
+
+<p>榍，就是楔子，木匠用的一头尖的木片。这八个字是一幅木工活的画：一道缝里卡着个东西，堵得死死的，这是“前塞”；你想把它弄出来，拿另一根楔子从后头往里打，原来那个没出来，后打进去的这根倒越楔越紧，“弥坚”。</p>
+
+<p>拿楔子退楔子，佛门里本来是正经法子。延寿《宗镜录》卷五说“以楔出楔，说妄而从妄旋真”：众生满脑子妄想，佛就顺着妄想说话，借一根楔子把另一根顶出来。经论文字，就是这根楔子。慧可没说这法子不对，他说的是这法子最常见的坏法：拿文字去治文字，治到后来，文字成了新的病。</p>
+
+<p>黄檗在《传心法要》里说的是同一件事，项目里读《传心法要》的那份讲义会碰到这一段：</p>
+
+<div class="yuan can" data-l="黄檗 · 传心法要">
+<p>今时人只欲得多知多解，广求文义唤作修行，不知多知多解翻成壅塞。唯知多与儿酥乳吃，消与不消都总不知。……从前所有一切解处，尽须并却令空。</p>
+</div>
+
+<p>两段摆在一块儿：慧可说“翻令后榍弥坚”，黄檗说“翻成壅塞”，一个“翻”字，一个“塞”字；慧可下面马上要说“急须并却”，黄檗说“尽须并却”，连“并却”两个字都一样。隔了三百年，说的是一个病。黄檗还添了个吃的比方：只知道一个劲儿给孩子喂酥喂奶，消化没消化，一概不管。又是吃。</p>
+
+<p>往日子里说：你读了很多讲“放下”的书，越读越明白，明白到后来，“我得放下”成了心里最大的一件事，放不下“放下”。这就是后头打进去的那根楔子。</p>
+
+<h3><span class="n">四</span>穷人数宝</h3>
+
+<div class="yuan">
+<p>《华严经》云：譬如贫穷人，昼夜数他宝，自无一钱分，多闻亦如是。</p>
+</div>
+
+<p>这四句出自六十卷《华严》的《菩萨明难品》。你得知道它是答什么问题的。文殊问法首菩萨：</p>
+
+<div class="yuan can" data-l="华严经 · 菩萨明难品">
+<p>如佛所说，闻受法者能断烦恼，云何众生等闻正法而不能断……？</p>
+</div>
+
+<p>佛说听闻佛法能断烦恼，为什么有人法也听了，烦恼一样不少？这不正是第五讲那句“口说得，心不得”么。法首菩萨先说“非但积多闻，能入如来法”，光是积攒多闻，进不了如来的法；接着一口气打了九个比方，每个都拿“多闻亦如是”收尾：怕淹死却渴死在水里的，懂药方却治不了自己病的，生在王家却受穷的，聋子奏乐，瞎子画画……慧可只挑了一个：穷人白天黑夜数别人家的宝贝，数得清清楚楚，自己一文钱也分不着。</p>
+
+<div class="pi jiao"><b>校一校</b>经本是“日夜数他宝，自无半钱分”，慧可章作“昼夜”“一钱”。半钱比一钱还扎人：连半文都没有。不过《历代法宝记》引这一偈，也作“自无一钱分”，看来早期禅门里流传的念法就是这样，或者大家凭记忆引，引成了一样。这里不改字，知道经本作“半钱”就行。</div>
+
+<p>多闻本来是好词，阿难就是多闻第一。毛病不在多闻，在那个“数”字。数宝的人，眼睛盯着宝，心里算的是别人家的账。四百年后延寿写《宗镜录》，卷四十一把这两样并成一对：“数宝终不济贫，说食焉能得饱？但自亲到，顿入绝学之门。”后半句跟慧可的“说食焉能使饱”，只差一个字。</p>
+
+<p>翻到后面道信章，道信把学道的人分了四等：</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>道信说的四种人</th><th>行</th><th>解</th><th>证</th></tr></thead>
+<tbody>
+<tr><td class="h">上上人</td><td>有</td><td>有</td><td><mark>有</mark></td></tr>
+<tr><td class="h">中上人</td><td>无</td><td>有</td><td><mark>有</mark></td></tr>
+<tr><td class="h">中下人</td><td>有</td><td>有</td><td>无</td></tr>
+<tr><td class="h">下下人</td><td>有</td><td>无</td><td>无</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>你看这张单子：有“证”的，都排在上头；没有“证”的，行再多、解再多，也只到中下。再找一找，有解、无行、无证，光会数宝的那一种人，单子上压根没有。可也别看漏了另一头：上上人是行、解、证三样都有的。道信并不嫌“解”，他嫌的是只有解。</p>
+
+<div class="pi"><b>插一句</b>跟慧可同时代的天台智顗，在《摩诃止观》里两头都骂过。他说自己这套止观“不与世间文字法师共，亦不与事相禅师共”，既不同于只讲文字的法师，也不同于只讲坐的禅师；又说有一种禅师“唯有观心一意，或浅、或伪”。慧可这一段话，骂的是文字法师那一头。你得记住，还有另一头。</div>
+
+<h3><span class="n">五</span>读者暂看，急须并却</h3>
+
+<div class="yuan">
+<p>又读者暂看，急须并却。若不舍，还同文字学，</p>
+</div>
+
+<p>慧可没说“不要读”，他说“暂看”：看是要看的，看一阵子。“急须并却”，并，在这里是摒、屏的意思，跟黄檗“尽须并却令空”的并却一样：赶紧收起来，放到一边。一个“暂”，一个“急”，节奏全在这两个字上。</p>
+
+<div class="pi jiao"><b>校一校</b>这一句的断句。你手上的本子断作“若不舍还，同文字学”，“舍还”两个字连着，不大好讲，别处也很少见这么用。我断作“若不舍，还同文字学”：还，仍旧。不放下，就仍旧跟文字之学一样。“还同”是中古文章里极常见的说法，《续高僧传》《宗镜录》里随手就能翻到。字一个没动，只挪了一个逗号。</div>
+
+<p>“文字学”，不是今天讲字形字义的那门学问，是说学问停在文字上，知道的全是纸上的。</p>
+
+<p>为什么要放下？第四讲我随口说过一句：藉，是过河用船；依，是上了岸还把船扛在肩上。这个比方有出处，在《金刚经》：</p>
+
+<div class="yuan can" data-l="金刚经">
+<p>汝等比丘，知我说法，如筏喻者，法尚应舍，何况非法。</p>
+</div>
+
+<p>佛法是筏子，过了河，筏子要放下。《历代法宝记》引这段经，紧接着就引“数他宝”那一偈：筏子和宝贝，在早期禅门里是放在一处说的。</p>
+
+<p>慧可这个读书人，对另一个比方更熟。《庄子·外物》：“荃者所以在鱼，得鱼而忘荃；蹄者所以在兔，得兔而忘蹄；言者所以在意，得意而忘言。吾安得夫忘言之人而与之言哉！”荃是捉鱼的竹笼，蹄是套兔子的绳套。鱼到手了，笼子就忘了；意思到手了，话就忘了。末一句最有味道：我上哪儿去找一个忘了言语的人，跟他说说话呢？</p>
+
+<p>上一讲那位说“一阐提也能成佛”的竺道生，《高僧传》里还记着他一声长叹：“夫象以尽意，得意则象忘；言以诠理，入理则言息。自经典东流，译人重阻，多守滞文，鲜见圆义。若忘筌取鱼，始可与言道矣。”能忘了笼子去捉鱼的人，才可以跟他谈道。魏晋人管这叫言意之辨。慧可年轻时“博览群书，善谈玄理”，这些话想必烂熟。只是玄学家说得意忘言，说的是读书的法子；慧可说急须并却，后头跟着的是坐禅，是身中自证。</p>
+
+<p>《庄子·天道》里还有个轮扁，更扎心。齐桓公在堂上读书，做车轮的轮扁在堂下砍轮子，放下锤凿上来问：您读的是什么？圣人之言。圣人还在吗？早死了。那您读的，不过是古人的糟粕罢了。桓公不乐意了：我读书，你一个做轮子的也配议论？说出道理来便罢，说不出就处死。轮扁说：</p>
+
+<div class="yuan can" data-l="庄子 · 天道">
+<p>斫轮，徐则甘而不固，疾则苦而不入，不徐不疾，得之于手而应于心，口不能言，有数存焉于其间。臣不能以喻臣之子，臣之子亦不能受之于臣，是以行年七十而老斫轮。</p>
+</div>
+
+<p>砍轮子，下手慢了，松而不牢；快了，涩而进不去；不快不慢，手上有了，心里就应了，这里头有个分寸，嘴里说不出来。我没法教给我儿子，我儿子也没法从我这儿学去，所以七十岁了还在这儿砍轮子。“得之于手而应于心”，就是身中自证；“口不能言”，就是画饼为什么不顶饿。</p>
+
+<p>第一讲读道宣写慧可“玄籍遐览，未始经心”，书读得极广，从不往心里搁。现在你看见了：一个读了半辈子书的人，最清楚书能把人带到哪儿，也最清楚书会在哪儿把人困住。</p>
+
+<h3><span class="n">六</span>这口锅</h3>
+
+<div class="yuan">
+<p>则何异煎流水以求冰，煮沸汤而觅雪？</p>
+</div>
+
+<p>第四讲提前看过这口锅：冰换了座位，成了你要找的东西。今天把锅端过来细看。</p>
+
+<p>先说这是不是慧可的发明。南朝梁、陈之际的律师昙瑗，侯景之乱以后有后学写信求教，他回信推辞，说讲席荒废多年，“何以诲人”，末了一句：“煎水求冰，未足为喻。”要我这会儿教人，比煎水求冰还难。这封信收在《广弘明集》卷二十七。可见“煎水求冰”是那个时代读书人嘴边的话，说的是白费力气。慧可把它借来，添一个“流”字，又配上一句“煮沸汤而觅雪”，凑成一对。</p>
+
+<p>白费力气，费在哪儿？方向反了。四百年后延寿有一对正好倒过来的话：</p>
+
+<div class="duo">
+<div><b>慧可章</b><span class="serif">煎流水以求冰，煮沸汤而觅雪。</span>拿热去求冷。</div>
+<div><b>《宗镜录》卷二</b><span class="serif">若于外别求、从他妄学者，犹如钻冰觅火，压沙出油。</span>拿冷去求热。</div>
+</div>
+
+<p>一个从开水里找冰，一个从冰里钻火，方向相反，毛病一样。延寿把病根点得很准：“以冰砂非油火之正因”，冰不是火的正因，沙子不是油的正因，再使劲也白搭；认得自心，才“如从木出火，从麻出油”。上一讲《起信论》说木中火性是火的“正因”，在这儿又碰上了。所以慧可说的，不是你不够用功，是你用功的方向不对：拿文字去求自证，就像拿火去煮冰。</p>
+
+<p>那么慧可要的这块冰，到底是什么？我给你看一个字。《说文解字》：“冰，水坚也。从仌，从水。凝，俗冰从疑。”“凝”这个字，本来就是“冰”的一种写法，水凝住了，就是冰。第二讲引过达摩的“凝住壁观”，第四讲引过同一段里的“更不随于言教”。这两截中间只隔十来个字，今天把它们接起来读：“若也舍妄归真，凝住壁观，无自无他，凡圣等一，坚住不移，更不随于言教。”凝住，像水冻成冰那样凝住；坚住不移，像冰那样结实；更不随于言教，不再跟着文字跑。把这几句放在慧可的锅边上，你就明白了：<strong>慧可要的那块冰，就是达摩的“凝住”；把它煮化了的那把火，就是“随于言教”。</strong></p>
+
+<p>水要结冰，得静，得冷。流水本来就在动，你还把它放在火上煎；汤本来就是滚的，你还接着煮。文字之学的那股热，是什么热？第一讲道宣写邺城“滞文之徒是非纷举”，守着文字的人七嘴八舌，越争越热闹。那就是这锅汤。</p>
+
+<p>还有那场雪。雪是天上下的，不是锅里煮的；你只能在冷天里等它，不能在灶上造它。第十讲，雪还要下一场大的，下在慧可自己身上。</p>
+
+<h3><span class="n">七</span>说说，于不说</h3>
+
+<div class="yuan">
+<p>是故诸佛说说，或说说于不说。诸法实相中，无说无不说。</p>
+</div>
+
+<p>这两句像绕口令，我头一回读，舌头打了结。别急，它有个模子。龙树《中论·观法品》有一首偈：</p>
+
+<div class="duo">
+<div><b>《中论·观法品》</b><span class="serif">诸佛或说<mark>我</mark>，或说于<mark>无我</mark>；诸法实相中，<mark>无我无非我</mark>。</span></div>
+<div><b>慧可章</b><span class="serif">诸佛说<mark>说</mark>，或说说于<mark>不说</mark>；诸法实相中，<mark>无说无不说</mark>。</span></div>
+</div>
+
+<p>把“我”换成“说”，“无我”换成“不说”，慧可这两句就是从这首偈里翻出来的。照模子，前一句本来大概是“诸佛或说说，或说于不说”：诸佛有时候说“说”，有时候说“不说”。现在这个样子，像是“或”字挪了地方。字我不动，意思是清楚的。</p>
+
+<p>诸佛什么时候说“不说”？《楞伽》卷三，大慧拿佛自己的话来问：“我从某夜得最正觉，乃至某夜入般涅槃，于其中间乃至不说一字……不说是佛说。”从成道那一夜到涅槃那一夜，四十多年，一个字也没说过；不说，就是佛说。可这话，是佛开口说出来的。这就是“说说于不说”：用说，来说不说。</p>
+
+<p>《维摩经》里最热闹的一场也是这样。三十多位菩萨各讲一套什么是“入不二法门”，最后文殊说：“于一切法无言无说……是为入不二法门。”轮到维摩诘，他“默然无言”。文殊叹道：“善哉，善哉！乃至无有文字、语言，是真入不二法门。”你看，文殊是“说”了不说，维摩诘是“不说”。那一默是真的；可要是被人学了去，以为闭上嘴就高人一等，那一默也就成了一张画饼。</p>
+
+<p>最有意思的是《涅槃经》卷二十六一句，把前面“多闻”的话头又接了回来：</p>
+
+<div class="yuan can" data-l="涅槃经 · 卷二十六">
+<p>若知如来常不说法，亦名菩萨具足多闻。</p>
+</div>
+
+<p>刚才《华严》说，多闻的人像数宝的穷汉；《涅槃》说，知道如来从来没说过法，这才叫具足多闻。多闻两个字，到这儿翻了个身。这一句，道信章引了，作“今行者若修心尽净，则知如来常不说法，是乃为具足多闻”；《最上乘论》也引了，作“知佛不说法者，是名具足多闻”。道信、弘忍师徒两代，都把这句经揣在怀里。</p>
+
+<p class="verdict">不说，不是闭上嘴；是听了千言万语，知道没有一个字落在实相上</p>
+
+<p>所以别把“不说”抓成一个新道理。你一把抓住“不说”，它就是后头打进去的那根楔子。</p>
+
+<h3><span class="n">八</span>举一千从，非实非虚</h3>
+
+<div class="yuan">
+<p>解斯，举一千从。《法华经》云：非实非虚，非如非异。</p>
+</div>
+
+<p>“解斯，举一千从”：懂了这一层，提起一个，一千个都跟着来。智顗在《摩诃止观》里也说“解一千从”，看来是当时讲经的人常挂在嘴边的话。这四个字在慧可章里出现两回，这里一回，篇末读完《华严》那一大段又是一回，第十一讲再见。</p>
+
+<p>“一”是哪一个？就是刚才那句：说也好，不说也好，实相里头无说无不说。这一个懂了，画饼、数宝、煎水、煮雪，你都不用一个一个去记。</p>
+
+<p>然后慧可引了《法华经》八个字。这八个字在《如来寿量品》，就是第五讲那位良医留药的那一品。连上下文一起读：</p>
+
+<div class="yuan can" data-l="法华经 · 如来寿量品">
+<p>如来所演经典，皆为度脱众生……诸所言说，皆实不虚。所以者何？如来如实知见三界之相，无有生死，若退若出，亦无在世及灭度者，非实非虚，非如非异，不如三界见于三界……以若干因缘、譬喻、言辞种种说法，所作佛事，未曾暂废。</p>
+</div>
+
+<p>你注意，紧挨着“非实非虚”的前头，经文说佛的言说“皆实不虚”；后头说佛用“因缘、譬喻、言辞”种种说法，“未曾暂废”，一天也没停过。</p>
+
+<p>这就是慧可在这一段末尾留的分寸。前面把文字数落了一大通，画饼、数宝、煎水，到最后，他引的是一段替佛的言语作保的经文。言语不是实的，你别拿画饼当饭吃；言语也不是虚的，佛拿譬喻说法，一天没停过，慧可自己一章里也打了七八个比方。“非如非异”：话跟实相，不是一回事，也不是两回事。</p>
+
+<p class="verdict">画饼不能吃，可画饼的人是吃过饼的</p>
+
+<p>佛的譬喻，是一个吃过饼的人画给你看的。照着画去找饼，画就有用；守着画不放，画就成了那张画饼。</p>
+
+<div class="pi"><b>插一句</b>《最上乘论》没有这一段，可它对“学”有自己的说法：“今于无明心中学得者终是不堪。若能了然不失正念，无为心中学得者，此是真学。虽言真学，竟无所学。”不是不学，是看你在什么样的心里学。论的末尾还有一句很难得的话：“上来集此论者，直以信心，依文取义，作如是说，实非了了证知。”写论的人自己承认，这一篇是凭着信心、照着经文的意思写的，不是亲自了了分明证到的。一部教人守心的书，老老实实说一句“我这也是依文取义”，这份诚实，倒是给“身中自证”四个字作了个旁证。</div>
+
+<h3><span class="n">九</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是把“急须并却”读成不要读书。慧可说的是“暂看”，他自己这一章里引了《楞伽》《十地》《华严》《法华》，还引了俗书。二是把“不说”当成新道理，以为沉默就高。维摩那一默，学来的就是画饼。三是把“自证”读成不要老师。《宗镜录》卷九有一问一答，说得很周全：“为破他求故，说须自证；为执自解故，从他印可。”说自证，是破你向外求；怕你自以为是，又要有人印可。香严那一击，也是沩山不肯说破才成全的。四是以为功夫就是坐的样子。“坐禅有功”的功，落在“身中自证”上，不在两腿一盘；阿难是在躺下的那一刻开的。五是咱们自己：这几讲一个字一个字地校，昼日饼、一钱半钱、挪个逗号，校着校着，也可能成了数宝的人。校字是为了读懂，读懂了，也要“暂看，急须并却”。</div>
+
+<h3><span class="n">十</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>功夫在身上。</strong>读到的是别人家的宝，验到的才是自己口袋里的钱。</li>
+<li><strong>拔楔子，别再打一根。</strong>拿文字治文字，留神后头那根越楔越紧。</li>
+<li><strong>暂看，急须并却。</strong>看是要看的，节奏在“暂”和“急”两个字上。</li>
+<li><strong>方向比力气要紧。</strong>煎水求冰，越使劲离冰越远。冰要静，要冷，要凝住。</li>
+<li><strong>说和不说，都别抓。</strong>画饼的人吃过饼，可饼得你自己吃。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>你书架上有没有一本书，读了很多遍，却从没让它在身上验过一回？</li>
+<li>最近有没有拿一个新道理去对付一个旧烦恼，结果新道理也成了烦恼？</li>
+<li>要是今晚有人像沩山那样问你：经卷册子上记的不算，你自己说一句，你说什么？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l8">
+<header>
+<p class="kicker brush">第八讲</p>
+<h2>形与影，声与响</h2>
+<p class="dek">原文：“有向居士者，幽遁林野木食……未及造谈，聊伸此意，想为答之。”一封从山里寄来的信，一个怕自己影子的人，一声越喊越响的回声。</p>
+</header>
+
+<p>上一讲读到《法华》那八个字，略说就走到了那首偈的门口。门楣上写着“太师之说”，后面十句错字连篇，第九讲咱们一个字一个字地收拾。今天先不进门。这首偈是一封回信，来信写了什么，略说一个字没提。只读回信不读来信，好比隔着墙听人打电话，只听见一头。</p>
+
+<p>来信的老家在道宣的《续高僧传》，就在慧可传里。正文一百二十五个字，前头还有道宣交代的二十五个字。咱们先看写信的是什么人，再把正文分五截读。</p>
+
+<h3><span class="n">一</span>一封从山里来的信</h3>
+
+<div class="yuan">
+<p>有向居士者，幽遁林野木食，于天保之初道味相师，致书通好曰：</p>
+</div>
+
+<p>“向居士”，一位姓向的在家人。名字、籍贯、生卒年，一概不知，史书里他就留下这一封信。“幽遁林野”，躲在山林野地里；“木食”，吃树上的果子、草木的籽实，不吃五谷。宋代的灯录又给他添了两个字，“涧饮”，渴了喝山涧水。一个标准的隐士。</p>
+
+<p>“天保之初”。天保是北齐文宣帝高洋的年号，元年是公元 550 年，北齐刚取代东魏。照传统的说法，慧可这一年六十出头。第一讲咱们读过，他在邺城遭了道恒那一场祸，差点送了命；道宣写他在邺城、卫州一带漂泊，叹了一句“末绪卒无荣嗣”，没有像样的传人。你翻开《续高僧传》看，紧挨着这句叹气，下一句就是“有向居士者”。没有显赫的传人，山里倒有个知音。我猜道宣是有意这么排的。</p>
+
+<p>“道味相师”，有两种读法。一种把“相”读成互相：两个人在道的滋味上互相取法，互为师友。一种把“相”读成偏指一方，像“相信”“相告”的“相”：向居士在道味上以慧可为师。字面上两样都通。可你看道宣接着用的词：“致书通好”。“通好”，是两家交好、往来问候，平辈的说法。再看信末一句：“想为答之。”想来您会回我的吧。不卑不亢。在道宣笔下，这是两位道友之间的一封信，不是徒弟递上去的请愿书。</p>
+
+<h3><span class="n">二</span>两个本子，两种口气</h3>
+
+<p>这封信，宋代的《景德传灯录》卷三也收了，字句大同小异。照老规矩，并排摆一摆，不同的地方用朱色衬出来：</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>《续高僧传》卷十六（唐 · 道宣）</th><th>《景德传灯录》卷三（宋 · 1004 年）</th></tr></thead>
+<tbody>
+<tr><td class="q">有向居士者，幽<mark>遁</mark>林野木食，于天保之初<mark>道味相师</mark>，致书通好曰</td><td class="q">向居士，幽<mark>栖</mark>林野木食<mark>涧饮</mark>。<mark>北齐</mark>天保初，<mark>闻二祖盛化</mark>，乃致书通好曰</td></tr>
+<tr><td class="q">弄影劳形，<mark>不知形之是影</mark>；扬声止响，<mark>不识</mark>声是响根</td><td class="q">弄影劳形，<mark>不识形为影本</mark>；扬声止响，<mark>不知</mark>声是响根</td></tr>
+<tr><td class="q">除烦恼而<mark>求</mark>涅槃者……离众生而求<mark>佛</mark></td><td class="q">除烦恼而<mark>趣</mark>涅槃……离众生而求<mark>佛果</mark></td></tr>
+<tr><td class="q">未及造<mark>谈</mark>，聊<mark>伸</mark>此意，<mark>想为</mark>答之</td><td class="q">未及造<mark>谒</mark>，聊<mark>申</mark>此意，<mark>伏望</mark>答之</td></tr>
+<tr><td class="q">（偈后）其发言入理，未加铅墨……</td><td class="q">（偈后）居士捧披祖偈，乃伸礼觐，<mark>密承印记</mark></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>表里没列的还有几处小字：灯录“诤论”作“争论”，“故迷悟一途”作“故知迷悟一途”。小处不细说，遁和栖、求和趣、伸和申，意思差不多。要紧的是三处，三处都落在两个人的关系上。</p>
+
+<p>第一处，“道味相师”成了“闻二祖盛化”，听说二祖教化正盛。两个道友，变成了一个慕名的人和一位名师。第二处，“造谈”成了“造谒”。“造”是登门；“谈”是来聊聊，“谒”是去拜见，拜见是对上的。“想为答之”成了“伏望答之”，“伏”是俯伏在地，俯伏着盼您回信。第三处，灯录在偈后头添了一句：居士双手捧着打开祖师的偈，便来礼拜，“密承印记”，暗中领受了印可。到这儿，向居士就成了慧可的传人，灯录卷三开头的目录里，他排在“慧可大师旁出”的名下。</p>
+
+<p>第五讲咱们看过两幅画：道宣笔下的慧可“怀宝知道”，自己揣着宝来的；灯录里的慧可“我心未宁”，求达摩替他安心。这里又是两幅：道宣画的是两个隔着山互相写信的道友，灯录画的是一个俯伏请教、领受印记的弟子。灯录这么写也不算错，它本来就是一部记“传灯”的书，每个人都得在灯谱上安个位置，道友也就成了枝叶。可读这封信，你耳朵里先留着道宣那个口气。为什么要紧，读到信末就知道了。</p>
+
+<h3><span class="n">三</span>影由形起，响逐声来</h3>
+
+<div class="yuan">
+<p>影由形起，响逐声来。弄影劳形，不知形之是影；扬声止响，不识声是响根。</p>
+</div>
+
+<p>头两句是谁都知道的两件事。影子从身子上来，回声跟着声音来。古书里的“响”，常常就是回声。咱们今天说的“影响”，原来就是这两样东西。《尚书》里说“惠迪吉，从逆凶，惟影响”：顺着道走就吉，逆着走就凶，像影随形、响应声，一点不差。</p>
+
+<p>“弄影劳形”。弄，是摆弄、折腾。一个人跟自己的影子过不去，想甩掉它，想踩住它，想跑过它，折腾来折腾去，累的是自己的身子。“扬声止响”。你站在山谷里，冲着对面喊：“别学我！”对面也喊：“别学我！”你急了，喊得更响，回声也更响。想让回声停，办法只有一个：别喊了。偏偏你用来叫它停的，就是喊。</p>
+
+<p>失眠的人最懂这一句。越跟自己说“快睡，别想了”，脑子里越响。那一声“别想了”，就是对着山谷喊的那一嗓子。</p>
+
+<p>“弄影劳形”四个字，是从《庄子》里折出来的。还是《渔父》那一篇，第五讲咱们在里头读过“精诚之至”。那位打鱼的老人教训孔子，讲了一个人：</p>
+
+<div class="yuan can" data-l="庄子 · 渔父">
+<p>人有畏影恶迹而去之走者，举足愈数而迹愈多，走愈疾而影不离身，自以为尚迟，疾走不休，绝力而死。不知处阴以休影，处静以息迹，愚亦甚矣！</p>
+</div>
+
+<p>一个人怕自己的影子，讨厌自己的脚印，拔腿就跑。脚抬得越勤，脚印越多；跑得越快，影子贴得越紧。他还嫌自己慢，一刻不停，最后力竭而死。他不知道，走到树荫底下，影子就歇了；站住不动，脚印就没了。</p>
+
+<figure class="fig">
+<div class="pair">
+<svg viewBox="0 0 320 250" role="img" aria-label="一个人迎着太阳拼命跑，影子拖在身后，脚印一个接一个">
+<text class="lab" x="160" y="24" text-anchor="middle">畏影恶迹，疾走不休</text>
+<circle class="sun" cx="42" cy="66" r="13"/>
+<g class="ray"><line x1="60" y1="66" x2="68" y2="66"/><line x1="54.7" y1="53.3" x2="60.4" y2="47.6"/><line x1="42" y1="48" x2="42" y2="40"/><line x1="29.3" y1="53.3" x2="23.6" y2="47.6"/><line x1="24" y1="66" x2="16" y2="66"/><line x1="29.3" y1="78.7" x2="23.6" y2="84.4"/><line x1="42" y1="84" x2="42" y2="92"/><line x1="54.7" y1="78.7" x2="60.4" y2="84.4"/></g>
+<path class="cloud" d="M118,197 C170,196 236,198 290,201 C302,202 304,208 292,209 C236,208 168,205 120,202 Z"/>
+<line class="soft" x1="14" y1="196" x2="306" y2="196"/>
+<circle class="ink" cx="132" cy="118" r="9"/>
+<path class="ink" d="M135,127 L146,158"/>
+<path class="ink" d="M146,158 L132,175 L120,194"/>
+<path class="ink" d="M146,158 L160,176 L176,184"/>
+<path class="ink" d="M138,137 L124,149 L116,142"/>
+<path class="ink" d="M138,137 L154,146 L160,136"/>
+<path class="soft" d="M170,114 L190,114 M174,124 L192,124 M170,134 L186,134"/>
+<ellipse class="soft" cx="204" cy="190" rx="5" ry="2.2"/>
+<ellipse class="soft" cx="230" cy="192.5" rx="5" ry="2.2"/>
+<ellipse class="soft" cx="256" cy="190" rx="5" ry="2.2"/>
+<ellipse class="soft" cx="282" cy="192.5" rx="5" ry="2.2"/>
+<text class="lab s" x="160" y="236" text-anchor="middle">走愈疾而影不离身</text>
+</svg>
+<svg viewBox="0 0 320 250" role="img" aria-label="一个人坐在大树的树荫里，身边没有自己的影子，也没有新的脚印">
+<text class="lab" x="160" y="24" text-anchor="middle">处阴以休影，处静以息迹</text>
+<circle class="sun" cx="42" cy="66" r="13"/>
+<g class="ray"><line x1="60" y1="66" x2="68" y2="66"/><line x1="54.7" y1="53.3" x2="60.4" y2="47.6"/><line x1="42" y1="48" x2="42" y2="40"/><line x1="29.3" y1="53.3" x2="23.6" y2="47.6"/><line x1="24" y1="66" x2="16" y2="66"/><line x1="29.3" y1="78.7" x2="23.6" y2="84.4"/><line x1="42" y1="84" x2="42" y2="92"/><line x1="54.7" y1="78.7" x2="60.4" y2="84.4"/></g>
+<ellipse class="dim" cx="238" cy="199" rx="74" ry="7"/>
+<line class="soft" x1="14" y1="196" x2="306" y2="196"/>
+<path class="ink" d="M190,196 L190,122 M190,150 L172,134 M190,140 L208,124"/>
+<path class="cloud" d="M126,108 C120,82 150,62 176,68 C188,50 224,52 234,70 C262,68 274,94 260,114 C266,132 240,144 218,136 C204,148 170,148 158,138 C136,144 118,128 126,108 Z"/>
+<circle class="ink" cx="246" cy="160" r="8"/>
+<path class="ink" d="M246,168 L246,184"/>
+<path class="ink" d="M246,174 L236,185 M246,174 L256,185"/>
+<path class="ink" d="M228,194 Q246,182 264,194"/>
+<text class="lab s" x="160" y="236" text-anchor="middle">坐进树荫，影子自己歇了</text>
+</svg>
+</div>
+<figcaption>左边是向居士说的“弄影劳形”，右边是《庄子》给的出路。两百多年后，澄观把两幅画挂在一起。</figcaption>
+</figure>
+
+<div class="pi jiao"><b>校一校</b>灯录在这封信后头加了一条小注：“弄影当作弃影，唯恐当时笔误耳。”证据是同书第三十卷收的澄观《答皇太子问心要》，里头有一联：“若求真去妄，犹弃影劳形；若体妄即真，似处阴休影。”注家说这是用《庄子》的典故，“劳形谓走而避影也”。这话有一半道理。《庄子》里那个人正是要把影子甩掉，“弃”字贴得更紧；“弃”这个字形古已有之，《说文》收作“棄”的古文，底下是个“廾”，跟“弄”的底下一样，上头写草一点，认错不是不可能。可我不改。一来，比灯录早三百多年的《续高僧传》也作“弄影”，两个本子一个字；二来，注家拿的是两百多年后澄观的话，用后人的句子改前人的字，顺序是倒的，澄观也可能是自己翻着《庄子》顺手用了“弃”；三来，“弄”字讲得通，甩它、踩它、躲它，都是跟影子较劲。还有个小地方：第三十卷正文，大正藏印的是“似处阴影灭”，注家引成了“处阴休影”，倒跟《庄子》的“处阴以休影”更像。注家心里装的，也是《庄子》。弄也好，弃也好，画面是同一个。</div>
+
+<p>澄观这一联，把《庄子》的病和药一起搬进了佛门。“求真去妄”，是那个甩影子的人；“体妄即真”，体会到妄的当体就是真，是坐到树荫底下的人。向居士这一句只写了病，药在后头。</p>
+
+<p>再看那两个“不知”。灯录作“不识形为影本”，身子是影子的根本，跟下句“声是响根”对得齐齐整整。《续高僧传》作“不知形之是影”，照字面读，是“不知道身子本身就是影子”。这就深了一层。《维摩经》里维摩诘说这个身子，一口气打了十来个比方，中间正好有这两个：“是身如影，从业缘现；是身如响，属诸因缘。”身子本身，就是业缘照出来的一个影子，因缘应出来的一声回响。那么跟影子较劲的，原来也是一个影子。灯录的读法顺，《续高僧传》的读法深；信末说“幻化非真”，走的正是深的这一层。两种读法我都留着。</p>
+
+<h3><span class="n">四</span>去形觅影，默声寻响</h3>
+
+<div class="yuan">
+<p>除烦恼而求涅槃者，喻去形而觅影；离众生而求佛，喻默声而寻响。</p>
+</div>
+
+<p>比方落到实处了。把烦恼除干净，再去求涅槃，好比先把身子去掉，再去找影子；离开众生去求佛，好比闭上嘴，去找回声。没有形，哪来的影？没有声，哪来的响？</p>
+
+<p>你留心，同一对比方，向居士用了两回，影子换了座位：</p>
+
+<div class="duo">
+<div><b>头一回</b><span class="serif">弄影劳形，扬声止响。</span>影子和回声是你想甩掉的东西。甩不掉，因为它们从你身上来。</div>
+<div><b>第二回</b><span class="serif">去形觅影，默声寻响。</span>影子和回声成了你想找的东西。找不着，因为你把它们的来处丢了。</div>
+</div>
+
+<p>第四讲说冰有好几种脾气，影子也是。头一回，影子是麻烦；第二回，影子是宝贝。可两回的病是一个。</p>
+
+<p class="verdict">甩不掉和找不着，是一个毛病：只盯着影子，忘了形</p>
+
+<p>第二回这层意思，说出来有点吓人：涅槃跟着烦恼，像影子跟着形；佛应着众生，像回声应着声。离了烦恼，没处说涅槃；离了众生，没处说佛。这话不是向居士的发明。第二讲咱们读过维摩诘对舍利弗说的“不断烦恼而入涅槃，是为宴坐”，那是从坐上说的。同一部经的《佛道品》，文殊又从种子上说：</p>
+
+<div class="yuan can" data-l="维摩经 · 佛道品">
+<p>譬如高原陆地不生莲华，卑湿淤泥乃生此华。如是见无为法入正位者，终不复能生于佛法；烦恼泥中，乃有众生起佛法耳。……是故当知，一切烦恼为如来种。</p>
+</div>
+
+<p>高高的旱地上长不出莲花，低湿的烂泥里才长。急着跳进“无为”、把烦恼一刀斩断的人，佛法在他那里就不再生了；烦恼的泥里，众生才生起佛法。莲花离不开泥，你把泥挖光了，再去找莲花，就是“去形觅影”。</p>
+
+<p>龙树说得更冷，也更彻底。《中论·观涅槃品》：</p>
+
+<div class="yuan can" data-l="中论 · 观涅槃品">
+<p>涅槃与世间，无有少分别；世间与涅槃，亦无少分别。涅槃之实际，及与世间际，如是二际者，无毫厘差别。</p>
+</div>
+
+<p>上一讲说过，慧可那句“诸佛说说”是照着《中论》的模子翻出来的，这一路人手里有这部论。龙树不是说世间这样就挺好，是说你把涅槃的边际和世间的边际都追到底，中间找不出一根毫毛的缝。</p>
+
+<p>后来的禅门把它说成了顺口溜。敦煌本《坛经》：“法原在世间，于世出世间；勿离世间上，外求出世间。”元代的宗宝本改得更好记：“佛法在世间，不离世间觉；离世觅菩提，恰如求兔角。”兔子头上的角，闭着嘴等来的回声，没了身子的影子，三样东西，一样也找不着。项目里读《少室六门》的那份讲义，《血脉论》也是这个口气：“佛是自心作得，因何离此心外觅佛？”</p>
+
+<p>还有一层，我觉得很有意思。说“离众生而求佛”是闭嘴找回声的，是一个躲在山里吃树果子的人。他自己就离了人群。可见他说的“离”，不在人住在哪儿，在心往哪儿去。第四讲那盏密室里的灯你还记得：龙树说菩萨“虽离众生，远在静处”，可那是揣着大悲心进的屋。身子离了，心没离。反过来，人在闹市，心里专挑清净的地方躲，倒是真离了。</p>
+
+<h3><span class="n">五</span>迷悟一途，愚智非别</h3>
+
+<div class="yuan">
+<p>故迷悟一途，愚智非别。</p>
+</div>
+
+<p>“一途”，一条路。迷和悟不是两条路，愚人和智者也不是两种人。</p>
+
+<p>拿刚才那两幅画说：那个甩影子的人，和那个坐在树荫底下的人，可以是同一个人，脚下是同一条路，身边是同一个影子。差的是什么？就差信里那个“不知”。迷，就是不知道影子从哪儿来；悟，就是知道了。知道了，影子还在，路还是那条路，只是你不跑了。</p>
+
+<p>话说到这儿，马上就有人要问：既然一样，凭什么佛那么自在，我这么苦？这个问题，三代以后真有人问了。项目里读《最上乘论》的那份讲义会碰到：</p>
+
+<div class="yuan can" data-l="最上乘论">
+<p>问曰：众生与佛真体既同，何故诸佛不生不灭，受无量快乐，自在无碍；我等众生堕生死中，受种种苦耶？答曰：十方诸佛悟达法性，皆自然照燎于心源……一切众生迷于真性，不识心本……</p>
+</div>
+
+<p>真体一样，受用不一样。一个“照燎于心源”，一个“不识心本”，差在一个“识”字上。向居士信里用的也是这个字：“不识声是响根。”</p>
+
+<p>黄檗也这么说，项目里读《传心法要》的那份讲义开头不远就有：“此心即是佛，佛即是众生。为众生时，此心不减；为诸佛时，此心不添。”他还替那个甩影子的人画了像：“使佛觅佛，将心捉心，穷劫尽形，终不能得。”拿着佛去找佛，拿着心去抓心，就是“弄影劳形”。慧可回信里有一句“无明智慧等无异”，接的正是这个话头，下一讲细说。</p>
+
+<h3><span class="n">六</span>无名作名，无理作理</h3>
+
+<div class="yuan">
+<p>无名作名，因其名则是非生矣；无理作理，因其理则诤论起矣。幻化非真，谁是谁非？虚妄无实，何空何有？</p>
+</div>
+
+<p>“无名作名”：本来没有名字的地方，硬给它安个名字。烦恼、涅槃、众生、佛，都是名。名一立，是非就来了：这个算涅槃，那个不算；他是佛，我不是。“无理作理”：本来用不着立道理的地方，硬立一个道理。理一立，就要争：你的理对，还是我的理对？</p>
+
+<p>这位居士笔底下，老庄的味道很重。形影是《庄子》的；“无名”，《老子》开篇就有；“是非”，是《齐物论》的老话题：“道恶乎隐而有真伪？言恶乎隐而有是非？……故有儒墨之是非，以是其所非而非其所是。”儒家说对的，墨家偏说错；墨家说错的，儒家偏说对。南北朝的读书人借这一套话来接佛法，是最顺手的。</p>
+
+<p>这两句我还读出一点别的味道。第一讲道宣写慧可到了邺城，“滞文之徒是非纷举”，接着就是道恒那一场祸，那个弟子回道恒的一句“眼本自正”，你还记得。向居士在山里，邺城的事他未必不知道。“是非生矣”“诤论起矣”，说的是道理，也像隔着山递过去的一句体己话：您那里的是非，是从名上来的。这是我的猜测，书上没有明说。</p>
+
+<p>“幻化非真”。幻，是幻术师变出来的东西；化，是神通化现出来的人。这两样跟影、跟响，都在佛经常用的“十喻”里。《大品般若》说菩萨“解了诸法”如十样东西：“如幻、如焰、如水中月、如虚空、如响、如犍闼婆城、如梦、如影、如镜中像、如化。”向居士这封信用了其中四个。《大智度论》卷六一个一个解，解“响”，解得跟山谷里那一嗓子一模一样：</p>
+
+<div class="yuan can" data-l="大智度论 · 卷六">
+<p>若深山狭谷中，若深绝涧中，若空大舍中，若语声，若打声，从声有声，名为响。无智人谓为有人语声；智者心念：是声无人作，但以声触故，更有声，名为响。响事空，能诳耳根。</p>
+</div>
+
+<p>不懂的人以为对面山上有人说话，懂的人知道那边没有人。解“影”，论里说影子“人去则去，人动则动，人住则住”，拿来比业报跟人，走到哪儿跟到哪儿。你看最后那四个字：人站住，它也站住。《庄子》那个人要是懂这一句，就不用跑死了。</p>
+
+<p>为什么偏拿影子和回声来打比方？论里有一句交了底：“今以易解空喻难解空……以心不著处解心著处。”影子是空的，回声是空的，谁都明白，没人对着回声动真气；烦恼、涅槃、名和理也是空的，这个就难明白了，人人抓得死紧。拿大家不抓的东西，来解大家抓着不放的东西。向居士挑这两个比方，挑得准。</p>
+
+<p>最后两问，“谁是谁非？何空何有？”是非没了，连空和有也没了。这一层要紧。你要是从这封信里抓出一个“空”来，拿它去驳别人的“有”，那又是“无理作理”，又是上一讲后头打进去的那根楔子。</p>
+
+<h3><span class="n">七</span>得无所得，失无所失</h3>
+
+<div class="yuan">
+<p>将知得无所得，失无所失。未及造谈，聊伸此意，想为答之。</p>
+</div>
+
+<p>“将知”，就是由此可知。得的时候，没有一样东西到手；失的时候，也没有一样东西丢掉。《金刚经》里佛说：“我于阿耨多罗三藐三菩提，乃至无有少法可得。”黄檗说：“但悟一心，更无少法可得，此即真佛。”</p>
+
+<p>往日子里说。打坐的人常碰到这样的事：昨天坐得特别好，心里一片清亮；今天怎么也找不回来，懊恼得很。拿这八个字一照：昨天那一片清亮，不是一件揣进口袋的东西，今天也就谈不上丢。你今天在那儿找昨天的清亮，就是闭着嘴找回声。“失无所失”这四个字，第十讲读那条胳膊的时候，你再拿出来想一想。</p>
+
+<p>“未及造谈，聊伸此意，想为答之”：还没能登门来谈，先把这点意思写给您，想来您会回我。你回头数一数，这封信从头到尾，一个问题也没问。它把自己看到的一五一十写完，然后说：请您回一句。</p>
+
+<p>他要的是什么？上一讲《宗镜录》那两句正好用上：“为破他求故，说须自证；为执自解故，从他印可。”自己看到的，自己写清楚，这是自证；怕自己看偏了，请一位明眼人看一眼，这是印可。先自证，再印可，次序没乱。这就是为什么要用道宣的口气读这封信：一个道友把心里的东西摊开来，请另一个道友看。灯录写成“伏望”，再添上“密承印记”，意思也不算错，可那份平起平坐的坦荡就没了。</p>
+
+<p>慧可回信头两句，《续高僧传》作“说此真法皆如实，与真幽理竟不殊”，灯录作“备观来意皆如实，真幽之理竟不殊”：你说的都是实在的，跟那幽深的真理没有两样。他点了头。可点完头，他又往下写了八句。既然都对，多出来的八句补的是什么？略说里那个“太师之说”，又抄成了什么样？下一讲，三个本子对着读。</p>
+
+<h3><span class="n">八</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是把“迷悟一途，愚智非别”读成迷也行、悟也行，用不着修。《最上乘论》那一问一答说得明白：真体同，受用不同，一个受无量快乐，一个受种种苦。路是一条，你跑不跑，差得远。二是把“烦恼为如来种”读成烦恼是好东西，留着吧。莲花离不开泥，可莲花不是泥；不叫你把泥挖光，也不叫你在泥里打滚。三是把“无理作理”读成什么道理都别讲。向居士自己写了一封讲道理的信，慧可也回了一首讲道理的偈。病在“因其理则诤论起”，在抓着理去争，不在理本身；上一讲的“非实非虚”，这里还用得上。四是把“离众生而求佛”读成不许住山、不许独处。写这话的人就住在山里，离不离，看心往哪儿去。五是先入为主，把向居士当成慧可的徒弟。道宣笔下，他们是书信往来的道友；“伏望”“密承印记”，是灯录后来添的。</div>
+
+<h3><span class="n">九</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>影由形起。</strong>跟影子较劲，累的是自己的身子。</li>
+<li><strong>扬声止响。</strong>想让回声停，先别再对着山谷喊“别喊了”。</li>
+<li><strong>涅槃跟着烦恼，佛应着众生。</strong>去了形，找不到影；闭了嘴，听不见响。</li>
+<li><strong>迷悟一途。</strong>人是一个，路是一条，影子也还在；知道它从哪儿来，你就不跑了。</li>
+<li><strong>先自证，再印可。</strong>把自己看到的写清楚，再请明眼人看一眼。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>这几天有没有一件事，你越想让它停，它越响？你那一声“停”，是不是就是那一嗓子？</li>
+<li>你心里的“清净”“放下”“开悟”，是什么样子的？这个样子一立起来，你是不是就开始判自己是、判自己非？</li>
+<li>要是你也给一位老师写一封信，不提问题，只写自己看到的，你写得满一百二十五个字吗？</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r5"><span class="brush">第五回</span><b>一首偈，一条臂</b></div>
+
+<section class="lec" id="l9">
+<header>
+<p class="kicker brush">第九讲</p>
+<h2>摩尼与瓦砾</h2>
+<p class="dek">原文：“说此真法皆如实……观身与佛不差别，何须更觅彼无余？”一首十句的回信，三个本子对着读；一颗一直被当成瓦片的宝珠；一个抄丢了“心”的字。</p>
+</header>
+
+<p>第五回开讲。上一讲读完了向居士的来信，这一讲读慧可的回信。道宣只用了六个字交代：“可命笔述意曰。”命笔，就是提起笔来。开场闲话说过，道宣叹慧可“发言入理，未加铅墨”，说了一辈子，没落成文章。这十句是个例外：史书里慧可亲手提笔，就这一回。开场还说过，慧可自己的声音，最靠得住的就是这首偈。</p>
+
+<p>先把三个本子对齐，再一联一联地读。</p>
+
+<h3><span class="n">一</span>三个本子，一首偈</h3>
+
+<p>这首偈现在能看到三个本子。一是道宣的《续高僧传》，大正藏用的是高丽本，宋、元、明几个本子都跟它一样。二是日本宫内厅藏的一部宋版大藏经，大正藏校记里叫它“宫本”，头两句跟别家不同，倒跟宋代的《景德传灯录》一样，这两家归一栏。三是咱们手上的略说，敦煌写本，抄得最乱。并排摆一摆：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>《续高僧传》（高丽本；宋元明本同）</th><th>宫本《续高僧传》 · 《景德传灯录》</th><th>略说（《楞伽师资记》）</th></tr></thead>
+<tbody>
+<tr><td class="h">第一联</td><td class="q" data-l="《续高僧传》">说此真法皆如实，与真幽理竟不殊</td><td class="q" data-l="宫本 · 灯录"><mark>备观来意</mark>皆如实，<mark>真幽之理</mark>竟不殊</td><td class="q" data-l="略说"><mark>太师之</mark>说此真法皆如实，与真幽理竟不殊</td></tr>
+<tr><td class="h">第二联</td><td class="q" data-l="《续高僧传》">本迷摩尼谓瓦砾，豁然自觉是真珠</td><td class="q" data-l="宫本 · 灯录">本迷摩尼谓瓦砾，豁然自觉是真珠</td><td class="q" data-l="略说">本迷摩尼谓瓦砾，豁<mark>能</mark>自觉是真珠</td></tr>
+<tr><td class="h">第三联</td><td class="q" data-l="《续高僧传》">无明智慧等无异，当知万法即皆如</td><td class="q" data-l="宫本 · 灯录">无明智慧等无异，当知万法即皆如</td><td class="q" data-l="略说">无明智慧等无异，当知<mark>□</mark>法即皆如</td></tr>
+<tr><td class="h">第四联</td><td class="q" data-l="《续高僧传》">愍此二见之徒辈，申词措笔作斯书</td><td class="q" data-l="宫本 · 灯录">愍此二见之徒辈，<mark>伸</mark>词措笔作斯书<small>（灯录作“申辞”）</small></td><td class="q" data-l="略说"><mark>敏</mark>此二见<mark>诸</mark>徒辈，申词<mark>投</mark>笔作斯<mark>□</mark></td></tr>
+<tr><td class="h">第五联</td><td class="q" data-l="《续高僧传》">观身与佛不差别，何须更觅彼无余</td><td class="q" data-l="宫本 · 灯录">观身与佛不差别，何须更觅彼无余</td><td class="q" data-l="略说">观身与佛不差别，何须更觅彼无余</td></tr>
+</tbody>
+</table>
+</div>
+<p class="legend">朱底是跟第一栏不同的字，<i>□</i> 是少了的字。</p>
+
+<p>先收拾略说那一栏。照老规矩，原字在前，朱字是校改，尖括号里是补上的字：</p>
+
+<div class="yuan">
+<p>太师之<i class="z">大师云</i>：说此真法皆如实，与真幽理竟不殊。本迷摩尼谓瓦砾，豁能<i class="z">然</i>自觉是真珠。无明智慧等无异，当知<i class="b">万</i>法即皆如。敏<i class="z">愍</i>此二见诸<i class="z">之</i>徒辈，申词投<i class="z">措</i>笔作斯<i class="b">书</i>。观身与佛不差别，何须更觅彼无余。</p>
+</div>
+
+<div class="pi jiao"><b>校一校</b>七处，挨个说。一，“太师之说此真法”：偈是七个字一句，“说”字得归偈，偈的头一句是“说此真法皆如实”。“太”多了一点，是“大”；“之”我读作“云”，两个字写草了很像。也可能原来是“大师之说：说此真法”，两个“说”挨着，写本里第二个常常只点个重文号，一漏就没了。两样读法，那个“说”都是偈的头一个字。二，“豁能”不成话，是“豁然”，形近。三，“当知法即皆如”只剩六个字，《续高僧传》、灯录都有“万”。四，“敏此”：“愍”是怜悯，上半截跟“敏”长得像，读音也一样，底下多一颗“心”。抄成“敏”，怜悯成了聪明，那颗心丢了。五，“诸徒辈”勉强也读得通，可两家都作“之”，音又近，从“之”。六，“投笔”，意思整个拧反了。“措笔”是落笔，“投笔”是把笔一扔，班超“投笔从戎”那个投笔。抄手熟这个典故，手一顺就写了出来，跟第七讲那个“昼日饼”一个毛病。七，“作斯”下头少个“书”。这一处有铁证：这首偈逢双句押韵，殊、珠、如、书、余，五个字韵母相近，古人念来是一路的，今天念也还听得出来。“斯”差得远，押不上，“书”非补不可。</div>
+
+<p>再看中间那一栏。宫本和灯录头两句作“备观来意皆如实，真幽之理竟不殊”：您来信的意思，我都仔细看过了，句句如实。比“说此真法”顺，回信的口气也足。两种哪个早？这时候，抄得最乱的略说倒立了一功。它作“说此真法……与真幽理”，跟高丽本一个字不差。略说出自八世纪初编成的《楞伽师资记》，比灯录早了三百来年。宫本和灯录都是宋代的本子，“备观来意”，我猜是宋人嫌原句不顺，替它改顺了。原文框照《续高僧传》。</p>
+
+<p class="verdict">抄得最乱的本子，保住了最老的那两句</p>
+
+<h3><span class="n">二</span>说此真法皆如实</h3>
+
+<div class="yuan">
+<p>说此真法皆如实，与真幽理竟不殊。</p>
+</div>
+
+<p>“如实”，是佛书里的老词，照着本来的样子，不增不减。你信里说的这些，是真法，句句如实；跟那幽深的真理，到底没有两样。道宣说慧可的道“幽而且玄”，慧可自己说“真幽理”，用的是同一个“幽”字。</p>
+
+<p>还有一层。向居士信里刚说过“无理作理，因其理则诤论起矣”，生怕自己这封信也成了一个硬立起来的理；慧可偏偏管它叫“真法”。同样是一篇讲道理的话，是“作”出来的，还是看见了写下来的，明眼人一看就分得出。</p>
+
+<p>你留意慧可回信的头一个动作：点头。没有“但是”，没有挑字眼，没去计较“弄影”还是“弃影”。上一讲说，向居士把自己看到的一五一十写清楚，再请人看一眼；慧可这一眼看过，先说一声：对。印可就是这么回事，先认人家的对。</p>
+
+<p>还有个小地方很有意思。同一句“说此真法皆如实”，放在《续高僧传》里，前头是向居士的信，“说”的是向居士，意思是“您说的”；放进略说，前头没有信，只有“大师云”，“说”的就成了慧可自己：“我说的这个真法，句句如实。”一个字没改，框子一换，说话的人就换了。上一讲的两种口气，这里又碰上一回。</p>
+
+<h3><span class="n">三</span>本迷摩尼谓瓦砾</h3>
+
+<div class="yuan">
+<p>本迷摩尼谓瓦砾，豁然自觉是真珠。</p>
+</div>
+
+<p>“摩尼”，梵语的音译，宝珠，佛经里常说的如意宝珠。“瓦砾”，碎瓦片、小石子。“真珠”，在这里是真的宝珠。本来迷着，把摩尼当成了瓦砾；豁然一下，自己觉出来，原来是真珠。</p>
+
+<p>这两句里，珠子从头到尾没变过。变的只是两个动词：迷的时候“谓”，叫它瓦砾；悟的时候“觉”，认出它是珠。上一讲向居士说“迷悟一途”，说的是道理；慧可回他一幅画，同一颗珠子，两个叫法。</p>
+
+<p>“豁然”的“豁”，《说文》说是“通谷”，山谷打通了。第七讲那道被楔子堵死的缝，“前塞”，到这儿通了。不是哪里挖来一颗新珠子，是堵着的那道谷一下子通了，本来在那儿的东西露了出来。</p>
+
+<p>把宝贝当破烂，佛经里最有名的是《法华经》里一个醉汉：</p>
+
+<div class="yuan can" data-l="法华经 · 五百弟子受记品">
+<p>譬如有人至亲友家，醉酒而卧。是时亲友官事当行，以无价宝珠系其衣里，与之而去。其人醉卧，都不觉知。起已游行，到于他国，为衣食故，勤力求索，甚大艰难。</p>
+</div>
+
+<p>朋友临走，把一颗无价宝珠缝在他衣服里，他醉着，一点不知道。醒了漂到外乡，为一口饭吃苦受累，挣到一点就心满意足。后来朋友碰见他，说：“咄哉，丈夫！”你这人哪，我早把宝珠缝在你衣服里了，“今故现在，而汝不知”，现在还在，你却不知道。第七讲那个穷人，日夜数的是别人家的宝；这个穷人，宝就缝在自己衣服里。项目里读《最上乘论》的那份讲义会碰到弘忍一句叹气：“吾今努力按《法华经》示汝，大车、宝藏、明珠、妙药等物，汝自不取不服，穷苦奈何！”明珠就在你身上，你自己不取，怎么穷成这样。</p>
+
+<p>说到这儿，你也许要问：向居士刚说完“得无所得”，没有一样东西可得；慧可却说“自觉是真珠”，好像有一样东西到手了。两家是不是唱了反调？</p>
+
+<div class="duo">
+<div><b>向居士</b><span class="serif">将知得无所得，失无所失。</span>没有一样东西可得。</div>
+<div><b>慧可</b><span class="serif">本迷摩尼谓瓦砾，豁然自觉是真珠。</span>有一样东西可认。</div>
+</div>
+
+<p>不打架。第三讲那个力士你还记得，额上的珠子陷进了皮肉，他以为丢了，哭了一场，医生拿镜子一照，珠子好好在那儿。黄檗把这个故事接上了《金刚经》，项目里读《传心法要》的那份讲义会读到：“如力士得珠时，秖得本额珠，不关向外求觅之力。故佛言：我于阿耨菩提实无所得。”他“得”的，就是额上本来那一颗，跟往外找的那番力气不相干。</p>
+
+<p class="verdict">珠子不是得来的，是认出来的</p>
+
+<p>所以“得无所得”和“自觉是真珠”是一回事的两面：说没得，是因为珠子本来就在；说觉，是因为从前不认得。“自觉”两个字也要留意。佛书讲佛的觉有三层，自觉、觉他、觉行圆满，自觉是头一层，别人替不了。向居士要一个印可，慧可给他的印，就是“自觉”。</p>
+
+<p>怎么个认法？灯录里有个小故事。永嘉《证道歌》有两句：“摩尼珠，人不识，如来藏里亲收得。”云际师祖拿这两句去问南泉：“如何是珠？”南泉叫了一声：“师祖！”他应了一声：“诺。”南泉说：“去！汝不会我语。”你没听懂我的话。他从这里信入了。人一叫你就应的那个，叫它什么都行，就是别叫它瓦砾。</p>
+
+<p>“瓦砾”两个字，还有一层巧。上一讲那段《维摩经》，“是身如影”“是身如响”往下不远，就有一句“是身无知，如草木瓦砾”。这个身子，在维摩诘的单子上就是一块瓦砾。项目里读《少室六门》的那份讲义，《血脉论》也引了这一句，紧跟着问：身子既然像草木瓦砾，那它怎么会动？会动的是心。记住这块瓦砾，偈的最后一联，慧可就落在这个身子上。</p>
+
+<h3><span class="n">四</span>无明智慧等无异</h3>
+
+<div class="yuan">
+<p>无明智慧等无异，当知万法即皆如。</p>
+</div>
+
+<p>这一联，直接回向居士那句“迷悟一途，愚智非别”。刚才那幅画是珠子和瓦砾，这一联把画收成道理：无明和智慧，平等，没有两样；要知道，万法都是“如”。</p>
+
+<p>这话的老家在《涅槃经》卷八。经里先说凡夫一听“明”和“无明”就分成两样，“智者了达其性无二，无二之性即是实性”；后面又换个说法，说得更透：</p>
+
+<div class="yuan can" data-l="涅槃经 · 卷八">
+<p>明与无明亦复如是，若与烦恼诸结俱者，名为无明；若与一切善法俱者，名之为明。是故我言无有二相。</p>
+</div>
+
+<p>同一个东西，跟烦恼搅在一块儿，就叫无明；跟善法在一块儿，就叫明。第四讲的冰和水，又在这儿出现了：同一份水，冷了叫冰，暖了叫水。后来宗宝本《坛经》里，慧能给朝廷派来的薛简讲法，原样搬了这几句：“明与无明，凡夫见二；智者了达，其性无二。无二之性，即是实性。”</p>
+
+<p>项目里读《少室六门》的那份讲义，《悟性论》有一句说得更干脆：“烦恼名众生，悟解名菩提，亦不一不异，只隔其迷悟耳！”不是一个，也不是两个，中间只隔着一个迷悟。</p>
+
+<p>“如”，就是真如，本来怎样就怎样。《维摩经·菩萨品》里，维摩诘对弥勒说：“一切众生皆如也，一切法亦如也，众圣贤亦如也，至于弥勒亦如也。”你这位要成佛的菩萨是如，众生也是如；“夫如者，不二不异”。慧可说“万法即皆如”，就是把这一串缩成了七个字。</p>
+
+<p>往日子里说。同一股劲儿，跟烦恼搅在一块儿是犟，跟善法在一块儿是毅力；同一份敏感，跟烦恼在一块儿是多心，跟善法在一块儿是体贴。你用不着把这份敏感挖掉，换一副心肠，要看的是它跟谁在一块儿。</p>
+
+<p>“等无异”是体上说的，不是说迷着和醒着滋味一样。冰和水体性一样，冬天赤脚踩上去，冰还是冰。</p>
+
+<h3><span class="n">五</span>愍此二见之徒辈</h3>
+
+<div class="yuan">
+<p>愍此二见之徒辈，申词措笔作斯书。</p>
+</div>
+
+<p>“二见”，佛书里常指有和无、断和常这种两头的见解。放在这首偈里，就是把瓦砾和摩尼、无明和智慧、众生和佛看成两样的那种眼光。“徒辈”，那一伙人。“申词措笔”，铺开言辞，落下笔去。我可怜那些二见的人，才提笔写了这封信。</p>
+
+<p>你看，这一句透出一个意思：这封回信，不全是写给向居士的。向居士已经看得明白，用不着慧可再教；慧可提笔，是为了那些还在二见里的人。上一讲末了问，既然都对，多出来的八句补什么？这是一个答案：补给那些没写信来的人。</p>
+
+<p>第一讲读道宣，我说过，读到这一句，你会想起那一洼蹄印水。“海迹蹄瀅，浅深斯在”：大海和牛蹄印里那点水，都叫水，深浅差得远。邺城那些“是非纷举”的滞文之徒，买通官府要他命的道恒，在慧可眼里大概就是那一洼浅水。可他对浅水用的是哪个字？“愍”。道宣说他遭害时“初无一恨”，一点没恨；到了这首偈，是可怜。</p>
+
+<p>这个“愍”字还防着一个坑。你要是拿“不二”去骂“二见”，就又分了两边：我是不二的，他们是二见的。这一骂，自己先掉进二见里了，上一讲那句“因其理则诤论起矣”也就应验了。慧可不跟他们争，他可怜他们。</p>
+
+<p>这一句里最要紧的，一是那颗怜悯的心，二是那支落下去的笔。一个说了一辈子话、从不落成文章的人，为了别人的二见破例提笔。偏偏略说的抄手，把“愍”底下那颗心抄丢了，又把“措笔”抄成了“投笔”。心没了，笔也扔了，错得真巧。</p>
+
+<h3><span class="n">六</span>观身与佛不差别</h3>
+
+<div class="yuan">
+<p>观身与佛不差别，何须更觅彼无余？</p>
+</div>
+
+<p>最后一联，落在身子上。“观身与佛不差别”：看看这个身子，跟佛没有差别。“何须更觅彼无余”：何必再去找那个“无余”？“无余”，是无余涅槃。佛书说涅槃有两种，烦恼断尽、身子还在，叫有余；连身子也灭了，一点不剩，叫无余。向居士信里那些“除烦恼而求涅槃”的人，眼睛盯着的，就是远处那个“彼无余”。</p>
+
+<p>这一联，我看像是从《维摩经》一段话里化出来的。佛问维摩诘，你要见如来，怎么个看法？</p>
+
+<div class="yuan can" data-l="维摩经 · 见阿閦佛品">
+<p>如自观身实相，观佛亦然。我观如来前际不来，后际不去，今则不住……具足三明，与无明等。</p>
+</div>
+
+<p>“如自观身实相，观佛亦然”：怎么看自己的身子，就怎么看佛。这是“观身与佛不差别”。往下几行，“具足三明，与无明等”：明明具足三明，却跟无明平等。这又是第三联的“无明智慧等无异”。一段经文里，两句都在。我不敢说慧可一定是照着它写的，可这一路人熟《维摩》，第二讲的宴坐、上一讲的淤泥莲华，都从这部经里来。</p>
+
+<p>“观身”两个字，佛门里本来另有一套老功课。四念处头一条就是“观身不净”：看这个身子，皮囊里装的都是不干净的东西，看得厌了，才肯放下。《维摩经》前头《方便品》那一大段也是这个路数，维摩诘把身子比成泡沫、影子、回响、瓦砾，数落了一大串，结论是“此可患厌，当乐佛身”。可那一品名叫“方便”，是对来探病的人说的方便话。到了刚才那段《见阿閦佛品》，佛当面问他，他说的才是自己的看法：怎么看身子，就怎么看佛。同一部经，从“厌身乐佛”走到了“观身如佛”。慧可这一句，站在后头这一步上。</p>
+
+<p>这不是叫你把身子当佛像供起来，是叫你别再拿它当瓦砾嫌弃。生病的时候，累垮了的时候，照镜子嫌自己老了的时候，这一句都用得上：这副身子骨，没有因此离佛远一步。</p>
+
+<p>“彼”字也要看一眼。项目里读《最上乘论》的那份讲义会碰到一问一答：“常念彼佛不免生死，守我本心则到彼岸……故云守本真心胜念他佛。”彼佛、他佛，都在那边；本心，在这边。慧可说“彼无余”，也是在那边。何须更觅，就是别再往那边找了。</p>
+
+<p>现在你再回头看。向居士的信从“形”说起，影由形起；慧可的偈落在“身”上，观身与佛不差别。中间那块瓦砾，维摩诘说的就是这个身子。一封信，一首偈，绕了一圈，回到你身上。</p>
+
+<ol class="chain">
+<li>众生身中有佛性<small>第三讲</small></li><li>身中自证<small>第七讲</small></li><li class="me">观身与佛不差别<small>第九讲</small></li>
+</ol>
+<p class="chainlab">一个“身”字，从略说的开头一路走到这首偈的末尾。</p>
+
+<h3><span class="n">七</span>一首偈，两个框子</h3>
+
+<p>第一讲说道宣写慧可“乍托吟谣”，有时把话寄在诗歌里。能见到的吟谣，就这一首：七个字一句，逢双押韵，殊、珠、如、书、余，念起来是能上口的。</p>
+
+<p>再说说这首偈在略说里的样子。略说收了偈，没收信，前头只冠一句“大师云”。信一拿掉，偈就成了慧可对所有人说的话：“说此真法”，是慧可在说；“二见之徒辈”，是每一个读到这里的人。这么一挪，倒也不算走样，刚才说了，慧可提笔本来就不全为向居士。</p>
+
+<p>道宣在偈后补了一句：“其发言入理，未加铅墨，时或缵之，乃成部类，具如别卷。”慧可说的话，有人零零碎碎集过，编成了一卷。那一卷早就找不到了。略说手里这首偈连着上文下文，像是从这一类集子里来的，这是我的猜测。</p>
+
+<p>略说在偈后头接的是“又云：吾本发心时，截一臂……”一首偈说完了身子跟佛没有差别，紧接着就是一条胳膊。下一讲读它。</p>
+
+<h3><span class="n">八</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是以为要把瓦砾扔掉，才找得着摩尼。没有哪块瓦砾要扔，瓦砾就是那颗珠子，只是叫错了名字。二是把“自觉”读成不要老师。慧可自己正在给人回信，向居士也是先自证再求印可；“自觉”说的是珠子得你自己认，不是说没人能指给你看。三是把“无明智慧等无异”读成无明也无所谓。《涅槃经》说得清楚，跟烦恼在一块儿叫无明，跟善法在一块儿叫明；体一样，用在哪儿可差得远。四是把“愍此二见之徒辈”读成看不起人。是“愍”，不是“鄙”，连要他命的人都算在里头；咱们自己，也常常是这一伙里的一个。五是以为抄得乱的本子就不可靠。略说错字多，可“说此真法……与真幽理”这两句，恰恰是它保住的。</div>
+
+<h3><span class="n">九</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>珠子没变过。</strong>迷的时候叫它瓦砾，悟的时候认出它是珠。</li>
+<li><strong>珠子不是得来的，是认出来的。</strong>所以“得无所得”和“自觉是真珠”不打架。</li>
+<li><strong>无明和智慧，是同一个东西摆在两处。</strong>跟烦恼在一起叫无明，跟善法在一起叫明。</li>
+<li><strong>对二见的人，先愍。</strong>慧可破例提笔，是为了可怜人家，不是为了驳倒人家。</li>
+<li><strong>别去那边找。</strong>观这个身子，跟佛没有差别；何须更觅彼无余。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>你身上有没有一样东西，一直当它是瓦砾？一个脾气，一段过去，一副身子骨。</li>
+<li>有人叫你的名字，你应了一声。应的那个，是什么？</li>
+<li>上一回你跟人争对错，要是先用一个“愍”字，那番话会怎么说？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l10">
+<header>
+<p class="kicker brush">第十讲</p>
+<h2>雪过于膝</h2>
+<p class="dek">原文：“又云：吾本发心时，截一臂。从初夜雪中立，直至三更，不觉雪过于膝，以求无上道。”一条胳膊的五种说法，一场越下越深的雪，两个对得上的“不觉”。</p>
+</header>
+
+<p>第五回第二讲。上一讲那首偈的最后一联是“观身与佛不差别，何须更觅彼无余”：这个身子，跟佛没有差别。略说紧接着记了慧可一段话，说的偏偏是这个身子丢掉的一条胳膊。</p>
+
+<p>开场闲话讲过今天流传最广的版本：腊月的夜里，嵩山下着大雪，一个人站在雪地里一动不动，天亮时雪埋过了膝盖；达摩还是不理他，他抽出刀，砍下自己的左臂。那个版本写定在宋初的灯录里。这一讲把略说这三十来个字，跟前前后后几本书摆在一处看。还有两笔旧账一起还：第五讲说，读到慧可站在雪里那一夜，你会看见渴到了头是什么样子；第七讲说，雪还要下一场大的，下在慧可自己身上。</p>
+
+<h3><span class="n">一</span>吾本发心时</h3>
+
+<div class="yuan">
+<p>又云：吾本发心时，截一臂。从初夜雪中立，直至三更，不觉雪过于膝，以求无上道。</p>
+</div>
+
+<p>“又云”，又说。引完了偈，净觉再接一段慧可的话。下面换成第一人称“吾”，是慧可自己在讲。开场说过，略说里几种声音交替出现；这一段，净觉是当作慧可本人的话记下来的。</p>
+
+<p>“发心”，发菩提心，立下求道的志向，一个修行人的起点。“吾本发心时”，我当初发心的时候，是回过头去讲当年。</p>
+
+<p>“截一臂”，截掉一条胳膊。主语是“吾”，是他自己截的。这个动词你先记着，一会儿道宣用的是另一个字。</p>
+
+<p>“从初夜雪中立，直至三更”。佛门把一夜分成三段，初夜、中夜、后夜，初夜是天黑以后的头一段；民间把一夜分五更，三更是半夜，夜里十一点到一点。从天黑站到半夜，少说四五个钟头。“不觉雪过于膝”，不知不觉，雪已经没过了膝盖。“以求无上道”，为的是求那无上的佛道。</p>
+
+<p>再看这一句里没有什么：没有达摩，没有少林寺，没有腊月初九，没有“将心来，与汝安”，也没有改名。就是一个人，一条胳膊，一夜大雪。还有个小地方：略说先说截臂，后说立雪，跟灯录的先后正好反过来。两件事是不是同一夜，谁先谁后，原文其实没交代，它只是并排一说。</p>
+
+<h3><span class="n">二</span>一条胳膊，五种说法</h3>
+
+<p>这条胳膊，现存最早的记载不在略说，在道宣的《续高僧传》。前前后后，有五本书说到它。里头只有《传法宝纪》是头一回露面，八世纪初杜朏写的一部祖师传，跟略说差不多同时。按年代排下来：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>胳膊</th><th>雪</th><th>达摩</th></tr></thead>
+<tbody>
+<tr><td class="h">《续高僧传》<small>645 年前后 · 道宣</small></td><td class="q" data-l="胳膊">遭贼斫臂，以法御心，不觉痛苦……曾不告人</td><td data-l="雪">没有雪</td><td data-l="达摩">不在场</td></tr>
+<tr><td class="h">略说<small>713 到 716 年间 · 净觉</small></td><td class="q" data-l="胳膊">吾本发心时，<mark>截一臂</mark></td><td class="q" data-l="雪"><mark>从初夜雪中立，直至三更，不觉雪过于膝</mark></td><td data-l="达摩">不在场</td></tr>
+<tr><td class="h">《传法宝纪》<small>八世纪初 · 杜朏</small></td><td class="q" data-l="胳膊">惠可断其臂<mark>以验诚恳</mark></td><td data-l="雪">没有雪</td><td class="q" data-l="达摩"><mark>大师当从容谓曰：尔能为法舍身命不？</mark></td></tr>
+<tr><td class="h">《历代法宝记》<small>774 年以后</small></td><td class="q" data-l="胳膊">遂截一臂，<mark>乃流白乳</mark></td><td class="q" data-l="雪">其夜大雪<mark>至腰</mark>不移</td><td class="q" data-l="达摩">大师曰：夫求法不贪躯命</td></tr>
+<tr><td class="h">《景德传灯录》<small>1004 年</small></td><td class="q" data-l="胳膊"><mark>潜取利刀</mark>，自断<mark>左臂</mark>，<mark>置于师前</mark></td><td class="q" data-l="雪"><mark>十二月九日夜</mark>，天大雨雪……<mark>迟明</mark>积雪过膝</td><td data-l="达摩"><mark>先训一顿</mark>；断臂后说“求亦可在”，<mark>给他改名慧可</mark></td></tr>
+</tbody>
+</table>
+</div>
+<p class="legend">朱底是这一本里头一回出现的东西。</p>
+
+<p>从上往下，看三样东西。</p>
+
+<p>先看胳膊。道宣说“遭贼斫臂”，强盗砍的；“斫”是刀斧劈下去，是别人下的手。到八世纪初，两本书都说是他自己截的，《传法宝纪》还替这一截安了个用处：“以验诚恳”，拿来验证诚心。到《历代法宝记》，截处流出了白乳。到灯录，有了动作，有了刀，有了左右：“潜取利刀，自断左臂，置于师前。”</p>
+
+<p>再看雪。道宣没有雪。略说的雪，到三更过了膝；《历代法宝记》涨到了腰；灯录又落回膝盖，可夜拉长了：略说站到三更，灯录站到天亮，还有了日子，腊月初九。故事不是一路往上涨的，它也会回头，会挪地方。</p>
+
+<p>最后看达摩。道宣和略说里，这件事跟达摩不相干。到《传法宝纪》，达摩开口问：“尔能为法舍身命不？”你能为法舍掉身家性命吗？《历代法宝记》里，达摩说：“夫求法不贪躯命。”求法的人，不贪惜这条命。到了灯录，达摩先训他一顿，说诸佛的妙道，“岂以小德小智，轻心慢心，欲冀真乘，徒劳勤苦”；等胳膊放到面前，才说：“诸佛最初求道，为法忘形。汝今断臂吾前，求亦可在。”随后给他改名慧可。他原来叫神光，这个名字《历代法宝记》里已经有了。一个人自己的事，一步一步，成了师徒两个人的事。</p>
+
+<div class="pi jiao"><b>校一校</b>两处。一，《传法宝纪》那一句后头带着一条小注：“案余传云被贼斫臂，盖是一时谬传耳。”别的传记说是被强盗砍的，大概是一时的误传。这是头一回有人出来说道宣记错了，离道宣七十来年；凭什么说他错，小注没给证据。这部书是敦煌出土的，大正藏收的本子只有开头一小截，这几句恰好在里头。二，《历代法宝记》“其夜大雪至腰不移”，大正藏断成“其夜大雪至。腰不移”，读不通。雪到了腰，人没挪地方，该在“腰”字后头断。</div>
+
+<p>那到底哪个是真的？我的看法分三层。</p>
+
+<p>第一，道宣最早。他动笔的时候，离慧可去世不过几十年；“叫号通夕”“饼食在前”，细节这么具体，像是邺城一带口口相传下来的。他也没有替哪一家争正统的意思。分量最重的，是他。</p>
+
+<p>第二，“自己截”不是宋朝人编的，八世纪初就有了。可这两本书出自同一个圈子，都是神秀这一系的家谱。开场说过，净觉写的是北方禅门心目中的家谱；《传法宝纪》从达摩一路排到法如、神秀，也是一部家谱。一个肯为法舍命的二祖，对一部家谱太要紧了。《传法宝纪》的序里就有一句：“唯东魏惠可以身命求之。”</p>
+
+<p>第三，略说说这是慧可自己的话。是不是他亲口说的，没有旁证。</p>
+
+<p>所以我不判。项目里读《少室六门》的那份讲义教过一个读传说的法子：真不真，对不对，分开问；那份讲义还排过一张表，看达摩是怎么一步一步“长大”的，这条胳膊也在里头。真不真，咱们问到这里为止。这一讲剩下的工夫，花在“对不对”上：这几种说法里头，有什么是对得上的？</p>
+
+<h3><span class="n">三</span>无臂林</h3>
+
+<p>先把道宣那一段读完整：</p>
+
+<div class="yuan can" data-l="续高僧传 · 慧可传">
+<p>遭贼斫臂，以法御心，不觉痛苦。火烧斫处，血断帛裹，乞食如故，曾不告人。后林又被贼斫其臂，叫号通夕。可为治裹，乞食供林。林怪可手不便，怒之。可曰：“饼食在前，何不自裹？”林曰：“我无臂也，可不知耶？”可曰：“我亦无臂，复何可怒？”因相委问，方知有功。故世云“无臂林”矣。</p>
+</div>
+
+<p>林法师，第二讲见过，在邺城讲《胜鬘经》，光是能通三部经的听众就挑出七百人；第一讲的年表里还有一笔：北周灭佛时，他跟慧可一起护持经像。项目里读《少室六门》的那份讲义，讲达摩四行时细读过这一段，拿它当“报冤行”的注脚，略说写作“报怨行”。四行的头一条，略说的达摩章是这么写的：“今虽无犯，是我宿殃，恶业果熟……甘心忍受，都无怨诉。”这一层那边讲透了，我只补三处。</p>
+
+<p>一是“以法御心”。御，本义是驾车。心是马，法是缰绳，缰绳握在手里，马就不乱跑。可这不是把伤口忘了。你看他接着做的：“火烧斫处，血断帛裹”，拿火烧灼伤口，血止住了，用布裹好；饭照样出去讨。该治的伤一样没落下。不觉的是痛苦，不是伤。</p>
+
+<p>二是“曾不告人”和“方知有功”。他从没跟人提过。直到林法师也挨了一刀，疼得喊了一整夜，又冲着替他裹伤讨饭的慧可发火，嫌他手脚不利索，这才露了底：我也没有胳膊啊。两人细细一问，旁人才知道他有功夫。第七讲读过“坐禅有功，身中自证”。这个“功”在道宣笔下是这样露出来的：不是说出来的，是被人问出来的。</p>
+
+<p>三是那个外号。世人管林法师叫“无臂林”。可你想，两个人都少了一条胳膊，外号怎么只落在林法师头上？因为他喊了一整夜，人人都知道；慧可一声没吭，谁也不知道。几百年后，慧可这条胳膊成了禅门里最出名的一条胳膊；在邺城那会儿，它连个外号都没换来。</p>
+
+<h3><span class="n">四</span>两个“不觉”</h3>
+
+<figure class="fig">
+<div class="pair">
+<svg viewBox="0 0 320 250" role="img" aria-label="慧可只剩一条胳膊，端着一碗热饭，递给坐在地上、也少了一条胳膊的林法师">
+<text class="lab" x="160" y="24" text-anchor="middle">遭贼斫臂，不觉痛苦</text>
+<line class="soft" x1="14" y1="196" x2="306" y2="196"/>
+<circle class="ink" cx="112" cy="102" r="9"/>
+<path class="ink" d="M112,111 L112,156"/>
+<path class="ink" d="M112,156 L102,194 M112,156 L122,194"/>
+<path class="ink" d="M112,122 L104,128"/>
+<path class="ink" d="M112,122 L132,134 L150,128"/>
+<path class="ink" d="M142,126 Q152,138 162,126 Z"/>
+<path class="soft" d="M148,118 q4,-5 0,-10 M156,118 q4,-5 0,-10"/>
+<circle class="ink" cx="216" cy="140" r="8"/>
+<path class="ink" d="M216,148 L216,180"/>
+<path class="ink" d="M216,180 L199,189 L213,193 M216,180 L233,189 L219,193"/>
+<path class="ink" d="M216,158 L230,172"/>
+<path class="ink" d="M216,158 L207,164"/>
+<path class="soft" d="M203,160 L207,168 M207,158 L211,166"/>
+<text class="lab s" x="160" y="236" text-anchor="middle">我亦无臂，复何可怒</text>
+</svg>
+<svg viewBox="0 0 320 250" role="img" aria-label="一个只剩一条胳膊的人站在夜里的大雪中，积雪没过了膝盖">
+<text class="lab" x="160" y="24" text-anchor="middle">雪中立，不觉雪过于膝</text>
+<circle class="soft" cx="34" cy="58" r="2"/>
+<circle class="soft" cx="70" cy="92" r="2"/>
+<circle class="soft" cx="104" cy="50" r="2"/>
+<circle class="soft" cx="124" cy="120" r="2"/>
+<circle class="soft" cx="52" cy="134" r="2"/>
+<circle class="soft" cx="196" cy="66" r="2"/>
+<circle class="soft" cx="228" cy="104" r="2"/>
+<circle class="soft" cx="256" cy="52" r="2"/>
+<circle class="soft" cx="288" cy="92" r="2"/>
+<circle class="soft" cx="244" cy="142" r="2"/>
+<circle class="soft" cx="296" cy="136" r="2"/>
+<circle class="soft" cx="26" cy="104" r="2"/>
+<circle class="soft" cx="204" cy="130" r="2"/>
+<circle class="soft" cx="94" cy="150" r="2"/>
+<circle class="ink" cx="160" cy="88" r="9"/>
+<path class="ink" d="M160,97 L160,144"/>
+<path class="ink" d="M160,144 L152,194 M160,144 L168,194"/>
+<path class="ink" d="M160,108 L150,134"/>
+<path class="ink" d="M160,108 L168,114"/>
+<path class="cloud" d="M14,170 C52,163 96,168 132,165 C170,161 214,167 252,163 C280,161 298,164 306,166 L306,200 L14,200 Z"/>
+<text class="lab s" x="160" y="236" text-anchor="middle">从初夜雪中立，直至三更</text>
+</svg>
+</div>
+<figcaption>左边是道宣写的慧可，右边是略说里慧可自己讲的那一夜。</figcaption>
+</figure>
+
+<p>两个故事对不上：一个是刀，一个是雪；一个是别人砍的，一个是自己站的。可你把两句话摆在一起，骨头是同一个词。</p>
+
+<p class="verdict">两个故事对不上，两个“不觉”对得上</p>
+
+<p>不觉，可不是没知觉。《大智度论》里有人当面问过这件事：</p>
+
+<div class="yuan can" data-l="大智度论 · 卷八十八">
+<p>问曰：菩萨身非木石，云何众生来割截而不生异心？答曰：有人言：菩萨久修羼提波罗蜜故，能不愁恼……有人言：菩萨无量世来深修大慈悲心故，虽有割截，亦不愁忧……有人言：菩萨深修般若波罗蜜……了了知空，割截身时心亦不动。</p>
+</div>
+
+<p>“身非木石”，这一问问得老实：菩萨的身子又不是木头石头，人家来割来砍，怎么会不起异样的心？答了三种。一是忍久了，“羼提”就是忍辱；二是悲心深；三是看得空。三种答法，没有一种说他没感觉。痛还是痛，心没被痛牵着走。道宣那个“以法御心”落在哪一种上，书里没说；读成报怨行，是忍这一路，说得通。</p>
+
+<p>略说这一个，我看走的是另一路。第五讲说，真的精诚是装不出来的，像渴；真渴了，用不着谁劝你喝水。渴到了头，就是这个“不觉”。咬着牙硬撑的人是觉得的，每一分钟都觉得冷，他在跟雪较劲。不觉的人，心根本不在雪上，在“以求无上道”上；等他低头一看，雪已经过了膝。</p>
+
+<p>这个滋味你不陌生。夜里守着发烧的孩子，天亮了才觉出腰酸；一件事做进去了，抬头一看，窗外黑了，饭也凉了。《大智度论》讲萨陀波仑为什么不以苦为苦，打的就是这个比方：“譬如慈母爱子，虽为子长受勤苦不净，不以为恶。”当妈的伺候孩子，又累又脏，从不当它是苦。</p>
+
+<h3><span class="n">五</span>请萨陀波仑出来</h3>
+
+<p>第四讲读两盏灯的时候说过，读到慧可那条胳膊，还要请一位菩萨出来。现在请他。</p>
+
+<p>萨陀波仑，汉译常啼，常常哭的人。为什么叫这个名字，《大智度论》列了好几种说法：有说他小时候爱哭；有说他心软，见众生受苦就哭；还有一种最动人。他在空林里求法，听见空中有声音指点他，声音一下子没了，他才想起忘了问往哪儿去，于是“忧愁啼哭，七日七夜”。渴成这个样子。</p>
+
+<p>后来他得知东方众香城有位昙无竭菩萨讲般若，要去供养。家里穷，只好卖自己，偏偏魔把买主都遮住了，卖不出去，他又站在一边哭。帝释天变成一个婆罗门来试他，说要买人心、人血、人髓：</p>
+
+<div class="yuan can" data-l="大智度论 · 卷九十八">
+<p>即时，萨陀波仑右手执利刀，刺左臂出血，割右髀肉，复欲破骨出髓。</p>
+</div>
+
+<p>到了众香城，见着昙无竭，听了一回法。当天日落，老师回宫入定，一入就是七年。萨陀波仑怎么办？</p>
+
+<div class="yuan can" data-l="大智度论 · 卷九十九">
+<p>萨陀波仑菩萨七岁经行、住立，不坐、不卧，无有睡眠，无欲、恚、恼，心不著味；但念：“昙无竭菩萨摩诃萨何时当从三昧起，出而说法？”</p>
+</div>
+
+<p>经行，是来回慢慢地走；住立，是站着。七年不坐不卧，心里只惦着一件事：老师什么时候出定说法。等老师要出来了，他去洒扫说法的地方，魔又把水藏了起来，他就拿刀刺破自己，用血洒地，心里一句话：“我从无始生死已来数数丧身，未曾为法。”生生死死，丢过无数回身子，没有一回是为了法。论里讲到这儿，自己也觉得七年太长，设了一问：人身这么软，怎么七年不坐不卧？答：“是时人寿命长，虽复七岁，如今七日。”那时候的人命长，他们的七年，抵咱们的七天。论主替这位菩萨打了个折。</p>
+
+<p>现在把灯录里那一夜，跟这个故事并排摆一摆：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>萨陀波仑（《大智度论》）</th><th>神光（《景德传灯录》）</th></tr></thead>
+<tbody>
+<tr><td class="h">老师</td><td class="q" data-l="萨陀波仑">昙无竭“七岁一心入无量阿僧祇菩萨三昧”</td><td class="q" data-l="神光">达摩“常端坐面墙，莫闻诲励”</td></tr>
+<tr><td class="h">弟子</td><td class="q" data-l="萨陀波仑">“七岁经行、住立，不坐、不卧”</td><td class="q" data-l="神光">“坚立不动，迟明积雪过膝”</td></tr>
+<tr><td class="h">刀</td><td class="q" data-l="萨陀波仑">“右手执利刀，刺左臂出血”</td><td class="q" data-l="神光">“潜取利刀，自断左臂”</td></tr>
+<tr><td class="h">心里那句话</td><td class="q" data-l="萨陀波仑">“我从无始生死已来数数丧身，未曾为法”</td><td class="q" data-l="神光">“昔人求道，敲骨取髓……古尚若此，我又何人”</td></tr>
+<tr><td class="h">后来</td><td class="q" data-l="萨陀波仑">老师出定，“为说般若，破其著心”</td><td class="q" data-l="神光">达摩说：“诸佛法印，匪从人得”</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>我不敢说灯录是照着这部论编的。可神光心里那张单子，你看头一样就是“敲骨取髓”，跟萨陀波仑“复欲破骨出髓”是一路；“布发掩泥”，是释迦前世把头发铺在泥地上，让燃灯佛踩过去，《大智度论》也讲过。写这个故事的人，心里装着这些老故事，是明摆着的。左臂这一处倒不必多想：右手拿刀，伤的自然是左臂。</p>
+
+<div class="pi"><b>插一句</b>那张单子里还有一样“投崖饲虎”：佛前世见一只饿虎饿急了，要吃自己的崽，就舍身喂它。《大智度论》讲到这个故事，口气很平，却补了一句：这样做的菩萨，“不筹量父母忧苦、虎得杀罪；但欲满檀，自得福德”。爹娘哭瞎了眼，老虎背上杀生的罪，他都没算进去，只顾把自己这一份布施做圆满。论里说，这是初行的菩萨，一世之中顾不全几样波罗蜜。舍身的故事，佛经自己也不是一味地夸。</div>
+
+<h3><span class="n">六</span>白乳是流给谁看的</h3>
+
+<p>第一张表上《历代法宝记》那一行，有两个字还没讲：白乳。胳膊截下来，流的不是血，是白色的乳汁。</p>
+
+<p>这两个字，那部书里出现过三回。一回在西天：罽宾国王不信佛，手持利剑，要几位法师拿身子来验真假，师子比丘身上流出白乳，旁人流的是血。一回是慧可截臂。还有一回是慧可临刑，“遂示形身流白乳，肉色如常”，皇帝听说，才悔过。在这部书里，白乳是挨刀的圣人身上的记号，拿来分真假的。这个记号，佛经里早有。《大智度论》讲忍辱，讲过一位羼提仙人：</p>
+
+<div class="yuan can" data-l="大智度论 · 卷十四">
+<p>王即拔剑截其耳鼻，斩其手足，而问之言：“汝心动不？”答言：“我修慈忍，心不动也。”王言：“汝一身在此，无有势力，虽口言不动，谁当信者？”是时仙人即作誓言：“若我实修慈忍，血当为乳！”即时血变为乳。</p>
+</div>
+
+<p>迦利王睡醒，见自己的宫女都围着这位仙人听他讲慈忍，醋劲上来，拿剑试他。仙人说心不动，国王不信：你一个人在这儿，无权无势，嘴上说不动，谁信？于是仙人发誓，血就变成了乳。《金刚经》那句“如我昔为歌利王割截身体”，说的也是这位。</p>
+
+<p>你看，这白乳是流给谁看的？流给那个不信的国王看的。它像一张收据，证明心真的没动。再看《传法宝纪》那四个字，“以验诚恳”：胳膊截下来，也是拿来验的，验给达摩看。</p>
+
+<p>然后回头看道宣：“曾不告人。”没有国王，没有达摩，没人要他证明，他也不打算证明，伤裹好了，照旧讨饭去。略说那句更彻底：“不觉。”自己都没觉出来的东西，拿什么去证明？</p>
+
+<p class="verdict">越往后的故事越要证据；最早的那一个，连说都没说</p>
+
+<p>故事要往下传，总得有个看得见的东西，这也难怪。可这条线提醒咱们一件事：修行里的东西，一拿出来给人验，味道就变了。</p>
+
+<h3><span class="n">七</span>站了七年，得了什么</h3>
+
+<p>萨陀波仑站了七年，又割肉又刺血，到底得了什么？《大智度论》最后一卷，自己问了这一句：</p>
+
+<div class="yuan can" data-l="大智度论 · 卷一百">
+<p>问曰：萨陀波仑先已知诸法空相，今种种勤苦，住立七岁，见昙无竭得何等利益？答曰：萨陀波仑先见诸佛，得诸三昧，贵重般若波罗蜜生著相；今昙无竭七岁从定起，为说般若，破其著心……不令因般若故更生垢著。般若波罗蜜虽毕竟清净，多所饶益，复不可取相而生著心；如热金虽好，不可手捉。</p>
+</div>
+
+<p>问得尖：他早就懂得诸法皆空，还吃这么多苦，图什么？答得更尖：正因为他把般若看得太重，生了执著。老师出定给他上的一课，是把这份执著破掉。般若再好，也别抓。“如热金虽好，不可手捉”，烧红的金子再好，你也不能伸手去攥。</p>
+
+<p>还记得第四讲那两盏灯吗？“如风中灯不能照明，在静室闭门，明乃遍照。”就在这几行后头。第四讲没说前文，现在你知道了：那盏灯从风里挪进屋，是在“破其著心”之后。</p>
+
+<p>灯录里神光那条胳膊，换回来的也是这一课。第五讲读过达摩那句“诸佛法印，匪从人得”，当时没说它摆在哪儿：就摆在断臂后头。胳膊放到老师面前，神光开口问：诸佛的法印，能讲给我听吗？达摩说：不从别人那里得。紧接着，才是“将心来，与汝安”。</p>
+
+<p class="verdict">舍了一条胳膊，换来一句：这东西不是换来的</p>
+
+<p>第九讲说，珠子不是得来的，是认出来的。到这儿接上了：苦行不是价钱。吃再多的苦，也买不来本来就揣在怀里的那颗珠子。那苦白吃了吗？也不是。七年站下来，萨陀波仑的心只剩了一件事；这样的心，一句“别抓”才听得进去。</p>
+
+<ol class="chain">
+<li>佛不度众生，识心自度<small>第五讲</small></li><li>豁然自觉是真珠<small>第九讲</small></li><li class="me">诸佛法印，匪从人得<small>第十讲</small></li>
+</ol>
+<p class="chainlab">不从人得：不从佛那里得，不从老师那里得，也不从自己那条胳膊上得。</p>
+
+<p>最后说那场雪。第七讲说过，雪是天上下的，不是锅里煮的；你只能在冷天里等它，不能在灶上造它。现在雪真下了，下在慧可身上。你看他做了什么：什么也没做，站着。雪是自己下到膝盖的。</p>
+
+<p>《历代法宝记》说他“不移”，灯录说他“坚立不动”。你听着耳熟吗？第七讲把达摩那段话接起来读过：“凝住壁观……坚住不移。”讲故事的人，把这一句教法，演成了一个站在雪里的人。这是我的读法。第二讲还有一场雪：慧满在坟地里坐了一夜，“四边五尺许，雪自积聚”。两场雪都不是人造的，人只是在那儿，不挪窝。</p>
+
+<h3><span class="n">八</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是把断臂当成求法的门槛，好像不舍掉点什么就不够诚。唐代真有人这么做过：宗密讲完澄观的《华严疏》，门人太恭“断臂醻恩”，砍下一条胳膊报答师恩。灯录记了这一笔，没说宗密怎么看，只说等太恭的伤好了，宗密才动身进京，去拜澄观。慧可这一章前一句刚说“观身与佛不差别”，身子不是瓦砾，不是拿来押的。二是一听“后来长出来的”，就当全是假的。长出来的东西，有的长歪了，有的把道理演活了，坚立不动的那个人，演的就是“坚住不移”。真不真，对不对，分开问。三是把“不觉”读成麻木，或者读成硬扛。身非木石，痛还是痛；硬扛的人，是觉得的。不觉，是心在别处。四是把苦行当价钱，以为吃够了苦，就能换来点什么。热金不可手捉，法印匪从人得。五是只记得那一刀，忘了“曾不告人”，也忘了“我亦无臂，复何可怒”。最早的慧可，最动人的不是那一刀，是这两句。</div>
+
+<h3><span class="n">九</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>一条胳膊，五种说法。</strong>最早的道宣说是强盗砍的；八世纪初起成了自己截的；雪、达摩、日子、白乳，是一步一步添上去的。</li>
+<li><strong>两个故事对不上，两个“不觉”对得上。</strong>不觉痛苦，不觉雪过于膝。</li>
+<li><strong>不觉不是麻木。</strong>身非木石，痛还是痛；心在“以求无上道”上，才觉不出雪。渴到了头，就是这样。</li>
+<li><strong>越往后越要证据。</strong>白乳是流给国王看的，断臂是放到老师面前的；最早的那一个，曾不告人。</li>
+<li><strong>苦行不是价钱。</strong>站了七年，换来“破其著心”；断了一臂，换来“匪从人得”。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>你有没有过一回“不觉”：做一件事，做到忘了冷、忘了饿、忘了钟点？那时候，心在哪儿？</li>
+<li>你吃过的苦里，有没有哪一样，一直在等着谁来“验”一下？</li>
+<li>灯录里有僧人问一位禅师：“古人断臂，当为何事？”禅师答：“我宁可断臂。”你怎么听这一句？</li>
+</ul>
+</div>
+
+</section>
+
+<div class="rdiv" id="r6"><span class="brush">第六回</span><b>东方入定，西方出定</b></div>
+
+<section class="lec" id="l11">
+<header>
+<p class="kicker brush">第十一讲</p>
+<h2>入正受</h2>
+<p class="dek">原文：“华严经第七卷中说：东方入正受，西方三昧起……一身能作无量身，以无量作一身。解斯，举一千从，万物皆然也。”一段抄来的经，两个丢掉的字，一串从眼睛到颜色、从童子到如来、从大海到大火的出入。</p>
+</header>
+
+<p>第六回开讲，这是最后一回。略说慧可这一章，到这里只剩最后一段：一大段《华严经》，三百来字。上一讲，一个人在雪里站着，一动不动；这一讲，经里的人在东边入定，到西边出定。一个是“立”，一个是“出入”，净觉把这两样挨着摆，摆完，慧可这一章就收了尾。</p>
+
+<p>这段经读起来像绕口令，一句套一句，不难懂，可容易读滑。咱们先把它摆出来，再拿原经对一对，然后一层一层往里走。</p>
+
+<h3><span class="n">一</span>华严经第七卷中说</h3>
+
+<div class="yuan">
+<p>华严经第七卷中说：东方入正受，西方三昧起。于眼根中入正受，于色法中三昧起，示现色法不思议，一切天人莫能知；其<i class="z">于</i>色法中入正受，于眼起定念不乱，观眼无生无自性，说空寂灭无所有。乃至耳鼻舌身意，亦复如是。</p>
+<p>童子身入正受，于壮年身三昧起；壮年身入正受，于老年身三昧起；老年身入正受，于善女人三昧起；善女人入正受，于善男子三昧起；善男子入正受，于比丘尼身三昧起；比丘尼身入正受，于比丘身三昧起；比丘身入正受，于学无学三昧起；<i class="b">学</i>无学入正受，于缘觉身三昧起；缘觉身入正受，于如来身三昧起。</p>
+<p><i class="b">一</i>毛孔中入正受，一切毛孔三昧起；一切毛孔入正受，一毛端头三昧起；一毛端入正受，一切毛端三昧起；一切毛端入正受，一微尘中三昧起；一微尘中入正受，一切微尘三昧起。大海水入正受，于大盛火三昧起。一身能作无量身，以无量作一身。</p>
+<p>解斯，举一千从，万物皆然也。</p>
+</div>
+
+<p>“华严经第七卷”，是东晋佛驮跋陀罗译的六十卷本，这一段在卷七《贤首菩萨品》。唐代实叉难陀又译了一部八十卷本，同一段挪到了卷十五，字句也换了，作“或于东方入正定，而于西方从定出”。略说说“第七卷”，用的是老译本；慧可那个年代，也只有这一部。</p>
+
+<h3><span class="n">二</span>入正受，三昧起</h3>
+
+<p>先认两个词。“三昧”，梵语音译，心定在一处不散乱，就是定。“正受”是另一个译名，也是定，玄奘以后多译作“等至”。旧译本里这两个词换着用：“入正受”就是入定，“三昧起”就是从定里起来，出定。</p>
+
+<p>所以头一句的意思很简单：在东边入定，在西边出定。可你细想，这话怪。咱们平常理解的入定，是找个地方坐下，眼一闭，进去；出来的时候，还在原来那个蒲团上。哪有从东边进去、从西边出来的？好比你在家里关门睡下，醒来人在另一座城。</p>
+
+<p>经里本来讲的是菩萨三昧的自在：菩萨在十方世界度众生，有人看见他在东边入定，有人看见他在西边出定。略说把它抄过来，放在慧可章的末尾，意思就不只是菩萨的神通了。对一对原经，你就知道它动了哪儿。</p>
+
+<h3><span class="n">三</span>两个丢掉的字</h3>
+
+<p>把略说跟六十卷本并排摆：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>略说</th><th>《华严经》卷七 · 贤首菩萨品</th></tr></thead>
+<tbody>
+<tr><td class="h">东西</td><td class="q" data-l="略说">东方入正受，西方三昧起</td><td class="q" data-l="原经"><mark>或</mark>东方<mark>见</mark>入正受，<mark>或</mark>西方<mark>见</mark>三昧起；<mark>或西方见入正受，或东方见三昧起</mark></td></tr>
+<tr><td class="h">身子</td><td class="q" data-l="略说">童子身入正受，于壮年身三昧起</td><td class="q" data-l="原经"><mark>现</mark>童子身入正受，于壮年身三昧起</td></tr>
+<tr><td class="h">如来以后</td><td class="q" data-l="略说">缘觉身入正受，于如来身三昧起。一毛孔中入正受……</td><td class="q" data-l="原经">……于如来身三昧起；<mark>现如来身入正受，于诸天身三昧起……一切鬼神入正受，一毛孔中三昧起</mark>；一毛孔中入正受……</td></tr>
+<tr><td class="h">微尘以后</td><td class="q" data-l="略说">一切微尘三昧起。大海水入正受，于大盛火三昧起</td><td class="q" data-l="原经">……一切微尘三昧起；<mark>一切微尘入正受，于金刚地三昧起……诸佛光明入正受，于大海水三昧起</mark>；现大海水入正受，于大盛火三昧起；<mark>现大盛火入正受……于虚空中三昧起</mark></td></tr>
+<tr><td class="h">一身</td><td class="q" data-l="略说">一身能作无量身，以无量作一身</td><td class="q" data-l="原经">在后头讲声闻的一段：<mark>得八解脱心自在</mark>，一身能作无量身，以无量身作一身</td></tr>
+</tbody>
+</table>
+</div>
+<p class="legend">朱底是略说没有抄的地方。</p>
+
+<p>略说抄的时候删了不少。“乃至耳鼻舌身意，亦复如是”，这是正经的省略，六根一根一根说下去太长，点到为止。从如来到鬼神那一串、从金刚地到诸佛光明那一串、大火以后的风、地、天宫、虚空，都跳了过去。最末“一身能作无量身”两句，原经根本不在这里，在后面一段讲声闻的神通：声闻得了八解脱，尚且能一身变无量身，何况菩萨。略说把它摘过来，接在末尾，当了个收束。</p>
+
+<p>删掉的东西里，有两个小字最要紧：一个“见”，一个“现”。原经说“或东方见入正受，或西方见三昧起”，有人看见他在东边入定，有人看见他在西边出定；“现童子身入正受”，现出童子的身子来入定。“见”是众生看见，“现”是菩萨示现给人看。这两个字一拿掉，话就换了个说法：不是谁看见了什么，是定本身就这样，东边入，西边起。</p>
+
+<p>这是有意删的，还是图省事？我倾向于有意：别的字大体照抄，偏偏这两个字从头到尾删得干干净净。可这是我的猜测，没有旁证。删了它们，这段经就从“菩萨示现给众生看的神通”，变成了“修行人自己的定是什么样子”。放在慧可章里，后一种读法才接得上。</p>
+
+<div class="pi jiao"><b>校一校</b>原文框里补了两个字，改了一个字。“学无学入正受”，略说丢了“学”。这一串是上一句的出处做下一句的入处，环环相扣，上一句刚说“于学无学三昧起”，得补。“毛孔中入正受”丢了“一”，下一句是“一切毛孔”，一和一切对着，也得补。“其色法中”的“其”，原经作“于”，前后几句也都是“于”，从经改。还有两处没补：“一毛端头”略说作“一毛端”，“以无量身作一身”略说作“以无量作一身”，意思都不缺，照原样。</div>
+
+<h3><span class="n">四</span>从眼睛进去，从颜色出来</h3>
+
+<p>先看六根这一段。“眼根”，是能看的那个官能；“色法”，是被看的颜色形状。“于眼根中入正受，于色法中三昧起”：从眼睛这儿入定，从颜色那儿出定。“于色法中入正受，于眼起定念不乱”：反过来，从颜色入，从眼睛出，出来的时候念头不乱。“观眼无生无自性，说空寂灭无所有”：再看这眼睛，不曾真的生起，没有自己的本性，空寂。</p>
+
+<p>平常人说的定，是把眼睛闭上，把耳朵关上，跟外头隔开。这一段偏偏说，定从眼睛进去，从颜色出来。根和尘之间，没有一堵墙。</p>
+
+<p>第四讲读两盏灯，我问过一句：那堵墙该砌在哪儿？瓶子的墙砌在灯和东西之间，光出不去；密室的墙砌在风和灯之间，屋里灯和东西之间什么也没隔着。这一段又往前走了一步：连眼睛和颜色之间，也没有墙。看着的时候，就在定里。</p>
+
+<p>唐代澄观给八十卷本作疏，讲这几句讲得最干脆：</p>
+
+<div class="yuan can" data-l="澄观 · 华严经疏卷十六">
+<p>观根入定，应从根出，而从境出者，为显根境唯是一心，缘起无二，理性融通……以起定即是入定故，起定而心不乱。</p>
+</div>
+
+<p>按常理，从眼睛入定，该从眼睛出来；偏从颜色出来，是要你看见眼睛和颜色本是一个心。出定就是入定，所以出了定，心也不乱。</p>
+
+<p>第二讲引过维摩诘数落舍利弗的那段话，中间我省了几句，现在补上两句：“不起灭定而现诸威仪，是为宴坐……心不住内亦不在外，是为宴坐。”不从定里起来，照样行住坐卧、待人接物；心不缩在里头，也不跑到外头。说的是同一件事。</p>
+
+<p>这跟日子有什么关系？你炒菜的时候，盯着锅，油热了，葱下去，那一阵子心里什么也没有，就是这口锅。那不是在定外头。“于眼起定念不乱”，大概就有这个滋味，只是经还要你再看一层：这眼睛，这颜色，都“无生无自性”。看得清，也看得空。</p>
+
+<h3><span class="n">五</span>从童子到如来</h3>
+
+<p>再看身子这一串。童子入，壮年出；壮年入，老年出；老年入，善女人出；善女人入，善男子出；然后比丘尼、比丘、学无学、缘觉，一直到如来。年纪、男女、出家在家、修到哪一步，一样一样换过去。上一句从哪儿出来，下一句就从哪儿进去，像接力。</p>
+
+<p>这一串在说：定不认身份。小孩子的时候能入，老了也能出；女人身上入，男人身上出。“学无学”，是还在学的修行人和学已圆满的阿罗汉；“缘觉”，是自己观因缘开悟的人。不管你是谁，这个定都不是谁的私产。上一讲读过“观身与佛不差别”，这里像是把各种身子一个一个摆出来给你看：哪一种，跟佛都没有隔着。四十岁才拜师也好，少了一条胳膊也好，都不碍事。</p>
+
+<p>这里有个地方要留神。略说这一串停在“于如来身三昧起”，读起来像一架梯子，从童子一级一级爬到如来，到顶了。原经可不是这样：</p>
+
+<ol class="chain">
+<li>童子</li><li>壮年</li><li>老年</li><li>善女人</li><li>善男子</li><li>比丘尼</li><li>比丘</li><li>学无学</li><li>缘觉</li><li class="me">如来<small>略说到此</small></li>
+</ol>
+<ol class="chain">
+<li class="me">如来</li><li>诸天</li><li>龙神</li><li>大鬼神</li><li>一切鬼神</li><li>一毛孔<small>原经接着走</small></li>
+</ol>
+<p class="chainlab">略说剪在如来那儿；原经过了如来，又往下走到鬼神中间，再钻进一个毛孔里去。</p>
+
+<p>原经里，从如来身入定，在诸天身出定，再往下是龙神、大鬼神、一切鬼神，然后一头钻进一个毛孔。如来不是梯子的顶，只是路上的一站。我不知道略说为什么剪在这儿，也许只是抄累了。可剪成这样，读的人很容易以为修行就是往上爬。原经说的是另一回事：上到如来，还要下来，下到鬼神中间去。</p>
+
+<h3><span class="n">六</span>一与一切，水与火</h3>
+
+<p>接下来缩到最小：一个毛孔入，一切毛孔出；一切毛孔入，一根毫毛的尖上出；一根毛尖入，一切毛尖出；一切毛尖入，一粒微尘里出；一粒微尘入，一切微尘出。“一”和“一切”，来回倒手。</p>
+
+<p>这是《华严》最爱说的“一即一切”，经里另有一偈：“一中解无量，无量中解一。”一粒尘里的定，就是一切尘里的定；不用把一切都跑遍，一个里头就全有。后来的禅师拿这两句当话头。《景德传灯录》里，有僧人问清凉休复禅师：“如何是一尘入正受？”休复说：“色即空。”又问：“如何是诸尘三昧起？”休复说：“空即色。”一粒尘入定，是从色进到空；诸尘出定，是从空回到色。两句话，一进一出。</p>
+
+<p>然后一跳：“大海水入正受，于大盛火三昧起。”从大海里入定，从大火里出定。水和火，天下最不相容的两样。第六讲读过略说那句“水中有火”，说水里头藏着火性；这里更进一步，入的是水，出的是火，最相反的两头，也互为门户。第四讲的冰和水，是一个东西换个样子；这里的水和火，连样子都换了，定还是那个定。</p>
+
+<p>原经到大火还没完，往下是风、地、天宫，一直到虚空。略说在大火这里打住，接上“一身能作无量身，以无量作一身”：一个身子能变出无量的身子，无量的身子又能合成一个。一和多，又是来回倒手。</p>
+
+<h3><span class="n">七</span>解斯，举一千从</h3>
+
+<div class="yuan">
+<p>解斯，举一千从，万物皆然也。</p>
+</div>
+
+<p>第七讲读到“解斯，举一千从”，我说过这四个字在慧可章里出现两回，第十一讲再见。现在见着了。</p>
+
+<p>头一回在说与不说那里：“诸佛说说……诸法实相中，无说无不说。解斯，举一千从。”那时候的“一”，是说和不说本是一回事。这一回的“一”，是入和出本是一回事：东边入就是西边起，眼睛入就是颜色起，童子入就是壮年起。懂了这一个，提起一个，一千个都跟着来。</p>
+
+<p>这一回还多了四个字：“万物皆然也。”不光入定出定，万物都是这样。走路、吃饭、看人、听雨，哪一处不是入正受的地方，哪一处不是三昧起的地方？后来延寿的《宗镜录》引过一位灵辩和尚的话，也拿八十卷本这一句来讲心：“又，‘东方入正定，西方从定出’。若了心外无法，一切唯心……即不怖生死，一切处皆是解脱。”一切处皆是解脱，跟“万物皆然”是一个意思。项目里读道信《入道安心要方便法门》的那份讲义，还会碰上一句更短的：“一解千从，一迷万惑。”</p>
+
+<p>那净觉为什么把这段经接在雪夜后头？我是这么读的。上一讲那个人站在雪里，“坚住不移”，一动不动，那是入；这一段告诉你，入了，不是钉死在那儿，东边入的，西边起。光有前一半，修行就成了比谁站得久；光有后一半，又成了到处乱跑。两半合起来，才是一个完整的定。</p>
+
+<p class="verdict">雪里是入，街市里是起，定是同一个</p>
+
+<p>灯录里的慧可，晚年正是这个样子。他在邺城说法三十四年，后来“韬光混迹，变易仪相，或入诸酒肆，或过于屠门，或习街谈，或随厮役”：进酒馆，过屠户门口，跟街上的人闲聊，跟着干粗活的人跑腿。有人问他：您是修道的人，怎么这样？他说：“我自调心，何关汝事。”这是宋初灯录的说法，晚出，当故事听。可它画的正是“西方三昧起”：定不只在山里那块石头上，也在酒肆屠门里。</p>
+
+<h3><span class="n">八</span>《最上乘论》怎么说</h3>
+
+<p>老规矩，跟《最上乘论》对一对。略说前头有好几段，跟《最上乘论》几乎一字一句重合，开场和第五讲都说过；这一大段《华严》，《最上乘论》里没有。东山门下共用的话里找不到它，它就更像是净觉手里另有的材料，或者真是慧可这一系传下来的东西。</p>
+
+<p>可《最上乘论》讲到三昧的口气，正好拿来做个参照：</p>
+
+<div class="yuan can" data-l="最上乘论">
+<p>夜坐禅时，或见一切善恶境界，或入青黄赤白等诸三昧，或见身出大光明，或见如来身相，或见种种变化，但知摄心莫著，并皆是空，妄想而见也……若不得定，不见一切境界者，亦不须怪。但于行住坐卧中常了然守本真心。</p>
+</div>
+
+<p>夜里坐禅，看见种种境界，进了青黄赤白种种三昧，看见身上放光，看见如来的相好，看见种种变化：只管把心收回来，别粘上去，这些都是空的，是妄想看见的。坐不出定来，什么也没看见，也不用奇怪；只要行住坐卧当中，清清楚楚守住本真心。</p>
+
+<p>拿这段话回头读《华严》那一大段，你就明白略说删“见”、删“现”有多要紧。要是留着“或东方见入正受”“现童子身”，修行人读了，很容易去盼那些看得见的东西：盼自己东边入西边出，盼一身变出无量身。东山门下对这一类东西，是摆手的。两个字一删，经文就从“看得见的神变”退回到“定本身”，跟《最上乘论》这段话不打架。这是我的读法。</p>
+
+<p>第四讲读两盏灯，引过《最上乘论》后头一句，那时候拿它说风口；搁到这儿，正好替“西方三昧起”落了地：“实得能于行住坐卧及对五欲、八风不失此心者，是人梵行已立……此是行人磨炼佛性处。”行住坐卧、五欲八风，就是出定以后的那个“西方”；不失此心，就是起定而心不乱。慧可在酒肆屠门里说“我自调心”，调的也是这里。</p>
+
+<p>两部书也有不一样的地方。《最上乘论》的字眼是“守”，是“不失”；《华严》这一段的字眼是“入”“出”，是“一”和“一切”。一个像刚学骑马的人，攥紧了缰绳；一个像骑熟了的人，缰绳还在手里，眼睛已经看着路了。一个教你怎么守，一个告诉你守熟了是什么光景。项目里读《最上乘论》的那份讲义把“守本真心”讲得最透，两份对着看，正好一前一后。</p>
+
+<h3><span class="n">九</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是把“东方入正受，西方三昧起”读成神通表演，好像入了定就能一下子挪到别处。原经确实讲菩萨示现，可略说拿掉了“见”和“现”，要你看的是定本身：入处和出处不隔。二是以为既然出入无碍，就不必入了，随处都算定。慧可先在雪里站了半夜；“于眼起定”后头还有三个字，“念不乱”。没入过的人，谈不上出。三是把根境无碍读成怎么看都行、怎么听都行。经里一边说从颜色出定，一边说“观眼无生无自性”，看得清，也看得空。四是把童子到如来那一串读成梯子，以为修到如来就到了顶。原经过了如来还往下走，走到鬼神中间去。五是看见略说跟原经对不上，就当它抄坏了。“乃至耳鼻舌身意，亦复如是”是正经的省略；拿掉“见”“现”，倒像是有意把经挪到自己身上来读。只有如来那一刀，容易把人读岔，就是上一条。</div>
+
+<h3><span class="n">十</span>这一讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>入正受是入定，三昧起是出定。</strong>东边入，西边起：入处和出处，不隔。</li>
+<li><strong>略说拿掉了“见”和“现”。</strong>经里是菩萨示现给众生看的神通，略说读成了修行人自己的定，跟《最上乘论》不盼境界的口气对得上。</li>
+<li><strong>根和尘之间没有墙。</strong>从眼睛入，从颜色起；起定即是入定，起定而心不乱。</li>
+<li><strong>定不认身份，也不是梯子。</strong>童子、老人、女人、男人都能入能出；到了如来，还要往下走。</li>
+<li><strong>举一千从，万物皆然。</strong>头一回的“一”是说与不说，这一回的“一”是入与出。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>不用急着回答，喝口茶，放在心里转一转。</p>
+<ul>
+<li>你一天里，有没有哪件事，做的时候心是定的，眼睛却睁着，手还动着？</li>
+<li>你心里的修行，是一架往上爬的梯子，还是一个圈？</li>
+<li>上一讲站在雪里不动，这一讲东入西起。这两样在你身上，哪一样更缺？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="l12">
+<header>
+<p class="kicker brush">第十二讲</p>
+<h2>总复盘：雪地里那个人说过什么</h2>
+<p class="dek">这一讲不读新原文。把十一讲摊在桌上，还开场欠下的几笔账：那片云到底要不要扫；从太阳到虚空，这一步是在哪儿迈的；一章里的三种声音怎么分；跟《最上乘论》从同一块地基起身，又各自盖了什么。再数一数，道宣替慧可留下的原话，一共几个字。</p>
+</header>
+
+<p>最后一讲，茶换一泡新的。这一讲不读新原文了。慧可这一章，从净觉那几行小传读到《华严经》那一大段，一千一百来字，一个字没落下；向居士那封信、慧可那首回偈，两百五十来字，也一个字一个字对过了。现在把书合上，把这十一讲摊在桌上，看看拼起来是个什么样子。</p>
+
+<p>开场的时候，我欠了你几笔账。一个疑团：云到底要不要扫。一句许诺：从“日”挪到“空”，这一步怎么迈出去的，第五回、第六回慢慢走到。开场那个题目：雪地里那个人，到底说过什么。还有一个心法：分清是谁在说话。这一讲，一笔一笔还。</p>
+
+<h3><span class="n">一</span>十一讲，摊在桌上</h3>
+
+<p>每一讲，我都留过一两句判词。每讲挑一句，竖着排一排：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>这一讲落下的一句</th></tr></thead>
+<tbody>
+<tr><td class="h">第一讲<small>四十岁才拜师</small></td><td class="q" data-l="落下的一句">“略说修道，明心要法”，原来不是书名，是净觉替慧可“略说”的</td></tr>
+<tr><td class="h">第二讲<small>一部楞伽，一句坐禅</small></td><td class="q" data-l="落下的一句">在这一门里，“坐禅”和“守真心”是一件事的两种说法</td></tr>
+<tr><td class="h">第三讲<small>犹如日轮</small></td><td class="q" data-l="落下的一句">日光不坏，只为云雾障</td></tr>
+<tr><td class="h">第四讲<small>冰与水，风中灯</small></td><td class="q" data-l="落下的一句">墙要砌在风和灯之间，不能砌在灯和万物之间</td></tr>
+<tr><td class="h">第五讲<small>识心自度</small></td><td class="q" data-l="落下的一句">老师能替你摇一段橹，不能替你上岸</td></tr>
+<tr><td class="h">第六讲<small>佛性灯，涅槃镜</small></td><td class="q" data-l="落下的一句">浪灭了，没有一朵小浪偷偷溜走，水本来就在</td></tr>
+<tr><td class="h">第七讲<small>画饼不充饥</small></td><td class="q" data-l="落下的一句">画饼不能吃，可画饼的人是吃过饼的</td></tr>
+<tr><td class="h">第八讲<small>形与影，声与响</small></td><td class="q" data-l="落下的一句">甩不掉和找不着，是一个毛病：只盯着影子，忘了形</td></tr>
+<tr><td class="h">第九讲<small>摩尼与瓦砾</small></td><td class="q" data-l="落下的一句">珠子不是得来的，是认出来的</td></tr>
+<tr><td class="h">第十讲<small>雪过于膝</small></td><td class="q" data-l="落下的一句">舍了一条胳膊，换来一句：这东西不是换来的</td></tr>
+<tr><td class="h">第十一讲<small>入正受</small></td><td class="q" data-l="落下的一句">雪里是入，街市里是起，定是同一个</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>从头到尾念一遍，你会听出两条暗线。</p>
+
+<p>一条是“两样”越来越少。第三讲，太阳和云是两样东西，一个在上头，一个挡在中间。第四讲换成冰和水，就只剩一样东西、两个样子。第六讲是浪和水。第八讲向居士说，甩影子的人和找影子的人，害的是同一个病。第九讲，瓦砾就是那颗珠子，是你认错了。到第十一讲，连入定和出定都是一个定。</p>
+
+<p>另一条是“自己”越来越重。第五讲，老师只能替你摇一段橹；第九讲，珠子要你自己认；第十讲，一条胳膊也换不来；第十一讲，东边入了，得你自己从西边起来。</p>
+
+<p>这两条暗线，正是开场递给你的第三根和第二根线头：本来不二，自己度自己。第一根线头，日与云，是起头那幅画。整章就是从这幅画出发，一边把“两样”一对一对拆掉，一边把担子一点一点放回你自己肩上。</p>
+
+<h3><span class="n">二</span>那片云，到底要不要扫</h3>
+
+<p>先还头一笔账。开场我说，三根线头放在一起，有个疙瘩：第一根说云要散，要“默然净坐”；第三根说无明和智慧“等无异”，本来没有两样。那云，到底要不要扫？</p>
+
+<p>第三讲我只给了两条线索。一条是“自然”两个字：“大涅槃日，自然明净”，太阳从来不靠扫，扫的人顶多是不再往天上添云。另一条是“五阴”：云是自己这一身一心叠出来的，那扫云的又是谁？</p>
+
+<p>这就用得上开场第三个心法了：把比方当小机器拆，看它在哪儿卡住。先看这一章的比方是怎么一台一台换的：</p>
+
+<ol class="chain">
+<li>日与云<small>两样</small></li><li>冰与水<small>一样东西，两个样子</small></li><li>浪与水<small>浪落了，水在</small></li><li>影与形<small>别追影子</small></li><li>瓦砾与珠<small>本来一颗，认错了</small></li><li class="me">入与出<small>一个定</small></li>
+</ol>
+<p class="chainlab">比方每换一台，“两样”就少一点。</p>
+
+<p>日和云这台机器好使，可它卡在一个地方，第六讲那张单子上写过：日和云是两样，容易让人想成要把云扫掉。这一章自己就在一台一台换机器。冰用不着扫出门，化开就是；浪用不着赶走，它本来是水；影子不用追，也不用躲；瓦砾不用扔，捡起来一看，就是那颗珠子。</p>
+
+<p>所以我的回答，分两半。</p>
+
+<p>头一半：要扫。这一章一个字也没说过不用坐、不用守。“默然净坐”是它说的，“坐禅有功，身中自证”是它说的，雪里站到三更，也是它说的。第九讲讲过，“等无异”是在体上说的，不是说迷着和醒着一个滋味；冬天赤脚踩上去，冰还是冰。没坐过、没站过的人，嘴上说“不二”，那是第七讲那张画出来的饼。</p>
+
+<p>后一半：扫的不是太阳的敌人，太阳也不是扫出来的。第三讲那一问，“扫云的又是谁”，第五讲其实已经答了：识心自度。云是这颗心叠出来的，认出云的，也是这颗心。认出来那一下，云就不再是“要扫走的东西”，像冰认出自己本来是水。从那以后再坐、再守，就不是跟云打仗了。</p>
+
+<p>打个家常的比方。冬天坐公交，车窗上一层白雾，看不见外头。你拿袖子一擦，擦出一块，外头的街就在那儿。街不是你擦出来的，它一直在。雾也不是外头飘进来的，是一车人哈出来的气，你自己也哈了好几口。擦，是要擦的，不擦看不见；可你越着急，脸凑得越近，气哈得越重，雾就越厚。慢下来，别再对着玻璃哈气，雾自己就淡了。“若妄念不生，默然净坐，大涅槃日，自然明净”，说的就是这个不哈气。</p>
+
+<p>第三讲还引过达摩章一句话：“空中云雾，终不能染污虚空，然能翳虚空，不得明净。”云只能遮，不能染。扫云的人扫着扫着，扫出来的不是一片新天，是看清了这片天本来就没脏过。</p>
+
+<p class="verdict">扫是要扫的；扫到后来才看见，天从来没脏过</p>
+
+<p>看见了以后，扫就换了个名字，叫不添。</p>
+
+<h3><span class="n">三</span>从太阳到虚空</h3>
+
+<p>第二笔账。第三讲末了我透过一点风：到了黄檗，比方又挪了一步。项目里读《传心法要》的那份讲义有这么一段：日升的时候，明遍天下，虚空不曾明；日落的时候，暗遍天下，虚空不曾暗。心不像太阳，像虚空。我说这一步怎么迈出去的，第五回、第六回慢慢走到。现在走到了。</p>
+
+<p>你回头看刚才那句达摩章的话：说的是云和虚空，不是云和太阳。就在慧可章前头几行，《楞伽师资记》说的已经是虚空了；到了慧可章，借《十地经》的名义，换成了日轮。日轮好懂，一个亮东西被挡住了，谁一听都明白，所以东山门下拿它教初学，第二讲还读到他们真教人去观日。可太阳是个东西，有亮的时候，也有不亮的时候；虚空不是个东西，谈不上亮不亮。</p>
+
+<p>那一步是在哪儿迈的？我看是在慧可那首偈里。“无明智慧等无异”：要是无明和智慧没有两样，亮就不是那个要去得到的东西，暗也不是那个要去除掉的东西，明和暗都成了来来去去的天气。说到这里，人已经站在虚空那一边了。黄檗只是把它说破：“虚空不曾明，虚空不曾暗。”第十一讲那段经，又把它挪到定上：东边入，西边起，入处和出处之间，没有墙。没有墙的地方，就是虚空。</p>
+
+<p>这是我的读法，不是说黄檗读过这首偈。读没读过，史料里说不清。可他在《宛陵录》开头不远说过，达摩来到这片土地，“秖有可大师一人密信自心”。至少，他心里有这个人。</p>
+
+<h3><span class="n">四</span>雪地里那个人，说过什么</h3>
+
+<p>第三笔账，也是开场那个题目。</p>
+
+<p>开场我泼过一点凉水：断臂立雪、“将心来，与汝安”，这些最出名的场面，大多是几百年后的灯录写成的。那么，最早的记载里，慧可自己到底说过什么？我把道宣《续高僧传》的慧可本传又翻了一遍，凡是慧可亲口说的、亲手写的，一句一句抄下来，统共这么几处：</p>
+
+<div class="yuan can" data-l="道宣 · 续高僧传 · 慧可传">
+<p>说此真法皆如实，与真幽理竟不殊。本迷摩尼谓瓦砾，豁然自觉是真珠。无明智慧等无异，当知万法即皆如。愍此二见之徒辈，申词措笔作斯书。观身与佛不差别，何须更觅彼无余？</p>
+<p>饼食在前，何不自裹？……我亦无臂，复何可怒？</p>
+<p>此经四世之后，变成名相，一何可悲！</p>
+</div>
+
+<p>一首偈，七十个字，写给山里那位向居士。两句话，十六个字，是对林法师说的：林法师胳膊被砍了，慧可自己也只剩一条胳膊，还替他裹伤、讨饭，他嫌慧可手笨，发了火。慧可说，饼就在你跟前，你自己怎么不包？林法师说，我没胳膊，你不知道吗？慧可说，我也没胳膊，有什么好恼的？还有一声叹气，十四个字，道宣说他每回说完法都要叹一句：这部经，传过四代，就要变成一堆名相了，多可悲。</p>
+
+<p>七十，十六，十四，加起来，正好一百个字。</p>
+
+<p>道宣在别人的传里，还替他留了一句。三论宗的慧布北上邺城，“于可禅师所暂通名见，便以言忤其意”：见面通了名姓，一开口，就跟他的意思拧着。可禅师说：“法师所述，可谓破我除见莫过此也。”您说的这些，论破我执、除成见，没有比这更好的了。照时间、地方看，这位可禅师多半就是慧可。这一句十四个字，算上它，一百一十四个字。</p>
+
+<div class="pi jiao"><b>校一校</b>“便以言忤其意”的“忤”，大正藏这么作，元本、明本作“悟”。作“忤”，是慧布一开口就跟慧可的意思拧着；作“悟”，是一开口就说到了他心里。两种读法，慧可那句回话都是夸。我照大正藏读，“破我除见”四个字，夸的正像一个肯跟他顶着说的人。</div>
+
+<p>雪地里那个人，在最早的记载里，是没有雪的，第十讲对过。最早的那个人，被强盗砍了胳膊，自己裹好，照样讨饭，“曾不告人”；留下一百来个字。</p>
+
+<p>这一百来个字，翻来覆去，是两个调子。</p>
+
+<p>一个调子是不分两边。偈里，无明和智慧没有两样，身和佛没有两样；对林法师，“我亦无臂”，你我一个样，恼什么；对慧布，人家跟他拧着说，他倒夸人家破我除见。连跟自己拧着的那个人，他都不往对面放。</p>
+
+<p>另一个调子是别把话当成那个东西。“此经四世之后变成名相”，他最怕的，是一部教人回头看心的经，被后人读成一堆名目。“名相”，就是名字和相状，一样一样的条目、概念。你看他自己：一辈子“言满天下”，“未加铅墨”，唯一一回提笔，写了七十个字，还是为了可怜那些二见的人。</p>
+
+<p class="verdict">一百来个字，两个调子：不分两边，别把话当成那个东西</p>
+
+<p>所以开场那个题目，我能给的最老实的回答是：说过一百来个字。可这一百来个字，够用了。</p>
+
+<h3><span class="n">五</span>三种声音，分一分</h3>
+
+<p>第四笔账，是开场第二个心法：分清是谁在说话。我当时说，这篇东西里至少有三种声音：净觉在讲故事、引经；东山法门共用的话，就是跟《最上乘论》重合的那些；慧可自己的声音，最靠得住的是那首偈。现在全章读完了，可以一段一段分一分：</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>说什么</th><th>《最上乘论》里</th><th>听着像谁</th></tr></thead>
+<tbody>
+<tr><td class="h">第一讲<small>小传</small></td><td class="q" data-l="说什么">齐朝邺中沙门惠可……略说修道，明心要法</td><td data-l="《最上乘论》">没有</td><td data-l="像谁">净觉，照道宣改写</td></tr>
+<tr><td class="h">第二讲<small>楞伽 · 坐禅</small></td><td class="q" data-l="说什么">若有一人不因坐禅而成佛者，无有是处</td><td data-l="《最上乘论》">句式一样：“不守真心得成佛者，无有是处”</td><td data-l="像谁">东山的口气</td></tr>
+<tr><td class="h">第三讲<small>日轮</small></td><td class="q" data-l="说什么">众生身中有金刚佛性，犹如日轮……大涅槃日，自然明净</td><td data-l="《最上乘论》"><mark>有，重合最长的一段</mark></td><td data-l="像谁"><mark>东山门下共用的话</mark></td></tr>
+<tr><td class="h">第四讲<small>冰 · 两盏灯</small></td><td class="q" data-l="说什么">冰生于水而冰遏水……如风中灯……如密室中灯</td><td data-l="《最上乘论》">没有</td><td data-l="像谁">说不清；两盏灯出自《大智度论》</td></tr>
+<tr><td class="h">第五讲<small>识心自度</small></td><td class="q" data-l="说什么">若了心源清净……众生识心自度，佛不度众生</td><td data-l="《最上乘论》"><mark>有，拆成两截</mark></td><td data-l="像谁"><mark>东山门下共用的话</mark></td></tr>
+<tr><td class="h">第六讲<small>灯 · 镜 · 金 · 浪</small></td><td class="q" data-l="说什么">亦名佛性灯，亦名涅槃镜……水性不坏</td><td data-l="《最上乘论》">没有</td><td data-l="像谁">说不清；泥团、金、浪，《楞伽》里都有影子</td></tr>
+<tr><td class="h">第七讲<small>画饼</small></td><td class="q" data-l="说什么">画饼尚未堪餐……诸法实相中，无说无不说</td><td data-l="《最上乘论》">没有</td><td data-l="像谁">跟“变成名相”那声叹气，是一个调子</td></tr>
+<tr><td class="h">第九讲<small>偈</small></td><td class="q" data-l="说什么">说此真法皆如实……何须更觅彼无余</td><td data-l="《最上乘论》">没有</td><td data-l="像谁">慧可，道宣录过原信原偈</td></tr>
+<tr><td class="h">第十讲<small>雪</small></td><td class="q" data-l="说什么">吾本发心时，截一臂……不觉雪过于膝</td><td data-l="《最上乘论》">没有</td><td data-l="像谁">记作慧可自述，没有旁证</td></tr>
+<tr><td class="h">第十一讲<small>华严</small></td><td class="q" data-l="说什么">东方入正受，西方三昧起……万物皆然也</td><td data-l="《最上乘论》">没有</td><td data-l="像谁">挑经、剪经，像编者的手</td></tr>
+</tbody>
+</table>
+</div>
+<p class="legend">朱底是跟《最上乘论》重合的两大段。第八讲读的是向居士的来信，不在略说里，表上不列。</p>
+
+<p>你看，跟《最上乘论》重合的，集中在第三讲、第五讲那两大段，讲的都是底子：心本来清净，被云遮住了，得自己度自己。项目里读《最上乘论》的那份讲义，最后一讲说那本书的作者，是“东山一屋子人的共同语言”。这两大段，就是那间屋子里的话。</p>
+
+<p>那首偈，是唯一一段有道宣作保的，确定是慧可。</p>
+
+<p>剩下的，我用一个笨办法分：拿刚才那一百来个字去对。对得上那两个调子的，像慧可。第七讲画饼、数宝、煎水求冰那一段，跟“变成名相”那声叹气，是一个调子；第四讲的冰和水、第六讲的浪和水，跟“无明智慧等无异”，是一个调子。挑经、剪经、排次序的，像净觉的手：第一讲的小传，是他照道宣改写的；第十一讲剪掉“见”和“现”的那一刀，我猜也是编者下的。</p>
+
+<p>这个办法很粗，你别把它当判决书。“像”不等于“是”。跟《最上乘论》重合的那些话，也不是冒名的慧可；那是一屋子人一起记住的慧可。</p>
+
+<h3><span class="n">六</span>错、删、改</h3>
+
+<p>开场头一个心法：带着校勘的眼。这一路，原文框里的朱字我数了一下：改字十四处，补字六处。改得最值的几处，你大概还记得。“年十四”倒过来是“四十”，一个人四十岁才拜师，故事的分量全变了。“日光起得明净”，读不通；“起”是“岂”，一下子成了一句反问：这时候，阳光哪里明亮得起来？“昼日饼”是“画饼”，“敏”是“愍”，“投笔”是“措笔”。</p>
+
+<p>可这一路碰到的“不一样”，不只是抄错。回头看，一共三种：</p>
+
+<div class="pi jiao"><b>校一校</b>一种是抄手错的，错在字上：庆和广、起和岂、伴和泮、蜜和密，大多音近形近，抓出来改掉就是。一种是编者删的，删在意思上：第十一讲的“见”和“现”，第九讲略说收了偈、没收信，这些地方字句本身没错，要拿原书一对，才看得出少了什么。还有一种是后人改的，改在口气上：第九讲宫本和灯录把偈头两句改成“备观来意皆如实，真幽之理竟不殊”，读起来更顺，可那是宋人顺过的。三种里头，错的最好办，删的要对原书，改的最难防，因为改过的读着更顺。</div>
+
+<p>所以第九讲那句话，值得再说一遍：抄得最乱的本子，保住了最老的那两句。读古书，顺不顺是一回事，老不老是另一回事。</p>
+
+<p>这个道理不只用在书上。人讲自己的事，也是一路删、一路改，越讲越顺。第十讲那条胳膊，越往后讲越齐全：有了雪，有了达摩，有了白乳，有了“十二月九日夜”。你讲了十几年的那件往事，是不是也这样？</p>
+
+<h3><span class="n">七</span>跟《最上乘论》：同一块地基，两种盖法</h3>
+
+<p>老规矩，最后一回跟《最上乘论》对一对，这回对的是整本。</p>
+
+<p>两本书的地基是同一块：心本来清净，像太阳；被五阴的云遮住了；佛替你度不了，得自己度。第三讲、第五讲那两大段，字句都差不多。</p>
+
+<p>从这块地基往上，两本书盖的房子不一样。《最上乘论》把力气花在“怎么守”上：一问一答，手把手，教你观日，教你守本真心，教你在行住坐卧、五欲八风里不失这颗心，连坐禅时看见青黄赤白种种境界怎么办，都替你想到了。慧可这一章把力气花在“本来是什么样子”上：一个比方换一个比方，日换成冰，冰换成浪，浪换成珠，珠换成东入西起。</p>
+
+<p>项目里读《最上乘论》的那份讲义，最后一讲看着那本书里的“守”字一路变软，最后自己退了场，落在一个“不失”上。咱们这一章，退场的不是哪个动词，是“两样”：日和云，冰和水，瓦砾和珠，入和出，一对一对，合成了一个。</p>
+
+<div class="duo">
+<div><b>《最上乘论》</b><span class="serif">十方诸佛悟达法性，皆自然照燎于心源，妄想不生，正念不失。</span>起头教你守，落脚在诸佛的“不失”。</div>
+<div><b>慧可章</b><span class="serif">无明智慧等无异，当知万法即皆如。</span>起头是日和云两样，落脚在“等无异”。</div>
+</div>
+
+<p class="verdict">那边是动词退场，这边是名词合并</p>
+
+<p>两种盖法，走到最后，落在同一个地方：日子里。《最上乘论》说行住坐卧不失此心；慧可章用一段《华严》说，东边入，西边起，入了定，还得回到街上来。一个从“守”走到“不失”，一个从“两样”走到“一个”，两条路，在过日子的地方碰了头。你要是两份讲义都读，正好一份教你怎么走，一份告诉你走到了是什么样子。</p>
+
+<h3><span class="n">八</span>容易想岔的地方</h3>
+
+<div class="pi"><b>容易想岔</b>一是以为十二讲读完，就“懂了慧可”。手上就一百来个字，再加一个门派记住的慧可；咱们读到的，是这一路人怎么理解他。二是把“等无异”读成不用修。体上没有两样，日子里冰还是冰；看清天没脏过之前，该坐还得坐。三是把“三种声音”当成真假判决。跟《最上乘论》重合的话，不是冒名的慧可，是一屋子人一起记住的慧可。四是把雪当成价钱，把胳膊当成考卷。第十讲说过，舍了胳膊换来的那一句，恰恰是“这东西不是换来的”。五是把比方当结论。日和云会让人想成两样，冰还会再冻，密室会悄悄变成瓶子；每台小机器只管一段路，管到头了，就换下一台。</div>
+
+<h3><span class="n">九</span>十二讲，你带走什么</h3>
+
+<ol class="take">
+<li><strong>道宣替慧可留下的原话，一百来个字。</strong>一首偈，对林法师两句，一声叹气；别人传里还有一句夸慧布的。雪地那幅画，是后来画的。</li>
+<li><strong>一百来个字，两个调子。</strong>不分两边；别把话当成那个东西。</li>
+<li><strong>云要扫，扫到后来，看见天从来没脏过。</strong>从那以后，扫就叫不添。</li>
+<li><strong>比方一路换，“两样”一路少。</strong>日与云，冰与水，浪与水，影与形，瓦砾与珠，入与出。</li>
+<li><strong>三种声音：东山一屋子人的话，净觉的手，慧可自己。</strong>跟《最上乘论》重合的是底子，那首偈是唯一有人作保的原声。</li>
+<li><strong>三种不一样：错在字上，删在意思上，改在口气上。</strong>顺不顺是一回事，老不老是另一回事。</li>
+</ol>
+
+<div class="think">
+<h4>停一下，想一想</h4>
+<p>最后一回了，不用急着回答，茶凉了也不要紧。</p>
+<ul>
+<li>要是有个朋友只认得断臂立雪那幅画，你会从这一百来个字里挑哪一句，讲给他听？</li>
+<li>你心里那片云，这十二讲里换过比方没有？起初像云，后来像冰，现在像什么？</li>
+<li>明天你在哪儿“入”，又在哪儿“起”？车窗上的雾，你打算接着擦，还是先别哈气？</li>
+</ul>
+</div>
+
+</section>
+
+<section class="lec" id="words">
+<header>
+<p class="kicker brush">词语表</p>
+<h2>随手查</h2>
+<p class="dek">每回读到的词语、人名、书名都累积在这里，按回次排。</p>
+</header>
+<h3><span class="n">第一回</span>一个人，两份文献</h3>
+<dl class="gloss">
+<div><dt>楞伽师资记</dt><dd>唐净觉编，约成于 713—716 年。记以《楞伽经》传心的八代师徒，从求那跋陀罗到普寂。久佚，二十世纪二十年代起从敦煌写本中陆续发现。</dd></div>
+<div><dt>净觉</dt><dd>683—约 750。先后师事神秀、玄赜，属北方神秀一系。</dd></div>
+<div><dt>玄赜 · 楞伽人法志</dt><dd>玄赜，弘忍弟子，安州寿山寺僧。所撰《楞伽人法志》已佚，净觉据以编《楞伽师资记》。</dd></div>
+<div><dt>师资</dt><dd>老师与弟子。语出《老子》：“善人者，不善人之师；不善人者，善人之资。”</dd></div>
+<div><dt>续高僧传 · 道宣</dt><dd>道宣（596—667），唐初律宗大师、史家。《续高僧传》初稿写到贞观十九年（645），后续补至麟德年间。慧可传在卷十六“习禅篇”。</dd></div>
+<div><dt>求那跋陀罗</dt><dd>394—468，中天竺僧，刘宋元嘉年间到广州，译四卷本《楞伽阿跋多罗宝经》。《楞伽师资记》奉为第一代。</dd></div>
+<div><dt>最上乘论 · 修心要论</dt><dd>题名五祖弘忍的禅法论，一般认为是弘忍弟子所集。与《楞伽师资记》慧可章有大段文字相同。</dd></div>
+<div><dt>东山法门</dt><dd>道信、弘忍在蕲州黄梅双峰山、东山一带开出的禅门，神秀、慧能都出自这里。</dd></div>
+<div><dt>未加铅墨</dt><dd>没有经过笔墨修饰、写定成文。铅：古人校书所用的铅粉。</dd></div>
+<div><dt>具如别卷</dt><dd>详见另外一卷。指当时有人集录慧可言论成卷，今已不存。</dd></div>
+<div><dt>齐朝 · 邺</dt><dd>北齐（550—577）。邺城在今河北临漳、河南安阳一带，东魏、北齐都城。</dd></div>
+<div><dt>惠可 · 僧可</dt><dd>即慧可。惠、慧古书通用。道宣称“僧可，一名慧可”。</dd></div>
+<div><dt>武牢 · 虎牢</dt><dd>今河南荥阳西北。唐人避高祖李渊祖父李虎之讳，改“虎”为“武”。</dd></div>
+<div><dt>倒文 · 脱字</dt><dd>校勘用语。倒文：两字前后颠倒，如“四十”抄成“十四”。脱字：抄漏了字。</dd></div>
+<div><dt>嵩洛</dt><dd>嵩山与洛阳一带。</dd></div>
+<div><dt>一乘 · 南天竺一乘宗</dt><dd>一乘：唯一成佛之道，语出《法华经》。南天竺一乘宗：道宣法冲传中对达摩所传楞伽学的称呼。</dd></div>
+<div><dt>玄理 · 附于玄理</dt><dd>深奥之理。附：依附、贴着走。道宣原作“可专附玄理”。</dd></div>
+<div><dt>坟素 · 藏典</dt><dd>坟素：中国古代典籍（三坟五典之类）。藏典：佛教经藏。</dd></div>
+<div><dt>京辇</dt><dd>京城，天子车驾所在之地。</dd></div>
+<div><dt>物贵师受</dt><dd>世人看重师承传授。</dd></div>
+<div><dt>就境陶研 · 埏埴</dt><dd>在境界上烧炼、琢磨自己。埏埴：和泥制陶，语出《老子》“埏埴以为器”。</dd></div>
+<div><dt>不为缘陵</dt><dd>不被外缘所欺凌、所动摇。</dd></div>
+<div><dt>埋形河涘</dt><dd>把自己藏在河边。涘：水边。</dd></div>
+<div><dt>意非建立</dt><dd>用心不在建立一套学说、门户。</dd></div>
+<div><dt>天平 · 新邺</dt><dd>天平：东魏孝静帝年号（534—537）。新邺：东魏迁都后新建的邺南城。</dd></div>
+<div><dt>道恒</dt><dd>东魏时邺下的禅师，徒众上千，视慧可之说为“魔语”，买通官府加害。</dd></div>
+<div><dt>殄 · 货赇</dt><dd>殄：灭绝。货赇：行贿。</dd></div>
+<div><dt>纵容顺俗</dt><dd>从容随俗过日子。宋元明诸本作“从容”。</dd></div>
+<div><dt>吟谣</dt><dd>诗歌、谣唱。道宣说慧可“乍托吟谣”，答向居士的偈即是一例。</dd></div>
+<div><dt>末绪 · 荣嗣</dt><dd>末绪：后继。荣嗣：显赫的继承人。“末绪卒无荣嗣”：到头来没有显赫的传人。</dd></div>
+<div><dt>景德传灯录</dt><dd>北宋道原编，景德元年（1004）进呈。慧可“立雪断臂”“安心”的完整故事见于此书。</dd></div>
+<div><dt>历代法宝记</dt><dd>成都保唐寺无住一系所编，成于 774 年后不久。说慧可“时年四十”，雪“至腰不移”。</dd></div>
+<div><dt>楞伽阿跋多罗宝经</dt><dd>即四卷本《楞伽经》，求那跋陀罗译于刘宋元嘉二十年（443），慧观笔受。楞伽：山名，在“南海滨”；阿跋多罗：梵文 avatāra，“入”。另有菩提流支十卷本（513）、实叉难陀七卷本（704）。</dd></div>
+<div><dt>一切佛语心品 · 肝栗大</dt><dd>四卷《楞伽》唯一的品名。“心”梵文 hṛdaya，音译肝栗大，经中小注说“如树木心，非念虑心”，指核心、精要。</dd></div>
+<div><dt>大慧</dt><dd>《楞伽经》的当机菩萨，全经由他发问。经首赞佛偈即大慧所说。</dd></div>
+<div><dt>牟尼 · 寂静观</dt><dd>牟尼：梵文 muni，圣者，旧译寂默。寂静观：圣者离有无、离觉所觉的观照，是一种看法，不是坐姿。</dd></div>
+<div><dt>无生 · 不取</dt><dd>无生：诸法本不生起，《楞伽》要义。不取：不执取。经云“是则远离生，是名为不取”。</dd></div>
+<div><dt>无有是处</dt><dd>佛经套语：绝无此理，断无这回事。</dd></div>
+<div><dt>句读</dt><dd>断句。大正藏把“今世后世净。十方诸佛”误断作“今世后世。净十方诸佛”。</dd></div>
+<div><dt>守本真心</dt><dd>《最上乘论》的核心工夫：守住本来清净的真心。与慧可章“坐禅”用同一句式。</dd></div>
+<div><dt>日想</dt><dd>《观无量寿经》十六观的第一观：正坐西向，观将落之日。《最上乘论》教初学坐禅者“作一日想”。</dd></div>
+<div><dt>壁观 · 安心</dt><dd>道宣述达摩禅法：“如是安心，谓壁观也。”壁观的解释古今不一：面壁而坐，或心如壁立、不容外缘。</dd></div>
+<div><dt>纲纽</dt><dd>网的总绳与绳扣，比喻要领。法冲传：“惠可禅师创得纲纽。”</dd></div>
+<div><dt>赍</dt><dd>携带。“常赍四卷《楞伽》以为心要”。</dd></div>
+<div><dt>那禅师 · 慧满</dt><dd>那禅师：慧可弟子，原是讲《礼》《易》的儒生。慧满：那禅师弟子，贞观十六年（642）尚在，以一衣一食、住无再宿著称，无疾坐化。</dd></div>
+<div><dt>头陀 · 一坐一食</dt><dd>头陀：梵文 dhūta，抖擞烦恼的苦行。一坐一食：一日只于一座上进食一次，头陀行之一。</dd></div>
+<div><dt>法冲</dt><dd>唐初楞伽师，以《楞伽》“命家”，前后讲近二百遍。道宣为他立传，并列出慧可以下的楞伽师名单。</dd></div>
+<div><dt>抄 · 疏</dt><dd>解释经文的著作。法冲传所列慧可一系的抄、疏合计五十余卷。</dd></div>
+<div><dt>名相</dt><dd>名称与概念。慧可叹“此经四世之后变成名相”。</dd></div>
+<div><dt>宴坐</dt><dd>安坐禅思。《维摩经》维摩诘对舍利弗说：“不必是坐，为宴坐也。”</dd></div>
+<div><dt>看心看净</dt><dd>坐中观看自心、守住清净之相的修法。敦煌本《坛经》斥为“障道因缘”。</dd></div>
+<div><dt>滑台大会 · 神会</dt><dd>开元二十年（732），慧能弟子神会在滑台大云寺召开无遮大会，攻击北宗“凝心入定，住心看净，起心外照，摄心内证”的教法。</dd></div>
+<div><dt>磨砖作镜</dt><dd>南岳怀让以磨砖点醒坐禅“图作佛”的马祖：“磨塼岂得成镜耶？”“坐禅岂得成佛耶？”</dd></div>
+<div><dt>跏趺</dt><dd>结跏趺坐，双盘。马祖临终“沐浴讫，跏趺入灭”。</dd></div>
+</dl>
+<h3><span class="n">第二回</span>日与云</h3>
+<dl class="gloss">
+<div><dt>十地经</dt><dd>《华严经·十地品》的单行本，讲菩萨修行的十个阶位。汉译有竺法护《渐备一切智德经》、鸠摩罗什《十住经》、唐尸罗达摩《十地经》等。</dd></div>
+<div><dt>十地经论 · 地论师</dt><dd>世亲解释《十地经》的论，北魏菩提流支、勒那摩提等译出。依此论立说的学者称“地论师”，东魏、北齐时以邺城为中心。</dd></div>
+<div><dt>法上</dt><dd>495—580，东魏、北齐僧官之首，北齐昭玄大统，讲《十地》《地持》《楞伽》《涅槃》，“并著文疏”。</dd></div>
+<div><dt>金刚</dt><dd>梵文 vajra，最坚硬、不可破坏之物。《涅槃经·金刚身品》：“如来身者，是常住身、不可坏身、金刚之身。”</dd></div>
+<div><dt>力士额珠</dt><dd>《涅槃经》譬喻：力士额上金刚珠陷入皮中，自以为失；良医以镜照之，“珠在镜中，明了显现”。喻佛性为烦恼所覆而不自知。</dd></div>
+<div><dt>体明圆满</dt><dd>本体光明，圆满无缺。</dd></div>
+<div><dt>五阴 · 五荫 · 五蕴</dt><dd>色、受、想、行、识。旧译“阴”，玄奘新译“蕴”。写本或作“荫”。智顗《摩诃止观》：“阴者，阴盖善法。”</dd></div>
+<div><dt>智风 · 惠风</dt><dd>吹散云雾的智慧之风。敦煌本《坛经》：“忽遇惠风吹散卷尽云雾……遇善知识，开真正法，吹却迷妄。”</dd></div>
+<div><dt>法界</dt><dd>一切诸法的总体，也指诸法的本性。“广大如法界，究竟如虚空”是《华严经》常用的套语。</dd></div>
+<div><dt>庆 · 广</dt><dd>繁体“慶”“廣”同从“广”头，写本形近而误。慧可章“庆大”两处均当作“广大”。</dd></div>
+<div><dt>起 · 岂</dt><dd>同音而误。“日光起得明净”当作“日光岂得明净”，《最上乘论》作“日岂烂也，何故无光”。</dd></div>
+<div><dt>忘 · 妄</dt><dd>形音俱近而误。“若忘念不生”当作“若妄念不生”。</dd></div>
+<div><dt>翳 · 染</dt><dd>翳：遮蔽、隔开。染：污染。达摩章：“空中云雾，终不能染污虚空，然能翳虚空，不得明净。”</dd></div>
+<div><dt>攀缘</dt><dd>心向外攀附、缠绕所对的境界，像藤蔓见物就缠。</dd></div>
+<div><dt>诸见</dt><dd>种种见解、主张、成见。</dd></div>
+<div><dt>客尘</dt><dd>做客的灰尘。烦恼非心之本有，如客来去，故称客尘。</dd></div>
+<div><dt>默然净坐</dt><dd>静默而清净地坐。《最上乘论》对应处作“凝然守心”。</dd></div>
+<div><dt>任运</dt><dd>任其自然运行，不加造作。道信：“直任运，亦不令去，亦不令住。”</dd></div>
+<div><dt>楞伽变</dt><dd>依《楞伽经》经文绘成的壁画。敦煌本《坛经》说弘忍本拟请卢供奉在南廊画《楞伽》变相，神秀偈即题于此廊壁上。</dd></div>
+<div><dt>佛性常清净</dt><dd>敦煌本《坛经》慧能偈第三句。后世通行本改作“本来无一物”。</dd></div>
+<div><dt>俗书</dt><dd>佛经以外的世间典籍。慧可章所引“冰生于水而冰遏水”一句，出处未详。</dd></div>
+<div><dt>泮 · 伴</dt><dd>泮，冰化开。《诗经·邶风·匏有苦叶》：“迨冰未泮。”写本作“伴”，同音之误。</dd></div>
+<div><dt>遏</dt><dd>阻挡。“冰遏水”，冰反过来挡住了水。</dd></div>
+<div><dt>心海 · 藏识海</dt><dd>以海喻心。《楞伽经》：“藏识海常住，境界风所动，种种诸识浪，腾跃而转生。”</dd></div>
+<div><dt>法身</dt><dd>佛的真身，即法性之身，无形无相，不生不灭。</dd></div>
+<div><dt>融冰成水</dt><dd>智顗《摩诃止观》卷一下：“无明转，即变为明，如融冰成水，更非远物，不余处来。”</dd></div>
+<div><dt>悟性论</dt><dd>《少室六门》第五门，托名达摩。“若舍却冰，即无别水；若弃却众生，则无别菩提。”</dd></div>
+<div><dt>濡性</dt><dd>湿润柔软的本性。延寿《宗镜录》卷七以水十义喻真心，其六：“虽成硬用而不失濡性，喻即事恒真。”</dd></div>
+<div><dt>白隐 · 坐禅和赞</dt><dd>白隐慧鹤（1686—1769），日本临济宗禅师。所作《坐禅和赞》以水与冰喻众生与佛。</dd></div>
+<div><dt>真妄偈</dt><dd>复礼法师“问天下学士”之偈：“真法性本净，妄念何由起？”澄观、宗密等先后作答，见《宗镜录》卷五。宗密重答：“不是真生妄，妄迷真而起。”</dd></div>
+<div><dt>迷本无根</dt><dd>《楞严经》卷四富楼那语：“迷本无根，云何因迷？悟非生迷，云何因悟？”</dd></div>
+<div><dt>金矿 · 木灰</dt><dd>《楞严经》卷四：“如金矿杂于精金，其金一纯，更不成杂；如木成灰，不重为木。”喻悟后不复迷。</dd></div>
+<div><dt>冻冰能有所蹈</dt><dd>《大智度论》卷一百：“如水，寒风未至，未成为冰，则无坚用；若成冻冰，能有所蹈。”以冰喻三昧。</dd></div>
+<div><dt>依文字者</dt><dd>《楞伽经》卷四：“诸菩萨摩诃萨依于义，不依文字。若善男子、善女人依文字者，自坏第一义，亦不能觉他。”</dd></div>
+<div><dt>焰焰谢灭</dt><dd>火苗一朵一朵地熄灭。谢，凋落。</dd></div>
+<div><dt>无事</dt><dd>心中不揣着事，不攀求。临济：“无事是贵人。”</dd></div>
+<div><dt>解</dt><dd>中古口语，“会”“能”。李白《月下独酌》：“月既不解饮。”</dd></div>
+<div><dt>密宇 · 静室</dt><dd>《大智度论》以灯喻智慧、以密室喻禅定。卷十七：“若置之密宇，其用乃全。”卷一百：“在静室闭门，明乃遍照。”</dd></div>
+<div><dt>萨陀波仑 · 常啼</dt><dd>《大品般若经》《大智度论》中求般若的菩萨，为供养老师昙无竭，刺血割肉。</dd></div>
+<div><dt>八风</dt><dd>利、衰、毁、誉、称、讥、苦、乐。《最上乘论》：“八风吹不动者，真是珍宝山也。”</dd></div>
+<div><dt>定慧如灯光</dt><dd>敦煌本《坛经》：“灯是光之体，光是灯之用。名即有二，体无两般。”</dd></div>
+<div><dt>藉教悟宗</dt><dd>达摩“理入”语：借经教而悟宗旨。同段又说“更不随于言教”。</dd></div>
+<div><dt>四依</dt><dd>依法不依人，依义不依语，依智不依识，依了义经不依不了义经。</dd></div>
+</dl>
+<h3><span class="n">第三回</span>自己度自己</h3>
+<dl class="gloss">
+<div><dt>心源</dt><dd>心的源头。《最上乘论》：“若了此心源者，一切心义自现。”</dd></div>
+<div><dt>辨 · 办</dt><dd>繁体“辨”“辦”形近。“一切皆办”，即“所作已办”。</dd></div>
+<div><dt>不受后有</dt><dd>不再受下一生。阿含经中阿罗汉自述：“我生已尽，梵行已立，所作已作，自知不受后有。”</dd></div>
+<div><dt>六度万行</dt><dd>布施、持戒、忍辱、精进、禅定、般若六度，及菩萨的一切修行。</dd></div>
+<div><dt>演若达多</dt><dd>《楞严经》卷四：晨朝照镜，怪自己的头不见眉目而狂走。“狂性自歇，歇即菩提……不从人得。”</dd></div>
+<div><dt>恒沙</dt><dd>恒河沙数，极言其多。</dd></div>
+<div><dt>相应</dt><dd>契合、对上。佛典中常为“瑜伽”的意译。</dd></div>
+<div><dt>精诚 · 情诚</dt><dd>至诚专一。《庄子·渔父》：“真者，精诚之至也。不精不诚，不能动人。”《最上乘论》作“情诚”。</dd></div>
+<div><dt>三世</dt><dd>过去、现在、未来。</dd></div>
+<div><dt>识心</dt><dd>认得自心。《坛经》：“识自本心，是见本性。”</dd></div>
+<div><dt>度</dt><dd>通“渡”，由生死此岸渡到涅槃彼岸。</dd></div>
+<div><dt>实无有众生如来度者</dt><dd>《金刚经》：“若有众生如来度者，如来即有我、人、众生、寿者。”</dd></div>
+<div><dt>自性自度</dt><dd>敦煌本《坛经》：“邪来正度，迷来悟度，愚来智度，恶来善度，烦恼来菩提度。如是度者，是名真度。”</dd></div>
+<div><dt>众生度佛，佛度众生</dt><dd>《悟性论》：“众生度佛者，烦恼生悟解；佛度众生者，悟解灭烦恼。”</dd></div>
+<div><dt>良医喻</dt><dd>《法华经·如来寿量品》：良医留药远行，“失本心”的孩子听说父亲死了，才醒悟服药。</dd></div>
+<div><dt>诸佛法印，匪从人得</dt><dd>《景德传灯录》达摩对慧可语，在“将心来，与汝安”之前。</dd></div>
+<div><dt>将罪来，与汝忏</dt><dd>灯录载慧可答一位四十多岁居士（即三祖僧璨）语：“觅罪不可得。”“我与汝忏罪竟。”</dd></div>
+<div><dt>谁缚汝</dt><dd>僧璨答道信“乞与解脱法门”语：“无人缚。”“何更求解脱乎？”</dd></div>
+<div><dt>迷时师度，悟了自度</dt><dd>宗宝本《坛经》慧能在九江驿答弘忍语，敦煌本无。敦煌本有“法以心传心，当令自悟”。</dd></div>
+<div><dt>怀宝知道</dt><dd>道宣《续高僧传》写慧可遇达摩：“可怀宝知道，一见悦之，奉以为师。”</dd></div>
+<div><dt>密信自心</dt><dd>黄檗《宛陵录》：“达摩来此土，至梁、魏二国，秖有可大师一人密信自心。”</dd></div>
+<div><dt>三岁孩儿虽道得，八十老人行不得</dt><dd>鸟窠道林答白居易语，见《景德传灯录》卷四。</dd></div>
+<div><dt>佯痴不解语</dt><dd>《最上乘论》：装傻，不会说话。“最省气力而能有功，是大精进人也。”</dd></div>
+<div><dt>逐业受形</dt><dd>随业力投生受身。</dd></div>
+<div><dt>深信含生凡圣同一真性</dt><dd>达摩“理入”语。含生，一切有情众生。</dd></div>
+<div><dt>水中有火 · 火性</dt><dd>《宗镜录》引古德：“如水中但有火性，亦无火照。”《大智度论》则说：“譬如水中无火，火中无水，性相违故。”此处不改字。</dd></div>
+<div><dt>木中火性</dt><dd>《大乘起信论》：“如木中火性是火正因，若无人知，不假方便能自烧木，无有是处。”内因外缘，两头都要。</dd></div>
+<div><dt>一阐提</dt><dd>断了善根的人。竺道生先说“阿阐提人皆得成佛”，慧皎《高僧传》称其“孤明先发，独见忤众”；后大本《涅槃》至，“果称阐提悉有佛性”。</dd></div>
+<div><dt>佛性灯 · 涅槃镜</dt><dd>慧可给佛性起的两个名字。灯管“明”，自己亮；镜管“照”，万物现。</dd></div>
+<div><dt>写器传灯</dt><dd>《楞伽师资记》僧璨章：道信“奉事粲十二年，写器传灯，灯成就”。写，同“泻”；写器，如把一器的水倒进另一器，喻倾囊相授。</dd></div>
+<div><dt>无尽灯</dt><dd>《维摩经》：“譬如一灯，燃百千灯，冥者皆明，明终不尽。”</dd></div>
+<div><dt>内外圆净</dt><dd>里外都清净圆满。瓶内灯光不照外，密室灯靠一堵墙；到这面镜子，里外是一回事。</dd></div>
+<div><dt>颇梨镜</dt><dd>水晶镜。道信章：“如颇梨镜悬在高堂，一切像悉于中现。镜亦无心，能现种种。”</dd></div>
+<div><dt>至人之用心若镜</dt><dd>《庄子·应帝王》：“不将不迎，应而不藏。”不送不迎，来了就照，走了不留。</dd></div>
+<div><dt>净镜</dt><dd>《起信论》说觉体“犹如净镜”，有四义：如实空镜、因熏习镜、法出离镜、缘熏习镜。</dd></div>
+<div><dt>磨镜</dt><dd>《最上乘论》：“譬如磨镜，尘尽明自然现。”说的是功夫；慧可章的“内外圆净”，说的是镜子本来的样子。</dd></div>
+<div><dt>金质火尽，金性不坏</dt><dd>炼金之喻：火烧得掉的是杂质，烧不掉的是金。</dd></div>
+<div><dt>生死相</dt><dd>生死的样子。慧可说灭的是“相”，不坏的是众生自己的法身。</dd></div>
+<div><dt>金 · 庄严具</dt><dd>《楞伽》卷一：“譬如泥团微尘，非异非不异；金、庄严具，亦复如是。”镯子是相，金是性。</dd></div>
+<div><dt>埿</dt><dd>“泥”的异体字。</dd></div>
+<div><dt>非自真相识灭，但业相灭</dt><dd>《楞伽》卷一，紧接泥团之喻。慧可“众生生死相灭，法身不坏”的经根。</dd></div>
+<div><dt>湿性不坏 · 智性不坏</dt><dd>《起信论》：风止则“动相则灭，湿性不坏”；无明灭则“相续则灭，智性不坏”。</dd></div>
+<div><dt>详玄传</dt><dd>僧璨章所引：“若水之为波澜，金之为器体。金为器体，故无器而不全；波为水用，亦无波而异水也。”</dd></div>
+<div><dt>形尽神不灭</dt><dd>庐山慧远之说，以薪火为喻：“火之传于薪，犹神之传于形；火之传异薪，犹神之传异形。”</dd></div>
+<div><dt>神灭论</dt><dd>范缜作：“神之于质，犹利之于刀。”梁武帝发动朝臣撰文驳之。</dd></div>
+<div><dt>如来藏不同外道我</dt><dd>《楞伽》卷二：“我说如来藏，不同外道所说之我。”喻如陶家一团泥作种种器；“为离外道见故，当依无我如来之藏”。</dd></div>
+<div><dt>断见</dt><dd>以为一切断灭、死了就完。《楞伽》卷一：“藏识灭者，不异外道断见论议。”</dd></div>
+</dl>
+<h3><span class="n">第四回</span>说与不说</h3>
+<dl class="gloss">
+<div><dt>坐禅有功，身中自证</dt><dd>功夫落在坐禅上，验证在自己身上。“身中”呼应第三讲“众生身中有金刚佛性”。</dd></div>
+<div><dt>宗通 · 说通</dt><dd>《楞伽》卷三：宗通是自证，“远离言说文字妄想”；说通是“随众生心之所应”为人说法。偈：“说者授童蒙，宗为修行者。”</dd></div>
+<div><dt>阿难 · 多闻第一</dt><dd>《大智度论》卷二：结集时被大迦叶牵出门外，“智慧多，定力少”，一夜坐禅经行，“头未至枕，廓然得悟”。</dd></div>
+<div><dt>以汝自证</dt><dd>大迦叶对阿难语：“我故为汝，使汝得道……以汝自证。”</dd></div>
+<div><dt>昼日饼 · 画饼</dt><dd>繁体“晝”“畫”形近。“画饼尚未堪餐”与“说食焉能使饱”相对。</dd></div>
+<div><dt>画地作饼</dt><dd>《三国志·卢毓传》魏明帝诏：“选举莫取有名，名如画地作饼，不可啖也。”</dd></div>
+<div><dt>说食</dt><dd>说饭不饱。后来《楞严经》有“如人说食，终不能饱”，宗宝本《坛经》有“犹如说食不饱”。</dd></div>
+<div><dt>画饼不可充饥</dt><dd>香严智闲语。沩山不肯说破，他烧了抄集的语句，后来击竹开悟。见《景德传灯录》卷十一。</dd></div>
+<div><dt>榍 · 前塞后榍</dt><dd>榍同“楔”，木楔子。想去掉前面的堵塞，后打进去的楔子反倒更紧。</dd></div>
+<div><dt>以楔出楔</dt><dd>《宗镜录》卷五：“以楔出楔，说妄而从妄旋真。”用一根楔子顶出另一根。</dd></div>
+<div><dt>翻成壅塞</dt><dd>黄檗《传心法要》：“不知多知多解翻成壅塞。”</dd></div>
+<div><dt>菩萨明难品</dt><dd>六十卷《华严》卷五。文殊问法首菩萨，何以闻法而不断烦恼；法首以九喻作答，每喻以“多闻亦如是”收尾。</dd></div>
+<div><dt>半钱 · 一钱</dt><dd>经本作“自无半钱分”；慧可章与《历代法宝记》作“一钱”。此处不改字。</dd></div>
+<div><dt>数宝终不济贫</dt><dd>《宗镜录》卷四十一：“数宝终不济贫，说食焉能得饱？但自亲到，顿入绝学之门。”</dd></div>
+<div><dt>行 · 解 · 证</dt><dd>道信分学人四等：有行有解有证，上上人；无行有解有证，中上人；有行有解无证，中下人；有行无解无证，下下人。</dd></div>
+<div><dt>文字法师 · 事相禅师</dt><dd>智顗《摩诃止观》：“不与世间文字法师共，亦不与事相禅师共。”</dd></div>
+<div><dt>并却</dt><dd>摒除，收到一边。黄檗：“从前所有一切解处，尽须并却令空。”</dd></div>
+<div><dt>还同</dt><dd>仍旧等同。此处断作“若不舍，还同文字学”。</dd></div>
+<div><dt>文字学</dt><dd>停在文字上的学问，不是今天讲字形字义的文字学。</dd></div>
+<div><dt>筏喻</dt><dd>《金刚经》：“知我说法，如筏喻者，法尚应舍，何况非法。”</dd></div>
+<div><dt>得鱼忘荃</dt><dd>《庄子·外物》：“荃者所以在鱼，得鱼而忘荃……言者所以在意，得意而忘言。”荃，捉鱼的竹笼。</dd></div>
+<div><dt>忘筌取鱼</dt><dd>竺道生语，见慧皎《高僧传》：“若忘筌取鱼，始可与言道矣。”</dd></div>
+<div><dt>言意之辨</dt><dd>魏晋玄学讨论言、象、意的关系，王弼主“得意忘象”。</dd></div>
+<div><dt>轮扁斫轮</dt><dd>《庄子·天道》：“得之于手而应于心，口不能言，有数存焉于其间。”</dd></div>
+<div><dt>糟魄</dt><dd>即糟粕。轮扁说齐桓公所读，是“古人之糟魄已夫”。</dd></div>
+<div><dt>煎水求冰</dt><dd>南朝习语。昙瑗回信：“煎水求冰，未足为喻。”见《广弘明集》卷二十七。</dd></div>
+<div><dt>钻冰觅火，压沙出油</dt><dd>《宗镜录》卷二，喻“于外别求、从他妄学”：“以冰砂非油火之正因。”</dd></div>
+<div><dt>凝</dt><dd>《说文》：“冰，水坚也……凝，俗冰从疑。”达摩“凝住壁观”的凝。</dd></div>
+<div><dt>滞文之徒</dt><dd>道宣写邺下守着文字的人，“是非纷举”。</dd></div>
+<div><dt>观法品</dt><dd>龙树《中论》第十八品：“诸佛或说我，或说于无我；诸法实相中，无我无非我。”慧可“诸佛说说”两句由此翻出。</dd></div>
+<div><dt>不说是佛说</dt><dd>《楞伽》卷三：“我从某夜得最正觉，乃至某夜入般涅槃，于其中间乃至不说一字。”</dd></div>
+<div><dt>入不二法门</dt><dd>《维摩经》：文殊说“于一切法无言无说”，维摩诘“默然无言”。</dd></div>
+<div><dt>常不说法，具足多闻</dt><dd>《涅槃经》卷二十六：“若知如来常不说法，亦名菩萨具足多闻。”道信章、《最上乘论》都引。</dd></div>
+<div><dt>举一千从 · 解一千从</dt><dd>懂了一处，千处皆通。智顗《摩诃止观》作“解一千从”。慧可章两见。</dd></div>
+<div><dt>非实非虚，非如非异</dt><dd>《法华经·如来寿量品》，说如来如实知见三界之相；前文说佛的言说“皆实不虚”。</dd></div>
+<div><dt>无为心中学</dt><dd>《最上乘论》：“无为心中学得者，此是真学。虽言真学，竟无所学。”</dd></div>
+<div><dt>依文取义</dt><dd>《最上乘论》末：“直以信心，依文取义，作如是说，实非了了证知。”</dd></div>
+<div><dt>为破他求，说须自证</dt><dd>《宗镜录》卷九：“为破他求故，说须自证；为执自解故，从他印可。”</dd></div>
+<div><dt>向居士</dt><dd>北齐隐士，姓向，名字籍贯不详。《续高僧传》说他“幽遁林野木食”，天保初致书慧可；《景德传灯录》卷三列在“慧可大师旁出”名下。</dd></div>
+<div><dt>木食 · 涧饮</dt><dd>吃树果草实，喝山涧水，隐士的过活。“涧饮”是灯录添的。</dd></div>
+<div><dt>天保</dt><dd>北齐文宣帝高洋年号，元年为公元 550 年，北齐刚取代东魏。</dd></div>
+<div><dt>道味相师</dt><dd>在道的滋味上相互取法。“相”可读互相，也可偏指一方，即以慧可为师。灯录改作“闻二祖盛化”。</dd></div>
+<div><dt>致书通好</dt><dd>写信问候、结交。“通好”是平辈往来的说法。</dd></div>
+<div><dt>造谈 · 造谒 · 伏望</dt><dd>造：登门。《续高僧传》作“未及造谈……想为答之”，灯录作“未及造谒……伏望答之”。谒是拜见尊长，伏望是俯伏而盼。</dd></div>
+<div><dt>密承印记</dt><dd>暗中领受印可。灯录在偈后所添，《续高僧传》没有。</dd></div>
+<div><dt>影响</dt><dd>本指影与响：影随形，响应声。《尚书》：“惠迪吉，从逆凶，惟影响。”</dd></div>
+<div><dt>弄影劳形 · 弃影</dt><dd>跟影子较劲，累坏身子。灯录夹注说“弄影当作弃影”，据澄观“若求真去妄，犹弃影劳形”；《续高僧传》也作“弄影”，本讲不改。</dd></div>
+<div><dt>畏影恶迹</dt><dd>《庄子·渔父》：怕影子、厌脚印而逃跑的人，“疾走不休，绝力而死。不知处阴以休影，处静以息迹”。</dd></div>
+<div><dt>求真去妄 · 体妄即真</dt><dd>澄观《答皇太子问心要》（灯录卷三十）：“若求真去妄，犹弃影劳形；若体妄即真，似处阴休影。”末句卷三十正文作“似处阴影灭”。</dd></div>
+<div><dt>形之是影 · 形为影本</dt><dd>《续高僧传》作“不知形之是影”，字面是身子本身就是影子；灯录作“不识形为影本”，与“声是响根”对得整齐。</dd></div>
+<div><dt>是身如影 · 是身如响</dt><dd>《维摩经·方便品》：“是身如影，从业缘现；是身如响，属诸因缘。”</dd></div>
+<div><dt>去形觅影 · 默声寻响</dt><dd>除了烦恼再求涅槃，离了众生再去求佛，好比没了身子找影子、闭了嘴找回声。</dd></div>
+<div><dt>烦恼为如来种</dt><dd>《维摩经·佛道品》文殊语：“卑湿淤泥乃生此华……烦恼泥中，乃有众生起佛法耳。”</dd></div>
+<div><dt>涅槃与世间</dt><dd>《中论·观涅槃品》：“涅槃与世间，无有少分别……如是二际者，无毫厘差别。”</dd></div>
+<div><dt>离世觅菩提，恰如求兔角</dt><dd>宗宝本《坛经》。敦煌本作“法原在世间，于世出世间；勿离世间上，外求出世间”。</dd></div>
+<div><dt>迷悟一途，愚智非别</dt><dd>迷和悟在一条路上，愚和智不是两种人。《最上乘论》：众生与佛“真体既同”，差在“照燎于心源”与“不识心本”。</dd></div>
+<div><dt>使佛觅佛，将心捉心</dt><dd>黄檗《传心法要》，同段又说：“为众生时，此心不减；为诸佛时，此心不添。”</dd></div>
+<div><dt>无名作名 · 无理作理</dt><dd>没有名处安名，名起而是非生；用不着立理处立理，理立而诤论起。</dd></div>
+<div><dt>儒墨之是非</dt><dd>《庄子·齐物论》：“故有儒墨之是非，以是其所非而非其所是。”</dd></div>
+<div><dt>十喻 · 幻化</dt><dd>《大品般若》：诸法“如幻、如焰、如水中月、如虚空、如响、如犍闼婆城、如梦、如影、如镜中像、如化”，《大智度论》卷六逐一解释。幻是幻术变出之物，化是神通化现之人。</dd></div>
+<div><dt>以易解空喻难解空</dt><dd>《大智度论》卷六说十喻的用意：“以心不著处解心著处。”</dd></div>
+<div><dt>得无所得，失无所失</dt><dd>得时无一物到手，失时无一物丢掉。《金刚经》：“乃至无有少法可得。”</dd></div>
+</dl>
+<h3><span class="n">第五回</span>一首偈，一条臂</h3>
+<dl class="gloss">
+<div><dt>命笔</dt><dd>提笔。道宣：“可命笔述意曰。”灯录作“二祖大师命笔回示曰”。史书里慧可亲手提笔，只此一回。</dd></div>
+<div><dt>高丽本 · 宫本</dt><dd>大正藏以高丽本为底本，此偈作“说此真法皆如实，与真幽理竟不殊”，宋元明本、略说同。宫本是日本宫内厅藏的宋版大藏经，头两句作“备观来意皆如实，真幽之理竟不殊”，与《景德传灯录》同。</dd></div>
+<div><dt>重文号</dt><dd>写本里重复的字，第二个常只点一个符号代替，转抄时容易漏掉。</dd></div>
+<div><dt>如实</dt><dd>照本来的样子，不增不减。</dd></div>
+<div><dt>真幽理</dt><dd>幽深的真理。道宣说慧可“道竟幽而且玄”。</dd></div>
+<div><dt>摩尼</dt><dd>梵语音译，宝珠，经里常说的如意宝珠。</dd></div>
+<div><dt>瓦砾</dt><dd>碎瓦和石子。《维摩经·方便品》：“是身无知，如草木瓦砾。”《血脉论》引此句，接着问身子何以能动。</dd></div>
+<div><dt>豁然 · 通谷</dt><dd>《说文》：“豁，通谷也。”山谷打通，堵着的一下子通了。</dd></div>
+<div><dt>自觉 · 觉他 · 觉行圆满</dt><dd>佛的三层觉。自觉是头一层，别人替不了。</dd></div>
+<div><dt>衣里珠</dt><dd>《法华经·五百弟子受记品》：亲友把无价宝珠缝在醉卧者衣里，他漂泊受苦，“今故现在，而汝不知”。</dd></div>
+<div><dt>大车 · 宝藏 · 明珠 · 妙药</dt><dd>《最上乘论》：“吾今努力按《法华经》示汝，大车、宝藏、明珠、妙药等物，汝自不取不服，穷苦奈何！”</dd></div>
+<div><dt>力士得珠</dt><dd>黄檗《传心法要》：“如力士得珠时，秖得本额珠，不关向外求觅之力。”故事见第三讲。</dd></div>
+<div><dt>摩尼珠，人不识</dt><dd>永嘉《证道歌》：“摩尼珠，人不识，如来藏里亲收得。”云际师祖问南泉“如何是珠”，南泉叫一声“师祖”，他应了，南泉说：“去！汝不会我语。”</dd></div>
+<div><dt>明与无明</dt><dd>《涅槃经》卷八：“若与烦恼诸结俱者，名为无明；若与一切善法俱者，名之为明。是故我言无有二相。”宗宝本《坛经》：“明与无明，凡夫见二；智者了达，其性无二。”</dd></div>
+<div><dt>如 · 真如</dt><dd>本来怎样就怎样。《维摩经·菩萨品》：“一切众生皆如也，一切法亦如也……夫如者不二不异。”</dd></div>
+<div><dt>只隔其迷悟</dt><dd>《悟性论》：“烦恼名众生，悟解名菩提，亦不一不异，只隔其迷悟耳！”</dd></div>
+<div><dt>二见</dt><dd>有无、断常一类两头的见解。偈里指把瓦砾和摩尼、无明和智慧、众生和佛看成两样。</dd></div>
+<div><dt>徒辈</dt><dd>一伙人。“二见之徒辈”，那些持二见的人。</dd></div>
+<div><dt>愍 · 敏</dt><dd>愍：怜悯，底下有一颗“心”，与“敏”音同形近。略说误作“敏”。</dd></div>
+<div><dt>申词措笔 · 投笔</dt><dd>申词：铺开言辞。措笔：落笔。投笔：把笔一扔，班超“投笔从戎”。略说误作“投笔”，意思正相反。</dd></div>
+<div><dt>海迹蹄瀅</dt><dd>道宣语，见第一讲：大海的痕迹和牛蹄印里的积水，都叫水，深浅差得远。</dd></div>
+<div><dt>有余 · 无余涅槃</dt><dd>烦恼断尽、身子还在，叫有余涅槃；身子也灭了，叫无余涅槃。“彼无余”，那边的无余涅槃。</dd></div>
+<div><dt>观身实相，观佛亦然</dt><dd>《维摩经·见阿閦佛品》：“如自观身实相，观佛亦然……具足三明，与无明等。”</dd></div>
+<div><dt>观身不净</dt><dd>四念处的头一条。《维摩经·方便品》数落身子之后说：“此可患厌，当乐佛身。”那是对探病人说的方便话。</dd></div>
+<div><dt>彼佛 · 本心</dt><dd>《最上乘论》：“常念彼佛不免生死，守我本心则到彼岸……故云守本真心胜念他佛。”</dd></div>
+<div><dt>又云</dt><dd>又说。净觉引完慧可的偈，再接一段慧可的话，下文换成第一人称“吾”。</dd></div>
+<div><dt>发心</dt><dd>发菩提心，立志求无上道，修行的起点。“吾本发心时”，我当初发心的时候。</dd></div>
+<div><dt>截 · 斫 · 断</dt><dd>几本书用的动词不同。道宣“遭贼斫臂”，斫是刀斧劈下，别人下的手；略说、《历代法宝记》作“截一臂”；《传法宝纪》作“断其臂”，灯录作“自断左臂”。</dd></div>
+<div><dt>初夜 · 中夜 · 后夜</dt><dd>佛门把一夜分作三段，初夜是天黑以后的头一段。</dd></div>
+<div><dt>三更</dt><dd>民间一夜分五更，三更是半夜，约夜里十一点到一点。</dd></div>
+<div><dt>无上道</dt><dd>无上的佛道，无上菩提。</dd></div>
+<div><dt>以法御心</dt><dd>道宣语。御，驾车；拿法驾驭住心。他照样“火烧斫处，血断帛裹”，伤照治，饭照讨。</dd></div>
+<div><dt>曾不告人 · 方知有功</dt><dd>从没跟人提过。直到林法师也遭贼斫臂，冲他发火，“因相委问，方知有功”。</dd></div>
+<div><dt>无臂林</dt><dd>林法师的外号。两人都少了一条胳膊，外号只落在喊了一整夜的那一位头上。</dd></div>
+<div><dt>报怨行 · 报冤行</dt><dd>达摩四行的头一条。略说达摩章：“今虽无犯，是我宿殃，恶业果熟……甘心忍受，都无怨诉。”别本作“报冤行”。</dd></div>
+<div><dt>传法宝纪</dt><dd>八世纪初杜朏撰，从达摩排到法如、神秀的祖师传，敦煌出土，大正藏只收开头一截。“惠可断其臂以验诚恳”，小注：“余传云被贼斫臂，盖是一时谬传耳。”</dd></div>
+<div><dt>以验诚恳</dt><dd>拿来验证诚心。《传法宝纪》给断臂安的用处。</dd></div>
+<div><dt>求法不贪躯命</dt><dd>《历代法宝记》里达摩对雪中神光说的话，随后“遂截一臂，乃流白乳”。</dd></div>
+<div><dt>神光</dt><dd>慧可的原名。《历代法宝记》已有“先名神光”；灯录说是达摩给他改名慧可。</dd></div>
+<div><dt>白乳</dt><dd>《历代法宝记》里挨刀的圣人身上流的白色乳汁，三见：师子比丘、慧可截臂、慧可临刑。源头见羼提仙人。</dd></div>
+<div><dt>师子比丘</dt><dd>西天传法的祖师之一。罽宾国王手持利剑验诸师，他身上流出白乳。</dd></div>
+<div><dt>羼提仙人 · 歌利王</dt><dd>羼提，梵语，忍辱。《大智度论》卷十四：迦利王截其耳鼻手足，问“汝心动不”，仙人誓言“若我实修慈忍，血当为乳”。《金刚经》作“歌利王割截身体”。</dd></div>
+<div><dt>身非木石</dt><dd>《大智度论》卷八十八：“菩萨身非木石，云何众生来割截而不生异心？”答以忍、悲、空三种。</dd></div>
+<div><dt>异心</dt><dd>挨刀时被痛逼出来的悔恨。《大智度论》：“既得利刀割身，以痛自逼故，心生悔恨，是名异。”</dd></div>
+<div><dt>慈母爱子</dt><dd>《大智度论》卷九十九：“譬如慈母爱子，虽为子长受勤苦不净，不以为恶。”</dd></div>
+<div><dt>昙无竭</dt><dd>众香城的菩萨，萨陀波仑求般若的老师，“七岁一心入无量阿僧祇菩萨三昧”。</dd></div>
+<div><dt>经行 · 住立</dt><dd>经行是来回慢走，住立是站着。萨陀波仑“七岁经行、住立，不坐、不卧”。</dd></div>
+<div><dt>未曾为法</dt><dd>萨陀波仑刺身洒血时的念头：“我从无始生死已来数数丧身，未曾为法。”</dd></div>
+<div><dt>如今七日</dt><dd>《大智度论》替萨陀波仑打的折：“是时人寿命长，虽复七岁，如今七日。”</dd></div>
+<div><dt>敲骨取髓 · 破骨出髓</dt><dd>灯录神光自叹：“昔人求道，敲骨取髓，刺血济饥，布发掩泥，投崖饲虎。”萨陀波仑卖身时“复欲破骨出髓”。</dd></div>
+<div><dt>布发掩泥</dt><dd>释迦前世把头发铺在泥上，让燃灯佛踩过去，得了授记。见《大智度论》。</dd></div>
+<div><dt>投崖饲虎</dt><dd>佛前世舍身喂饿虎。《大智度论》卷十六说初行菩萨这样做，“不筹量父母忧苦、虎得杀罪”。</dd></div>
+<div><dt>法器</dt><dd>盛得下法的器皿，指堪受大法的人。灯录：神光断臂，“师知是法器”。</dd></div>
+<div><dt>为法忘形</dt><dd>灯录里达摩语：“诸佛最初求道，为法忘形。汝今断臂吾前，求亦可在。”</dd></div>
+<div><dt>著心 · 热金</dt><dd>《大智度论》卷一百：昙无竭出定说般若，“破其著心”；“如热金虽好，不可手捉”。</dd></div>
+<div><dt>断臂醻恩</dt><dd>醻，同酬。宗密讲完澄观《华严疏》，门人太恭断臂报恩，见《景德传灯录》卷十三。</dd></div>
+<div><dt>坚立不动 · 坚住不移</dt><dd>灯录写神光“坚立不动”，《历代法宝记》作“不移”；达摩理入说“凝住壁观……坚住不移”。</dd></div>
+</dl>
+<h3><span class="n">第六回</span>东方入定，西方出定</h3>
+<dl class="gloss">
+<div><dt>正受 · 三昧</dt><dd>都是“定”。三昧是梵语音译，心定在一处不散乱；正受是旧译里定的另一个名字，玄奘以后多译作“等至”。六十华严里“入正受”就是入定，“三昧起”就是出定。</dd></div>
+<div><dt>六十华严 · 八十华严</dt><dd>《华严经》两个汉译全本。六十卷本，东晋末佛驮跋陀罗译；八十卷本，武周时实叉难陀译。略说抄的这一段，六十卷本在卷七，八十卷本挪到卷十五，作“或于东方入正定，而于西方从定出”。</dd></div>
+<div><dt>贤首菩萨品</dt><dd>六十华严第八品，占卷六、卷七两卷。文殊师利以偈发问，贤首菩萨以偈作答，从“最初发心时”说起，讲菩萨发心的功德和种种三昧自在。八十卷本叫《贤首品》。</dd></div>
+<div><dt>见 · 现</dt><dd>原经“或东方见入正受”的见，是众生看见；“现童子身入正受”的现，是菩萨示现给人看。略说两个字都没抄。</dd></div>
+<div><dt>眼根 · 色法</dt><dd>根是能取境的官能，眼耳鼻舌身意是六根。色法在这里指眼睛所对的颜色形状。</dd></div>
+<div><dt>无自性</dt><dd>没有独立不变、自己作得了主的本体，都是因缘凑起来的。经里说“观眼无生无自性”：看得清，也看得空。</dd></div>
+<div><dt>根境无碍</dt><dd>澄观《华严经疏》卷十六解这一段，列了五对无碍：根境、理事二定、事理二观、出入、二利体用。头一对说，从根入定却从境出，是“为显根境唯是一心”。</dd></div>
+<div><dt>起定即是入定</dt><dd>澄观五对里的第四对，出入无碍：“以起定即是入定故，起定而心不乱。”</dd></div>
+<div><dt>灭定 · 威仪</dt><dd>灭定即灭尽定，心和心所都歇下来的深定。威仪是行住坐卧的举止。维摩诘对舍利弗说：“不起灭定而现诸威仪，是为宴坐。”</dd></div>
+<div><dt>学 · 无学</dt><dd>学又叫有学，已经见道、还要往下修学的圣者；无学是学已圆满、再没什么可学的阿罗汉。</dd></div>
+<div><dt>缘觉</dt><dd>又叫辟支佛、独觉，观十二因缘自己开悟，不靠听佛说法。</dd></div>
+<div><dt>八解脱</dt><dd>八种一层一层舍掉贪著的定。原经说声闻“得八解脱心自在，一身能作无量身，以无量身作一身”，略说把后两句摘来作收束。</dd></div>
+<div><dt>一即一切</dt><dd>华严最爱说的道理：一里头含着一切，一切就在一里头。《华严经·如来光明觉品》偈：“一中解无量，无量中解一。”</dd></div>
+<div><dt>一尘入正受，诸尘三昧起</dt><dd>后人把这段经缩成的两句。《景德传灯录》卷五永嘉玄觉条下收《永嘉集》，观心十门里说：“身与空不空非空非不空相应，则一尘入正受，诸尘三昧起。”卷二十四清凉休复答僧，一句“色即空”，一句“空即色”。</dd></div>
+<div><dt>万物皆然</dt><dd>万事万物都是这样。略说抄完经文添的收束，经里没有。同是“解斯，举一千从”，第七讲那一回的一是说与不说，这一回的一是入与出。</dd></div>
+<div><dt>一解千从，一迷万惑</dt><dd>道信《入道安心要方便法门》引“古时智敏禅师”的训语：“学道之法，必须解行相扶……一解千从，一迷万惑，失之毫厘，差之千里。”</dd></div>
+<div><dt>韬光混迹</dt><dd>收起光芒，混在人堆里。《景德传灯录》卷三说慧可在邺都说法三十四年，然后“韬光混迹，变易仪相，或入诸酒肆，或过于屠门，或习街谈，或随厮役”，有人问，答“我自调心，何关汝事”。宋初的说法。</dd></div>
+<div><dt>青黄赤白等诸三昧</dt><dd>坐禅时眼前现出青、黄、赤、白种种光色的定境。《最上乘论》说，见了只管“摄心莫著，并皆是空，妄想而见也”。</dd></div>
+<div><dt>五欲</dt><dd>《最上乘论》自注：色、声、香、味、触。同一句里的八风，见第二回。</dd></div>
+<div><dt>磨炼佛性处</dt><dd>《最上乘论》：“实得能于行住坐卧及对五欲、八风不失此心者……此是行人磨炼佛性处。”第四讲拿它说风口，第十一讲拿它说出定以后。日子里的顺境逆境，就是磨刀石。</dd></div>
+<div><dt>慧布</dt><dd>三论宗僧，摄山僧诠门下，与法朗等并称“诠公四友”，人称“得意布”。《续高僧传》卷七说他北上邺城，见过一位“可禅师”，照时间、地方看，多半就是慧可。</dd></div>
+<div><dt>忤 · 悟</dt><dd>慧布传“便以言忤其意”，大正藏作忤，是拧着说；元本、明本作悟，是说到心里。两读之下，慧可的回话都是夸：“法师所述，可谓破我除见莫过此也。”</dd></div>
+<div><dt>虚空不曾明</dt><dd>黄檗：“日升之时，明遍天下，虚空不曾明；日没之时，暗遍天下，虚空不曾暗。”心不像太阳，像虚空，明暗都是来去的天气。</dd></div>
+<div><dt>正念不失</dt><dd>《最上乘论》说十方诸佛“妄想不生，正念不失”。那本书教人守心，守到最后，落在诸佛这个“不失”上。</dd></div>
+</dl>
+</section>
+
+</div>
+</main>
+
+<section class="next" id="next">
+<div class="in">
+<p class="kicker brush" style="color:#e2694f">结业</p>
+<h2>雪化了，是水</h2>
+<p>六回十二讲，到这里讲完了。慧可这一章一千一百来字，向居士的信和慧可的偈两百五十来字，咱们一个字一个字校，一个比方一个比方拆：日轮和重云，瓶里的灯，冰和水，风里的灯和密室的灯，灯和镜，炉里的金，泥团，波浪，画出来的饼，数别人家钱的穷人，煮开水找雪，形和影，声和响，摩尼和瓦砾，过膝的雪，东边入、西边起。开场我说，每个比方都是一台小机器。机器都拆过一遍了，可以收进柜子里；哪天用得着，再拿出来。</p>
+<p>书架上，这一册的上下游，项目里都排着。往上，是托名达摩的《少室六门》，二入四行、安心、悟性、血脉；往下，是道信的《入道安心要方便法门》，题名弘忍的《最上乘论》；再往下，是马祖、百丈、大珠，是黄檗的《传心法要》《宛陵录》。顺着水往下走，你会一次一次碰见他：《最上乘论》跟他共用同一轮太阳、同一片重云；黄檗在《宛陵录》开头不远，就说达摩来到这片土地，“秖有可大师一人密信自心”。</p>
+<p>最后留一个问题，不用交卷：</p>
+<p class="q">第十讲那场雪，过了膝。雪化了，是水；第四讲说，冰也是水。那一夜站在雪里的人，跟此刻坐着喝茶的你，中间隔着什么？</p>
+</div>
+</section>
+
+<footer>二祖慧可 · 茶边细读　｜　六回十二讲，全部讲完</footer>
+</body>
+</html>
