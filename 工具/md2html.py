@@ -152,7 +152,7 @@ a:hover,a:focus-visible{border-bottom-color:var(--head)}
 @media(max-width:640px){body{font-size:16px;line-height:1.8}.rd h2{font-size:21px}.rd p{text-align:left}}
 '''
 
-def page(slug, src, book, vol, parent, era, ver, cb, pair, color, nav=(None, None), links=()):
+def page(slug, src, book, vol, parent, era, ver, cb, pair, color, nav=(None, None), links=(), side_g=None):
     path = os.path.join(HERE, src[1:]) if src.startswith('@') else os.path.join(SRC, src)
     if src.startswith('@') and not os.path.exists(path):  # 仓库里脚本在 工具/，补充原文/ 在上一层
         path = os.path.join(os.path.dirname(HERE), src[1:])
@@ -165,6 +165,14 @@ def page(slug, src, book, vol, parent, era, ver, cb, pair, color, nav=(None, Non
                                                  'toc'], extension_configs={'toc': {'slugify': slugify_unicode}})
         body = re.sub(r'<table>', '<div class="tw"><table>', body).replace('</table>', '</table></div>')
         body = re.sub(r'<img([^>]*?) src="(?!https?:|data:)([^"]+)"', lambda m: f'<img{m.group(1)} src="{img(path, slug, m.group(2))}"', body)
+    aside = head = ''
+    if side_g:  # 宗门原文页的左侧目录（用户 12-17 定）：本书各卷，当前一卷带本页小标题
+        import side as SD
+        body, hd = SD.heads(body)
+        for g in side_g:
+            for it in g['items']:
+                it['sub'] = hd if it['href'] == f'{slug}.html' else []
+        head, aside = SD.HEAD, '<!--nav-->' + SD.render(side_g, slug) + '<!--/nav-->\n'
     vchip = ('<span class="f">AI 白话译文 · 仅供参考</span>' if ver == '白话'
              else '<span class="f">CBETA 原文</span><span>转简体 · 标点照 CBETA</span>' if ver == 'CBETA'
              else '<span class="f">思想导览</span><span>AI 撰写 · 帮助把握脉络</span>' if ver == '导览'
@@ -184,9 +192,9 @@ def page(slug, src, book, vol, parent, era, ver, cb, pair, color, nav=(None, Non
 <title>{E(title)} · 茶边读经</title>
 <meta name="claude:search" content="{E(title)}（{E(ver)}）。茶边读经网站的经典阅读页，米白底、衬线标题的长文排版。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONT}
-<style>{CSS}</style></head>
+<style>{CSS}</style>{head}</head>
 <body style="--c:{color}">
-<nav class="bar"><a class="nm" href="../index.html">茶边读经</a><a href="{E(parent[0])}">{E(parent[1])}</a><a href="../index.html#map">目录地图</a></nav>
+{aside}<nav class="bar"><a class="nm" href="../index.html">茶边读经</a><a href="{E(parent[0])}">{E(parent[1])}</a><a href="../index.html#map">目录地图</a></nav>
 <header class="ph"><div class="in">
 <p class="kick">{E(era) + " · " if era != parent[1] else ""}<a href="{E(parent[0])}">{E(parent[1])}</a></p>
 <h1>{E(book)}<small>{E(vol)}</small></h1>
@@ -440,7 +448,10 @@ def full(ONLY):
                 nd += 1
             else:
                 ver = 'CBETA' if p['src'].endswith('.txt') else '现代阅读'
-                html_ = page(p['slug'], p['src'], bk['t'], p['label'], bk['par'], bk['era'], ver, bk['cb'], None, col, (pv, nx), links)
+                sg = None
+                if bk['era'] == '宗门':  # 宗门原文页加左侧目录：本书各卷 + 本页小标题
+                    sg = [dict(t=bk['t'], href=None, items=[dict(href=q['slug'] + '.html', k='', t=q['label']) for q in seq])]
+                html_ = page(p['slug'], p['src'], bk['t'], p['label'], bk['par'], bk['era'], ver, bk['cb'], None, col, (pv, nx), links, sg)
             open(os.path.join(OUT, 'r', p['slug'] + '.html'), 'w', encoding='utf-8').write(html_)
             done.add(p['slug'])
             n += 1

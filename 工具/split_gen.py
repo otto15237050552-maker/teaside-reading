@@ -13,15 +13,23 @@ CENTER = ('<script>try{document.querySelectorAll("nav a[aria-current]").forEach(
           'if(p&&p!==document.body)p.scrollLeft+=a.getBoundingClientRect().left-p.getBoundingClientRect().left-p.clientWidth/2+a.offsetWidth/2})}catch(e){}</script>')
 
 from split import E, href_for, _relink
+import side as SD
 
+# 左侧目录（用户 12-17 定，照永嘉集）：grp 是规划图里分组的标题（其后的各讲归这一组），没有分组的用 groups 手写（组名, 讲数）；
+# ltoc 是原稿每讲自带的“本讲目录”，并进左侧目录当前一讲底下，原处用 hide 藏掉
 CFG = {
-    'chuanxin': dict(home=[r'<header class="hero pad">'], unit=r'<section class="lec" id="(l\d+)">'),
+    'chuanxin': dict(home=[r'<header class="hero pad">'], unit=r'<section class="lec" id="(l\d+)">', grp=r'<div class="pian">\s*<h3>',
+                     ltoc=r'<nav class="toc"[^>]*>',
+                     hide='.grid>.toc{display:none!important}@media(min-width:1080px){.grid{grid-template-columns:minmax(0,720px)!important}}'),
     'wanling': dict(home=[r'<header class="band hero">', r'<section class="band plan" id="plan">'],
-                    unit=r'<section class="band lecture" id="(l\d+)">', tail=r'<section class="band end" id="l\d+-end">'),
+                    unit=r'<section class="band lecture" id="(l\d+)">', tail=r'<section class="band end" id="l\d+-end">',
+                    groups=[('问答 · 第一至八节', 5), ('上堂 · 第九、十节', 3)],
+                    ltoc=r'<aside class="toc">', hide='.lec>.toc{display:none!important}'),
     'dunwu': dict(home=[r'<header class="band hero">', r'<section class="band map" id="plan">'],
-                  unit=r'<article class="read" id="(l\d+)">', tail=r'<section class="end"(?: id="review")?>'),
+                  unit=r'<article class="read" id="(l\d+)">', tail=r'<section class="end"(?: id="review")?>',
+                  groups=[('前五讲 · 立根本', 5), ('中五讲 · 名相归心', 5), ('末两讲 · 收口', 2)]),
     'fofa': dict(home=[r'<header class="cover band" id="top">', r'<section class="plan band" id="plan">'],
-                 unit=r'<article class="ke-wen" id="(L\d+)">', toc=r'<nav class="dh"[^>]*>'),
+                 unit=r'<article class="ke-wen" id="(L\d+)">', toc=r'<nav class="dh"[^>]*>', grp=r'<div class="dy">\s*<h3>'),
 }
 
 CSS = '''<style id="x-gen">
@@ -126,6 +134,53 @@ def idmap(s, P, extra=None):
     return m
 
 
+def _groups(s, P, cfg, home, seq, yw):
+    """左侧目录的分组：[开讲之前] + 各组各讲 + [原文]"""
+    lec = [(u[0], pg, t) for pg, t, u in seq if u]
+    order = []  # (组名, [uid…])
+    if cfg.get('grp'):
+        hs = ''.join(s[a:b] for a, b in home)
+        for x in re.finditer(cfg['grp'] + r'(.*?)</h3>|href="#((?:l|L)\d+)"', hs, re.S):
+            if x.group(2) is None:
+                t = _txt(re.sub(r'<(span|small)\b.*?</\1>', '', x.group(1), flags=re.S))  # 『上篇　直说一心』→『上篇 · 直说一心』
+                order.append((t if '·' in t else t.replace(' ', ' · '), []))
+            elif order and x.group(2) not in order[-1][1]:
+                order[-1][1].append(x.group(2))
+    elif cfg.get('groups'):
+        i = 0
+        for t, n in cfg['groups']:
+            order.append((t, [u for u, _, _ in lec[i:i + n]]))
+            i += n
+    got = {u for _, us in order for u in us}
+    if not order or got != {u for u, _, _ in lec}:  # 分组对不上就不分组
+        if order:
+            print(f'  {P}: 目录分组对不上，不分组')
+        order = [('讲义', [u for u, _, _ in lec])]
+    where = {u: (pg, t) for u, pg, t in lec}
+    groups = [dict(t=None, items=[dict(href=f'{P}-jiang.html', k='开讲之前', t='课程规划')])]
+    for t, us in order:
+        groups.append(dict(t=t, href=f'{where[us[0]][0]}.html',
+                           items=[dict(zip(('k', 't'), SD.kt(where[u][1])), href=f'{where[u][0]}.html', uid=u) for u in us]))
+    groups.append(dict(t='附录', items=[dict(href=f'{yw[0][0]}.html', k='原文',
+                                            t=f'原文目录 · {len(yw) - 1} 篇' if len(yw) > 1 else yw[0][1])]))
+    return groups
+
+
+def _ltoc(s, spans, cfg, m, pg):
+    """原稿这一讲自带的“本讲目录” → 左侧目录当前一讲底下的小标题 [(锚点, 文字, 层级)]"""
+    if not cfg.get('ltoc'):
+        return []
+    for a, b in spans:
+        x = re.search(cfg['ltoc'], s[a:b])
+        if x:
+            st = a + x.start()
+            t = s[st:_end(s, st)]
+            return [(h, _txt(tx).replace('\u3000', ' '), 1 if 'sub' in (c or '') else 0)
+                    for c, h, tx in re.findall(r'<a(?: class="([^"]*)")? href="#([^"]+)">(.*?)</a>', t, re.S)
+                    if m.get(h, (None,))[0] == pg]
+    return []
+
+
 def split(s, P, book, yw, yw_extra=None):
     """→ [(slug, 标题, 页面 html, 计字数否)]；yw：原文页 [(slug, 标题, body)]，body 里的 <!--PG--> 换成翻页"""
     cfg = CFG[P]
@@ -136,7 +191,7 @@ def split(s, P, book, yw, yw_extra=None):
         styles.append(x.group(0))
         return ''
     s = s[:bi] + re.sub(r'<style\b[^>]*>.*?</style>', grab, s[bi:], flags=re.S)
-    head_add = ''.join(styles) + CSS
+    head_add = ''.join(styles) + CSS + SD.HEAD + (f'<style id="x-gen-hide">{cfg["hide"]}</style>' if cfg.get('hide') else '')
     s = s.replace('</head>', head_add + '</head>', 1) if re.search(r'</head>', s[:bi]) else s[:bi] + head_add + s[bi:]
 
     home, units, toc = _blocks(s, cfg)
@@ -147,6 +202,7 @@ def split(s, P, book, yw, yw_extra=None):
     for uid, spans in units:
         seq.append((f'{P}-{int(re.sub(r"[^0-9]", "", uid)):02d}', _label(s, uid, spans, toc), (uid, spans)))
     all_units = [sp for _, sps in units for sp in sps]
+    groups = _groups(s, P, cfg, home, seq, yw)
 
     out = []
     for k, (pg, t, u) in enumerate(seq):
@@ -174,7 +230,10 @@ def split(s, P, book, yw, yw_extra=None):
         if k + 1 < len(seq):  # 页脚每页都留，字数只在最后一讲那页算一次
             doc = re.sub(r'<footer\b.*?</footer>', lambda x: '<!--nav-->' + x.group(0) + '<!--/nav-->', doc, flags=re.S)
         b0 = re.search(r'<body[^>]*>', doc).end()
-        doc = doc[:b0] + _relink(doc[b0:], m, pg)
+        for g in groups:
+            for it in g['items']:
+                it['sub'] = _ltoc(s, u[1], cfg, m, pg) if u and it.get('uid') == u[0] else []
+        doc = doc[:b0] + '<!--nav-->' + SD.render(groups, pg) + '<!--/nav-->' + _relink(doc[b0:], m, pg)
         doc = doc.replace('\x00PG\x00', pgr)
         if u is not None:  # 讲义页没有封面，原稿脚本里找封面元素的，找不到就跳过
             doc = re.sub(r'<script>(?!try\{)(.*?)</script>', lambda x: '<script>try{' + x.group(1) + '\n}catch(e){}</script>', doc, flags=re.S)
@@ -186,10 +245,11 @@ def split(s, P, book, yw, yw_extra=None):
     # 原文页：原稿的页头和样式，正文换成原文
     b0 = re.search(r'<body[^>]*>', s)
     tail = s[s.rindex('</body>'):] if '</body>' in s else '</body></html>'
-    for k, (pg, t, b) in enumerate(yw):
+    yg = SD.yw_groups(P, yw, [(f'{P}-jiang.html', '回到讲义', '课程规划')])
+    for k, (pg, t, b) in enumerate(x[:3] for x in yw):
         prev = yw[k - 1][:2] if k else (P, short)
         nx = yw[k + 1][:2] if k + 1 < len(yw) else None
         b = b.replace('<!--PG-->', '<!--nav-->' + _pager(prev, nx) + '<!--/nav-->')
-        doc = s[:b0.end()] + '\n' + b + '\n' + tail
+        doc = s[:b0.end()] + '<!--nav-->' + SD.render(yg, pg) + '<!--/nav-->\n' + b + '\n' + tail
         out.append((pg, t, doc, False))
     return out

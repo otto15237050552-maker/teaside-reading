@@ -18,6 +18,7 @@ from md2html import clean, drop_nanshi, CSS as RCSS
 import split as SP
 import split_cha as SPC
 import split_gen as SPG
+import side as SD
 
 # 拆成多页的讲义：总入口（简介）、讲义首页（地图）、每讲一页、原文目录和原文各篇。用户 12-15 定，先做永嘉集（split.py）；
 # 12-16 定现有的宗门讲义都这样拆，先做茶边细读十份（split_cha.py）；南师讲法专题先不动
@@ -28,6 +29,14 @@ SPLIT = {'yongjia', 'linji', 'erzu', 'yunmen', 'daoxin', 'shaoshi', 'caoshan', '
 # 下面这些暂时整本一页（带原文附录）；正式网站（make.py 不带 --sample）全拆
 SAMPLE_WHOLE = {'baizhang', 'zuishang', 'daoxin', 'chuanxin', 'wanling', 'dunwu', 'erzu', 'mazu'} if '--sample' in sys.argv else set()
 SPLIT -= SAMPLE_WHOLE
+# 没拆页的宗门讲义也换成左侧目录（用户 12-17 定，照永嘉集）：toc 原稿的目录（藏掉），grp 规划图里的分组标题，
+# hide 藏原目录、正文回到居中的样式，num 目录项『一 · 某某』补成『第一讲』
+SIDE1 = {
+    'chuanxin-cha': dict(toc=r'<nav class="toc" aria-label="目录">', num='讲',
+                         hide='.wrap>.toc{display:none!important}@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,740px)!important}}'),
+    'gongxun': dict(toc=r'<nav class="toc" aria-label="章节">', hide='nav.toc>a{display:none!important}'),
+    'fofa': dict(toc=r'<nav class="dh"[^>]*>', grp=r'<div class="dy">\s*<h3>', hide='nav.dh{display:none!important}'),
+}
 OWN_YW = {'yongjia'}  # 讲义里自带全书原文，不另配 foss 原文
 SPLIT_MAP = {}  # slug → 锚点表，别的讲义链到 yongjia.html#l05 这类地方时改到对应分页
 
@@ -435,7 +444,7 @@ YW_NOTE = '取自“现代阅读版”：CBETA 原文转为简体，分段、加
 
 
 def yw_pages(items, F, P, color):
-    """拆页讲义（永嘉集以外）的原文页 → ([(slug, 标题, body)], {附录锚点: (页, True)}, 总字数)。
+    """拆页讲义（永嘉集以外）的原文页 → ([(slug, 标题, body, 本页小标题)], {附录锚点: (页, True)}, 总字数)。
     一篇一页；一篇超过 YW_SPLIT 字的按 ## 小节分页。只有一页时就是 P-yw，多页时 P-yw 是目录、P-yw-NN 各篇。"""
     chunks, first = [], {}  # (标题, md, 是否删过白话)
     for k, it in enumerate(items, 1):
@@ -468,19 +477,20 @@ def yw_pages(items, F, P, color):
     pages, total, cards = [], 0, ''
     for j, (t, md, cut) in enumerate(chunks):
         body, n = md_html(md, j + 1)
+        body, hd = SD.heads(body, f'x{j + 1}-h')  # 左侧目录列本页小标题
         total += n
         note = YW_NOTE + ('原稿里随文的白话译文和导读这里不收，只留原文。' if cut else '')
         kick = f'原文 · 第 {j + 1} 篇，共 {len(chunks)} 篇' if many else '原文'
         pages.append((slugs[j], t, f'<section id="x-apx" aria-label="原文" style="--xc:{color}">{APX_CSS}{YW_CSS}<div class="x-in">'
                       f'<p class="x-k">{kick}</p><h2 class="x-h">{E(t)}</h2><p class="x-m">约 {n:,} 字。{note}</p>'
-                      f'<div class="x-p x-one"><div class="x-t">{body}</div></div><!--PG--></div></section>'))
+                      f'<div class="x-p x-one"><div class="x-t">{body}</div></div><!--PG--></div></section>', hd))
         cards += f'<a href="{slugs[j]}.html"><b>{E(t)}</b><small>约 {n:,} 字</small></a>'
     if many:
         cut = any(c[2] for c in chunks)
         note = YW_NOTE + ('原稿里随文的白话译文和导读这里不收，只留原文。' if cut else '')
         pages.insert(0, (f'{P}-yw', '原文目录', f'<section id="x-apx" aria-label="原文目录" style="--xc:{color}">{APX_CSS}{YW_CSS}<div class="x-in">'
                          f'<p class="x-k">原文</p><h2 class="x-h">原文 · 目录</h2><p class="x-m">共 {len(chunks)} 篇，约 {total:,} 字。{note}</p>'
-                         f'<div class="x-yw">{cards}</div><!--PG--></div></section>'))
+                         f'<div class="x-yw">{cards}</div><!--PG--></div></section>', []))
     extra = {a: (slugs[i], True) for a, i in first.items()}
     return pages, extra, total
 
@@ -734,6 +744,40 @@ def splitter(slug, s):
     return SP
 
 
+def side1(s, slug, apx):
+    """没拆页的宗门讲义：原稿目录 → 左侧目录（side.py），页内锚点；有原文附录的最后加一项"""
+    cfg = SIDE1[slug]
+    m = re.search(cfg['toc'], s)
+    if not m:
+        print(f'{slug}: 找不到原稿目录，不加左侧目录')
+        return s
+    toc = s[m.start():SPG._end(s, m.start())]
+    links = [(h, _txt(t)) for h, t in re.findall(r'<a\b[^>]*href="#([^"]+)"[^>]*>(.*?)</a>', toc, re.S)]
+    grp = {}  # 锚点 → 组名
+    if cfg.get('grp'):
+        cur = None
+        for x in re.finditer(cfg['grp'] + r'(.*?)</h3>|href="#([^"]+)"', s, re.S):
+            if x.group(2) is None:
+                cur = _txt(re.sub(r'<(span|small)\b.*?</\1>', '', x.group(1), flags=re.S))
+            elif cur:
+                grp.setdefault(x.group(2), cur)
+    groups = [dict(t=None, items=[])]
+    for h, t in links:
+        k, tt = SD.kt(t)
+        n = re.match(r'([一二三四五六七八九十]+)\s*·\s*(.+)$', t)
+        if cfg.get('num') and n:
+            k, tt = f'第{n.group(1)}{cfg["num"]}', n.group(2)
+        g = grp.get(h)
+        if g and g != groups[-1].get('t'):
+            groups.append(dict(t=g, items=[]))
+        groups[-1]['items'].append(dict(href=f'#{h}', k=k, t=tt))
+    if apx:
+        groups.append(dict(t='附录', items=[dict(href='#x-apx', k='原文', t='本书原文')]))
+    s = s.replace('</head>', SD.HEAD + f'<style id="x-side1">{cfg["hide"]}</style></head>', 1)
+    b = re.search(r'<body[^>]*>', s).end()
+    return s[:b] + '<!--nav-->' + SD.render(groups, slug) + '<!--/nav-->' + s[b:]
+
+
 def cnum(n):
     d = '零一二三四五六七八九'
     if n < 10:
@@ -902,6 +946,8 @@ def main():
             open(os.path.join(OUT, 'a', slug + '.html'), 'w', encoding='utf-8').write(out)
             print(f'{slug}: 拆成 {len(parts)} 页')
         else:
+            if slug in SIDE1:
+                s = side1(s, slug, bool(pcs))
             out = wrap(s, full, bar, tail)
             open(os.path.join(OUT, 'a', slug + '.html'), 'w', encoding='utf-8').write(out)
         rows.append(dict(rel=rel, slug=slug, set=k, title=title, full=full, group=g, sort=sort, npc=len(pcs),

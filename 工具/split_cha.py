@@ -1,7 +1,7 @@
 # 茶边细读一类讲义的拆页。用户 12-16 定：现有的宗门讲义都照永嘉集的样子拆（南师讲法专题那 8 份先不动）。
 # 版式（临济、二祖、云门、道信、少室、曹山、最上乘、洞山、百丈、马祖十份）：
 #   <header class="band" id="map">：书名、课程地图 ol.route（一回一格）
-#   <nav class="toc">：目录（有的列全每一讲，有的只列回次）
+#   <nav class="toc">：目录（有的列全每一讲，有的只列回次；只用来取各讲短名，页面上换成 side.py 的左侧目录）
 #   <main><div class="col"> 里依次是 <div class="rdiv" id="rN|sN">（回目）和 <section class="lec" id="open|preN|lN|words">
 #   main 外面还有 <section class="next" id="next">（结业），最后 <footer>
 # 拆法：
@@ -19,6 +19,7 @@ CENTER = ('<script>try{document.querySelectorAll("nav a[aria-current]").forEach(
           'if(p&&p!==document.body)p.scrollLeft+=a.getBoundingClientRect().left-p.getBoundingClientRect().left-p.clientWidth/2+a.offsetWidth/2})}catch(e){}</script>')
 
 from split import E, _txt, _div_end, href_for, _relink
+import side as SD
 
 PER = 'jiang'
 
@@ -210,9 +211,8 @@ def split(s, P, book, yw, yw_extra=None):
     lab = _labels(s, units)
     m = idmap(s, P, yw_extra)
     head = s[:re.search(r'<body[^>]*>', s).start()]
-    head = head.replace('</head>', CSS + '</head>', 1) if '</head>' in head else head + CSS
+    head = head.replace('</head>', CSS + SD.HEAD + '</head>', 1) if '</head>' in head else head + CSS + SD.HEAD
     band = re.search(r'<header class="band" id="map">.*?</header>', s, re.S).group(0)
-    toc = re.search(r'<nav class="toc".*?</nav>', s, re.S).group(0)
     foot = [f.group(0) for f in re.finditer(r'<footer>.*?</footer>', s, re.S)][-1]
     short = book.split(' · ')[0]
 
@@ -250,6 +250,16 @@ def split(s, P, book, yw, yw_extra=None):
         seq.append((f'{P}-{suf}', t, us, rd))
     tnext = re.search(r'<h2>(.*?)</h2>', nxt, re.S)
     seq.append((f'{P}-end', '结业' + (' · ' + _txt(tnext.group(1)) if tnext else ''), None, None))
+
+    # 左侧目录（用户 12-17 定，照永嘉集）：课程地图，一回一组、一讲一行，最后词语表、结业、原文
+    groups = [dict(t=None, items=[dict(href=f'{P}-jiang.html', k='开讲之前', t='课程地图与开场闲话')])]
+    for rid, ls in rounds:
+        groups.append(dict(t=lab[rid], href=f'{m[rid][0]}.html' if rid in m else None,
+                           items=[dict(zip(('k', 't'), SD.kt(lab[l])), href=f'{m[l][0]}.html') for l in ls]))
+    groups.append(dict(t='附录', items=[
+        dict(href=f'{P}-words.html', k='', t=lab.get('words') or '词语表'),
+        dict(href=f'{P}-end.html', k='结业', t=_txt(tnext.group(1)) if tnext else '合上书'),
+        dict(href=f'{yw[0][0]}.html', k='原文', t=f'原文目录 · {len(yw) - 1} 篇' if len(yw) > 1 else yw[0][1])]))
     if seq[0][0] != f'{P}-jiang':  # 开场闲话一定在最前
         j = [x[0] for x in seq].index(f'{P}-jiang')
         seq.insert(0, seq.pop(j))
@@ -261,8 +271,7 @@ def split(s, P, book, yw, yw_extra=None):
         own = {x[1] for x in us} if us else {'next'}
         if pg.endswith('-jiang'):
             own |= {'map'}
-        tmark = own | ({rd} if rd else set())
-        side = _relink(_mark(toc, tmark), m, pg)
+        side = SD.render(groups, pg)
         if us is None:  # 结业：main 外的深色一段，下面接翻页
             body = (f'<!--nav-->{side}<!--/nav-->\n'
                     + _relink(nxt, m, pg) + f'\n<div class="x-endpg">{_pager(prev, nx)}</div>\n')
@@ -277,12 +286,13 @@ def split(s, P, book, yw, yw_extra=None):
         doc = head + '<body>\n' + body + (foot if us is None else f'<!--nav-->{foot}<!--/nav-->') + '\n' + CENTER + '\n</body>\n</html>\n'
         out.append((pg, t, doc, True))
 
-    # 原文：外壳同讲义，不标当前项
-    side = _relink(toc, m, None)
-    for k, (pg, t, b) in enumerate(yw):
+    # 原文：外壳同讲义，左侧目录列原文各篇和本页小标题
+    yg = SD.yw_groups(P, yw, [(f'{P}-jiang.html', '回到讲义', '课程地图与开场闲话')])
+    for k, (pg, t, b) in enumerate(x[:3] for x in yw):
         prev = yw[k - 1][:2] if k else (P, short)
         nx = yw[k + 1][:2] if k + 1 < len(yw) else None
         b = b.replace('<!--PG-->', _pager(prev, nx))
+        side = SD.render(yg, pg)
         doc = head + '<body>\n' + f'<!--nav-->{side}<!--/nav-->\n' + b + '\n' + foot + '\n</body>\n</html>\n'
         out.append((pg, t, doc, False))
     return out

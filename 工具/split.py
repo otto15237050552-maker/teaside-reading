@@ -9,6 +9,8 @@
 import html
 import re
 
+import side as SD
+
 E = html.escape
 
 
@@ -111,6 +113,23 @@ def _div_end(s, i):
     raise ValueError('div 不配对')
 
 
+def _side(aside, m):
+    """永嘉集原稿的目录 → 左侧目录的分组（side.py）：开讲之前；一篇一组、一讲一行；结业和两个附录另成一组"""
+    groups = [dict(t=None, items=[])]
+    for part, a, inner in re.findall(r'<li( class="part-h")?><a href="#([^"]+)">(.*?)</a></li>', aside, re.S):
+        if a not in m:
+            continue
+        href = href_for(m, a, None)
+        if part:
+            groups.append(dict(t=_txt(inner), href=href, items=[]))
+            continue
+        if not re.fullmatch(r'l\d+|open', a) and groups[-1].get('t') != '附录':
+            groups.append(dict(t='附录', items=[]))
+        sp = re.search(r'<span>(.*?)</span>', inner)
+        groups[-1]['items'].append(dict(href=href, k=_txt(sp.group(1)) if sp else '', t=_txt(re.sub(r'<span>.*?</span>', '', inner))))
+    return groups
+
+
 def split(s, P, book):
     """→ [(slug, 标题, 页面 html, 计字数否)]，第一项是首页。s 是已经改好外链的整本讲义。"""
     m = idmap(s, P)
@@ -120,6 +139,10 @@ def split(s, P, book):
     tocm = re.search(r'<details class="toc-mobile">.*?</details>', s, re.S).group(0)
     foot = [f.group(0) for f in re.finditer(r'<footer>.*?</footer>', s, re.S)][-1]
     script = [x.group(0) for x in re.finditer(r'<script>.*?</script>', s, re.S)][-1]
+    # 左侧目录换成各讲义共用的那一份（side.py，固定在左边、可隐藏）；原稿的侧栏和手机目录不要了，正文那一栏居中
+    head += SD.HEAD + '<style id="x-yj-side">.wrap{grid-template-columns:minmax(0,720px)!important}</style>'
+    groups = _side(aside, m)
+    ywl = [(f'{P}-yw', '原文目录', '', [])]
 
     pages = []  # (slug, 标题, 内容, 是首页)
     for sid, cl, h in _sections(s):
@@ -137,6 +160,8 @@ def split(s, P, book):
             pages.append((pg, '原文目录', body, False))
             for oid, t, oh in items:
                 one = oh.replace(f'<details class="orig" id="{oid}">', f'<details class="orig" id="{oid}" open>', 1)
+                one, hd = SD.heads(one, f'{oid}-h')
+                ywl.append((f'{P}-yw-{re.sub(r"[^0-9]", "", oid)}', SD.kt(t)[1], '', hd))
                 body = (f'<section class="sec"><header class="sec-head"><span class="sec-label">原文</span>'
                         f'<h2>{E(t)}</h2></header>{one}</section>')
                 pages.append((f'{P}-yw-{re.sub(r"[^0-9]", "", oid)}', f'原文 · {t}', body, False))
@@ -173,10 +198,12 @@ def split(s, P, book):
             else:
                 nav = _pager(prev, nxt)
             body = re.sub(r'</section>\s*$', nav + '</section>', body) if body.rstrip().endswith('</section>') else body + nav
-        side = _mark_on(_relink(aside, m, pg), pg)
-        mob = _mark_on(_relink(tocm, m, pg), pg)
+        if pg.startswith(f'{P}-yw'):
+            side = SD.render(SD.yw_groups(P, ywl, [(f'{P}-jiang.html', '回到讲义', '开讲之前 · 全书地图')]), pg)
+        else:
+            side = SD.render(groups, pg)
         doc = (head + '<body>\n<div id="progress"></div>\n' + (hero if is_home else '')
-               + '<div class="wrap">\n<!--nav-->' + side + '<!--/nav-->\n<main>\n<!--nav-->' + mob + '<!--/nav-->\n'
+               + '<div class="wrap">\n<!--nav-->' + side + '<!--/nav-->\n<main>\n'
                + body + '\n</main>\n</div>\n' + foot + '\n' + script + '\n</body>\n</html>\n')
         out.append((pg, t, doc, not pg.startswith(f'{P}-yw')))
     return out
