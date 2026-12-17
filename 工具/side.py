@@ -1,7 +1,7 @@
 # 宗门讲义、原文页共用的左侧目录。用户 12-17 定（先只做宗门）：
 #   讲义各页照永嘉集的目录：左边竖排，“第几回”作组名，下面一讲一行（小字讲次 + 小标题），当前一讲标红；
 #   原文页左边也有目录（各篇 + 本页小标题），目录固定在左边、不随页面滚动，带“隐藏”按钮。
-# 宽屏（≥1100px）目录常驻、正文右移，隐藏与否记在本机（localStorage）；窄屏默认收起，左下角“目录”按钮拉出来。
+# 宽屏（≥1000px）目录常驻、正文右移，隐藏与否记在本机（localStorage）；窄屏默认收起，左下角“目录”按钮拉出来。
 # 没拆页的一整页讲义：目录项直接是页内锚点（href="#…"），读到哪一节标到哪一节。
 # 用法：页头加 HEAD，正文前放 render(groups, here)；groups = [dict(t=组名或 None, href=组名链接或 None, items=[
 #   dict(href=链接, k=小字（讲次/篇次）, t=标题, sub=[(锚点链接, 文字, 层级 0/1)])])]
@@ -9,7 +9,7 @@ import html
 import re
 
 E = html.escape
-WIDE = 1100
+WIDE = 1000
 
 HEAD = '''<style id="x-side-css">
 .x-side{position:fixed;top:0;left:0;bottom:0;width:264px;z-index:60;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
