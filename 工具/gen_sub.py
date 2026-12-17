@@ -242,6 +242,6 @@ print(build("pang.html", "旁通", kick("旁通"), "#8a6744", "pang-hero.png", "
             [(l["nm"], l["d"], l["items"], l["id"], True) for l in PANG], door="旁通", sub="旁通"))
 _zw = zen_works()
 print(build("zong.html", "宗门", kick("宗门 · 禅宗谱系"), ZC, "zong-hero.png", "直指人心<br>见性成佛", "禅门相传",
-            "按师承一代代排：主干从释迦到六祖，六祖门下分南岳、青原两支，再到五家。<br>祖师名下挂讲义和原典；后附《宗镜录》等总论。",
+            "按师承一代代排：主干从释迦到六祖，六祖门下分南岳、青原两支，再到五家。<br>点祖师的名字，进去看讲义和原典；后附《宗镜录》等总论。",
             [], door="宗门", body=zen_block(), sub="宗门",
             nums=[(len(_zw) + len(ZONG), "部"), (sum(1 for _, h, _ in _zw if h) + stats(ZONG)[1], "部可读"), ("五家", "到杨岐、黄龙")]))

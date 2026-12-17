@@ -457,10 +457,7 @@ def full(ONLY):
                         pages=[dict(slug=p['slug'], label=p['label'], short=p['short'], juan=p['juan'], dz=bool(p.get('bh') or p.get('dz')),
                                     dl=bool(p.get('dl'))) for p in seq],
                         guides=[dict(slug=g['slug'], label=g['label']) for g in run['guides']]))
-    for s in S:  # 书目表没收的示范页（永嘉证道歌）照旧出
-        if s[0] not in done and not (ONLY and s[0] not in ONLY):
-            open(os.path.join(OUT, 'r', s[0] + '.html'), 'w', encoding='utf-8').write(page(*s, COL[s[5]]))
-            n += 1
+    # S 表里书目表没收的两页（马祖语录、永嘉证道歌）不出：原文在讲义入口页里，全站只留一份（用户 12-17 定）
     if not ONLY:
         json.dump(man, open(os.path.join(OUT, 'r', '_books.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     bad = {k: v for k, v in BAD.items() if v}
