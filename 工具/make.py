@@ -22,7 +22,7 @@ def run(script, *a):
 
 
 run('mosaic.py', OUT)          # 页头、色块的马赛克图 → img/
-run('md2html.py', F, OUT)      # 现代阅读页 r/
+run('md2html.py', F, OUT, *(['--sample'] if SAMPLE else []))  # 阅读页 r/（正式站全部原文，样站只出示范页）
 run('build.py', H, F, OUT, *(['--sample'] if SAMPLE else []))  # 讲义页 a/（拆页、入口页、原文页）
 # 讲义、阅读页先生成，首页和目录页才知道哪些页有（按上架清单没进仓库的不列）
 run('gen_index.py', OUT)       # 首页 + site.css
@@ -30,5 +30,8 @@ run('gen_sub.py', OUT)         # 五时、论、宗门、旁通各页（要 site
 run('gen_prompts.py', OUT)     # 提示词页
 run('gen_updates.py', OUT)     # 数字数，更新记录页，首页"本周更新"
 run('inline_img.py' if SAMPLE else 'localize.py', OUT)
+for f in ('r/_books.json', 'a-index.json'):  # 生成时用的清单（书目、讲义统计），不发布
+    if os.path.exists(os.path.join(OUT, f)):
+        os.remove(os.path.join(OUT, f))
 n = sum(len(fs) for _, _, fs in os.walk(OUT))
 print(f'完成：{OUT}，共 {n} 个文件')

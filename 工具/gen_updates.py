@@ -37,7 +37,43 @@ def dot(d):
     return d.replace("-", ".")
 
 STATUS = ["AI 初稿", "已整理", "问题+解答"]
+
+
+def auto_books(u, listed):
+    """auto="books" 的一期：每部书一行，篇数、字数按这部书生成的阅读页数（前面几期列过的页不算）。"""
+    import json
+    p = os.path.join(OUT, "r", "_books.json")
+    if not os.path.exists(p):
+        return None
+    rows = []
+    for b in json.load(open(p, encoding="utf-8")):
+        hs = [f"r/{x['slug']}.html" for x in b["pages"]]
+        new = [h for h in hs if h not in listed]
+        if not new:
+            continue
+        dz = sum(1 for x in b["pages"] if x["dz"])
+        rows.append(dict(href=hs[0], t=b["t"], v=f"{len(new)} 篇" if len(hs) > 1 else "全文", g=b["era"],
+                         k=DZ if dz else "现代阅读", s="AI 初稿", set=None, c=len(new), n=sum(count(h) for h in new)))
+    return rows
+
+
+def npg(rows):
+    return sum(r.get("c", 1) for r in rows)
+
+
+from updates import DZ
+_listed = {it[0] for u in UPDATES for it in u["items"]}
+for u in list(UPDATES):
+    if u.get("auto") == "books":
+        rows = auto_books(u, _listed)
+        if rows is None:  # 样站：没有全部阅读页，这一期不出
+            UPDATES.remove(u)
+            continue
+        u["rows"], u["chg"] = rows, []
+        u["n"] = sum(r["n"] for r in rows)
 for u in UPDATES:  # 按上架清单没进仓库的篇目（南师讲义等）不列
+    if u.get("auto"):
+        continue
     gone = [it[0] for it in u["items"] if not os.path.exists(os.path.join(OUT, it[0]))]
     if gone:
         print(f'{u.get("date", "")}：{len(gone)} 篇这次没生成，不列：{gone[0]}' + (' 等' if len(gone) > 1 else ''))
@@ -52,7 +88,7 @@ def chips(u):
     """本期各状态的篇数：新增的按自身状态，状态有变化的记“→ 新状态”。"""
     out = []
     for st in STATUS:
-        k = sum(1 for r in u["rows"] if r["s"] == st)
+        k = npg(r for r in u["rows"] if r["s"] == st)
         if k: out.append(f'<i class="q{STATUS.index(st)}">{E(st)} {k}</i>')
     for st in STATUS:
         k = sum(1 for c in u["chg"] if c["b"] == st)
@@ -61,7 +97,7 @@ def chips(u):
 total = 0
 for u in reversed(UPDATES):          # 从第一期往后累计
     total += u["n"]; u["cum"] = total
-NART = sum(len(u["rows"]) for u in UPDATES)
+NART = sum(npg(u["rows"]) for u in UPDATES)
 
 # ---------- 首页：本周更新 ----------
 cur = UPDATES[0]
@@ -81,12 +117,12 @@ for g, rs in groups.items():
             sets[r["set"]] = d
     links = "".join(f'<a href="{E(d["href"])}">{E(d["t"])}<small> {E(str(d["c"]) + " 篇讲义" if d["set"] else d["v"])}</small></a>' for d in parts)
     lis += (f'<li style="--c:{COLOR.get(g, "#666")}"><span class="wg">{E(g)}</span>'
-            f'<span class="wa">{links}</span><span class="wn">{len(rs)} 篇 · {wan(sum(r["n"] for r in rs))}字</span></li>')
+            f'<span class="wa">{links}</span><span class="wn">{npg(rs)} 篇 · {wan(sum(r["n"] for r in rs))}字</span></li>')
 NEW = f'''<hr>
 <section id="new" class="band"><div class="in">
  <div class="maph"><h2>本周更新</h2><p>第 {cur["no"]} 期 · {dot(cur["date"])} · {E(cur["title"])}</p></div>
  <div class="upd">
-  <div class="upd-s"><div><b>{len(cur["rows"])}</b>篇</div><div><b>{wan(cur["n"])}</b>字</div>{chips(cur)}<p>{E(cur["note"])}</p></div>
+  <div class="upd-s"><div><b>{npg(cur["rows"]):,}</b>篇</div><div><b>{wan(cur["n"])}</b>字</div>{chips(cur)}<p>{E(cur["note"])}</p></div>
   <div><ul class="upd-l">{lis}</ul><a class="more" href="updates.html#u{cur["no"]}">逐篇字数 <span aria-hidden="true">→</span></a></div>
  </div>
 </div></section>
@@ -95,7 +131,7 @@ NEW = f'''<hr>
 # ---------- 首页：更新记录（每期一行） ----------
 trs = "".join(
     f'<tr><td><a href="updates.html#u{u["no"]}">第 {u["no"]} 期</a><small>{dot(u["date"])}</small></td>'
-    f'<td>{E(u["title"])}<small>{E(u["note"])}</small>{chips(u)}</td><td class="r">{len(u["rows"])}</td>'
+    f'<td>{E(u["title"])}<small>{E(u["note"])}</small>{chips(u)}</td><td class="r">{npg(u["rows"]):,}</td>'
     f'<td class="r">{u["n"]:,}</td><td class="r hm">{u["cum"]:,}</td></tr>' for u in UPDATES)
 LOG = f'''<hr>
 <section id="log" class="band"><div class="read wide">
@@ -133,10 +169,10 @@ for u in UPDATES:
                f'<th class="hm">所属</th><th class="hm">状态</th></tr></thead><tbody>{crs}</tbody></table>')
     secs += f'''<section class="up" id="u{u["no"]}">
  <div class="uh"><h2>第 {u["no"]} 期 · {dot(u["date"])}</h2><p><b>{E(u["title"])}</b>　{E(u["note"])}</p>{chips(u)}</div>
- <h3 class="uh3">新增 {len(u["rows"])} 篇</h3>
+ <h3 class="uh3">新增 {npg(u["rows"]):,} 篇</h3>
  <table class="ul-t"><thead><tr><th>文章</th><th class="hm">所属</th><th class="hm">类型</th><th class="hm">状态</th><th class="r">字数</th></tr></thead>
  <tbody>{rows}</tbody>
- <tfoot><tr><td>本期 {len(u["rows"])} 篇</td><td class="hm"></td><td class="hm"></td><td class="hm"></td><td class="r">{u["n"]:,}</td></tr></tfoot></table>
+ <tfoot><tr><td>本期 {npg(u["rows"]):,} 篇</td><td class="hm"></td><td class="hm"></td><td class="hm"></td><td class="r">{u["n"]:,}</td></tr></tfoot></table>
  {chg}
 </section>
 '''
@@ -168,7 +204,7 @@ page = f'''<!DOCTYPE html>
  <p class="kick"><a href="index.html#log">首页 · 更新记录</a></p>
  <h1>更新记录</h1>
  <p class="tag">每周一期，逐篇记下新增了什么、到了哪个状态、多少字。</p>
- <div class="nums"><div><b>{len(UPDATES)}</b>期</div><div><b>{NART}</b>篇</div><div><b>{wan(total)}</b>字</div></div>
+ <div class="nums"><div><b>{len(UPDATES)}</b>期</div><div><b>{NART:,}</b>篇</div><div><b>{wan(total)}</b>字</div></div>
 </div></section>
 <section class="band"><div class="ups">
 {secs}
@@ -180,4 +216,4 @@ page = f'''<!DOCTYPE html>
 </body></html>'''
 open(os.path.join(OUT, "updates.html"), "w", encoding="utf-8").write(page)
 for u in UPDATES:
-    print(f'第{u["no"]}期', len(u["rows"]), u["n"], [(r["t"], r["v"], r["n"]) for r in u["rows"]])
+    print(f'第{u["no"]}期', npg(u["rows"]), '篇', u["n"], '字；', [(r["t"], r["v"], r["n"]) for r in u["rows"]][:8])

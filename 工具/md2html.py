@@ -52,13 +52,42 @@ DZ = [  # 用户 12-16 定：只做网站上已有的几卷；大智度论从般
 ]
 SLUGS |= {d[0] for d in DZ}
 
-LOCAL = re.compile(r'\[([^\]]+)\]\((?:[A-Za-z]:/|file:|/|\.{0,2}/?[^)#]*\.md)[^)]*\)')
+# 站外网址、页内锚点以外的链接（本机路径、跨文件 .md、AI 工作目录里的 txt 行号）只留文字；图片另算
+LOCAL = re.compile(r'(?<!!)\[([^\]\n]+)\]\((?!https?:|#|mailto:)(?:<[^>\n]*>|[^)\s]*)(?:\s+"[^"\n]*")?\)')
 def clean(md):
     md = md.lstrip('﻿')
     md = re.sub(r'^\s*---\s*\n.*?\n---\s*\n', '', md, count=1, flags=re.S)  # front matter
     md = re.sub(r'^\s*#\s+[^\n]*\n', '', md, count=1)  # 首个一级标题放进页头
     md = LOCAL.sub(r'\1', md)  # 本机路径、跨文件链接只留文字
     return md
+
+def img(path, slug, src):
+    """原稿里的插图（如大乘要道密集 assets/）拷到 r/img/，换成相对本页的地址；找不到就留原样。"""
+    import shutil, urllib.parse
+    f = os.path.join(os.path.dirname(path), urllib.parse.unquote(src))
+    if not os.path.isfile(f):
+        print(f'  {slug}: 找不到插图 {src}')
+        return src
+    os.makedirs(os.path.join(OUT, 'r', 'img'), exist_ok=True)
+    name = f'{slug}-{os.path.basename(f)}'
+    shutil.copyfile(f, os.path.join(OUT, 'r', 'img', name))
+    return 'img/' + urllib.parse.quote(name)
+
+
+def txt2html(t):
+    """CBETA 原文 txt（一行一段，行首全角空格缩进）→ 段落。文件头的“# 来源”“# 底本”放成一段说明。"""
+    meta, out = [], []
+    for line in t.lstrip('\ufeff').splitlines():
+        x = line.strip().strip('\u3000').strip()
+        if not x:
+            continue
+        if x.startswith('# ') and not out:
+            meta.append(x[2:].strip())
+            continue
+        out.append(f'<p>{E(x)}</p>')
+    head = f'<blockquote><p>{"<br>".join(E(m) for m in meta)}</p></blockquote>\n' if meta else ''
+    return head + '\n'.join(out)
+
 
 CN = "一二三四五六七八九十"
 def drop_nanshi(md):
@@ -123,22 +152,31 @@ a:hover,a:focus-visible{border-bottom-color:var(--head)}
 @media(max-width:640px){body{font-size:16px;line-height:1.8}.rd h2{font-size:21px}.rd p{text-align:left}}
 '''
 
-def page(slug, src, book, vol, parent, era, ver, cb, pair, color):
+def page(slug, src, book, vol, parent, era, ver, cb, pair, color, nav=(None, None), links=()):
     path = os.path.join(HERE, src[1:]) if src.startswith('@') else os.path.join(SRC, src)
     if src.startswith('@') and not os.path.exists(path):  # 仓库里脚本在 工具/，补充原文/ 在上一层
         path = os.path.join(os.path.dirname(HERE), src[1:])
-    md = clean(open(path, encoding='utf-8').read())
-    if '楞严经宗通' in src: md = drop_nanshi(md)
-    body = markdown.markdown(md, extensions=['tables', 'footnotes', 'sane_lists', 'fenced_code',
-                                             'toc'], extension_configs={'toc': {'slugify': slugify_unicode}})
-    body = re.sub(r'<table>', '<div class="tw"><table>', body).replace('</table>', '</table></div>')
+    if path.endswith('.txt'):
+        body = txt2html(open(path, encoding='utf-8', errors='replace').read())
+    else:
+        md = clean(open(path, encoding='utf-8').read())
+        if '楞严经宗通' in src: md = drop_nanshi(md)
+        body = markdown.markdown(md, extensions=['tables', 'footnotes', 'sane_lists', 'fenced_code',
+                                                 'toc'], extension_configs={'toc': {'slugify': slugify_unicode}})
+        body = re.sub(r'<table>', '<div class="tw"><table>', body).replace('</table>', '</table></div>')
+        body = re.sub(r'<img([^>]*?) src="(?!https?:|data:)([^"]+)"', lambda m: f'<img{m.group(1)} src="{img(path, slug, m.group(2))}"', body)
     vchip = ('<span class="f">AI 白话译文 · 仅供参考</span>' if ver == '白话'
              else '<span class="f">CBETA 原文</span><span>转简体 · 标点照 CBETA</span>' if ver == 'CBETA'
+             else '<span class="f">思想导览</span><span>AI 撰写 · 帮助把握脉络</span>' if ver == '导览'
              else '<span class="f">现代阅读版</span><span>原文 · 加标点分段</span>')
     cbs = f'<a href="https://cbetaonline.dila.edu.tw/zh/{cb}_001" rel="noopener">CBETA {cb} 原文 ↗</a>' if cb else ''
     pr = f'<a href="{E(pair[0])}">{E(pair[1])} →</a>' if pair else ''
+    pr += ''.join(f'<a href="{E(h)}">{E(t)} →</a>' for h, t in links)
+    pv = f'<a href="{E(nav[0][0])}">← {E(nav[0][1])}</a>' if nav[0] else ''
+    nx = f'<a href="{E(nav[1][0])}">{E(nav[1][1])} →</a>' if nav[1] else ''
     note = ('白话译文由 AI 依原文译出，只帮助读懂，不能代替原文。'
-            if ver == '白话' else '正文据 CBETA 电子版转为简体，分段、标点和经号沿用 CBETA，不改底本用字；未逐字校读。'
+            if ver == '白话' else '导览由 AI 依原文撰写，只帮助把握脉络，不能代替原文；未逐字校读。'
+            if ver == '导览' else '正文据 CBETA 电子版转为简体，分段、标点和经号沿用 CBETA，不改底本用字；未逐字校读。'
             if ver == 'CBETA' else '正文是 CBETA 原文，只改为简体、重排段落、加现代标点和小标题，不改底本用字；排版由 AI 整理，未逐字校读。')
     title = f'{book} · {vol}'
     return f'''<!DOCTYPE html>
@@ -152,12 +190,12 @@ def page(slug, src, book, vol, parent, era, ver, cb, pair, color):
 <header class="ph"><div class="in">
 <p class="kick">{E(era) + " · " if era != parent[1] else ""}<a href="{E(parent[0])}">{E(parent[1])}</a></p>
 <h1>{E(book)}<small>{E(vol)}</small></h1>
-<div class="chips">{vchip}<span class="s">AI 整理 · 未逐字校</span>{cbs}{pr}</div>
+<div class="chips">{vchip}<span class="s">AI 整理 · 未逐字校</span>{cbs}{pr}{pv}{nx}</div>
 </div></header>
 <main class="rd">
 {body}
 </main>
-<div class="pn"><a href="{E(parent[0])}">← 回到{E(parent[1])}</a>{pr}</div>
+<div class="pn"><a href="{E(parent[0])}">← 回到{E(parent[1])}</a>{pr}{pv}{nx}</div>
 <footer class="ft"><p>{E(note)} 引文以 CBETA 为准。茶边读经（暂名）· 个人读书笔记，不是讲经说法。</p></footer>
 </body></html>'''
 
@@ -224,7 +262,7 @@ def _md(blocks):
     return markdown.markdown('\n\n'.join(b[2] for b in blocks), extensions=['tables', 'sane_lists'])
 
 
-def dz_page(slug, src_y, src_b, book, vol, parent, era, cb, pick, prev, nxt, notes, color):
+def dz_page(slug, src_y, src_b, book, vol, parent, era, cb, pick, prev, nxt, notes, color, links=(), quiet=False):
     if HERE not in sys.path:
         sys.path.insert(0, HERE)
     import duizhao
@@ -232,7 +270,8 @@ def dz_page(slug, src_y, src_b, book, vol, parent, era, cb, pick, prev, nxt, not
     yb = clean(open(os.path.join(SRC, src_b), encoding='utf-8').read())
     rows, pre, extra = duizhao.pair(ya, yb)
     bad = duizhao.check(rows)
-    if bad:
+    BAD[slug] = len(bad)
+    if bad and not quiet:
         print(f'  {slug}: 可疑的对齐 {len(bad)} 处', bad[:5])
     # 按二级标题切块，挑本页要的
     chunks, cur = [], None
@@ -283,6 +322,7 @@ def dz_page(slug, src_y, src_b, book, vol, parent, era, cb, pick, prev, nxt, not
     cbs = f'<a href="https://cbetaonline.dila.edu.tw/zh/{cb}_001" rel="noopener">CBETA {cb} 原文 ↗</a>' if cb else ''
     pv = f'<a href="{E(prev[0])}">← {E(prev[1])}</a>' if prev else ''
     nx = f'<a href="{E(nxt[0])}">{E(nxt[1])} →</a>' if nxt else ''
+    nx += ''.join(f'<a href="{E(h)}">{E(t)} →</a>' for h, t in links)
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} · 原文白话对照 · 茶边读经</title>
@@ -308,10 +348,13 @@ def dz_page(slug, src_y, src_b, book, vol, parent, era, cb, pick, prev, nxt, not
 </body></html>'''
 
 
-COL = {"华严时": "#b08a3e", "阿含时": "#66733f", "方等时": "#2a6d6f", "般若时": "#6f7474", "法华涅槃时": "#9a3f2e", "宗门": "#b0562f", "论 · 中观": "#a8692f"}
-if __name__ == '__main__':
-    SRC, OUT, ONLY = sys.argv[1], sys.argv[2], set(sys.argv[3:])
-    os.makedirs(os.path.join(OUT, 'r'), exist_ok=True)
+COL = {"华严时": "#b08a3e", "阿含时": "#66733f", "方等时": "#2a6d6f", "般若时": "#6f7474", "法华涅槃时": "#9a3f2e", "宗门": "#b0562f",
+       "论 · 中观": "#a8692f", "论 · 唯识": "#4a5f73", "密乘": "#6e3a34"}
+BAD = {}
+
+
+def sample(ONLY):
+    """样站：只出 S、DZ 两张表里的示范页（样站一个版本最多 512 个文件）。"""
     n = 0
     for s in S:
         if ONLY and s[0] not in ONLY:
@@ -323,4 +366,83 @@ if __name__ == '__main__':
             continue
         open(os.path.join(OUT, 'r', d[0] + '.html'), 'w', encoding='utf-8').write(dz_page(*d, COL[d[6]]))
         n += 1
+    return n
+
+
+def full(ONLY):
+    """正式网站：books.py 书目表里每部书的每一卷都出一页，同一部书前后卷相连；有白话的出对照页，有导览的另出导览页。
+    最后写 r/_books.json 给 gen_data.py 点亮目录（make.py 用完删掉）。"""
+    import json
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import books
+    pair = {s[0]: s[8] for s in S if s[8]}
+    dzs = {}
+    for d in DZ:
+        dzs.setdefault(d[1], []).append(d)
+    done, man, n, nd = set(), [], 0, 0
+    for run in books.scan(SRC):
+        bk, col = run['book'], COL[run['book']['era']]
+        seq = []  # (slug, 卷次名, 方块上的字, 分卷, 生成函数)
+        for p in run['pages']:
+            if p['src'] in dzs:  # 大智度论卷一这种：DZ 表里已经分成序、卷一两页
+                for d in dzs[p['src']]:
+                    seq.append(dict(p, slug=d[0], label=d[4], short='序' if d[4] == '序' else p['short'], dz=d))
+            else:
+                seq.append(dict(p))
+        for i, p in enumerate(seq):
+            if ONLY and p['slug'] not in ONLY:
+                continue
+            pv = (seq[i - 1]['slug'] + '.html', seq[i - 1]['label']) if i else None
+            nx = (seq[i + 1]['slug'] + '.html', seq[i + 1]['label']) if i + 1 < len(seq) else None
+            links = []
+            if p.get('dl'):
+                links.append((p['slug'] + '-dl.html', '本卷思想导览'))
+            if i == 0:
+                links += [(g['slug'] + '.html', g['label']) for g in run['guides']]
+            if p['slug'] in pair:
+                links.append(pair[p['slug']])
+            if p.get('dz'):
+                d = p['dz']
+                html_ = dz_page(d[0], d[1], d[2], bk['t'], d[4], bk['par'], bk['era'], bk['cb'], d[8], pv, nx, d[11], col, links, True)
+                nd += 1
+            elif p.get('bh'):
+                html_ = dz_page(p['slug'], p['src'], p['bh'], bk['t'], p['label'], bk['par'], bk['era'], bk['cb'], None, pv, nx, True, col, links, True)
+                nd += 1
+            else:
+                ver = 'CBETA' if p['src'].endswith('.txt') else '现代阅读'
+                html_ = page(p['slug'], p['src'], bk['t'], p['label'], bk['par'], bk['era'], ver, bk['cb'], None, col, (pv, nx), links)
+            open(os.path.join(OUT, 'r', p['slug'] + '.html'), 'w', encoding='utf-8').write(html_)
+            done.add(p['slug'])
+            n += 1
+            if p.get('dl'):
+                back = (p['slug'] + '.html', f'回到{p["label"]}原文')
+                open(os.path.join(OUT, 'r', p['slug'] + '-dl.html'), 'w', encoding='utf-8').write(
+                    page(p['slug'] + '-dl', p['dl'], bk['t'], p['label'] + ' · 思想导览', bk['par'], bk['era'], '导览', bk['cb'], back, col))
+                n += 1
+        for g in run['guides']:
+            open(os.path.join(OUT, 'r', g['slug'] + '.html'), 'w', encoding='utf-8').write(
+                page(g['slug'], g['src'], bk['t'], g['label'], bk['par'], bk['era'], '导览', bk['cb'], (seq[0]['slug'] + '.html', '从第一卷读起'), col))
+            n += 1
+        man.append(dict(id=bk['id'], t=bk['t'], cat=bk.get('cat') or bk['t'], zen=bk.get('zen'), zy=bk.get('zy'), era=bk['era'],
+                        pages=[dict(slug=p['slug'], label=p['label'], short=p['short'], juan=p['juan'], dz=bool(p.get('bh') or p.get('dz')),
+                                    dl=bool(p.get('dl'))) for p in seq],
+                        guides=[dict(slug=g['slug'], label=g['label']) for g in run['guides']]))
+    for s in S:  # 书目表没收的示范页（永嘉证道歌）照旧出
+        if s[0] not in done and not (ONLY and s[0] not in ONLY):
+            open(os.path.join(OUT, 'r', s[0] + '.html'), 'w', encoding='utf-8').write(page(*s, COL[s[5]]))
+            n += 1
+    if not ONLY:
+        json.dump(man, open(os.path.join(OUT, 'r', '_books.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    bad = {k: v for k, v in BAD.items() if v}
+    print(f'{len(man)} 部书，对照页 {nd} 页；可疑的对齐共 {sum(bad.values())} 处（{len(bad)} 页），最多的：',
+          sorted(bad.items(), key=lambda x: -x[1])[:5])
+    return n
+
+
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if a != '--sample']
+    SRC, OUT, ONLY = args[0], args[1], set(args[2:])
+    os.makedirs(os.path.join(OUT, 'r'), exist_ok=True)
+    n = sample(ONLY) if '--sample' in sys.argv else full(ONLY)
     print(n, 'pages')

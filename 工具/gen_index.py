@@ -345,11 +345,11 @@ footer.dk a{color:#FFFEF2;border-bottom-color:#555}
 
 <section class="hero">
  <div class="ht">
-  <p class="kick">样稿 · 站名暂定</p>
+  <p class="kick">__KICK__</p>
   <h1>茶边读经</h1>
   <p class="tag">一句经文，几家读法。<br>一个读者用 AI 读经的笔记。</p>
   <a class="btn" href="#map">进入目录地图 <span aria-hidden="true">→</span></a>
-  <div class="nums"><div><b>五时</b>排经</div><div><b>__NW__</b>部典籍</div><div><b>3100 余</b>份现代阅读稿</div><div><b>__NJ__</b>篇讲义</div><div><b>__NR__</b>篇可读</div></div>
+  <div class="nums"><div><b>五时</b>排经</div><div><b>__NW__</b>部典籍</div><div><b>__NX__</b>__NXL__</div><div><b>__NJ__</b>篇讲义</div><div><b>__NR__</b>篇可读</div></div>
  </div>
  <div class="hi cf"><p class="vq">应无所住<br>而生其心</p><p class="src">《金刚经》</p></div>
 </section>
@@ -406,10 +406,19 @@ footer.dk a{color:#FFFEF2;border-bottom-color:#555}
 </body>
 </html>
 '''
-from updates import UPDATES  # 站上已有的页：讲义（a/）和全部可读页，按更新记录数
-_ON = [it[0] for u in UPDATES for it in u["items"]]
-PAGE = PAGE.replace("__TILES__", TL).replace("__MAP__", MAP).replace("__NW__", f"{NWORK//10*10} 余")
-PAGE = PAGE.replace("__NJ__", str(sum(1 for h in _ON if h.startswith("a/")))).replace("__NR__", str(len(_ON)))
+from updates import UPDATES  # 站上已有的页：讲义（a/）和全部可读页，按更新记录数（没生成的不算）
+_ON = [it[0] for u in UPDATES for it in u["items"] if not os.path.isdir(os.path.join(OUT, "a")) or os.path.exists(os.path.join(OUT, it[0]))]
+_NJ = sum(1 for h in _ON if h.startswith("a/"))
+_BK = os.path.join(OUT, "r", "_books.json")
+if os.path.exists(_BK):  # 正式网站：全部原文都有阅读页，数实际生成的页
+    import json
+    _NX = sum(len(b["pages"]) for b in json.load(open(_BK, encoding="utf-8")))
+    PAGE = PAGE.replace("__KICK__", "个人读书笔记").replace("网站样稿。", "网站。")
+    PAGE = PAGE.replace("__NX__", f"{_NX:,}").replace("__NXL__", "篇原文").replace("__NR__", f"{_NX + _NJ:,}")
+else:  # 样站：只放了示范页
+    PAGE = PAGE.replace("__KICK__", "样稿 · 站名暂定").replace("__NX__", "3100 余").replace("__NXL__", "份现代阅读稿")
+    PAGE = PAGE.replace("__NR__", str(len(_ON)))
+PAGE = PAGE.replace("__TILES__", TL).replace("__MAP__", MAP).replace("__NW__", f"{NWORK//10*10} 余").replace("__NJ__", str(_NJ))
 open(f"{OUT}/site.css","w",encoding="utf-8").write(PAGE[PAGE.index("<style>")+7:PAGE.index("</style>")])
 open(f"{OUT}/index.html","w",encoding="utf-8").write(PAGE)
 print("ok")

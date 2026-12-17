@@ -171,6 +171,64 @@ def zen_works():
     return out
 
 
+# ---------- 正式网站：按 md2html.py 写的 r/_books.json 点亮目录、谱系 ----------
+# 每部书按书名（books.py 的 cat 或 t）对上目录条目：十卷以上的给分卷方块（目录原有方块、块数对得上的沿用原来的字），
+# 分卷文件很多的（楞严 241 课、成唯识 218 段）按卷合成一块，链到这一卷第一篇；十卷以内的整部一张卡片，链到第一卷。
+# 禅宗谱系里的原典（Y）按书名点亮，指月录公案（G）挂到同名祖师。样站（没有 _books.json）时不动。
+def _autolink():
+    import json
+    p = os.path.join(OUT, "r", "_books.json")
+    if not os.path.exists(p):
+        return
+    items, nodes = {}, []
+    def walk(x):
+        if isinstance(x, dict):
+            if set(x) == {"t", "by", "n", "k", "href", "lect", "note", "copy", "vols"}:
+                items.setdefault(x["t"], []).append(x)
+                return
+            if set(x) == {"n", "g", "w", "s", "c"}:
+                nodes.append(x)
+            for v in x.values(): walk(v)
+        elif isinstance(x, (list, tuple)):
+            for v in x: walk(v)
+    walk((HY, FH, WUSHI, LUN, ZONG, PANG, TRUNK, NANYUE, QINGYUAN, PANG_ZEN, OTHER))
+    alias = {"庞蕴": "庞蕴居士"}
+    miss = []
+    for b in json.load(open(p, encoding="utf-8")):
+        ps = b["pages"]
+        first = f"r/{ps[0]['slug']}.html"
+        if b["zy"]:
+            for nd in nodes:
+                if nd["n"] == alias.get(b["zy"], b["zy"]):
+                    nd["w"][:] = [("指月录", first, "g") if w[2] == "g" else w for w in nd["w"]]
+            continue
+        if b["zen"]:
+            for nd in nodes:
+                nd["w"][:] = [(w[0], first, "y") if w[2] == "y" and w[0] == b["zen"] else w for w in nd["w"]]
+        its = items.get(b["cat"], [])
+        if not its and not b["zen"]:
+            miss.append(b["cat"])
+        for it in its:
+            it["href"] = first
+            if any(x["juan"] for x in ps):
+                vs, seen = [], set()
+                for x in ps:
+                    if x["juan"] and x["juan"] not in seen:
+                        seen.add(x["juan"])
+                        vs.append((x["juan"], f"r/{x['slug']}.html"))
+                it["vols"] = vs if len(vs) > 1 else None
+            elif it["vols"] and len(it["vols"]) == len(ps):
+                it["vols"] = [(l, f"r/{x['slug']}.html") for (l, _), x in zip(it["vols"], ps)]
+            elif len(ps) > 10:
+                it["vols"] = [(x["short"], f"r/{x['slug']}.html") for x in ps]
+            else:
+                it["vols"] = None
+    if miss:
+        print("目录里对不上书名的：", "、".join(miss))
+
+_autolink()
+
+
 # ---------- 正式网站：没生成的页不列 ----------
 # 按上架清单没进仓库的讲义（南师讲义、般若正观等）不生成页面，目录和谱系里也不列，免得坏链接。
 # make.py 先跑 md2html.py、build.py，再跑首页和各目录页，所以这里能看到哪些页已经生成；
