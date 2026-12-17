@@ -228,6 +228,10 @@ DZ_CSS = r'''
 .dz .rh .b h2,.dz .rh .b h3,.dz .rh .b h4{color:#57534a}
 .dz .rh.first h2{margin-top:0!important}
 .dz .fn .b{font-size:14px;color:var(--soft);padding-top:1.4em}
+.dz .fr{font-size:.7em;line-height:0;margin:0 1px}.dz .fr a{border:0;color:#945C26}
+.dz .fns{border-top:1px solid var(--line);padding-top:1.4em;margin-top:1em}
+.dz .fnl{margin:0;padding:0;list-style:none;font-family:var(--sans);font-size:14px;line-height:1.8;color:var(--soft)}
+.dz .fnl li{margin:0 0 .6em}.dz .fnl b{color:#945C26;font-weight:600;margin-right:4px}.dz .fnl .bk{border:0;color:#945C26}
 .dz .fn h4{margin-top:0}
 .dzbar .in.solo,.dz.solo{width:min(720px,100% - 2*max(5vw,20px))}
 .dz.solo .r,.dzbar .in.solo{grid-template-columns:minmax(0,1fr)}
@@ -258,16 +262,40 @@ t.addEventListener('click',function(){set(!d.classList.contains('solo'),true)})}
 </script>'''
 
 
-def _md(blocks):
-    return markdown.markdown('\n\n'.join(b[2] for b in blocks), extensions=['tables', 'sane_lists'])
+# 对照页的脚注：两栏分开转，markdown 的 footnotes 扩展用不上（定义和引用常不在同一块，还会被当成链接定义），
+# 先把 [^n]: 定义从全文里摘出来，正文里的 [^n] 换成上标链接，注文放在页末同一栏。
+FNDEF = re.compile(r'(?m)^\[\^([^\]\s]+)\]:[ \t]*(.*(?:\n(?:[ \t]{2,}|\t)\S.*)*)\n?')
+FNREF = re.compile(r'\[\^([^\]\s]+)\]')
+
+
+def take_notes(md):
+    return FNDEF.sub('', md), [(m.group(1), m.group(2).strip()) for m in FNDEF.finditer(md)]
+
+
+def _md(blocks, side=None, keys=()):
+    h = markdown.markdown('\n\n'.join(b[2] for b in blocks), extensions=['tables', 'sane_lists'])
+    if side:
+        h = FNREF.sub(lambda m: (f'<sup class="fr"><a href="#{side}fn-{E(m.group(1))}" id="{side}fr-{E(m.group(1))}">{E(m.group(1))}</a></sup>'
+                                 if m.group(1) in keys else f'<sup class="fr">{E(m.group(1))}</sup>'), h)
+    return h
+
+
+def _notes(side, notes):
+    if not notes:
+        return ''
+    lis = ''.join(f'<li id="{side}fn-{E(k)}"><b>{E(k)}</b> '
+                  + re.sub(r'^<p>|</p>$', '', markdown.markdown(t, extensions=['sane_lists']).strip())
+                  + f' <a class="bk" href="#{side}fr-{E(k)}" aria-label="回到正文">↩</a></li>' for k, t in notes)
+    return f'<ol class="fnl">{lis}</ol>'
 
 
 def dz_page(slug, src_y, src_b, book, vol, parent, era, cb, pick, prev, nxt, notes, color, links=(), quiet=False):
     if HERE not in sys.path:
         sys.path.insert(0, HERE)
     import duizhao
-    ya = clean(open(os.path.join(SRC, src_y), encoding='utf-8').read())
-    yb = clean(open(os.path.join(SRC, src_b), encoding='utf-8').read())
+    ya, na = take_notes(clean(open(os.path.join(SRC, src_y), encoding='utf-8').read()))
+    yb, nb = take_notes(clean(open(os.path.join(SRC, src_b), encoding='utf-8').read()))
+    ka, kb = {k for k, _ in na}, {k for k, _ in nb}
     rows, pre, extra = duizhao.pair(ya, yb)
     bad = duizhao.check(rows)
     BAD[slug] = len(bad)
@@ -304,7 +332,7 @@ def dz_page(slug, src_y, src_b, book, vol, parent, era, cb, pick, prev, nxt, not
                 tb = f'<h{lv}>{E(r[2][2])}</h{lv}>' if r[2] else ''
                 out.append(f'<div class="r rh{" first" if not out else ""}"><div class="y">{ty}</div><div class="b">{tb}</div></div>')
             else:
-                out.append(f'<div class="r"><div class="y">{_md(r[1])}</div><div class="b">{_md(r[2])}</div></div>')
+                out.append(f'<div class="r"><div class="y">{_md(r[1], "y", ka)}</div><div class="b">{_md(r[2], "b", kb)}</div></div>')
     note = ''
     if pre:
         t = ''
@@ -341,6 +369,7 @@ def dz_page(slug, src_y, src_b, book, vol, parent, era, cb, pick, prev, nxt, not
 {note}
 {chr(10).join(out)}
 {fn}
+{f'<div class="r fns"><div class="y">{_notes("y", na)}</div><div class="b">{_notes("b", nb)}</div></div>' if na or nb else ''}
 </main>
 <div class="pn"><a href="{E(parent[0])}">← 回到{E(parent[1])}</a>{pv}{nx}</div>
 <footer class="ft"><p>原文是 CBETA 原文，只改为简体，不改底本用字。分段、标点和白话译文由 {E(MODEL)} 生成，白话只帮助读懂，不能代替原文；两栏由程序逐段对齐，未逐字校读。引文以 CBETA 为准。茶边读经（暂名）· 个人读书笔记，不是讲经说法。</p></footer>
