@@ -1,6 +1,6 @@
 # 把作者电脑上的讲义和现代阅读稿拷进仓库：python 工具/import.py <讲义根> <foss根> [--dry]
 #   讲义根：“2612 claude出品”，拷到 讲义/（保留原来的子文件夹和文件名，build.py 靠这些路径配对）
-#   foss根：“foss 现代格式”，只拷 .md/.txt，拷到 原文/
+#   foss根：“foss 现代格式”，只拷 .md/.txt 和图片（原文里引用的附图），拷到 原文/
 # --dry：只列出会拷什么、跳过什么，不动文件。先跑一遍 --dry 看清单，没问题再正式跑。
 # 拷的时候顺手把文字里的本机路径（C:\Users\某某\Desktop\…、file:///C:/Users/…）删到只剩 Desktop 以下那段，
 # 仓库公开后不留本机用户名；链接靠文件名配对（build.py），删前缀不影响。
@@ -28,12 +28,18 @@ SKIP_YW = {
     '佛法要领': '虚云老和尚的序还没定，先不放',
     '111提示词': '工作笔记，不是原文', '规划': '工作笔记，不是原文', '新建 文本文档': '工作笔记，不是原文',
     '整理记录': '工作笔记，不是原文', '导读标准': '工作笔记，不是原文',
+    'teacher-route': '工作笔记，不是原文', 'volume-structure': '工作笔记，不是原文', '进度': '工作笔记，不是原文',
+    '编制数据': '工作笔记，不是原文',
     '丹道': '丹道一门先不放', '阐幽': '丹道一门先不放', '中和集': '丹道一门先不放', '性命圭旨': '丹道一门先不放',
     '乐育堂': '丹道一门先不放', '修真': '丹道一门先不放', '丹经': '丹道一门先不放', '女丹': '丹道一门先不放',
     '女功': '丹道一门先不放', '入药镜': '丹道一门先不放', '灵源大道歌': '丹道一门先不放', '翠虚篇': '丹道一门先不放',
     '指玄': '丹道一门先不放', '规中指南': '丹道一门先不放',
 }
 TEXT = ('.html', '.htm', '.md', '.txt', '.css', '.js', '.json', '.svg')
+IMG = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg')
+# 指向本机盘符的图片（原文里偶有，如 D:/…/原书图像/T47p0537_01.gif）：图不在原文文件夹里，换成一句说明
+DRIVE_IMG = re.compile(r'!\[([^\]]*)\]\(<?[A-Za-z]:[\\/].*?([^/\\()]+)\.(?:gif|png|jpe?g|webp)>?\)', re.I)
+DRIVE = re.compile(r'(?<![A-Za-z])[A-Za-z]:(?:\\|/(?!/))')
 LOCAL = re.compile(r'(?:file:/{2,3})?[A-Za-z]:[\\/]+Users[\\/]+[^\\/"\'<>\s]+[\\/]+(?:Desktop[\\/]+)?', re.I)
 
 
@@ -52,7 +58,7 @@ def walk(src, dst, table, exts=None):
             p = os.path.join(r, f)
             rel = os.path.relpath(p, src)
             if exts and not f.lower().endswith(exts):
-                skipped.setdefault('不是 md/txt', []).append(rel)
+                skipped.setdefault('不是 md/txt/图片', []).append(rel)
                 continue
             w = why(rel, table)
             if w:
@@ -65,7 +71,8 @@ def walk(src, dst, table, exts=None):
             os.makedirs(os.path.dirname(q), exist_ok=True)
             if f.lower().endswith(TEXT):
                 s = open(p, encoding='utf-8', errors='surrogateescape').read()
-                t = LOCAL.sub('', s)
+                t = DRIVE_IMG.sub(lambda m: f'（原书附图 {m.group(2)}，未收，见 CBETA 原书）', s)
+                t = LOCAL.sub('', t)
                 cleaned += t != s
                 open(q, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(t)
             else:
@@ -91,7 +98,7 @@ def report(name, src, took, skipped, cleaned):
 
 
 for name, src, dst, table, exts in [('讲义', H, os.path.join(ROOT, '讲义'), SKIP_JY, None),
-                                    ('原文', F, os.path.join(ROOT, '原文'), SKIP_YW, ('.md', '.txt'))]:
+                                    ('原文', F, os.path.join(ROOT, '原文'), SKIP_YW, ('.md', '.txt') + IMG)]:
     report(name, src, *walk(src, dst, table, exts))
 
 if not DRY:  # 查一遍还有没有本机路径漏网
@@ -101,6 +108,6 @@ if not DRY:  # 查一遍还有没有本机路径漏网
             for f in fs:
                 if f.lower().endswith(TEXT):
                     s = open(os.path.join(r, f), encoding='utf-8', errors='surrogateescape').read()
-                    if re.search(r'Users[\\/]', s):
+                    if re.search(r'Users[\\/]', s) or DRIVE.search(s):
                         left.append(os.path.relpath(os.path.join(r, f), ROOT))
-    print(f'\n还含 Users\\ 字样的文件：{len(left)} 个', *left[:20], sep='\n  ')
+    print(f'\n还含本机路径（Users\\ 或盘符路径）的文件：{len(left)} 个', *left[:30], sep='\n  ')
