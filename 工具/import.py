@@ -3,7 +3,7 @@
 #   foss根：“foss 现代格式”，只拷 .md/.txt 和图片（原文里引用的附图），拷到 原文/
 # --dry：只列出会拷什么、跳过什么，不动文件。先跑一遍 --dry 看清单，没问题再正式跑。
 # 拷的时候顺手把文字里的本机路径（C:\Users\某某\Desktop\…、file:///C:/Users/…）删到只剩 Desktop 以下那段，
-# 仓库公开后不留本机用户名；链接靠文件名配对（build.py），删前缀不影响。
+# 仓库公开后不留本机用户名；链接靠文件名配对（build.py），删前缀不影响。现代阅读稿里指向本机文件的 md 链接只留文字。
 import os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +41,9 @@ IMG = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg')
 DRIVE_IMG = re.compile(r'!\[([^\]]*)\]\(<?[A-Za-z]:[\\/].*?([^/\\()]+)\.(?:gif|png|jpe?g|webp)>?\)', re.I)
 DRIVE = re.compile(r'(?<![A-Za-z])[A-Za-z]:(?:\\|/(?!/))')
 LOCAL = re.compile(r'(?:file:/{2,3})?[A-Za-z]:[\\/]+Users[\\/]+[^\\/"\'<>\s]+[\\/]+(?:Desktop[\\/]+)?', re.I)
+# 现代阅读稿里指向本机文件的 md 链接（[原论卷8 L114](<Documents/…/瑜伽师地论卷8.txt:114>)、[本卷目录](<00 本卷目录.md>)）只留文字；
+# 网址、页内锚点、图片不动
+MDLINK = re.compile(r'(?<!!)\[([^\]\n]+)\]\((?!https?:|#|mailto:)(?:<[^>\n]*>|[^)\s]*)(?:\s+"[^"\n]*")?\)')
 
 
 def why(rel, table):
@@ -73,6 +76,8 @@ def walk(src, dst, table, exts=None):
                 s = open(p, encoding='utf-8', errors='surrogateescape').read()
                 t = DRIVE_IMG.sub(lambda m: f'（原书附图 {m.group(2)}，未收，见 CBETA 原书）', s)
                 t = LOCAL.sub('', t)
+                if f.lower().endswith('.md') and exts:
+                    t = MDLINK.sub(r'\1', t)
                 cleaned += t != s
                 open(q, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(t)
             else:
