@@ -59,6 +59,8 @@ s.querySelector(".x-hide").addEventListener("click",function(){set(false,1)});
 document.querySelector(".x-show").addEventListener("click",function(){set(true,1)});
 document.addEventListener("click",function(e){if(!w.matches&&d.classList.contains("x-side-on")&&!s.contains(e.target)&&!e.target.closest(".x-show"))set(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!w.matches)set(false)});
+function fit(){var on=w.matches;try{if(localStorage.getItem("x-side")==="0")on=false}catch(e){}set(on)}
+if(w.addEventListener)w.addEventListener("change",fit);else if(w.addListener)w.addListener(fit);
 s.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&!w.matches&&(a.getAttribute("href")||"").charAt(0)==="#")set(false)});
 var on=s.querySelector("a.on");if(on)s.scrollTop=Math.max(0,on.offsetTop-s.clientHeight/3);
 var as=[].slice.call(s.querySelectorAll('a[href^="#"]'));if(!as.length)return;
