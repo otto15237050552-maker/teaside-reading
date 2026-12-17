@@ -30,6 +30,8 @@ run('gen_sub.py', OUT)         # 五时、论、宗门、旁通各页（要 site
 run('gen_prompts.py', OUT)     # 提示词页
 run('gen_updates.py', OUT)     # 数字数，更新记录页，首页"本周更新"
 run('inline_img.py' if SAMPLE else 'localize.py', OUT)
+if not SAMPLE:
+    run('gen_404.py', OUT)       # 404 页（Cloudflare 有它才不会把打错的网址都当首页）
 for f in ('r/_books.json', 'a-index.json'):  # 生成时用的清单（书目、讲义统计），不发布
     if os.path.exists(os.path.join(OUT, f)):
         os.remove(os.path.join(OUT, f))
