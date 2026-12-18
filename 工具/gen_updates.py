@@ -39,49 +39,25 @@ def dot(d):
 STATUS = ["AI 初稿", "已整理", "问题+解答"]
 
 
-def auto_books(u, listed):
-    """auto="books" 的一期：每部书一行，篇数、字数按这部书生成的阅读页数（前面几期列过的页不算）。"""
-    import json
-    p = os.path.join(OUT, "r", "_books.json")
-    if not os.path.exists(p):
-        return None
-    rows = []
-    for b in json.load(open(p, encoding="utf-8")):
-        hs = [f"r/{x['slug']}.html" for x in b["pages"]]
-        new = [h for h in hs if h not in listed]
-        if not new:
-            continue
-        dz = sum(1 for x in b["pages"] if x["dz"])
-        rows.append(dict(href=hs[0], t=b["t"], v=f"{len(new)} 篇" if len(hs) > 1 else "全文", g=b["era"],
-                         k=DZ if dz else "现代阅读", s="AI 初稿", set=None, c=len(new), n=sum(count(h) for h in new)))
-    return rows
-
-
 def npg(rows):
     return sum(r.get("c", 1) for r in rows)
 
 
-from updates import DZ
-_listed = {it[0] for u in UPDATES for it in u["items"]}
-for u in list(UPDATES):
-    if u.get("auto") == "books":
-        rows = auto_books(u, _listed)
-        if rows is None:  # 样站：没有全部阅读页，这一期不出
-            UPDATES.remove(u)
-            continue
-        u["rows"], u["chg"] = rows, []
-        u["n"] = sum(r["n"] for r in rows)
-for u in UPDATES:  # 按上架清单没进仓库的篇目（南师讲义等）不列
-    if u.get("auto"):
-        continue
+from updates import JY, WD
+SHOW = (JY, WD)  # 只列讲义和问题解答；原文、白话译文不提（12-18 定）
+for u in list(UPDATES):  # 按上架清单没进仓库的篇目（南师讲义等）不列
     gone = [it[0] for it in u["items"] if not os.path.exists(os.path.join(OUT, it[0]))]
     if gone:
         print(f'{u.get("date", "")}：{len(gone)} 篇这次没生成，不列：{gone[0]}' + (' 等' if len(gone) > 1 else ''))
-    u["items"] = [it for it in u["items"] if it[0] not in gone]
-    u["changed"] = [c for c in u.get("changed", []) if os.path.exists(os.path.join(OUT, c[0]))]
+    items = [it for it in u["items"] if it[0] not in gone and it[4] in SHOW]
+    changed = [c for c in u.get("changed", []) if c[0].startswith("a/") and os.path.exists(os.path.join(OUT, c[0]))]
+    if not items and not changed:  # 这一期没有讲义、问题解答可列，整期不出
+        print(f'第{u["no"]}期没有讲义、问题解答，不出')
+        UPDATES.remove(u)
+        continue
     u["rows"] = [dict(href=it[0], t=it[1], v=it[2], g=it[3], k=it[4], s=it[5], set=it[6] if len(it) > 6 else None,
-                      n=count(it[0])) for it in u["items"]]
-    u["chg"] = [dict(href=h, t=t, v=v, g=g, a=a, b=b) for h, t, v, g, a, b in u.get("changed", [])]
+                      n=count(it[0])) for it in items]
+    u["chg"] = [dict(href=h, t=t, v=v, g=g, a=a, b=b) for h, t, v, g, a, b in changed]
     u["n"] = sum(r["n"] for r in u["rows"])
 
 def chips(u):
@@ -136,7 +112,7 @@ trs = "".join(
 LOG = f'''<hr>
 <section id="log" class="band"><div class="read wide">
  <h2>更新记录</h2>
- <p>每周更新一次。每一期新增了哪些文章、各篇到了哪个状态（AI 初稿、已整理、问题+解答）、多少字，都记在这里；点期数看逐篇明细。</p>
+ <p>每周更新一次。每一期新增了哪些讲义和问题解答、各篇到了哪个状态（AI 初稿、已整理、问题+解答）、多少字，都记在这里；点期数看逐篇明细。</p>
  <table class="ul-t"><thead><tr><th>期次</th><th>内容</th><th class="r">新增篇</th><th class="r">字数</th><th class="r hm">累计</th></tr></thead>
  <tbody>{trs}</tbody></table>
  <p class="fn">字数按正文的汉字和中文标点计，不含页头、页脚和导航；讲义文末的原文附录不计。</p>
@@ -194,7 +170,7 @@ UPCSS = r'''
 page = f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>更新记录 · 茶边读经</title>
-<meta name="claude:search" content="茶边读经网站的更新记录：每周一期，逐篇列出新增文章的书名、卷次、所属、类型、状态和字数，并有每期合计。">
+<meta name="claude:search" content="茶边读经网站的更新记录：每周一期，逐篇列出新增的讲义和问题解答：书名、卷次、所属、类型、状态和字数，并有每期合计。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONT}
 <link rel="stylesheet" href="site.css"><style>{UPCSS}</style></head>
 <body>
@@ -203,7 +179,7 @@ page = f'''<!DOCTYPE html>
 <section class="band sand"><div class="uph">
  <p class="kick"><a href="index.html#log">首页 · 更新记录</a></p>
  <h1>更新记录</h1>
- <p class="tag">每周一期，逐篇记下新增了什么、到了哪个状态、多少字。</p>
+ <p class="tag">每周一期，逐篇记下新增了哪些讲义和问题解答、到了哪个状态、多少字。</p>
  <div class="nums"><div><b>{len(UPDATES)}</b>期</div><div><b>{NART:,}</b>篇</div><div><b>{wan(total)}</b>字</div></div>
 </div></section>
 <section class="band"><div class="ups">
