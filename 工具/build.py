@@ -663,13 +663,14 @@ HUB.update({
             '讲义一句一句读。九回，十八讲。',
         ]),
     'shaoshi': dict(
-        kick='宗门 · 菩提达摩', sub='一个达摩，八副面孔',
+        name='菩提达摩', kick='宗门 · 东土初祖', sub='一个达摩，八副面孔',
         intro=[
-            '少室是嵩山的少室山，相传达摩在那里面壁九年。《少室六门》收六篇，各叫一门：心经颂、破相论、二种入、安心法门、悟性论、血脉论。'
-            '讲义另外编进三篇也挂在达摩名下的：昙琳序本《略辨大乘入道四行观》，敦煌本《南天竺国菩提达摩禅师观门》和《无心论》。',
-            '实话先说在前头：能比较放心地算到达摩名下的，只有二种入（四行观）一篇。破相论就是神秀的《观心论》；观门、无心论是唐代的东西；'
-            '血脉论、悟性论还要晚。',
-            '所以讲义不按书里的门次走，按成书先后排成八站，最后一合，看每一副达摩的面孔是谁画的、治的是什么病。八站一合，三十五讲。',
+            '菩提达摩，禅门尊为东土初祖，史书多说他是南天竺人。最早提到他的是 547 年的《洛阳伽蓝记》，只有一个镜头：一位自称一百五十岁的西域老僧，'
+            '在洛阳永宁寺塔下合掌赞叹，一连几天。见梁武帝、面壁九年、只履西归，这些大家熟悉的故事，是后来的书一层一层添上去的，'
+            '到《指月录》里已经是完整的一套。',
+            '挂在他名下的文章，这里收了八篇。《少室六门》里有六篇：二种入、安心法门、破相论、悟性论、血脉论、心经颂；另外两篇是敦煌写本，'
+            '《达摩禅师观门》和《无心论》。能比较放心地算作他的，只有二种入，也就是四行观。破相论其实是神秀的《观心论》，别的几篇也都是后人写的。',
+            '讲义照成书的先后，一篇一篇地看：这副面孔是谁画的，他要治的是什么病。一共三十五讲。想先听他的故事，从《指月录》那一格进去。',
         ],
         # 用户 12-25 定：讲义、原文两种颜色，一篇一格，原文放在对应讲义的正下方；讲义是同一份，各格进到讲这一篇的第一讲。
         # (篇名, 一句话, 讲义页, [(原文名, 原文页)])，按讲义的先后排
@@ -685,7 +686,7 @@ HUB.update({
             ('悟性论', '少室第五门。寂灭为体，离相为宗；附五更夜坐偈。', 'shaoshi-17.html', [('悟性论', 'shaoshi-yw-04.html')]),
             ('血脉论', '少室第六门。以心传心，不立文字；若欲觅佛，须是见性。', 'shaoshi-24.html', [('血脉论', 'shaoshi-yw-05.html')]),
             ('心经颂', '少室第一门。《心经》一句一句拆开，三十七首颂。', 'shaoshi-32.html', [('心经颂', 'shaoshi-yw-01.html')]),
-            ('指月录 · 菩提达磨', '《指月录》茶边细读里讲达磨的那一讲，从这里读起。', f'{ZR.lec(ZR.first("初祖菩提达磨"))}.html',
+            ('指月录 · 菩提达磨', '他的故事：得法、见梁武帝、面壁、传法慧可。', f'{ZR.lec(ZR.first("初祖菩提达磨"))}.html',
              [('指月录原文', ZR.yuan(ZR.BY['初祖菩提达磨'][0]))]),
         ]),
     'caoshan': dict(
@@ -796,15 +797,15 @@ HUBCSS = r'''
 .hub .go{margin-top:auto;font-size:13px;color:var(--c)}
 .rd .intro p{margin:0 0 1.1em}
 @media (max-width:720px){.hub{grid-template-columns:1fr}}
-.pairs{--y:#4a6b58;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px;margin:18px 0 2.6em}
+.pairs{--y:#8f5f28;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px;margin:18px 0 2.6em}
 .pr{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .pr a{display:flex;flex-direction:column;gap:8px;border:0;padding:16px 18px 14px;color:var(--ink);text-decoration:none}
 .pr .jy{border-top:4px solid var(--c);background:#fbf0e8}
-.pr .yw{border-top:4px solid var(--y);background:#e9f0e9;gap:4px}
-.pr .ys{display:flex;flex-direction:column;background:#e9f0e9}
-.pr .yw+.yw{border-top:1px solid #c9d6ca}
+.pr .yw{border-top:4px solid var(--y);background:#faf0dc;gap:4px}
+.pr .ys{display:flex;flex-direction:column;background:#faf0dc}
+.pr .yw+.yw{border-top:1px solid #e8d8b8}
 .pr i,.key i{align-self:flex-start;font-style:normal;font-size:12px;line-height:1.6;letter-spacing:.08em;padding:0 9px;border-radius:3px;background:var(--c);color:#FFFEF2}
-.pr .yw i,.key .y{background:var(--y,#4a6b58)}
+.pr .yw i,.key .y{background:var(--y,#8f5f28)}
 .key i{align-self:center}
 .pr b{font-family:var(--serif);font-weight:500;font-size:19px;color:var(--head);line-height:1.45}
 .pr .yw b{font-size:16.5px}
@@ -891,7 +892,7 @@ def hub_page(slug, title, g, parts, go=None, chips=None):
     if h.get('chips0'):
         h['chips'] = h['chips0']
     c = COLOR[g]
-    book = title.split(' · ')[0]
+    book = h.get('name') or title.split(' · ')[0]  # 一页收了不止一部书的，用人名
     cards = ''.join(f'<a href="{E(u)}"><i>{E(tag)}</i><b>{E(t)}</b><small>{E(d)}</small><span class="go">进去 →</span></a>'
                     for u, t, tag, d in h['go'])
     intro = ''.join(f'<p>{E(x)}</p>' for x in h['intro'])
