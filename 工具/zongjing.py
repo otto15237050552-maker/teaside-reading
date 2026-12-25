@@ -98,45 +98,13 @@ def cn(n):
 
 
 # ---------- 页头：书名映在水里 ----------
-# ---------- 页头：深青的水，一百条金线是一百卷，水里一面金箔圆镜，书名写在镜子上 ----------
-# 用户 12-26 定：开头不要像素风，不要普通宋体字。书名和引文用 Yuji Boku（毛笔楷书，SIL Open Font License 1.1，
-# 见 zongjing-zi.OFL.txt），只取用到的字放在 zongjing-zi.woff2，直接写进页面；这款字没有简体，所以写作“宗鏡錄”。
+# ---------- 页头：上面留白，书名立在水边，下面是水和倒影 ----------
+# 用户 12-26 定：不要像素风；第二版（深青满铺＋金箔圆镜）压抑、太满，要回到第一版的留白和倒影，水画细，字居中，繁体也可以。
+# 字用朱雀仿宋（照宋版书的刻字，笔画清瘦；SIL Open Font License 1.1，见 zongjing-zi.OFL.txt），只取用到的字放在 zongjing-zi.woff2，直接写进页面。
+# 水面在 JS 里的 WATER（WebGL）现画；浏览器不支持时退回 CSS 的渐变和倒过来的字。
 def zi():
     with open(os.path.join(HERE, 'zongjing-zi.woff2'), 'rb') as f:
         return 'data:font/woff2;base64,' + base64.b64encode(f.read()).decode()
-
-
-def leaf(S=1200, n=5):
-    """镜面的金箔：一张张贴上去，每张深浅略不同，叠边有一道亮线，磨掉的小点露出底色 → data URI"""
-    import numpy as np
-    from PIL import Image
-    rng = np.random.default_rng(7)
-
-    def noise(cell):
-        k = int(S / cell) + 3
-        return np.asarray(Image.fromarray((rng.random((k, k)) * 255).astype('uint8')).resize((S, S), Image.BICUBIC), float) / 255 - .5
-    v = sum(noise(c * S / 1100) * w for c, w in ((420, .26), (160, .2), (60, .15), (22, .12), (8, .08), (3, .07)))
-    st = S / n
-    y, x = np.mgrid[0:S, 0:S]
-    gx, gy = x + noise(130) * 16 + noise(22) * 5 + 40, y + noise(130) * 16 + noise(22) * 5 + 70
-    ix = (gx // st).astype(int)
-    gy = gy + (ix % 2) * 18
-    iy = (gy // st).astype(int)
-    v += (rng.random((n + 4, n + 4)) - .5)[iy, ix] * .15
-    fx, fy = gx % st, gy % st
-    v += (np.exp(-fx / 3) + np.exp(-fy / 3)) * .13 * np.clip(.55 + noise(98) * 1.6, 0, 1) + ((fx < 14) | (fy < 14)) * .05
-    v += ((S - x) * .35 + (S - y) * .65) / S * .32 - .13
-    v = np.clip(.5 + v * .8, 0, 1)
-    pal = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in ('ab8648', 'c9a662', 'dabb7c', 'e7ce97', 'f3e2b8')], float)
-    q = v * (len(pal) - 1)
-    k = np.minimum(q.astype(int), len(pal) - 2)
-    t = (q - k)[..., None]
-    im = pal[k] * (1 - t) + pal[k + 1] * t
-    m = np.clip((noise(5) + noise(15) * .8 + noise(76) * .9 - 1.0) * 9, 0, 1)[..., None] * .5
-    im = im * (1 - m) + np.array([92, 70, 44]) * m + rng.normal(0, 2, (S, S, 1))
-    b = io.BytesIO()
-    Image.fromarray(im.clip(0, 255).astype('uint8')).save(b, 'WEBP', quality=74, method=4)
-    return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
 
 
 # ---------- 一百卷的水波 ----------
@@ -173,19 +141,20 @@ CSS = r'''
 .bar{padding-left:max(5vw,20px,calc(50% - 620px));padding-right:max(5vw,20px,calc(50% - 620px))}
 h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--head);margin:0}
 p{margin:0}
-.hero{--h:clamp(540px,100svh - 112px,800px);--r:min(var(--h)*.41,25vw);position:relative;overflow:hidden;background:#0b2427 radial-gradient(circle at 70% 50%,#184649 0,#10363a 38%,#081e21 100%);color:#e8cf9b}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .in{position:relative;z-index:0;height:var(--h)}
-.hero .kick{position:absolute;left:0;top:clamp(28px,4.4vw,56px);margin:0;color:#d9c391}
-.hero .kick a{color:inherit;border-color:rgba(232,207,155,.5)}
-.mj{position:absolute;right:2%;top:50%;width:calc(2*var(--r));height:calc(2*var(--r));margin-top:calc(-1*var(--r));border-radius:50%;background-size:cover;box-shadow:inset 0 0 0 1px rgba(255,240,205,.35);display:grid;place-items:center}
-.mj::before{content:"";position:absolute;z-index:-1;inset:calc(var(--r)*-.55);border-radius:50%;background:radial-gradient(closest-side,rgba(236,204,132,.26) 62%,rgba(236,204,132,.08) 81%,rgba(236,204,132,0))}
-.mj h1{position:relative;font-family:"zj",var(--serif);font-weight:400;font-size:calc(var(--r)*.485);line-height:1;letter-spacing:0;writing-mode:vertical-rl;color:#0c2629;white-space:nowrap}
-.mj span{position:absolute;left:calc(50% - var(--r)*.47);bottom:calc(var(--r)*.34);writing-mode:vertical-rl;font:400 calc(var(--r)*.052)/1.08 "zj",var(--serif);letter-spacing:.02em;background:#a63f22;color:#f3deaf;padding:.34em .26em;border-radius:2px}
-.vq{position:absolute;left:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:"zj",var(--serif);font-size:clamp(28px,3.1vw,46px);line-height:1.62;letter-spacing:.14em;color:#ecd6a5;margin-left:-.3em}
-.go{position:absolute;left:0;bottom:clamp(28px,4.4vw,56px);display:flex;flex-wrap:wrap;gap:12px}
-.go a{border:1px solid #d9b777;color:#f0ddb2;padding:9px 20px;font-size:15px;line-height:1.6;background:#0e2f32}
-.go a:first-child,.go a:hover,.go a:focus-visible{background:#e2c78b;color:#0c2629;border-color:#e2c78b}
+.hero{--h:clamp(540px,100svh - 112px,780px);--z:clamp(92px,13.9vw,204px);--w:59%;position:relative;overflow:hidden;color:#1b3638}
+.hero .sea0,.hero canvas{position:absolute;left:0;right:0;bottom:0;top:var(--w);width:100%;height:calc(100% - var(--w))}
+.hero canvas{opacity:0;transition:opacity .9s}.hero.gl canvas{opacity:1}
+.hero .sea0{background:linear-gradient(#fbfaec,#dfe9dd 12%,#b4cfc5 40%,#8ab3ab 72%,#6da09c)}
+.hero .in{position:relative;height:var(--h)}
+.hero .kick{position:absolute;left:0;right:0;top:clamp(26px,4.4vh,44px);margin:0;text-align:center}
+.hero h1{position:absolute;left:0;right:0;bottom:calc(100% - var(--w));margin:0 0 calc(var(--z)*-.045);text-align:center;font-family:"zj",var(--serif);font-weight:400;font-size:var(--z);line-height:1;letter-spacing:.2em;text-indent:.2em;color:#17302f;white-space:nowrap}
+.hero h1::after{content:attr(data-t);position:absolute;left:0;right:0;top:.93em;transform:scaleY(-1);opacity:.28;-webkit-mask:linear-gradient(transparent 10%,#000);mask:linear-gradient(transparent 10%,#000)}
+.hero.gl h1::after{content:none}
+.vq{position:absolute;right:0;bottom:calc(100% - var(--w) + 34px);writing-mode:vertical-rl;font-family:"zj",var(--serif);font-size:clamp(19px,1.65vw,24px);line-height:1.75;letter-spacing:.2em;color:#2c4a4b}
+.go{position:absolute;left:0;right:0;bottom:clamp(26px,4.6vh,46px);display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.go a{border:1px solid #164a4d;background:#164a4d;color:#FFFEF2;padding:9px 22px;font-size:15px;line-height:1.6}
+.go a+a{background:rgba(255,254,242,.72);color:#17302f;border-color:rgba(23,48,47,.55)}
+.go a:hover,.go a:focus-visible{background:#FFFEF2;color:var(--c);border-color:#FFFEF2}
 .sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .sec .in{display:flex;gap:0 30px;overflow-x:auto;scrollbar-width:none}
 .sec a{flex:none;border:0;border-bottom:2px solid transparent;color:var(--soft);font-size:15px;padding:12px 0 10px}
@@ -312,11 +281,10 @@ html{scroll-padding-top:70px}
 }
 @media(max-width:1000px){.pt .mn{grid-template-columns:minmax(0,1fr)}.pt details{margin-top:28px}.lb a{font-size:0;padding:4px 0 0 6px}.lb a b{font-size:18px}}
 @media(max-width:760px){
-.hero{--h:auto;--r:min(41vw,190px)}
-.hero .in{padding:22px 0 26px}.hero .kick,.vq,.go,.mj{position:relative;inset:auto;transform:none;margin:0}
-.mj{margin:26px auto 30px}
-.vq{writing-mode:horizontal-tb;font-size:25px;line-height:1.55;letter-spacing:.12em;text-align:center}
-.go{margin-top:20px;justify-content:center}.go a{padding:8px 16px}
+.hero{--h:min(600px,100svh - 60px);--z:min(25.5vw,120px);--w:57%}
+.hero h1{letter-spacing:.1em;text-indent:.1em}
+.vq{right:0;left:0;bottom:auto;top:76px;writing-mode:horizontal-tb;text-align:center;font-size:18px;line-height:1.8;letter-spacing:.24em;text-indent:.24em}
+.go a{padding:8px 17px}
 .yy section{grid-template-columns:minmax(0,1fr);gap:16px}
 .st ul,.nt{grid-template-columns:minmax(0,1fr)}
 .c3{height:auto;grid-template-columns:60.5fr 32.5fr 7fr}.c3 a{font-size:16px;padding:8px 9px;min-height:64px}
@@ -341,24 +309,44 @@ FRAME = ('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">'
 CSS = CSS.replace('FRAME', 'url("data:image/svg+xml,' + FRAME.replace('"', "'").replace('#', '%23') + '")', 1)
 
 JS = r'''
-{const h=document.querySelector('.hero'),c=h.querySelector('canvas'),x=c.getContext('2d'),mj=h.querySelector('.mj'),N=100,S=26;
-let W,H,cx,cy,R,tx,on=true,last=0;
-const size=()=>{const d=Math.min(devicePixelRatio||1,2),b=h.getBoundingClientRect(),m=mj.getBoundingClientRect();W=b.width;H=b.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-R=m.width/2;cx=m.left-b.left+R;cy=m.top-b.top+R;
-tx=['.kick','.vq'].map(q=>{const e=h.querySelector(q).getBoundingClientRect();return[(e.left+e.right)/2-b.left,(e.top+e.bottom)/2-b.top,e.width/2+46,e.height/2+26]})};
-const f=(X,y,s)=>Math.sin(X*.0105+y*.021+s*.5)*Math.sin(X*.0037-y*.013+s*.23)*1.15+Math.sin(X*.019-y*.031-s*.37)*.42+Math.sin(X*.0061+y*.047+s*.31)*.5;
-// 一百条线，一卷一条：迎光的一面亮，靠近镜子的也亮，字底下淡下去
-const draw=s=>{x.clearRect(0,0,W,H);x.lineWidth=1.05;const gap=H*1.06/N,A=gap*2.6;
-for(let i=0;i<N;i++){const y=(i+.5)*gap-H*.03,g=x.createLinearGradient(0,0,W,0);
-for(let k=0;k<=S;k++){const X=k/S*W;let a=.3+Math.max(0,f(X+14,y,s)-f(X-14,y,s))*.75+.1*Math.sin(X*.004+y*.01);
-a*=1+.9*Math.exp(-Math.max(0,Math.hypot(X-cx,y-cy)-R)/(R*.4));
-for(const[u,v,p,q]of tx)a*=1-.82*Math.exp(-(((X-u)/p)**4+((y-v)/q)**4));
-a=Math.max(.04,Math.min(.95,a));g.addColorStop(k/S,`rgba(${222+a*20|0},${184+a*30|0},${118+a*50|0},${a.toFixed(3)})`)}
-x.strokeStyle=g;x.beginPath();for(let X=-6;X<=W+6;X+=6)x.lineTo(X,y+A*f(X,y,s));x.stroke()}};
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const tick=t=>{if(on&&!document.hidden&&t-last>40){last=t;draw(3+t/3800)}requestAnimationFrame(tick)};
-size();draw(3);new ResizeObserver(()=>{size();draw(3+last/3800)}).observe(h);
-new IntersectionObserver(e=>on=e[0].isIntersecting).observe(h);if(!still)requestAnimationFrame(tick)}
+(async()=>{ // 页头的水：近处波大，远处平；映着天光和书名的倒影；手划过去有涟漪
+const h=document.querySelector('.hero'),c=h.querySelector('canvas'),g=c.getContext('webgl',{alpha:false,antialias:false});if(!g)return;
+const FS=`precision highp float;uniform vec2 R;uniform float T,P;uniform sampler2D I;uniform vec4 D[6];
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y)-.5;}
+float wave(vec2 p){float t=T*.22;return n(p*vec2(.55,1.)+vec2(t*.7,t))*1.+n(p*vec2(1.2,2.1)+vec2(-t*.9,t*1.3)+7.)*.42+n(p*vec2(2.6,4.6)+vec2(t*1.2,-t*1.6)+19.)*.15+n(p*vec2(6.,9.)+vec2(-t*1.8,t*2.2)+31.)*.045;}
+void main(){vec2 q=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/P;float W=R.x/P,H=R.y/P;float d=q.y/H;
+float z=1./(d*1.5+.16);vec2 p=vec2((q.x-W*.5)*.0062*z,z*5.6);
+float e=.08;float a=wave(p),sx=(wave(p+vec2(e,0))-a)/e,sy=(wave(p+vec2(0,e))-a)/e;
+vec2 dr=vec2(0);for(int i=0;i<6;i++){vec4 k=D[i];float t=T-k.z;if(k.w>0.&&t>0.&&t<6.){vec2 v=vec2(q.x-k.x,(q.y-k.y)*(2.6-1.1*d));float r=length(v),f=r-t*46.;float m=exp(-f*f/260.)*exp(-t*.75)*k.w;float s=cos(f*.32)*m;dr+=s*v/max(r,1.);}}sx+=dr.x*1.5;sy+=dr.y*1.5;
+float near=smoothstep(0.,.55,d);
+vec3 col=mix(vec3(.984,.98,.925),vec3(.86,.905,.855),smoothstep(0.,.13,d));col=mix(col,vec3(.69,.80,.765),smoothstep(.06,.42,d));col=mix(col,vec3(.52,.685,.66),smoothstep(.34,.78,d));col=mix(col,vec3(.40,.59,.58),smoothstep(.7,1.08,d));
+float s=sy*.62+sx*.2;float amp=mix(.03,.15,near);
+col+=(vec3(.99,.985,.94)-col)*smoothstep(0.,1.5,s)*mix(.34,.6,near);col-=vec3(.15,.09,.085)*smoothstep(0.,1.5,-s)*mix(.35,.85,near);
+float gl=smoothstep(.75,1.5,s+a*.4);col=mix(col,vec3(1.,.998,.965),gl*.22*near);
+float Y=7.5*log(1.+5.*d),X=q.x*.0055;vec2 o=vec2(n(vec2(X,Y-T*.32))*mix(5.,40.,d)+n(vec2(X*2.3+9.,Y*2.2+T*.45))*mix(1.5,15.,d),n(vec2(X*1.6+5.,Y*1.3-T*.3))*mix(1.,22.,d))+dr*mix(5.,14.,d);float m=0.,w=0.;float bl=mix(1.6,10.,d);
+for(int i=-4;i<=4;i++){float f=float(i)/4.;float k=1.-f*f*.8;vec2 u=vec2(q.x+o.x+f*bl*.35,q.y*1.02+o.y+f*bl);m+=texture2D(I,vec2(u.x/W,u.y/H)).r*k*step(0.,u.y);w+=k;}
+m/=w;float fade=mix(.8,.0,smoothstep(.0,.86,d));col=mix(col,vec3(.085,.215,.22),m*fade);
+col+=(h2(gl_FragCoord.xy)-.5)/200.;gl_FragColor=vec4(col,1.);}`;
+const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.warn(g.getShaderInfoLog(o));return o};
+const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return;g.useProgram(pr);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(pr,0,'a');g.vertexAttribPointer(g.getAttribLocation(pr,'a'),2,g.FLOAT,false,0,0);
+const U=k=>g.getUniformLocation(pr,k),uR=U('R'),uT=U('T'),uP=U('P'),uD=U('D[0]'),drops=new Float32Array(24);let di=0,on=true,last=0,t0=0;
+await document.fonts.load('100px zj','宗鏡錄');g.bindTexture(g.TEXTURE_2D,g.createTexture());
+for(const[k,v]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,v);
+const size=()=>{const b=c.getBoundingClientRect();if(b.width<2||b.height<2)return;const d=Math.min(devicePixelRatio||1,b.width>1500?1.25:2);c.width=Math.round(b.width*d);c.height=Math.round(b.height*d);g.viewport(0,0,c.width,c.height);
+// 书名照着页面上的位置画进一张小图，上下翻过来，给水面当倒影
+const k=document.createElement('canvas'),x=k.getContext('2d'),q=Math.min(2,d);k.width=Math.min(4096,b.width*q);k.height=Math.ceil(b.height*q);const kx=k.width/b.width;x.fillStyle='#000';x.fillRect(0,0,k.width,k.height);x.setTransform(kx,0,0,-q,0,0);
+const s=h.querySelector('h1'),fs=parseFloat(getComputedStyle(s).fontSize);x.font=`${fs}px zj`;x.fillStyle='#fff';const as=x.measureText('宗').fontBoundingBoxAscent;
+for(const e of s.children){const r=e.getBoundingClientRect();x.fillText(e.textContent,r.left-b.left,r.top+as-b.top)}
+g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,k);g.uniform2f(uR,c.width,c.height);g.uniform1f(uP,d)};
+const draw=t=>{g.uniform1f(uT,t);g.uniform4fv(uD,drops);g.drawArrays(g.TRIANGLES,0,3)};
+const drop=(x,y,f)=>{drops.set([x,y,t0,f],di*4);di=(di+1)%6};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let auto=2.2;
+const tick=t=>{requestAnimationFrame(tick);if(!on||document.hidden||t-last<30)return;last=t;t0=20+t/1000;if(t/1000>auto){auto=t/1000+6;drop(c.clientWidth*(.3+Math.random()*.4),c.clientHeight*(.3+Math.random()*.35),.8)}draw(t0)};
+size();draw(20);h.classList.add('gl');c.addEventListener('webglcontextlost',()=>{h.classList.remove('gl');on=false});new ResizeObserver(()=>{size();draw(t0||20)}).observe(c);new IntersectionObserver(e=>on=e[0].isIntersecting).observe(h);
+if(!still){let lx=0,ly=0;h.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(y>8&&Math.hypot(x-lx,y-ly)>70){lx=x;ly=y;drop(x,y,.7)}});requestAnimationFrame(tick)}
+})();
 {const cap=e=>{const a=e.target.closest('.bx a');if(!a)return;const c=a.closest('.rt').querySelector('.cap');c.textContent=a.closest('li').dataset.s};
 const back=e=>{const r=e.target.closest('.rt');if(!r||r.contains(e.relatedTarget))return;r.querySelector('.cap').textContent=''};
 for(const t of['mouseover','focusin'])document.addEventListener(t,cap);for(const t of['mouseout','focusout'])document.addEventListener(t,back);
@@ -434,12 +422,12 @@ def page():
 <title>宗镜录 · 茶边读经</title>
 <meta name="claude:search" content="《宗镜录》一百卷的引言和全书地图：三章、十部，一个疑问接着一个疑问。每一卷有讲义和原文，排成小方块，点开就读。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONT}
-<style>{RCSS}{CSS}@font-face{{font-family:zj;src:url({zi()}) format("woff2");font-display:block}}.mj{{background-image:url({leaf()})}}</style></head>
+<style>{RCSS}{CSS}@font-face{{font-family:zj;src:url({zi()}) format("woff2");font-display:block}}</style></head>
 <body>
 <nav class="bar"><a class="nm" href="../index.html">茶边读经</a><a href="../zong.html">宗门</a><a href="../index.html#map">目录地图</a></nav>
-<header class="hero g"><canvas aria-hidden="true"></canvas><div class="in">
+<header class="hero g"><div class="sea0"></div><canvas aria-hidden="true"></canvas><div class="in">
 <p class="kick"><a href="../zong.html">宗门</a> · 永明延寿 集 · 一百卷</p>
-<div class="mj"><h1 aria-label="宗镜录">宗鏡錄</h1><span aria-hidden="true">永明<br>延壽</span></div>
+<h1 aria-label="宗镜录" data-t="宗鏡錄"><span>宗</span><span>鏡</span><span>錄</span></h1>
 <p class="vq" aria-label="举一心为宗，照万法如镜">舉一心為宗<br>照萬法如鏡</p>
 <p class="go"><a href="#yin">从引言读起</a><a href="#map">直接选一卷</a></p>
 </div></header>
