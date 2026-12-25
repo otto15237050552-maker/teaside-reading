@@ -18,13 +18,16 @@ from md2html import clean, drop_nanshi, CSS as RCSS
 import split as SP
 import split_cha as SPC
 import split_gen as SPG
+import split_zy as SPZ
 import side as SD
+import juan as JU
+from media import externalize
 
 # 拆成多页的讲义：总入口（简介）、讲义首页（地图）、每讲一页、原文目录和原文各篇。用户 12-15 定，先做永嘉集（split.py）；
 # 12-16 定现有的宗门讲义都这样拆，先做茶边细读十份（split_cha.py）；南师讲法专题先不动
 # 版式各异的传心法要带读、宛陵录、顿悟要门、佛法要领另有适配（split_gen.py）；传心法要喝茶细读、功勋五位本来就轻，不拆
 SPLIT = {'yongjia', 'linji', 'erzu', 'yunmen', 'daoxin', 'shaoshi', 'caoshan', 'zuishang', 'dongshan', 'baizhang', 'mazu',
-         'chuanxin', 'wanling', 'dunwu', 'fofa'}
+         'chuanxin', 'wanling', 'dunwu', 'fofa', *SPZ.SLUGS}  # 指月录茶边细读五册（12-25）另有适配 split_zy.py
 # 样站（Claude artifact）一个版本最多 512 个文件，全拆放不下。用户 12-16 定：仍一讲一页，样站先拆最重的几份，
 # 下面这些暂时整本一页（带原文附录）；正式网站（make.py 不带 --sample）全拆
 SAMPLE_WHOLE = {'baizhang', 'zuishang', 'daoxin', 'chuanxin', 'wanling', 'dunwu', 'erzu', 'mazu'} if '--sample' in sys.argv else set()
@@ -37,7 +40,7 @@ SIDE1 = {
     'gongxun': dict(toc=r'<nav class="toc" aria-label="章节">', hide='nav.toc>a{display:none!important}'),
     'fofa': dict(toc=r'<nav class="dh"[^>]*>', grp=r'<div class="dy">\s*<h3>', hide='nav.dh{display:none!important}'),
 }
-OWN_YW = {'yongjia'}  # 讲义里自带全书原文，不另配 foss 原文
+OWN_YW = {'yongjia', *SPZ.SLUGS}  # 讲义里自带全书原文，不另配 foss 原文
 SPLIT_MAP = {}  # slug → 锚点表，别的讲义链到 yongjia.html#l05 这类地方时改到对应分页
 
 E = html.escape
@@ -55,8 +58,16 @@ SETS = {
     "lengyan": ("楞严经宗通", "楞严经宗通", "方等时", "曾凤仪《楞严经宗通》精选十七段精读，每段文末附所讲各课的经文和《宗通》原文。"),
     "jingang": ("金刚经宗通", "金刚经宗通", "般若时", "曾凤仪《金刚经宗通》精读二十五讲，每讲文末附所讲各篇原文。"),
     "yuqie": ("瑜伽师地论", "瑜伽师地论", "论 · 唯识", "卷一至卷五、卷三十五、卷三十六的讲义，每卷文末附本卷原文。"),
+    "zongjing": ("宗镜录", "宗镜录", "宗门", "永明延寿集，一百卷。每卷一份讲义，照原文次序一段不跳：先贴原文，再给白话，再一句一句讲。"),
+    "dazhidu": ("大智度论", "大智度论", "论 · 中观", "龙树造、鸠摩罗什译，一百卷。已有卷一至卷五十和卷一百的讲义，照原文次序一段不跳：先贴原文，再给白话，再一句一句讲。"),
     "cantongqi": ("参同契阐幽", "参同契阐幽", "丹道", "朱元育《参同契阐幽》精读：第零讲象数工具箱，第一至二十三讲逐章读，每讲文末附所讲章节的经文和阐幽。"),
 }
+# 一卷一份讲义、站上又已有原文白话对照页的套（12-25 上站）：对照页和讲义按卷互相链。全站同一部原文只留一份，讲义不另附原文。
+#   讲义都是各自设计的长页，图和字体嵌在页面里，生成时拆成单独文件（media.py）；页面自带的配色、日夜切换照原样保留（KEEP）
+DZ_OF = {'zongjing': 'zm-zongjing-{:03d}', 'dazhidu': 'br-zhidu-{:03d}'}
+KEEP = set(DZ_OF)
+# 个别页面自带的顶栏固定在最上面，会盖住站内顶栏，改成往下滚了才贴顶
+TWEAK = {'dazhidu-043': '<style>body>.gong{position:sticky;margin-bottom:-52px}</style>'}
 # 暂不上站的套（讲义照样配对，但不生成页面）。cantongqi：用户 12-15 定，内容仍要商榷，目录地图里只留条目
 HOLD = {'cantongqi'}
 
@@ -96,6 +107,7 @@ SINGLE = {
     "百丈怀海-茶边细读-全十二回.html": ("baizhang", "百丈怀海 · 茶边细读", "宗门"),
     "顿悟要门带读.html": ("dunwu", "顿悟要门 · 带读", "宗门"),
     "马祖语录_茶边细读_全八回.html": ("mazu", "马祖语录 · 茶边细读", "宗门"),
+    **{f"指月录茶边细读 · {v[0]}.html": (p, f"指月录{v[0]} · 茶边细读", "宗门") for p, v in zip(SPZ.SLUGS, SPZ.VOLS)},
 }
 
 # 讲义里指向 claude.ai 的链接 → 站内讲义
@@ -106,7 +118,9 @@ ART = {"8ETAAhw3Q8LEH8zXEgJVQB": "dongshan", "8BGZyUpw2pejXzbhfBWnta": "linji", 
        "5775dBcDpmspN92XR6GXcY": "jieshenmi-1", "1AhonKCtnHfZVToUDjD9cU": "erzu", "GTKkgMzHhKrMC6eD8tfCdL": "zuishang",
        "XydF13RpDQjRZ8FVvMqr77": "zhonglun-3", "VmP8pWJpxba9ZnZ2oqg9UZ": "daoxin", "KrMNzVxPcHbBtYH37BAEe1": "jieshenmi-2",
        "CeJtKx7pmtFrjBFMzoM5M1": "jieshenmi-3", "VkL626TFmRVv27TfV2LtN3": "jingangzhu", "ECDzoFLcSY4GyhsdpzHh7e": "jieshenmi-4",
-       "ArzooFWDiEii1mNHQLDisz": "yuqie-5", "6bEsQTnrZdYQKMWNHRh9NR": "baozang", "71KZmAnypaB9d4dP833WTw": "yuqie-3"}
+       "ArzooFWDiEii1mNHQLDisz": "yuqie-5", "6bEsQTnrZdYQKMWNHRh9NR": "baozang", "71KZmAnypaB9d4dP833WTw": "yuqie-3",
+       "MawsVh4BD5hVVWGNGJgzQH": "zhiyue-juan1", "8HEpd3pJVtVeyoTtCACRd5": "zhiyue-juan2", "BXJgT8gJLYKqxnXQr7jKvA": "zhiyue-juan3",
+       "Up193e5VTVgRwFoL6MJPsi": "zhiyue-juan4", "DZegQBeKTYvw4MenY154bf": "zhiyue-juan5"}
 
 HAN = re.compile(r'[㐀-䶿一-鿿豈-﫿，。、；：？！“”‘’（）《》〈〉「」『』…—·]')
 
@@ -137,6 +151,13 @@ def meta(rel):
         cn = re.search(r'卷([一二三四五六七八九十]+)', name).group(1)
         n = cn2int(cn)
         return f"yuqie-{n}", k, f"卷{cn}{'研读讲义' if '研读' in name else '讲义'}", g, (1, n, 0)
+    if k in DZ_OF:  # 宗镜录卷001 茶边细读 / 宗镜录卷088讲读·画在天上的台阶（全二十四讲） / 大智度论卷一百讲读·灯递到你手里…
+        d = re.search(r'卷(\d+|一百)', name).group(1)
+        n = 100 if d == '一百' else int(d)
+        kind = next((x for x in ('讲读', '逐段细读') if x in name), '茶边细读')
+        t = re.search(r'讲读·([^（(]+)|-(灯灯相续)', stem)
+        t = next((x for x in t.groups() if x), '') if t else ''
+        return f"{k}-{n:03d}", k, f"卷{'一百' if n == 100 else cnum(n)} · {t or kind}", g, (1, n)
     if k == "lengyan":
         n = int(re.search(r'第(\d+)段', name).group(1))
         return f"lengyan-{n:02d}", k, f"第 {n} 段精读", g, (1, n)
@@ -150,8 +171,10 @@ def _txt(x):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
 
 
-def subtitle(s, k, lesson):
+def subtitle(s, k, lesson, n=0):
     """套目录页每讲下面的一行小字：从讲义的 h1 和 h1 下面一行里取本讲讲什么。"""
+    if k in DZ_OF:
+        return JU.about(s, k, n)
     m = re.search(r'<h1[^>]*>(.*?)</h1>(.{0,4000})', s, re.S | re.I)
     if not m or not lesson:
         return ''
@@ -520,6 +543,14 @@ body{background:#FFFEF2;color:#333333;-webkit-font-smoothing:antialiased;overflo
 img{max-width:100%;height:auto}
 </style>"""
 
+# 页面自带配色照原样保留（KEEP）时用：只留顶栏、页脚、宽表格的样式，不改讲义自己的颜色变量和底色
+BAR_KEEP = re.sub(r'(?m)^(?:html:root|html|body|img)\{.*\n', '', BAR_CSS)
+BAR_KEEP += """<style id="x-jn-css">.x-jn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin:0;padding:20px max(5vw,20px);background:#FFFEF2;border-top:1px solid #DCDAD0;
+ font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;letter-spacing:.03em;position:static}
+.x-foot{max-width:none!important;width:auto!important;margin:0!important;border-radius:0!important}.x-foot p{max-width:none!important;text-align:left!important}
+body{overflow-x:clip}
+.x-jn a{color:#252525;text-decoration:none;border-bottom:1px solid #DCDAD0}.x-jn a:hover{border-bottom-color:#1A1A1A}</style>"""
+
 WRAP_JS = """<script>{for(const t of document.querySelectorAll('table')){if(t.closest('#x-apx'))continue;const p=t.parentElement;if(!p)continue;const o=getComputedStyle(p).overflowX;if(o==='auto'||o==='scroll')continue;const w=document.createElement('div');w.className='x-scroll';p.insertBefore(w,t);w.appendChild(t)}}</script>"""
 
 FOOT = """<footer class="x-foot"><p>茶边读经（暂名）· 个人读书笔记，不是讲经说法 · 引文以 CBETA 为准 · <a href="../index.html#map">回到目录地图</a></p></footer>"""
@@ -527,12 +558,12 @@ FOOT = """<footer class="x-foot"><p>茶边读经（暂名）· 个人读书笔�
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">'
 
 
-def wrap(s, title, bar, tail):
+def wrap(s, title, bar, tail, keep=False):
     t = f'<title>{E(title)} · 茶边读经</title>'
     has_title = re.search(r'<title[^>]*>.*?</title>', s, re.S | re.I)
     if has_title:
         s = re.sub(r'<title[^>]*>.*?</title>', lambda m: t, s, count=1, flags=re.S | re.I)
-    head = FONT + BAR_CSS + ('' if has_title else t)
+    head = FONT + (BAR_KEEP if keep else BAR_CSS) + ('' if has_title else t)
     if re.search(r'</head>', s, re.I):
         s = re.sub(r'</head>', lambda m: head + '</head>', s, count=1, flags=re.I)
     else:
@@ -563,6 +594,7 @@ SETCSS = r'''
 .ls a:hover{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .ls small{flex:1 1 100%;font-size:13px;line-height:1.6;color:var(--soft)}
 .ls .tg{margin-left:auto;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 9px;color:var(--soft);white-space:nowrap}
+.ls .tg a{font:inherit;color:inherit}
 .rd h2.sh{font-size:20px;margin:0 0 .6em;border:0;padding:0}
 '''
 
@@ -720,6 +752,20 @@ HUB.update({
         ]),
 })
 
+HUB['zhiyue'] = dict(
+    kick='宗门 · 指月录', sub='茶边细读 · 卷一至卷五',
+    intro=[
+        '《指月录》三十二卷，明代常熟人瞿汝稷编。他是个做官的读书人，不是和尚，从小爱读禅宗的书，读到痛快的地方就动手抄下来，'
+        '抄了二十年，到万历二十三年（1595）攒成这一部。它论出身是一个读书人的读书笔记，后来成了明清两代读书人案头最常见的一部禅书。',
+        '全书从过去七佛讲起，一路排到南宋的大慧宗杲。洞山、曹山、云门、临济这些人，嘴里动不动就是“世尊拈花”“维摩默然”“达磨不识”，'
+        '好像人人都知道。这些话背后站着一批更老的故事，就在头五卷里：七佛和世尊是种子，应化圣贤是四周的土和水，西天祖师是根，'
+        '东土祖师是主干，到南岳、青原、马祖、石头，树开始分叉。',
+        '讲义五卷五册，回数和讲数连着排，七十六回、一百五十二讲。照原书次序走，原文一段不少，每一讲先念原文，再拿家常话慢慢说透。'
+        '每册另有课程地图、随手查的字词，和本卷的原文全文。',
+    ],
+    also=('zhiyue-juan1-yw.html', '只看原文？从卷一原文读起，左侧目录可以按人直达 →'),
+)
+
 HUBCSS = r'''
 .hub{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:14px;margin:6px 0 1.2em}
 .also{margin:0 0 2.6em;font-size:14px}.also a{color:var(--c)}
@@ -814,7 +860,7 @@ def hub_page(slug, title, g, parts, go=None, chips=None):
 <h2 class="sh">简介</h2>
 <div class="intro">{intro}</div>
 <h2 class="sh">从这里进去</h2>
-<div class="hub" style="--n:{len(h['go'])}">{cards}</div>
+<div class="hub" style="--n:{min(len(h['go']), 3)}">{cards}</div>
 {f'<p class="also"><a href="{E(h["also"][0])}">{E(h["also"][1])}</a></p>' if h.get('also') else ''}
 </main>
 <footer class="ft"><p>讲义由 AI 生成，是 AI 初稿，未经逐字校订。引文以 CBETA 为准。茶边读经（暂名）· 个人读书笔记，不是讲经说法。</p></footer>
@@ -828,12 +874,17 @@ def set_page(k, rows):
     books = [r for r in rows if r['sort'][0] == 0]
     napx = sum(r['npc'] for r in rows)
 
+    word = '卷' if k in DZ_OF else '讲'
+
     def li(r):
+        if k in DZ_OF:
+            tag = f'<a href="../r/{DZ_OF[k].format(r["sort"][1])}.html">原文 · 白话对照</a>'
+            return f'<li><a href="{r["slug"]}.html">{E(r["title"])}</a><span class="tg">{tag}</span><small>{E(r["sub"])}</small></li>'
         tag = (f'附原文 {r["npc"]} 篇' if r['npc'] else ('原文见阅读底本' if r['set'] == 'yuanjue' and r['sort'][0] == 1 else ''))
         sub = f'<small>{E(r["sub"][:90])}</small>' if r['sub'] else ''
         return f'<li><a href="{r["slug"]}.html">{E(r["title"])}</a>{f"<span class=tg>{tag}</span>" if tag else ""}{sub}</li>'
 
-    chips = f'<span class="f">讲义 {len(lessons)} 讲</span>' + (f'<span>全书 {len(books)} 篇</span>' if books else '') + \
+    chips = f'<span class="f">讲义 {len(lessons)} {word}</span>' + (f'<span>全书 {len(books)} 篇</span>' if books else '') + \
             (f'<span>附原文 {napx} 篇</span>' if napx else '') + '<span class="s">AI 初稿</span>'
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -850,10 +901,27 @@ def set_page(k, rows):
 </div></header>
 <main class="rd">
 {f'<h2 class="sh">全书</h2><ol class="ls">' + ''.join(li(r) for r in books) + '</ol>' if books else ''}
-<h2 class="sh">逐讲</h2><ol class="ls">{''.join(li(r) for r in lessons)}</ol>
+<h2 class="sh">逐{word}</h2><ol class="ls">{''.join(li(r) for r in lessons)}</ol>
 </main>
-<footer class="ft"><p>讲义由 AI 生成，是 AI 初稿，未经逐字校订。附录原文取自“现代阅读版”，引文以 CBETA 为准。茶边读经（暂名）· 个人读书笔记，不是讲经说法。</p></footer>
+<footer class="ft"><p>讲义由 AI 生成，是 AI 初稿，未经逐字校订。{"" if k in DZ_OF else "附录原文取自“现代阅读版”，"}引文以 CBETA 为准。茶边读经（暂名）· 个人读书笔记，不是讲经说法。</p></footer>
 </body></html>'''
+
+
+def link_dz(OUT, k, rows):
+    """原文白话对照页 r/ 上补一枚『本卷讲义』，和讲义按卷互相链"""
+    n = 0
+    for r in rows:
+        p = os.path.join(OUT, 'r', DZ_OF[k].format(r['sort'][1]) + '.html')
+        if not os.path.exists(p):
+            print(f'{r["slug"]}: 没有对照页 {os.path.basename(p)}')
+            continue
+        s = open(p, encoding='utf-8').read()
+        a = f'<a class="jy" href="../a/{r["slug"]}.html">本卷讲义 →</a>'
+        s = re.sub(r'<a class="jy" .*?</a>', '', s)
+        s, c = re.subn(r'(<div class="chips">.*?)(</div>)', lambda m: m.group(1) + a + m.group(2), s, count=1, flags=re.S)
+        n += c
+        open(p, 'w', encoding='utf-8').write(s)
+    print(f'{k}: {n} 个对照页补上讲义链接')
 
 
 def main():
@@ -879,7 +947,7 @@ def main():
     for rel in rels:
         slug, k, title, g, sort = metas[rel]
         s = open(os.path.join(H, rel), encoding='utf-8', errors='replace').read()
-        items = [] if slug in OWN_YW else pair(H, F, rel)  # 永嘉集讲义自带全书原文，单独成页，不另附
+        items = [] if slug in OWN_YW or k in DZ_OF else pair(H, F, rel)  # 永嘉集、指月录讲义自带全书原文，单独成页，不另附
         miss = [it['f'] for it in items if not os.path.exists(os.path.join(F, it['f']))]
         if miss:  # 按上架清单没拷进仓库的原文（如佛法要领）：讲义照出，不附这些原文
             print(f'{slug}: 找不到 {len(miss)} 篇原文，不附：{miss[0]}' + (' 等' if len(miss) > 1 else ''))
@@ -898,10 +966,19 @@ def main():
         # 原稿的小毛病：pandoc 生成的乱码标题块（正文另有 h1）；正文里裸写的 claude.ai 链接（私人 artifact，站外打不开）
         s = re.sub(r'<header id="title-block-header">\s*<h1 class="title">[^<]*\ufffd[^<]*</h1>\s*</header>\s*', '', s)
         s = re.sub(r'[：:]?\s*https://claude\.ai/artifact/[A-Za-z0-9]+', '（未收入本站）', s)
+        s = re.sub(r'<link\b[^>]*cdn\.jsdelivr\.net[^>]*>\s*', '', s)  # 站外字体（宗镜录卷四十三的霞鹜文楷屏幕版），退回系统楷体
         if pcs:
             tail = appendix(pcs, total, cut, c)
         elif k == 'yuanjue' and sort[0] == 1:
             tail = note_only('本讲所讲的《圆觉经直解》原文，见本套的 <a href="yuanjue-text.html">阅读底本</a>。', c)
+        elif k in DZ_OF:  # 前后卷
+            same = sorted((metas[x][4][-1], metas[x][0], metas[x][2]) for x in rels if metas[x][1] == k)
+            j = [x[1] for x in same].index(slug)
+            a, b = same[j - 1] if j else None, same[j + 1] if j + 1 < len(same) else None
+            tail = ('<!--nav--><nav class="x-jn" aria-label="前后卷">'
+                    + (f'<a href="{a[1]}.html">← {E(a[2].split(" · ")[0])}</a>' if a else '<span></span>')
+                    + f'<a href="{k}.html">《{E(SETS[k][0])}》讲义目录</a>'
+                    + (f'<a href="{b[1]}.html">{E(b[2].split(" · ")[0])} →</a>' if b else '<span></span>') + '</nav><!--/nav-->')
         else:
             tail = ''
         book = SETS[k][0] if k else None
@@ -911,8 +988,19 @@ def main():
         bar = ('<div id="x-bar"><a class="nm" href="../index.html">茶边读经</a>'
                f'<span class="bc">{crumbs}</span>'
                + ('<a class="ax" href="#x-apx">原文附录 ↓</a>' if pcs else '')
+               + (f'<a class="ax" href="../r/{DZ_OF[k].format(sort[1])}.html">原文 · 白话对照</a>' if k in DZ_OF else '')
                + '<span class="st">AI 初稿</span></div>')
-        if slug in SPLIT:
+        if slug in SPZ.SLUGS:  # 指月录五册：本册首页就是 slug.html；总入口最后另出
+            for pg, t, doc, cnt in SPZ.split(s, slug, title):
+                cr = (f'<a href="../index.html#map">目录地图</a> / <a href="../{GROUP_A[g]}">{E(g)}</a> / <a href="{SPZ.BOOK}.html">指月录</a>'
+                      + (f' / {E(t)}' if pg == slug else f' / <a href="{slug}.html">{SPZ.VOLS[SPZ.SLUGS.index(slug)][0]}</a> / {E(t)}'))
+                b = ('<div id="x-bar"><a class="nm" href="../index.html">茶边读经</a>'
+                     f'<span class="bc">{cr}</span><span class="st">AI 初稿</span></div>')
+                d = wrap(doc, f'指月录 · {t}', b, '')
+                open(os.path.join(OUT, 'a', pg + '.html'), 'w', encoding='utf-8').write(d)
+                if pg == slug:
+                    out = d
+        elif slug in SPLIT:
             short = title.split(' · ')[0]
             go = chips = None
             mod = splitter(slug, s)
@@ -948,15 +1036,22 @@ def main():
         else:
             if slug in SIDE1:
                 s = side1(s, slug, bool(pcs))
-            out = wrap(s, full, bar, tail)
+            out = externalize(wrap(s, full, bar, TWEAK.get(slug, '') + tail, k in KEEP), os.path.join(OUT, 'a'))
             open(os.path.join(OUT, 'a', slug + '.html'), 'w', encoding='utf-8').write(out)
         rows.append(dict(rel=rel, slug=slug, set=k, title=title, full=full, group=g, sort=sort, npc=len(pcs),
-                         apx=total, size=len(out.encode()), sub=subtitle(s, k, sort[0] == 1), stat=stat))
+                         apx=total, size=len(out.encode()), sub=subtitle(s, k, sort[0] == 1, sort[-1]), stat=stat))
     for k in SETS:
         if k in HOLD:
             continue
         rs = sorted([r for r in rows if r['set'] == k], key=lambda r: r['sort'])
         open(os.path.join(OUT, 'a', k + '.html'), 'w', encoding='utf-8').write(set_page(k, rs))
+        if k in DZ_OF:
+            link_dz(OUT, k, rs)
+    zy = [r for r in rows if r['slug'] in SPZ.SLUGS]
+    if zy:  # 指月录茶边细读的总入口：简介 + 五册
+        go = [(f'{p}.html', f'{v[0]} · {v[1]}', f'讲义 · {v[3]}', v[2]) for p, v in zip(SPZ.SLUGS, SPZ.VOLS)]
+        out = hub_page(SPZ.BOOK, '指月录', '宗门', '', go, ['茶边细读', '讲义五册 152 讲', '附五卷原文'])
+        open(os.path.join(OUT, 'a', SPZ.BOOK + '.html'), 'w', encoding='utf-8').write(out)
     # 报告
     tot = {}
     for r in rows:

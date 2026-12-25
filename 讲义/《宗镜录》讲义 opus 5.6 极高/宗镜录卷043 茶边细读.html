@@ -1,0 +1,3755 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宗镜录卷四十三带读</title>
+<meta name="claude:search" content="《宗镜录》卷四十三的带读讲义：像老师对坐喝茶那样，用口语把永明延寿这一卷原文一小段一小段讲透，共十二回二十二讲，二十二讲全部写完。每讲有原文、逐句讲解、日常比方、容易读歪的地方和一个留给读者的问题，末尾有词语随手查。页面是云海里一面圆湖和崖边对坐喝茶的两个人。也可叫作宗镜录四十三、永明延寿茶边细读。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaigbscreen.css" rel="stylesheet">
+<style>
+/* 一面山顶的湖，圆得像一面铜镜；天刚亮，云从山腰里走过去，崖边两个人对坐喝茶 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f6f4,#10141b);
+--ink:light-dark(#20262e,#e4e6e8);
+--ink2:light-dark(#56606b,#a5aeb8);
+--dai:light-dark(#35506b,#9dbbd6);
+--dai2:light-dark(#e4e9ed,#1b232e);
+--jian:light-dark(#ecefee,#171e27);
+--zhu:light-dark(#a8432f,#e58c73);
+--jin:light-dark(#8a7350,#c7ad82);
+--rule:light-dark(#d2d8dc,#2b3541);
+--s1:light-dark(#cfd9e2,#0a0e15);
+--s2:light-dark(#efe7e2,#1a2230);
+--sun:light-dark(#fffaf0,#f0ead8);
+--halo:light-dark(rgba(255,246,232,.95),rgba(240,234,216,.24));
+--m1:light-dark(#c3ced8,#202b3a);
+--m2:light-dark(#9aabbb,#2a384a);
+--m3:light-dark(#67798c,#3a4b60);
+--m4:light-dark(#36475a,#071019);
+--yun:light-dark(rgba(255,255,255,.96),rgba(190,206,224,.17));
+--lake1:light-dark(#fdf9f3,#b9c6d6);
+--lake2:light-dark(#b9c8d5,#2c3c50)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.98 "Noto Serif SC","Songti SC","STSong","SimSun",serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--dai);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--zhu)}
+.brush{font-family:"Ma Shan Zheng","STKaiti","KaiTi",cursive;font-weight:400}
+.band{padding:clamp(34px,5vw,68px) max(5vw,18px)}
+.band>h2{margin:0 0 .3em;font-size:clamp(32px,3.6vw,42px);line-height:1.15;font-weight:400}
+.sub{margin:0 0 1.6em;color:var(--ink2);font-size:16px;max-width:44em}
+:focus-visible{outline:2px solid var(--zhu);outline-offset:2px}
+
+/* 开卷 */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--s1),var(--s2) 62%,var(--bg));padding:clamp(40px,6vw,84px) max(5vw,18px) clamp(270px,38vw,470px)}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:clamp(330px,43vw,680px);overflow:visible}
+.hero .txt{position:relative;max-width:35em}
+.hero h1{margin:0;font-size:clamp(64px,10vw,132px);line-height:1.02;letter-spacing:.06em}
+.hero h1 small{display:block;margin-top:.55em;font:600 clamp(18px,2vw,22px)/1.4 "Noto Serif SC","Songti SC",serif;letter-spacing:.2em;color:var(--dai)}
+.hero p{margin:1em 0 0;line-height:1.95}
+.hero .go{display:inline-flex;align-items:center;min-height:46px;margin-top:1.3em;padding:0 1.4em;border-radius:23px;border:1px solid var(--dai);color:var(--dai);text-decoration:none;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.hero .go:hover{background:var(--dai);color:var(--bg)}
+.yun{animation:yun 58s ease-in-out infinite alternate}
+.yun.b{animation-duration:80s;animation-direction:alternate-reverse}
+@keyframes yun{from{transform:translateX(-54px)}to{transform:translateX(54px)}}
+@media (prefers-reduced-motion:reduce){.yun{animation:none}}
+
+/* 全卷地图 */
+.map{background:var(--dai2)}
+.ask{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px 34px;max-width:1240px;padding:20px 0;border-top:1px solid var(--rule)}
+.ask>h3{margin:0;font-size:17px;line-height:1.75;font-weight:600}
+.ask>h3 b{display:block;font-size:26px;line-height:1.3;color:var(--zhu);font-weight:400}
+.ask ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19em),1fr));gap:16px 30px}
+.ask li>b{display:block;font-size:16px;color:var(--jin);font-weight:600;margin-bottom:.15em}
+.ask li a,.ask li span{display:block;padding:3px 0;font-size:16px;line-height:1.7;text-decoration:none}
+.ask li a{color:var(--ink);font-weight:600}
+.ask li a:hover{color:var(--zhu)}
+.ask li a::after{content:"读";margin-left:.6em;font-size:13px;color:var(--zhu);font-weight:400}
+.ask li span{color:var(--ink2)}
+
+/* 讲次 */
+.nav{background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
+.nav div{display:flex;gap:2px;overflow-x:auto;padding:6px max(5vw,14px);scrollbar-width:thin}
+.nav a{flex:none;min-height:44px;display:grid;place-items:center;padding:0 .62em;border-radius:22px;text-decoration:none;font-size:15px;color:var(--ink2);white-space:nowrap}
+.nav a:hover{background:var(--dai2);color:var(--ink)}
+@media (min-width:901px){.nav{position:sticky;top:0}}
+
+/* 正文 */
+main{padding:0 max(5vw,18px) 56px}
+.hui,.lec{max-width:42em;margin:0 auto}
+.hui{margin-top:84px;padding:30px 0 6px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}
+.hui .brush{font-size:clamp(36px,4.6vw,50px);color:var(--dai);line-height:1.1}
+.hui b{font-size:21px;font-weight:600}
+.lec{padding-top:50px}
+.lec>header{margin-bottom:30px}
+.kicker{margin:0;font-size:28px;color:var(--zhu);line-height:1.2}
+.lec h2{margin:.18em 0 .5em;font-size:clamp(31px,4vw,42px);line-height:1.2;font-weight:700;text-wrap:balance}
+.dek{margin:0;color:var(--ink2);font-size:16.5px;line-height:1.9}
+.lec h3{margin:2.4em 0 .8em;font-size:22px;line-height:1.45;font-weight:700;display:flex;gap:.6em;align-items:baseline}
+.lec h3 .n{flex:none;font:400 25px/1 "Ma Shan Zheng","KaiTi",cursive;color:var(--jin)}
+.lec p{margin:0 0 1.1em}
+strong{color:var(--dai);font-weight:700}
+
+.yuan{position:relative;margin:1.7em 0 1.6em;padding:24px 24px 18px;background:var(--jian);border-radius:3px;font:400 19px/2.1 "LXGW WenKai Screen","LXGW WenKai TC","STKaiti","KaiTi","Noto Serif SC",serif;letter-spacing:.03em}
+.yuan::before{content:"原文";position:absolute;top:-13px;left:16px;padding:0 .6em;border-radius:3px;background:var(--zhu);color:light-dark(#fff,#10141b);font:600 13px/2 "Noto Serif SC",serif;letter-spacing:.16em}
+.yuan.bi::before{content:"参看";background:var(--dai)}
+.yuan p{margin:0 0 .45em}.yuan p:last-child{margin:0}
+.yuan .v{font-size:14px;color:var(--zhu);letter-spacing:0}
+.yuan b.who{color:var(--dai);font-weight:700}
+.yuan .verse{display:grid;grid-template-columns:repeat(2,max-content);gap:0 2em}
+.yuan .src{display:block;margin-top:.3em;font-size:14px;color:var(--ink2);letter-spacing:0}
+
+.box{margin:1.8em 0;padding:18px 22px;border-radius:10px;background:var(--dai2);font-size:16px;line-height:1.92}
+.box>b:first-child{display:block;margin-bottom:.35em;font-size:16px;color:var(--dai)}
+.box p{margin:0 0 .7em}.box p:last-child{margin:0}
+.box.take{background:none;border:1px solid var(--rule)}
+.box.take>b:first-child{color:var(--zhu)}
+.box ul{margin:.3em 0 0;padding-left:1.2em}.box li{margin-bottom:.35em}
+.q{font-size:19px;line-height:1.9;margin:1.5em 0 0!important;color:var(--ink)}
+.end{margin-top:2.8em}
+
+.knock,.steps{list-style:none;margin:1.5em 0;padding:0;counter-reset:k}
+.knock li,.steps li{counter-increment:k;position:relative;padding:0 0 18px 46px}
+.knock li::before,.steps li::before{content:counter(k,cjk-ideographic);position:absolute;left:0;top:.05em;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--dai2);color:var(--dai);font-size:15px;line-height:1}
+.knock li:not(:last-child)::after,.steps li:not(:last-child)::after{content:"";position:absolute;left:14.5px;top:38px;bottom:4px;width:1px;background:var(--rule)}
+.knock b,.steps b{display:block;font-weight:700}
+.steps li:last-child::before{background:var(--zhu);color:light-dark(#fff,#10141b)}
+.trio,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:1.6em 0}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio>div,.pair>div{padding:16px 18px;border-radius:10px;background:var(--dai2);font-size:16px;line-height:1.85}
+.trio b,.pair b{display:block;font-size:19px;color:var(--dai)}
+.trio i{display:block;font-style:normal;font-size:14px;color:var(--zhu);margin-bottom:.4em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7;margin:1.4em 0}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{color:var(--dai);border-bottom-color:var(--jin)}
+td:first-child{white-space:nowrap;font-weight:600}
+figure{margin:1.8em 0}
+figure svg{display:block;width:100%;height:auto;border-radius:10px}
+figcaption{margin-top:.6em;text-align:center;font-size:15px;color:var(--ink2)}
+.cup .wall{fill:var(--dai2)}.cup .table{fill:var(--rule)}
+.cup .beam{stroke:var(--jin);stroke-width:1.4;stroke-dasharray:2 7;stroke-linecap:round;fill:none}
+.cup .bow path{fill:none;stroke:var(--m3);stroke-width:7;stroke-linecap:round}
+.cup .bow .str{stroke:var(--ink2);stroke-width:1.2}.cup .bow .snake{stroke:var(--zhu);stroke-width:2.6}
+.cup .shade{fill:var(--ink);opacity:.12}.cup .cupb{fill:var(--dai)}.cup .rim{fill:var(--jian)}
+.cup .wine{fill:light-dark(#d9c7a6,#7d6a49)}.cup .ghost{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;opacity:.62}
+
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rooms>div{padding:18px 20px 16px;border-radius:10px;font-size:15px;line-height:1.65;--l:var(--ink)}
+.rooms svg{width:min(156px,100%);border-radius:0}
+.rooms b{display:block;margin-top:.5em;font-size:19px;line-height:1.4}
+.rooms .an{background:light-dark(#2c3947,#05080d);color:#b9c4cf;--l:#c9d4de}.rooms .an b{color:#eef1f4}
+.rooms .mi{background:light-dark(#f3ead9,#35301f);color:light-dark(#5d5546,#c9c0a8)}.rooms .mi b{color:var(--ink)}
+.rooms .lamp{fill:var(--dai);stroke:var(--dai);stroke-width:2}.rooms .an .lamp{fill:#66788a;stroke:#66788a}
+.rooms .fl{fill:var(--zhu)}.rooms .gl{fill:light-dark(#fff,#6a5a2e);opacity:.8}
+.rooms .eye{fill:none;stroke:var(--l);stroke-width:3;stroke-linecap:round}.rooms .pu{fill:var(--l)}
+@media (max-width:620px){.rooms>div{padding:14px 12px}.rooms b{font-size:17px}}
+
+.two svg{background:var(--dai2)}
+.two .b{fill:none;stroke:var(--dai);stroke-width:24;stroke-linecap:round}.two .s{fill:none;stroke:var(--jian);stroke-width:2;stroke-dasharray:1 13;stroke-linecap:round}
+.two .h{fill:var(--dai)}.two .e{fill:var(--jian)}.two .t{fill:none;stroke:var(--zhu);stroke-width:2.4;stroke-linecap:round}
+.ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:.6em;font-size:16px;line-height:1.7;color:var(--ink2)}.ends b{display:block;font-size:19px;color:var(--dai)}.ends span:last-child{text-align:right}
+
+/* 随手查、下一回 */
+.words{background:var(--dai2)}
+.words h3{margin:1.7em 0 .3em;font-size:18px}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0;max-width:1240px}
+.gloss div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.75}
+.gloss dt{font-weight:700;color:var(--dai)}.gloss dd{margin:0}
+.next>div{max-width:42em;margin:0 auto}
+.next h2{margin:0 0 .5em;font-size:clamp(30px,3.6vw,40px);font-weight:400;line-height:1.2}
+footer{padding:28px max(5vw,18px) 44px;text-align:center;font-size:14px;color:var(--ink2)}
+
+@media (max-width:820px){.ask,.gloss{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){body{font-size:16.5px}.trio,.pair{grid-template-columns:minmax(0,1fr)}.yuan{font-size:18px;padding:22px 16px 14px}.box{padding:16px}.yuan .verse{grid-template-columns:minmax(0,1fr)}table{font-size:15px}th,td{padding-right:8px}.hero h1{font-size:62px}}
+.arrows .gd{fill:var(--dai2)}.arrows .gd2{fill:var(--jian)}
+.arrows .run{fill:none;stroke:var(--zhu);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:14 6;opacity:.85}
+.arrows .ar path{fill:none;stroke:var(--dai);stroke-width:2.2}.arrows .hd path,.arrows .man *{fill:var(--dai)}
+.arrows .man *{stroke:var(--jian);stroke-width:1.2}.arrows .fast *{fill:var(--zhu)}
+.days{margin:1.6em 0;padding:0;list-style:none;counter-reset:d;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19em),1fr));gap:0 28px}
+.days li{counter-increment:d;border-bottom:1px solid var(--rule)}
+.days a{display:flex;gap:.7em;align-items:baseline;padding:10px 0;min-height:44px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.7}
+.days a::before{content:counter(d,cjk-ideographic);flex:none;min-width:2.4em;color:var(--zhu);font-size:14px}
+.days a:hover{color:var(--zhu)}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<svg viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m1)"/><stop offset="1" style="stop-color:var(--m1);stop-opacity:0"/></linearGradient>
+<linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m2);stop-opacity:.05"/></linearGradient>
+<linearGradient id="a3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m3)"/><stop offset="1" style="stop-color:var(--m3);stop-opacity:.15"/></linearGradient>
+<linearGradient id="a4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m4)"/><stop offset="1" style="stop-color:var(--m4);stop-opacity:.5"/></linearGradient>
+<linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lake2)"/><stop offset=".6" style="stop-color:var(--lake1)"/><stop offset="1" style="stop-color:var(--lake2)"/></linearGradient>
+<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bg);stop-opacity:0"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient>
+<radialGradient id="ho"><stop offset="0" style="stop-color:var(--halo)"/><stop offset="1" style="stop-color:var(--halo);stop-opacity:0"/></radialGradient>
+<radialGradient id="cy"><stop offset="0" style="stop-color:var(--yun)"/><stop offset=".5" style="stop-color:var(--yun);stop-opacity:.6"/><stop offset="1" style="stop-color:var(--yun);stop-opacity:0"/></radialGradient>
+<g id="c"><ellipse rx="250" ry="34"/><ellipse cx="180" cy="-14" rx="160" ry="28"/><ellipse cx="-170" cy="9" rx="190" ry="24"/><ellipse cx="50" cy="18" rx="290" ry="22"/></g>
+<clipPath id="lc"><ellipse cx="1075" cy="470" rx="330" ry="66"/></clipPath>
+</defs>
+<circle cx="1130" cy="118" r="190" fill="url(#ho)"/><circle cx="1130" cy="118" r="46" style="fill:var(--sun)"/>
+<path fill="url(#a1)" d="M0 330C140 290 240 236 340 256C440 276 520 236 620 196C680 172 720 214 790 208C850 202 880 120 930 96C972 78 1000 150 1050 176C1110 206 1180 168 1240 130C1290 100 1330 156 1390 184C1460 214 1530 190 1600 168V560H0Z"/>
+<g class="yun" fill="url(#cy)"><use href="#c" x="820" y="262"/><use href="#c" x="1380" y="244"/><use href="#c" x="260" y="318"/></g>
+<path fill="url(#a2)" d="M330 580C430 540 500 470 560 430C620 392 660 340 706 316C748 294 776 330 812 300C842 274 852 212 884 204C916 198 928 258 962 292C1010 338 1070 352 1130 336C1180 322 1214 270 1262 236C1300 210 1330 250 1366 286C1420 338 1510 322 1600 290V580H330Z"/>
+<g class="yun b" fill="url(#cy)"><use href="#c" x="1060" y="384"/><use href="#c" x="640" y="410"/><use href="#c" x="1540" y="380"/></g>
+<ellipse cx="1075" cy="474" rx="344" ry="72" style="fill:var(--m3)" opacity=".55"/>
+<ellipse cx="1075" cy="470" rx="330" ry="66" fill="url(#lk)"/>
+<g clip-path="url(#lc)"><path style="fill:var(--m2)" opacity=".5" d="M720 404C790 404 820 430 852 440C876 474 888 486 904 462C930 438 980 430 1060 428C1140 428 1200 432 1240 452C1258 470 1272 472 1290 450C1330 420 1400 404 1420 400L1420 380H720Z"/><ellipse cx="1118" cy="492" rx="40" ry="12" style="fill:var(--sun)"/><g style="stroke:var(--sun);stroke-width:2;stroke-linecap:round" opacity=".8"><path d="M1060 512H1178M1084 521H1150M930 496H1002M1220 500H1310"/></g></g>
+<path fill="url(#a3)" d="M1240 640C1290 560 1370 520 1430 470C1470 436 1500 380 1546 366C1572 358 1588 372 1600 380V640Z"/>
+<g style="stroke:var(--m4);fill:none;stroke-linecap:round;stroke-width:3"><path d="M1498 402C1490 372 1494 352 1476 330"/><path d="M1476 330C1456 322 1436 326 1422 338M1476 330C1486 316 1506 310 1524 316M1486 358C1468 352 1450 356 1438 366M1492 374C1508 362 1526 362 1540 370"/></g>
+<g transform="translate(222 0)"><path fill="url(#a4)" d="M-260 470C-120 452 20 446 70 446C100 446 130 452 196 446C300 438 392 444 452 456C500 466 512 482 490 500C470 516 430 520 420 548C408 584 380 604 372 640H-260Z"/>
+<g style="fill:var(--m4);stroke:var(--m4);stroke-linecap:round">
+<path stroke="none" d="M258 446C256 424 262 404 276 398C290 404 298 426 300 446Z"/><circle cx="277" cy="389" r="8.5" stroke="none"/><path fill="none" stroke-width="5" d="M286 414C296 420 306 420 314 418"/>
+<path stroke="none" d="M384 448C386 428 392 410 405 404C419 410 426 430 427 449Z"/><circle cx="404" cy="395" r="8" stroke="none"/><path fill="none" stroke-width="5" d="M396 420C388 424 380 424 374 422"/>
+<path stroke="none" d="M318 428H370V433H364V447H359V433H329V447H324V433H318Z"/><path stroke="none" d="M332 427C330 420 334 415 341 415C348 415 351 420 350 427ZM358 427V421H364V427Z"/>
+<path fill="none" stroke-width="1.6" opacity=".45" d="M341 408C337 398 346 392 341 382C337 373 345 367 342 358"/>
+<path fill="none" stroke-width="7" d="M120 450C126 404 108 372 128 330C138 308 130 288 116 270"/><path fill="none" stroke-width="3.5" d="M128 330C150 312 178 314 198 324M118 368C96 354 74 356 56 368M124 296C144 280 162 280 178 288"/>
+<path stroke="none" d="M40 372C50 346 92 340 118 360C100 366 66 364 40 372ZM140 322C156 298 204 298 222 326C196 320 166 324 140 322ZM62 276C78 246 142 236 174 262C196 262 204 280 200 292C164 280 104 290 62 276Z"/>
+</g>
+</g>
+<g class="yun" fill="url(#cy)"><use href="#c" x="560" y="560"/><use href="#c" x="1240" y="586"/><use href="#c" x="100" y="604"/></g>
+<rect y="520" width="1600" height="120" fill="url(#fd)"/>
+</svg>
+<div class="txt">
+<h1 class="brush">宗镜录<small>卷四十三 · 茶边细读</small></h1>
+<p>“举一心为宗，照万法如镜。”永明延寿写了一百卷，说的是同一面镜子。这一卷里，有个客人来敲了四次门，问的都是咱们心里想问的话。</p>
+<a class="go" href="#open">坐下来，听他们说</a>
+</div>
+</header>
+<section class="band map" id="map">
+<h2 class="brush">这一卷怎么走</h2>
+<p class="sub">十二回，二十二讲，照原文的次序，一句不跳。现在二十二讲全部写完。</p>
+<div class="ask"><h3><b class="brush">第一次敲门</b>祖师只传一颗心，你怎么说这么多话？</h3><ol><li><b>第一回　嘴到了，脚没到</b><a href="#l1">第一讲　说得到，走不到</a><a href="#l2">第二讲　狗啃骨头，尝到的是自己</a></li></ol></div>
+<div class="ask"><h3><b class="brush">第二次敲门</b>佛祖看重的是真去做，抄道理有什么用？</h3><ol><li><b>第二回　灯和眼睛</b><a href="#l3">第三讲　这些话是说给谁听的</a><a href="#l4">第四讲　有灯没有眼，有眼没有灯</a></li><li><b>第三回　一颗心，两副样子</b><a href="#l5">第五讲　天上那棵随人心意的树</a><a href="#l6">第六讲　一条蛇，两个头</a></li><li><b>第四回　这部书为谁写</b><a href="#l7">第七讲　医生不找没病的人</a><a href="#l8">第八讲　从一间暗屋，到另一间暗屋</a></li><li><b>第五回　寿命这支箭</b><a href="#l9">第九讲　四支箭一齐射出去</a><a href="#l10">第十讲　只剩一口气，还做什么</a></li><li><b>第六回　看见别人的苦</b><a href="#l11">第十一讲　十种心，九个念头</a><a href="#l12">第十二讲　六样好东西，一个地址</a></li><li><b>第七回　手里空了</b><a href="#l13">第十三讲　什么都没有拿，六样都齐了</a></li></ol></div>
+<div class="ask"><h3><b class="brush">第三次敲门</b>大意一听就懂，何苦费神写它？</h3><ol><li><b>第八回　处处是门</b><a href="#l14">第十四讲　镯子不响了</a><a href="#l15">第十五讲　一只手，伸向宝贝，也伸向矛尖</a></li><li><b>第九回　门多，脚只有一双</b><a href="#l16">第十六讲　二十几个门，你走哪一个</a><a href="#l17">第十七讲　山泉草木都朝他弯腰</a></li></ol></div>
+<div class="ask"><h3><b class="brush">第四次敲门</b>什么都不执着，随它去，不就行了？</h3><ol><li><b>第十回　好听的话，长出病来</b><a href="#l18">第十八讲　“什么都不粘”，算不算心</a><a href="#l19">第十九讲　作、任、止、灭，四种病</a></li><li><b>第十一回　静也是一块石头</b><a href="#l20">第二十讲　看见了寂静，就已经动了</a></li><li><b>第十二回　普贤在哪里</b><a href="#l21">第二十一讲　找遍三昧，找不着他</a><a href="#l22">第二十二讲　山谷里的回声，合上书</a></li></ol></div>
+</section>
+<nav class="nav" aria-label="讲次"><div><a href="#open">开场</a><a href="#l1" title="第一讲　说得到，走不到">一</a><a href="#l2" title="第二讲　狗啃骨头，尝到的是自己">二</a><a href="#l3" title="第三讲　这些话是说给谁听的">三</a><a href="#l4" title="第四讲　有灯没有眼，有眼没有灯">四</a><a href="#l5" title="第五讲　天上那棵随人心意的树">五</a><a href="#l6" title="第六讲　一条蛇，两个头">六</a><a href="#l7" title="第七讲　医生不找没病的人">七</a><a href="#l8" title="第八讲　从一间暗屋，到另一间暗屋">八</a><a href="#l9" title="第九讲　四支箭一齐射出去">九</a><a href="#l10" title="第十讲　只剩一口气，还做什么">十</a><a href="#l11" title="第十一讲　十种心，九个念头">十一</a><a href="#l12" title="第十二讲　六样好东西，一个地址">十二</a><a href="#l13" title="第十三讲　什么都没有拿，六样都齐了">十三</a><a href="#l14" title="第十四讲　镯子不响了">十四</a><a href="#l15" title="第十五讲　一只手，伸向宝贝，也伸向矛尖">十五</a><a href="#l16" title="第十六讲　二十几个门，你走哪一个">十六</a><a href="#l17" title="第十七讲　山泉草木都朝他弯腰">十七</a><a href="#l18" title="第十八讲　“什么都不粘”，算不算心">十八</a><a href="#l19" title="第十九讲　作、任、止、灭，四种病">十九</a><a href="#l20" title="第二十讲　看见了寂静，就已经动了">二十</a><a href="#l21" title="第二十一讲　找遍三昧，找不着他">二十一</a><a href="#l22" title="第二十二讲　山谷里的回声，合上书">二十二</a><a href="#words">随手查</a></div></nav>
+<main>
+<section class="lec" id="open">
+<header>
+<p class="kicker brush">开场闲话</p>
+<h2>一个客人，敲了四次门</h2>
+<p class="dek">进正文之前，先认认写书的人，再说说这一卷该怎么听。</p>
+</header>
+
+<p>来，坐。水刚开，茶还得等一等，咱们先说几句闲话。</p>
+
+<p>《宗镜录》一百卷，写它的人叫永明延寿，五代末年、北宋初年的和尚，住在杭州西湖边上的永明寺，就是今天敲南屏晚钟的那座净慈寺。他是禅门里的人，论宗派属法眼宗，说得出一句顶一句的话。按说这样的人最不爱写书，可他偏偏写了这么厚一部，把佛经、论典、祖师的话抄了几百家进去，一边抄，一边问，一边答。</p>
+
+<p>书名里这个“镜”字，他在自序里说得很清楚：<strong>“举一心为宗，照万法如镜。”</strong>拿一颗心做主，像镜子一样，什么东西走到跟前都照得见。所以这部书你不必当成百科全书来啃。它从头到尾就讲一样东西，就是你这会儿正拿来听我说话的这颗心。</p>
+
+<p>那为什么单挑第四十三卷？你往下读会发现，这一卷有个很有趣的样子：像是有个客人，来来回回敲了四次门。</p>
+
+<ol class="knock">
+<li><b>第一次</b><span>祖师西来，只传一颗心，当下就了了。你怎么还说这么多话？</span></li>
+<li><b>第二次</b><span>佛祖看重的是心里真去做。你抄这么多道理，不是越抄越像闲聊吗？</span></li>
+<li><b>第三次</b><span>你这一宗的大意，一动念头就知道了，何苦费这个神写它？</span></li>
+<li><b>第四次</b><span>为什么不干脆什么都不执着，放开了随它去，不造作也不修行，自然就合道了？</span></li>
+</ol>
+
+<p>你听听，四次问的其实是一件事：<strong>既然本来就是，还费这个劲做什么？</strong></p>
+
+<p>这个客人一点也不讨厌，他问的全在点子上。凡是喜欢过禅宗的人，心里多半都住着这么一位客人。读了几句“本来无一物”，觉得痛快，觉得通透，再看别人一页一页啃经，就忍不住想说一句：何必呢？</p>
+
+<p>延寿没有赶他走。他每次都开门，请人家坐下，慢慢往下讲。敲第二次门的那一答最长，从书该不该读，一路讲到人是怎么死的，再讲到怎么疼惜别人；到了第四次，话说得最重，他把“什么都不执着”这句好听的话翻过来，给你看它底下长的四种病。整整一卷，就在一问一答里往深处走。</p>
+
+<p>你要是只带走一句话，我替你先放在桌上：<strong>嘴上知道，和脚下走到，中间隔着一段路。</strong>这一卷讲的就是那段路。</p>
+
+<h3><span class="n">·</span>怎么听</h3>
+
+<p>原文我会一小段一小段拿出来，一句也不跳。你先自己念一遍，念不懂不要紧，念出声就行，古人的句子是给耳朵写的。念完了我再讲。</p>
+
+<p>他爱用词，有时一口气排下来七八个名相，三量、四分、十因、四缘，看着吓人。碰上了别慌，用得着的我给你掰开，用不着的咱们点个头，让它先过去。</p>
+
+<p>还有一条最要紧。延寿写的虽然是书，句句说的都是心，而心这样东西，你自己随身就带着一颗。所以每听完一段，别忙着记，先低头看一眼：是不是这么回事？不像，你就先存着疑，别因为他是祖师就点头。</p>
+
+<p>好，茶差不多了。我听见有人敲门。</p>
+</section>
+<div class="hui" id="h1"><span class="brush">第一回</span><b>嘴到了，脚没到</b></div>
+<section class="lec" id="l1">
+<header>
+<p class="kicker brush">第一讲</p>
+<h2>说得到，走不到</h2>
+<p class="dek">客人头一次敲门，问得理直气壮：祖师只传一颗心，你写这么多做什么？延寿先点头，然后叹了一口气。这一讲，就听他那口气是为谁叹的。</p>
+</header>
+
+<h3><span class="n">一</span>客人进门，先搬出二祖</h3>
+
+<div class="yuan">夫初祖西来，唯传一心之法。二祖求缘虑不安之心不得，即知唯一真心，圆成周遍。当下言思道断，达磨印可，遂得祖印大行，迄至今日。</div>
+
+<p>客人说：达磨祖师从西边过来，只传一样东西，就是一心之法。二祖慧可去找那颗攀着事情转来转去、安不下来的心，找不到，当下明白了，只有一颗真心，本来圆满，无处不在。那一刻，话说不上去，想也想不上去，达磨点头认可他。祖师的心印就这么传开，一直传到今天。</p>
+
+<p>他说的是禅宗里头一个故事，你大概听过，我还是讲一遍，因为后面处处用得着它。</p>
+
+<p>慧可去见达磨，说：我的心不安，求师父替我安一安。达磨说：<strong>你把心拿来，我给你安。</strong>慧可就去找。你想他找得多认真，这个人为了求法，大雪天在外头站了一夜。找了半天，他回来说：我找来找去，找不着。达磨说：我已经替你安好了。</p>
+
+<p>这个故事好在哪里？咱们平时说“我心里慌”，说得好像心里有个东西，叫作“慌”，像胃里有块石头。达磨也不劝你别慌，也不教你怎么不慌，他说行，拿出来我看看。你真回头去拿，就怪了，慌倒是真慌，可要找出那么一块叫作“慌”的东西，捧在手上，没有。</p>
+
+<p>原文说“缘虑不安之心”。“缘”是攀着，像藤子一样，非得搭在一件什么事上；“虑”是转来转去地想。明天那场会，上个月那句话，孩子的成绩，一搭上去就转，一转就不安。慧可找的就是这颗心。他找不着，才发现，原来这些年让他不得安生的东西，经不住他回头一看。而那个能回头看的，一直都在，没有慌过。这就叫“即知唯一真心，圆成周遍”。</p>
+
+<p>“当下言思道断”，话和念头走到这里，路没了。</p>
+
+<h3><span class="n">二</span>然后他把球踢过来</h3>
+
+<div class="yuan">云何着于言说，违背自宗？义学三乘，自有阶等。</div>
+
+<p>前面铺垫了那么多，这一句才是他来的目的：那您怎么还粘在言语上，跟自己这一宗对着干呢？讲经论的法师们，声闻、缘觉、菩萨，三乘的教法一级一级往上讲，那是他们的活，人家自有人家的台阶。</p>
+
+<p>话说得很客气，意思可一点不客气。你是禅门的人，你祖师爷一句“拿来我给你安”就把事办完了，你倒好，写到第四十三卷了还没写完。你这算哪一宗的？</p>
+
+<p>换了我，脸上多少有点挂不住。你也想一想，要是有人这么问你，你会怎么答？多半有两种反应。一种是急了，说你懂什么，读书也很重要。一种是软了，说是是是，我这个人根器差，只好写写字。</p>
+
+<p>延寿两种都没有。</p>
+
+<h3><span class="n">三</span>他先点了头</h3>
+
+<div class="yuan"><b class="who">答：</b>前标宗门中，已唯提大旨。若决定信入，正解无差，则举一例诸，言思路绝。</div>
+
+<p>他说：这部书开头标明宗旨的那一章，已经把大意单单提出来了。要是有人死心塌地信得进去，又明白得一点不走样，那么举出一样，样样都通了，话和念头的路，到那里也就断了。</p>
+
+<p>你看，客人刚说“言思道断”，他就还一句“言思路绝”，用的几乎是同样的字。他是在说：你讲的那件事，我认，一个字也不跟你争。真有这样的人来了，后面九十九卷他都不用看。</p>
+
+<p>“举一例诸”，拿起一个，别的就都在里头了。像你在海边蹲下来，舀一捧水尝一口，咸的。你用不着绕着海岸走一圈，每个码头都尝一尝。一口尝真了，整个海你都尝到了。</p>
+
+<p>可是你留意他开头那个“若”字。若，就是“要是”。要是什么呢？他摆了两道门槛。</p>
+
+<p>一道是<strong>“决定信入”</strong>。“决定”，是不再左右摇摆。今天觉得是，明天又觉得不是，这不叫决定。而且信了还要“入”，一只脚踩进去了才算，站在门口觉得里头风景不错，那还不叫入。</p>
+
+<p>一道是<strong>“正解无差”</strong>。明白得没有走样。这一道更难，因为走样的人自己通常不知道。慧可说“找不着”，这三个字我也会说，你也会说，找都没找就会说。话一模一样，分量差得远呢。</p>
+
+<p>所以他这个头点得很实在，点完了，一个“若”字留在那里，像在门口放了一面小镜子。客人要是低头照一下，心里就该嘀咕了：我说的是二祖的事，可我自己呢？</p>
+
+<h3><span class="n">四</span>叹的那口气</h3>
+
+<div class="yuan">窃见今时学者，唯在意思，多着言说。但云心外无法，念念常随境生；唯知口说于空，步步恒游有内。</div>
+
+<p>“窃见”，是古人的客气话，我私下里看见。看见什么呢？如今学佛的人，只在意识里打转，粘在言语上。嘴里说“心外没有别的东西”，可一个念头接一个念头，都跟着外面的事情跑；只知道嘴上讲空，一步一步，全走在“有”里头。</p>
+
+<p>先说“意思”这两个字。它跟今天的用法不一样，指的是在脑子里思量来思量去。好比一个人把菜谱读得滚瓜烂熟，火候几分，盐几克，先下什么后下什么，说得头头是道，你听得口水都出来了。讲完了问他吃过没有，没有，肚子还饿着。道理全在意思里，一口也没有落到肚里去。</p>
+
+<p>后面这两句对得极工整，也极疼。咱们一句一句来。</p>
+
+<p><strong>“但云心外无法，念念常随境生。”</strong>早上起来，你泡了杯茶，读了两页书，拿笔在本子上抄下一句：心外无法。抄完看看，字写得也好，心里很清净。这时候手机响了一声，是领导发来的，四个字：你来一下。</p>
+
+<p>就这四个字，你心里咯噔一下。什么事？是不是昨天那份东西出了岔子？他怎么没加个表情？茶也凉了，本子也合上了。那行“心外无法”还在纸上，墨都没干，可你整个人已经在那四个字里头了。这会儿那条消息，在你心外不在？在得很，像块石头一样实。</p>
+
+<p><strong>“唯知口说于空，步步恒游有内。”</strong>朋友投资亏了钱，来找你诉苦，你劝他：看开点，钱这个东西，都是空的。说得很诚恳，也不是敷衍。过了两天，你自己的车在停车场让人蹭了一道，长长的一条白印子，对方还跑了。你看那道印子，它是空的吗？你绕着车转了三圈，回家又跟家里人讲了一遍，睡觉前还想了一遍。</p>
+
+<p>你看这里头有个很要紧的地方：<strong>那两句话本身，一句也没说错。</strong>心外无法，对；诸法皆空，也对。延寿没有说你们讲错了。他看的是另外一头，嘴和脚，对不上。嘴已经到了山顶，在那里喊风景真好；脚呢，还在山底下的烂泥里，拔出一只，又陷进一只。</p>
+
+<p>我读到这里，总觉得他不是在骂人。骂人的话是“你们这些骗子”。他说的是“窃见”，我看见了。会喊山顶的人，未必存心骗谁，他很可能真的以为自己在山顶。因为话是真的，说的时候那点感动也是真的，他就把那句话，当成了自己站的地方。</p>
+
+<h3><span class="n">五</span>只认得一个名字</h3>
+
+<div class="yuan">只总举心之名字，微细行相不知。</div>
+
+<p>毛病出在哪里？他就用一句话说破：只是笼笼统统提起“心”这个名字，至于它细细地怎么动，不知道。</p>
+
+<p>这一句是全卷的眼睛，咱们在这里多坐一会儿。</p>
+
+<p>先说<strong>“行相”</strong>。行，是走动，是活动；相，是样子。合起来，就是一样东西活动起来的样子。心的行相，就是心怎么起来的，怎么认东西，怎么粘上去，怎么转成了气，怎么转成了怕。</p>
+
+<p>打个比方。有人问你，认不认得老张？你说认得，老张嘛。人家再问：他走路快还是慢？高兴了什么样，生气了什么样？他最怕什么？你一样也说不上来。那你认得的，只是“老张”这两个字。</p>
+
+<p>“心”这个字，咱们从小说到大。伤心，开心，烦心，用心，心里不舒服。说了几十年，熟得不能再熟。可要是有人问一句：刚才你生的那个气，是从哪一步开始的？先来的是什么，后来的是什么？咱们就都愣住了。跟自己住了一辈子的，原来只知道个名字。</p>
+
+<p>那行相细看是什么样？咱们拿一件小事，放慢了走一遍。家里人说了一句：“你怎么又这样？”</p>
+
+<ol class="steps">
+<li><b>先是一个声音</b>耳朵里响了一下，高的低的，还没有意思。</li>
+<li><b>认出是句话</b>“你、怎么、又、这样”，几个字拼成了一句。</li>
+<li><b>“又”字勾出一串旧账</b>上一次，上上次，过年那一次，全来了。</li>
+<li><b>身上先有了动静</b>胸口一紧，脸有点热，气短了一截。</li>
+<li><b>最后才来了一句结论</b>“他从来就看不起我。”</li>
+</ol>
+
+<p>这五步，前后加起来恐怕不到一秒钟。咱们平时知道的，只有第五步。一睁眼，人已经站在第五步上了，还觉得是对方一句话把我推过来的。前头那四步，过得太快，没看见。</p>
+
+<p>这就是“念念常随境生”的里面。站在外头看，好像是外面有个境，我的心跟着它跑。往里头看，中间还有好几道弯，有好几处，是自己伸手添上去的。你没看见那些弯，就只能认栽，说我这人就是脾气大，他这人就是嘴巴坏。你看见了，哪怕只看清其中一道弯，事情就有了一点松动。</p>
+
+<p>所以你明白延寿急的是什么了。你跟这个正在气头上的人说一句“心外无法”，有用吗？话是对的，可它太高了，够不着那五步里的任何一步。他听了顶多点点头，然后接着气，还多了一层懊恼：道理我都懂，我怎么还这样？</p>
+
+<h3><span class="n">六</span>那为什么写得这么厚</h3>
+
+<div class="yuan">若论无量法门，广说穷劫不尽。今所录者，为成前义，终无别旨，妄有披陈。此一心法门，是凡圣之本，若不先明行相，何以深究根原？</div>
+
+<p>他接着交代自己写书的心思：真要把佛法的门路一样一样说开，说到天荒地老也说不完。我现在录下来的这些，只为了把前面那个大意落到实处，从头到尾没有另外的意思，更不是随便铺排。这个一心法门，凡夫也好，圣人也好，根都在这里。要是不先弄明白心是怎么活动的，又拿什么去追究它的根源呢？</p>
+
+<p>“为成前义，终无别旨”，这八个字你品一品。他生怕人误会，以为大意说完了，后面又加了一套新的。没有。后面那么多卷，还是前面那一句。</p>
+
+<p>这好比有人问你家在哪儿，你说：就在前面，看见那座山没有？山脚下就是。这话一点没错，本地人听了，自己就走回去了。可要是问路的是个外乡人，天又快黑了呢？你就得跟他说，先过一座桥，过了桥有棵歪脖子树，树边上有两条岔路，左边那条看着宽，其实是死路，要走右边窄的。你说了一大篇，说的还是“山脚下就是”那一句，一个新地方都没有添。</p>
+
+<p>那座山就是大旨。桥、歪脖子树、看着宽的死路，就是行相。客人站在家里，嫌人家画的地图啰唆；延寿看的是还在路上的那些人，天要黑了。</p>
+
+<p>还有一句别放过去，“此一心法门，是凡圣之本”。咱们总觉得圣人的那颗心在另外一个地方，亮堂堂的，干干净净，跟我这颗又生气又发慌的不是一回事，所以一看见自己又生气了，就赶紧扭过头去，嫌它脏。延寿说，本是同一个本。那你看自己这场气，就不是在翻垃圾桶了。这场气从哪里冒出来，圣人的明白也从哪里冒出来，你蹲在这儿看，地方没有找错。</p>
+
+<p>再看最后一句，“若不先明行相，何以深究根原”。你可能会问：禅宗不是讲直指吗？慧可也没有先学什么行相啊。</p>
+
+<p>你回头看那个故事。达磨叫他把心拿来，他去找了。他是真的翻了一遍，左找右找，把那颗不安的心从头摸到尾，才说得出“找不着”。那一通找，就是看行相，看得最狠的一次，看到底了，根就露出来了。所以延寿和达磨，并没有走岔。达磨把人一把推下水；延寿怕底下的人呛着，先告诉你水有多深，哪里有漩涡。水是同一池水。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>头一种读歪，是觉得那句大意不够用，得靠后面这些名相来补。延寿说了，“终无别旨”。学一百个名词，要是没有一个能照见你刚才那场气，那又成了“多着言说”，跟他叹气的那些人坐到一条板凳上去了，不过人家嘴里只有一个“空”字，你嘴里有一百个。</p>
+<p>第二种读歪更隐蔽：读到“口说于空，步步恒游有内”，心里马上浮起一个熟人的脸，对，说的就是他。谁读到这里都容易想起一个人来。可是延寿这面镜子是冲着谁挂的？谁正在读，就冲着谁。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>今天听完，不用你去修什么。你就做一件小事：等下一次心里咯噔一下的时候，别急着压它，也别急着讲道理，倒着往回走几步。</p>
+
+<p>我现在气成这样，前一步是什么？是我想起了去年那件事。再前一步呢？是他话里那个“又”字。再前一步呢？就是一个声音。</p>
+
+<p>能倒回去一步，就算没白走。倒不回去也没关系，你至少知道了，那里头有好几步。从前你以为只有一步。</p>
+
+<p>这么走上几回，再回头去看“心外无法”那四个字，味道就不一样了。它不再是山顶上喊的一句话，你脚底下，多少踩着一点了。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>二祖说“找不着”，是真的翻过一遍才说的。这句话谁都会说，找过没有，自己知道。</li>
+<li>延寿先认了客人的话，只留下一个“若”字：要是真信进去了，要是真没走样。</li>
+<li>“心外无法”“一切皆空”，话没有错。病在嘴到了山顶，脚还在山底下。</li>
+<li>行相，就是心活动起来的样子。只认得“心”这个名字，等于只认得一个熟人的姓。</li>
+<li>一场气有好几步。平时只看见最后一步，就以为是别人推我过去的。</li>
+<li>书写得再厚，说的还是那一句。厚的是路，家没有变远，也没有多出一个。</li>
+</ul></div>
+<p class="q">停一下，想一想：你最常挂在嘴边的一句明白话是什么？“看开点”，“随缘吧”，“都会过去的”，都行。上一次你自己真碰上事的时候，它到你脚底下了没有？</p></div>
+</section>
+<section class="lec" id="l2">
+<header>
+<p class="kicker brush">第二讲</p>
+<h2>狗啃骨头，尝到的是自己</h2>
+<p class="dek">上一讲他说，得先看清心是怎么活动的。那怎么看？他从唯识家那里借来几件工具，又讲了一条狗、一头象、一个发高烧的人。工具听着生，那条狗你一定认得。</p>
+</header>
+
+<h3><span class="n">一</span>先看他从箱子里拿出什么</h3>
+
+<div class="yuan">故须三量定其是非，真修匪滥；四分成其体用，正理无亏。然后十因四缘，辩染净之生处；三报五果，鉴真俗之所归。则能斥小除邪，刳情破执。</div>
+
+<p>他说：所以要用“三量”来断定哪个是、哪个非，这样真修行就不会混进假货；用“四分”来说全心的本体和作用，正理就没有亏缺。然后用十因四缘，辨明染的净的都从哪里生出来；用三报五果，看清真的俗的最后归到哪里去。这样就能破掉小见识，除掉邪见，把妄情剜出来，把执着打破。</p>
+
+<p>名词一下子来了六七个，你别皱眉头。他自己说了，“下当广辩”，后面还要细讲，这里不过是开箱子给你看一眼。十因四缘、三报五果这四样，你只要知道是管什么的：前两样管“从哪儿来”，后两样管“到哪儿去”。点个头，让它们先过去。</p>
+
+<p>真要紧的是头两样，三量和四分。上一讲咱们说，看心，头一步就是得看得清，这两样就是干这个用的，一样是秤，一样是镜子。咱们把它们掰开。</p>
+
+<h3><span class="n">二</span>三量：看见的，推出来的，看错的</h3>
+
+<p>“量”就是量东西的量，拿个尺寸去比一比，得出一个知道。人的知道，来路有三种。</p>
+
+<p><strong>现量</strong>，是直直地照见，还没有来得及加上名字。你伸手碰到一杯水，烫，手已经缩回来了，“烫”这个字还没到。那一下就是现量。</p>
+
+<p><strong>比量</strong>，是推出来的。老远看见山那边冒烟，知道底下有火。火你没看见，可这个推断靠得住，过日子少不了它。</p>
+
+<p><strong>非量</strong>，是弄错了，还当是真的。天擦黑，路上一截绳子，你一看，蛇！吓得跳起来。</p>
+
+<p>书上的例子就讲到这儿。我给你换个办公室里的。</p>
+
+<p>早上在走廊里，一个同事迎面走过来，没跟你打招呼，过去了。你坐下来，心里有点不是滋味。中午吃饭，你跟旁边的人说：“他对我有意见。今天早上我<strong>亲眼看见的</strong>。”</p>
+
+<p>慢着。你亲眼看见了什么？</p>
+
+<div class="trio">
+<div><b>现量</b><i>亲眼看见的</i>一个人走过去了，脸上没有笑，眼睛看着前面。就这些。</div>
+<div><b>比量</b><i>推出来的</i>他平时都打招呼，今天没有，大概心里有事。有道理，可还不一定。</div>
+<div><b>非量</b><i>添上去的</i>他对我有意见。这一句，走廊里没有，是你带过去的。</div>
+</div>
+
+<p>三样东西，来路完全不同，到了嘴里全变成一句“我亲眼看见的”。所以延寿说“三量定其是非”，头一件事就是分开：哪些是你看见的，哪些是你推的，哪些是你添的。这么一分，好多烦恼当场就矮了半截。那个同事后来说，昨晚孩子发烧，他一宿没睡，早上走路都是飘的，压根没看见你。</p>
+
+<p>“真修匪滥”，这四个字更进一层。修行里头，这三样混得更厉害。坐着坐着，身上一阵轻安，这是现量；马上接一句“我这是到了初禅了吧”，那就是添上去的了。不分清楚，假货就混进来了，还供在最高的那个架子上。</p>
+
+<h3><span class="n">三</span>四分：你看见的他，是谁做的？</h3>
+
+<p>三量是问“我知道得对不对”。四分再往里走一步，问的是“我这个知道，是怎么搭起来的”。</p>
+
+<p>延寿后面讲到四分，用了一个现成的比方，正好就是他书名里那面镜子。咱们先借来用：</p>
+
+<div class="scroll"><table>
+<thead><tr><th>四分</th><th>镜子上的</th><th>换成一句家常话</th></tr></thead>
+<tbody>
+<tr><td>相分</td><td>镜子里的像</td><td>你心里现出来的那个样子</td></tr>
+<tr><td>见分</td><td>镜子的亮光</td><td>正在看的那一下</td></tr>
+<tr><td>自证分</td><td>镜子本身</td><td>知道自己正在看</td></tr>
+<tr><td>证自证分</td><td>镜子背后的把手</td><td>给前面那个“知道”再作一个证</td></tr>
+</tbody></table></div>
+
+<p>先说底下两样。你坐在窗边看了半个钟头的书，有人推门进来问：干什么呢？你张口就答：看书呢。怪不怪，你这半个钟头眼睛都在书上，从来没有抬头去看过“我在看书”，可你就是知道。这个一直陪在旁边、心里有数的，就叫自证分。那谁又来证明它没弄错呢？要是一层一层往上问，就问个没完了，所以再立一个证自证分，让这两个互相作证，账就平了。知道有这么回事就行。</p>
+
+<p>今天要你留神的是头一样，相分。镜子里的像，在哪里？在镜子里。</p>
+
+<p>这话听着像废话，你把它放到那个同事身上，就不像废话了。你坐在工位上生了一上午闷气，对着谁生的？那个同事这会儿在三楼开会，打着哈欠，根本不知道有这回事。跟你面对面坐了一上午的那个“他”，嘴角带着一点不屑，眼神冷冷的，那是镜子里的像。像从哪儿来？从你的心里来。<strong>看的是你的心，被看的那个样子，也是你的心做出来的。</strong></p>
+
+<p>这样一来，上一讲那句“心外无法”就有了着落。它没有叫你相信世界是假的。它是请你留意，你真正打交道的，一直是镜子里的那个像。</p>
+
+<h3><span class="n">四</span>送神符，和临到头的那一关</h3>
+
+<div class="yuan">遂乃护法菩萨，正义圆明，西天大行，教传此土。佛日沉而再朗，慧云散而重生。遂得心境融通，自他交彻；不一不异，触境冥宗；非有非空，随缘合道。</div>
+
+<p>这套工具是谁打磨成的呢？延寿提了一个人，护法菩萨，印度讲唯识的大论师。前头几家讲心，有的讲一分，有的讲两分三分，到他这里讲成四分，才算齐全。后来玄奘法师去印度，学的就是他这一脉，带回中国。延寿说，这就像佛法的太阳落下去又亮了，智慧的云散开了又聚起来。</p>
+
+<p>看清楚了有什么好处？“心境融通，自他交彻”，心和境通了，自己和别人之间那堵墙也通了。“不一不异”，说两样东西是一个，不对，说是两个，也不对。这还拿镜子来想就懂了：像和镜子，你说是一个吗？像有红有绿，镜子没有。你说是两个吗？你把像从镜子里抠出来给我看看。</p>
+
+<p>“非有非空，随缘合道”，也是说这个像。那个冷冰冰的“他”，你说有，隔壁有人告诉你他孩子病了，一转眼，那张冷脸就没了，换成一张疲惫的脸，可见它不是铁打的。你说空，它又结结实实耽误了你一个上午。两头都不必站死。像来了就照，照了就办该办的事，这样碰上什么缘分，都走在道上。</p>
+
+<div class="yuan">若不达三量，真妄何分？若不知四分，体用俱失。故知浪说心之名字，微细行相懵然不知，终不免心境缘拘，自他见缚。目下狐疑不断，临终津济何凭？所以般若是送神符，临终能令生死无滞。</div>
+
+<p>反过来呢？三量不通，真的假的拿什么分？四分不知道，心的本体和作用就都没了着落。所以说，空口说说“心”这个名字，细处一片糊涂，到头来还是让心和境的牵扯捆着，让你我他的见解绑着。</p>
+
+<p>接下来这一问，口气忽然沉了：<strong>“目下狐疑不断，临终津济何凭？”</strong>眼前尚且疑来疑去，临终那条河，你凭什么渡？</p>
+
+<p>你别嫌他扫兴，他这笔账算得很明白。今天你好端端坐着，身体不疼，灯亮着，一个同事没打招呼，你尚且分不清哪个是看见的、哪个是自己添的，叫一个影子折腾一上午。到了那一天，气也接不上，人也认不清，一辈子的影像全翻上来，那时候你倒能分清了？平时三两重的东西拎不动，不能指望到那天忽然拎得动三百斤。</p>
+
+<p>所以他说般若是“送神符”。符，在古时候是过关用的凭证，守关的人验了符才放行。这张符不是临走那天才画的，是平时一次一次看清楚，慢慢攒出来的。今天这个同事，就是一次。</p>
+
+<h3><span class="n">五</span>一条狗，一头象</h3>
+
+<div class="yuan">只为盲无智眼，教观不明，从无始已来，不能洞晓。违现量而失自心体，逐比非而妄认外尘。终日将心取心，以幻缘幻。似狗𫜪<small class="v">（咬）</small>枯骨，自咽其津；如象鼻取水，还沐己体。必无前境，而作对治。</div>
+
+<p>三量四分讲完，这一段你就能自己读了，试试看。没有智慧的眼睛，道理和功夫都不明白，从来就没看清过。怎么没看清？背离了直接照见的那一下，把自己的心体丢了；追着推出来的、弄错了的跑，把它们认作外面实有的东西。一天到晚，拿心去抓心，拿一个幻影去攀另一个幻影。</p>
+
+<p>“将心取心”这四个字，你试一回就懂。今天心情特别好，你怕它走，想把它留住。留的是谁？心。留住的是谁？也是心。右手伸出去，要抓住右手，你越使劲，两只都不自在。反过来，心里烦，想把这个烦赶出去，赶的是谁，被赶的又是谁？屋里总共就一个人，你追我赶，满头大汗，热闹得像来了一屋子客。</p>
+
+<p>说到这里，他怕你还觉得隔着一层，就牵来一条狗。</p>
+
+<p><strong>“似狗咬枯骨，自咽其津。”</strong>一根骨头，早就干透了，一丝肉也没有。狗叼着它，啃得有滋有味，口水直流，咽下去，觉得香极了。它以为尝到的是骨头。其实它一直在尝自己的口水。</p>
+
+<p>你别笑这条狗。三年前有人当众说了你一句难听的，这根骨头，你啃过没有？那句话总共不到十个字，早就没有肉了，说话的人自己都忘了。可是到了夜里睡不着，你又把它叼出来，翻个面，换个角度，再啃一遍，每一遍都有新的味道：当时我应该这么回他。啃着啃着，心跳都快了。那个辣味是从哪儿来的？骨头是干的呀。</p>
+
+<p>甜的也一样。人家夸了你一句，你回家路上想一遍，洗澡想一遍，躺下又想一遍，越想越甜。那句话人家只说了一次，后面几十次，全是你自己的口水。</p>
+
+<p><strong>“如象鼻取水，还沐己体。”</strong>大象把鼻子伸进河里，吸了一大管水，看样子是向外面取什么去了，鼻子一扬，哗的一下，全浇在自己身上。你再想想那个“他对我有意见”，伸出去的是自己的鼻子，淋湿的是自己的背。</p>
+
+<p>最后八个字收得很干脆：<strong>“必无前境，而作对治。”</strong>前面本来就没有那个东西，你却摆开架势，忙着对付它。</p>
+
+<h3><span class="n">六</span>杯子里的那条蛇</h3>
+
+<div class="yuan">自从受身含识已来，居三界尘劳之内，犹热病见鬼，于非怨处认怨；若翳眼生华，向无爱中起爱。妄生妄死，空是空非，都不觉知，莫能暂省。</div>
+
+<p>自从有了这个身子、这点知觉，就在尘劳里过日子，像发高烧的人看见鬼，在没有仇人的地方认出仇人来；像眼睛长了翳的人看见满天的花，在没什么可爱的地方爱上了。糊里糊涂地生，糊里糊涂地死，白白地争这个是、那个非，自己一点也不知道，连停下来想一想都没有过。</p>
+
+<p>“于非怨处认怨，向无爱中起爱。”你掂掂这两句，人这一辈子的力气，有多少是花在这上头的。</p>
+
+<p>我想起一个老故事，你也听过，叫杯弓蛇影，出在《晋书》里。乐广有个常来喝酒的朋友，忽然好久不来了。乐广去问，朋友说：上回在你那儿喝酒，正要喝，看见杯子里有一条蛇，心里恶心得很，还是喝下去了，喝完就病了，一直病到现在。</p>
+
+<p>乐广回到那间厅里一看，明白了。墙上挂着一张弓，弓上用漆画了一条蛇，影子正落在那个座位的酒杯里。</p>
+
+<figure class="cup">
+<svg viewBox="0 0 720 250" role="img" aria-label="墙上斜挂着一张漆了蛇纹的弓，弓影落进桌上的一杯酒里，弯弯曲曲像一条小蛇">
+<path class="wall" d="M0 0H720V178H0Z"/><path class="table" d="M0 178H720V250H0Z"/>
+<path class="beam" d="M126 20L566 162M256 150L446 166"/>
+<g class="bow"><path d="M112 22C188 34 236 78 246 148"/><path class="str" d="M112 22L246 148"/><path class="snake" d="M130 28C146 28 152 42 166 42C180 44 182 58 196 62C210 66 208 82 220 88C232 96 226 110 236 118"/></g>
+<ellipse class="shade" cx="512" cy="226" rx="104" ry="11"/>
+<path class="cupb" d="M428 170C432 206 470 224 508 224C546 224 584 206 588 170Z"/>
+<ellipse class="rim" cx="508" cy="170" rx="80" ry="17"/><ellipse class="wine" cx="508" cy="171" rx="71" ry="13"/>
+<path class="ghost" d="M462 171C472 164 480 178 490 171C500 164 508 178 518 171C528 164 536 177 548 170"/>
+</svg>
+<figcaption>弓在墙上，影子在杯里，病在喝酒的人心里。</figcaption>
+</figure>
+
+<p>这位朋友病得真不真？真病，吃不下，睡不着。蛇有没有？没有。这就是“必无前境，而作对治”，大夫请了，药吃了，全用在一条不存在的蛇身上。</p>
+
+<p>你看乐广怎么治他。换成我，大概会跑去说：哎呀那是影子，别瞎想。乐广没这么办。他把朋友又请来，坐在原来那个位子，酒也摆在原来那个地方，问他：<strong>你看看，杯子里还有没有？</strong>朋友说：跟上回看见的一模一样。乐广这才指给他看墙上的弓。朋友豁地一下明白了，多少天的病，当场就好了。</p>
+
+<p>这里头有两处，可别放过去。</p>
+
+<p>头一处，他得坐回原来的位子，再看一次。光在旁边听人说“那是影子”，不顶用。这就是“说得到”和“走得到”的差别。</p>
+
+<p>第二处，“跟上回看见的一模一样”。明白以后，杯子里那条影子并没有消失，它还在那儿弯弯曲曲地晃。变的只有一样，它吓不着他了。</p>
+
+<p>所以看清楚了的人，心里照样有像。同事走过去没打招呼，那点不是滋味照样会来。来了，他认得，哦，是墙上那张弓。酒该喝还喝。</p>
+
+<h3><span class="n">七</span>一条船，一把刀</h3>
+
+<div class="yuan">今更不信，复待何时？生死海深，匪慧舟而不渡；尘劳网密，非智刃而莫挥。其四分三量，诸多义门，下当广辩。</div>
+
+<p>话说到这个地步，还不信，你还要等到什么时候？生死的海那么深，没有智慧这条船，过不去；尘劳的网那么密，没有智慧这把刀，割不开。至于四分三量这些门路，后面还要细细地讲。</p>
+
+<p>客人第一次敲门，到这里算是答完了。你回头看他这一答，走的是个什么路子：先点头，再叹气，然后开箱子拿工具，最后牵出一条狗来给你看。从头到尾，他没有说过一句“祖师那一套不够用”。他只是问，那条狗嘴里的骨头，你放下了没有？你要是已经放下了，这部书合上就是。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>一种读歪是：既然都是我心里的像，那外面的人、外面的事，我就不用管了。你看乐广那位朋友，弓还在墙上挂着，酒还在杯子里，主人还坐在对面。看穿了影子，他是回来跟朋友好好喝酒的，没有从此不出门。那个同事也是，等你心里那个冷冰冰的“他”散了，你才看得见三楼那个一宿没睡的人，说不定还能替他倒杯水。</p>
+<p>还有一种是：那我以后什么也不推想了，只要现量。这也过了头。看见烟知道有火，看见云带把伞，比量是好东西，过马路都离不了它。延寿说的病在两个动词上，一个“逐”，一个“认”，追着它跑，还认作外头的实事。推想你尽管推，心里记着一句“这是我推的”，就行了。</p>
+</div>
+
+<h3><span class="n">八</span>带到日子里去</h3>
+
+<p>这一讲给你一个能上手的小办法。下回心里堵了，找张纸，画三栏。</p>
+
+<p>第一栏写：我看见的、听见的，原样写，像摄像头拍下来那样。第二栏写：我推出来的。第三栏写：我添上去的。</p>
+
+<p>你会发现，第一栏往往短得可怜，就一两句话。第三栏最长，写着写着，自己都要笑。堵在胸口的那一大团，十有八九都住在第三栏里。</p>
+
+<p>写完了也不用撕，也不用骂自己。你就看一看，知道这一口又是自己的口水，嘴自然会松一点。那条狗要是忽然尝出来了，你说它还啃不啃？</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>三量是一杆秤：看见的，推出来的，添上去的。烦恼多半是把第三样说成了第一样。</li>
+<li>四分是一面镜子。跟你怄气的那个“他”，是镜子里的像，不是三楼那个人。</li>
+<li>狗啃枯骨，尝的是自己的口水。旧怨旧甜，嚼的都是这个味。</li>
+<li>杯子里的蛇，要坐回原位亲自再看一次才算数。看清以后影子还在，吓不着人了。</li>
+<li>比量不是坏东西。病在追着它跑，还把它认作外头的实事。</li>
+<li>临终那张通关的符，是平时一次一次看清楚攒出来的。</li>
+</ul></div>
+<p class="q">停一下，想一想：你嘴里现在有没有一根啃了很久的骨头？要是有，先别急着吐。你就问一句：这会儿尝到的这个味道，是它的，还是我的？</p></div>
+</section>
+<div class="hui" id="h2"><span class="brush">第二回</span><b>灯和眼睛</b></div>
+<section class="lec" id="l3">
+<header>
+<p class="kicker brush">第三讲</p>
+<h2>这些话是说给谁听的</h2>
+<p class="dek">客人第二次敲门，这回请出了文殊菩萨。他问的是书该不该写，延寿回答他的，却是另外一个问题。</p>
+</header>
+
+<h3><span class="n">一</span>客人这回带了靠山来</h3>
+
+<div class="yuan"><b class="who">问：</b>祖佛大意，贵在心行。采义徇文，只益戏论。所以文殊诃阿难云：将闻持佛佛，何不自闻闻？争如一念还原，深谐遗旨？</div>
+
+<p>客人说：佛和祖师的大意，看重的是心里真去做。搜罗道理，跟着文字跑，只会添些没用的闲话。所以文殊菩萨当年责备阿难：你拿耳朵去记一尊一尊佛的话，怎么不回过头来，听听那个能听的？与其这样，哪里比得上一念之间回到本源，跟佛祖留下来的意思深深合上？</p>
+
+<p>这话比头一回重。头一回他搬的是二祖，这一回搬的是文殊，还专门挑了文殊骂人的一句。骂的是谁？阿难，天底下听得最多、记得最牢的那个人。</p>
+
+<p>这段事出在《楞严经》。阿难跟着佛多年，佛说过的话，他听一遍就不忘，所以叫多闻第一。有一天他独自出去托钵，走在街上，碰到一个姑娘，人家用一套迷人的咒术，把他引进屋里去了，眼看就要破戒。那一刻，他肚子里装着佛一辈子说的话，一句也没帮上忙。后来是佛叫文殊去，把他领回来的。</p>
+
+<p>你想他见到佛的时候是什么滋味，经里说他“顶礼悲泣”，哭着说，恨自己从来只顾着多听，道力一点没有。再后来，说到用什么办法修行，文殊就对他讲了这两句：<strong>将闻持佛佛，何不自闻闻。</strong></p>
+
+<p>头一句好懂，拿耳朵去接诸佛的话，一尊佛，又一尊佛。后一句里两个“闻”字叠着，前一个是动作，去听；后一个是能听的那个。你现在听见我说话，窗外有辆车过去了，声音来了又走。夜里什么声音也没有，静得很，可你知道静得很，那就是还在听。声音有来有去，能听的那个，没有跟着车一起开走。文殊是说，你一辈子拿它去接别人的话，怎么没有回过头来，认一认它？</p>
+
+<p>客人把这两句摆出来，差不多是将了延寿一军。世上最能抄、最能记的人，不就是阿难吗？结果怎么样，您也看见了。您现在抄了一百卷。</p>
+
+<h3><span class="n">二</span>他把问题换了一个</h3>
+
+<div class="yuan"><b class="who">答：</b>此为未知者说，不为已知者言；为未行者言，不为已行者说。若已知已行之者，则心迹尚亡，何待言说？</div>
+
+<p>延寿说：这些话，是说给还不知道的人听的，不是说给已经知道的人；是说给还没走的人听的，不是说给已经走过去的人。真要是知道了、也走到了，连走过的心迹都没有了，哪里还等着谁来说？</p>
+
+<p>你留意他这一手。客人问的是“该不该说”，他答的是<strong>“说给谁听”</strong>。</p>
+
+<p>这两个问题差得很远。你问，药该不该吃？这个问题没有答案，吵一百年也吵不出来。你得问，谁病了，什么病？一问到人身上，答案自己就出来了。客人站在山顶上说，这些台阶有什么用；延寿没跟他争台阶好不好看，只是请他往山脚下看一眼：那里站着好些人呢。</p>
+
+<p>“心迹尚亡”，这四个字很美。雪地上走路，走一步留一个脚印。走到家的人，回头一看，雪又下了一层，脚印也盖住了。他心里连“我走过来了”这件事都不惦记。到这个地步，谁还拿一本《怎么回家》塞给他？</p>
+
+<h3><span class="n">三</span>一只虫子，一个数钱的</h3>
+
+<div class="yuan">今只为初学未知者，己眼不开，圆机未发，须假闻慧，以助初心。为未行者，但执依通，学大乘语，如虫食木，犹奴数钱。乃至尘沙教门，皆为此之二等，因兹见谛，如说而行。</div>
+
+<p>他把那两种人分开来说。</p>
+
+<p>头一种是<strong>“未知者”</strong>，初学，自己的眼睛还没睁开，里头那点灵机也还没有动。这种人要借一借听来的智慧，推他一把。这好懂。一个小孩从没见过海，你先得告诉他，往东走，有那么大的一片水。</p>
+
+<p>第二种是<strong>“未行者”</strong>，这个有意思。这种人可不是什么都不懂，他懂得很，满嘴都是大乘的话。延寿说他“但执依通”，依着别人的话，通了，抱住不放。然后给了他两个画像，一个比一个叫人坐不住。</p>
+
+<p>一个是<strong>虫食木</strong>。一条虫在木头里啃，啃了一夜，第二天人把木头劈开，看见弯弯曲曲一道印子，哟，像个“心”字。写得还挺好。你说这条虫识不识字？它就是饿了。</p>
+
+<p>一个是<strong>奴数钱</strong>。大户人家的仆人，天天替主人数钱，左手过右手，一摞一摞，清清楚楚，一文不差，数完了锁回柜子里。他自己兜里，一个子儿也没有。你把他换成银行柜台里的人也一样，一天从手上过去几百万，下了班，站在路边等公交车。</p>
+
+<p>我说句实话，这两个画像，我们这些爱读语录的人，谁也别急着躲开。一句“本来面目”，能讲出八种讲法；一句“烦恼即菩提”，张口就来，用在朋友圈底下，字字妥帖。木头上那个“心”字，啃得真漂亮。</p>
+
+<p>那延寿的意思，是叫这种人别数了吗？你往下看，他说所有的教法，多得像沙子一样的教法，都是为这两等人设的，“因兹见谛，如说而行”，凭着它见到真的，然后照着说的去走。</p>
+
+<p>这里头有个关窍。那个数钱的，他真正的毛病在哪里？钱没有错，数也没有错。毛病是他从来没想过，钱是可以花的，更没想过，自己名下也有一个户头。你跟他说“别数了”，他手停下来，还是个穷人。延寿想干的是另一件事，他想拍拍这个人的肩膀，说，哎，这一张写的是你的名字，你去取一回试试。</p>
+
+<h3><span class="n">四</span>看不见，反倒嫌光</h3>
+
+<div class="yuan">且智慧之光，如日普照；多闻之力，犹膏助明。以劣解众生，从无始来，受无量劫洞然之苦，只为迷正信路，失妙慧门，狂乱用心，颠倒行事。何乃盲无智照，翻嫌真实慧光；贫阙法财，更祛多闻宝藏？</div>
+
+<p>智慧的光，像太阳，到处都照；多闻的力气，像灯油，添进去，灯就更亮。见识浅的众生，从来就在大火里烧着受苦，只因为找不着正信的路，错过了妙慧的门，用心狂乱，做事颠倒。怎么自己瞎着、没有智慧照路，倒反过来嫌弃真正的光？自己穷得没有法财，倒还要把多闻这座宝藏推出门去？</p>
+
+<p>“膏”是灯油。你看他分得多仔细，智慧是太阳，多闻是油。油不是光，一桶油放在那里，黑漆漆的，照不见什么。可灯芯上要是有了一点火，没有油，它亮一下就灭了。</p>
+
+<p>后面两句反问，他口气硬起来了。一个人看不见路，有人举着灯过来，他说，拿开，刺眼。一个人口袋是空的，有人领他到宝库门口，他一摆手，说，钱财都是身外之物。</p>
+
+<p>你说这话错了吗？钱财确实是身外之物。可这句话，得有钱的人说出来才有分量。一文没有的人说它，多半是在安慰自己。</p>
+
+<p>禅门里也有这么一句被人说滥了的话，“不立文字”。六祖不识字，他说诸佛的妙理跟文字不相干，说得有底气。德山把一担子经注烧了，可他先挑着那一担子走了几千里路。咱们呢，手里还没有东西，已经练会了那个扔的姿势。延寿急就急在这里，<strong>你得先有，才谈得上放下。</strong></p>
+
+<h3><span class="n">五</span>从一个想帮人的念头，倒着往回走</h3>
+
+<div class="yuan">如《华严经》云：欲度众生，令住涅槃，不离无障碍解脱智；无障碍解脱智，不离一切法如实觉；一切法如实觉，不离无行无生行慧光；无行无生行慧光，不离禅善巧决定观察智；禅善巧决定观察智，不离善巧多闻。</div>
+
+<p>道理讲完，他请《华严经》出来说话。这一段名词长，念着拗口，可它的走法特别好懂，像一个人在心里盘算事情，倒着往回推。</p>
+
+<p>我给你换成一件事。夜里十一点，一个朋友打电话来，一接通就哭。你想帮他。好，咱们就从这里倒着走。</p>
+
+<ol class="steps">
+<li><b>我想帮他安稳下来</b>经上说，这离不开“无障碍解脱智”。你自己心里得没有东西堵着，要是他一哭你先慌了，两个人就一起掉下去。</li>
+<li><b>心里要不堵</b>离不开“一切法如实觉”。这件事是什么样，就看见它什么样，不替它加料，也不替它打折。</li>
+<li><b>要看见它本来的样子</b>离不开“无行无生行慧光”。这几个字最难，你先这么懂：这阵难过，背后没有一个主使，没有谁派它来，它是许多条件一时碰在一起，冒出来的。看见这个，你就不急着找一个人来恨。</li>
+<li><b>要有这一点明白</b>离不开“禅善巧决定观察智”。心得静得住，静下来还得看得准，不是干坐着。</li>
+<li><b>那么，往哪儿看呢？</b>离不开“善巧多闻”。总得有人告诉过你，往这里看。</li>
+</ol>
+
+<p>推到底，竟然推到“好好听”上来了。</p>
+
+<p>你把这条线捏在手里，两头看一看。一头是最高的事，度众生，令住涅槃；一头是最平常的事，坐下来，听人把话讲完，把一本书读进去。中间五个环扣着，一环也不能缺。经上连着用了五个“不离”，拆不开的。</p>
+
+<p>所以读书到底有没有用，得看你是把它扣在这条链子上，还是单单摘下来，挂在墙上看。摘下来，它就是戏论，客人骂得一点不冤。扣上去，哪怕今晚只读了一行，那一行说不定哪天夜里，就在电话这一头派上用场了。</p>
+
+<div class="yuan">是以因闻显心，能辩决定观察之禅；因禅发起无行无生之慧；因慧了达诸法如实之觉；因觉圆满无碍解脱之智。斯皆全因最初多闻之力，成就菩提。</div>
+
+<p>延寿怕你倒着走晕了，又正着走了一遍：因为听闻，照见了自己的心，才分得清什么是看得准的禅；因为禅，生出了那点明白；因为明白，看见了事情本来的样子；因为看见了，心里就再也没有东西堵着。末了他说，这些全靠最初“听”的那股力气。</p>
+
+<p>“因闻显心”，这四个字是眼。听，是为了把心照出来。文殊叫阿难“自闻闻”，要的不也是这个吗？你发现没有，绕了一圈，延寿和文殊站到一块儿去了。文殊说，别光顾着听，回头认认那个能听的。延寿说，好好听，听到能把自己的心照见了为止。说的是一条路上的同一个地方。</p>
+
+<h3><span class="n">六</span>那两句骂人的话，是谁记下来的</h3>
+
+<p>说到这里，我想替阿难说一句。</p>
+
+<p>客人拿他当反面的例子，说你看，听得再多有什么用。可是你想，佛走了以后，弟子们聚在一起，把佛说过的话一句一句理出来，是谁坐在当中，一部一部背给大家听的？是阿难。所以佛经开头，都有四个字，“如是我闻”，我是这么听来的。这个“我”，照老传统的说法，就是他。</p>
+
+<p>那么文殊责备阿难的这两句，“将闻持佛佛，何不自闻闻”，客人是从哪里知道的？也得从阿难嘴里。他把别人教训自己的话，原原本本，一个字不少，说给了后来的人。</p>
+
+<p>一个人把自己最丢脸的那天记下来，讲给大家听，讲的时候心平气和，你说，他那耳朵，到这会儿还是从前那副只会接话的耳朵吗？听还是那样听，记还是那样记，可是那条链子，扣上了。</p>
+
+<div class="yuan">若离此宗镜，别无成佛之门。设有所修，皆成魔外之法。</div>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>这一句很容易听成卖瓜的话：除了我这部书，别处都没有门，都是邪魔外道。换个人这么说，咱们早就起身走了。</p>
+<p>可“宗镜”两个字，他在自序里讲明白了，举一心为宗，照万法如镜。他说的门，是这颗心。离开了这颗心到外头去找佛，找得越勤，离得越远，这才叫“魔外”。外，就是外头。至于这部书，他自己说过，不过是给没见过海的人指一指方向。你要是已经走到海边了，指路的那只手，没有人叫你抱着不放。</p>
+<p>还有一种读歪，是读完这一讲，觉得腰杆子硬了：我就说嘛，得多读书！读可以多读，别忘了木头里那条虫。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>今天的功课，是花出去一块钱。</p>
+
+<p>你手里一定有不少好句子，收藏夹里的，本子上的，划了线的。挑一句，就一句。今天别拿它去讲给谁听，也别转发，你把它揣在身上，等着用它一回。</p>
+
+<p>比方说你挑的是“日日是好日”。下午下大雨，伞忘在家里了，你站在楼门口。来，这会儿把它掏出来，用用看。它要是花得出去，它就是你的了。要是花不出去，你也得了一样好东西，你知道这一张还没到你账上。</p>
+
+<p>数一百万，不如花一块。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>客人问“该不该说”，延寿答“说给谁听”。问题落到人身上，才有答案。</li>
+<li>书是给两种人的：还不知道的，和知道了却没走的。</li>
+<li>虫啃出一个字，它不识字。替人数钱的，不是他的钱。毛病不在钱上，在没花过。</li>
+<li>智慧是光，多闻是油。油不会自己亮，可没有油，火点着了也留不住。</li>
+<li>先有，才谈得上放下。空着手练扔的姿势，扔的是空气。</li>
+<li>从“我想帮他”一路倒推，推到底是“好好听”。读书扣在这条链子上，就不是闲话。</li>
+</ul></div>
+<p class="q">停一下，想一想：你读过、记过的那么多话里，有没有哪一句，是真的在某个难过的晚上，替你点过一回灯的？是哪一句？它跟别的那些，有什么不一样？</p></div>
+</section>
+<section class="lec" id="l4">
+<header>
+<p class="kicker brush">第四讲</p>
+<h2>有灯没有眼，有眼没有灯</h2>
+<p class="dek">上一讲说，智慧是光，多闻是油。这一讲把两样东西搁进同一间屋子里试一试：灯亮不亮，眼睛睁没睁开，一共四种情形，四种人。</p>
+</header>
+
+<h3><span class="n">一</span>一间屋子，四种人</h3>
+
+<div class="yuan">《大智度论》偈云：
+<p class="verse"><span>有慧无多闻，是不知实相；</span><span>譬如大暗中，有目无所见。</span><span>多闻无智慧，亦不知实相；</span><span>譬如大明中，有灯而无目。</span><span>多闻利智慧，是所说应受；</span><span>无闻无智慧，是名人身牛。</span></p></div>
+
+<p>这首偈子出自龙树菩萨的《大智度论》，清楚得像一道算术题。两样东西，一样是听来的，叫多闻，比作灯；一样是自己长的，叫智慧，比作眼睛。各有有和没有，乘一乘，正好四种。</p>
+
+<figure>
+<div class="rooms">
+<div class="an"><svg viewBox="0 0 156 72" aria-hidden="true"><path class="lamp" d="M18 48H50L45 62H23ZM34 48V38"/><path class="eye" d="M78 42Q112 12 146 42Q112 70 78 42Z"/><circle class="pu" cx="112" cy="41" r="11"/></svg><b>有慧无多闻</b>黑屋子里，睁着一双好眼</div>
+<div class="mi"><svg viewBox="0 0 156 72" aria-hidden="true"><circle class="gl" cx="34" cy="34" r="30"/><path class="lamp" d="M18 48H50L45 62H23ZM34 48V42"/><path class="fl" d="M34 42C25 33 32 26 34 18C36 26 43 33 34 42Z"/><path class="eye" d="M78 38Q112 64 146 38M90 49L85 57M112 52V62M134 49L139 57"/></svg><b>多闻无智慧</b>灯火通明，眼睛没有睁开</div>
+<div class="mi"><svg viewBox="0 0 156 72" aria-hidden="true"><circle class="gl" cx="34" cy="34" r="30"/><path class="lamp" d="M18 48H50L45 62H23ZM34 48V42"/><path class="fl" d="M34 42C25 33 32 26 34 18C36 26 43 33 34 42Z"/><path class="eye" d="M78 42Q112 12 146 42Q112 70 78 42Z"/><circle class="pu" cx="112" cy="41" r="11"/></svg><b>多闻利智慧</b>灯亮着，眼也睁着</div>
+<div class="an"><svg viewBox="0 0 156 72" aria-hidden="true"><path class="lamp" d="M18 48H50L45 62H23ZM34 48V38"/><path class="eye" d="M78 38Q112 64 146 38M90 49L85 57M112 52V62M134 49L139 57"/></svg><b>无闻无智慧</b>灯没有点，眼也没有睁</div>
+</div>
+<figcaption>灯可以借，眼睛只能自己睁开。</figcaption>
+</figure>
+
+<p>“是所说应受”，这种人说的话，你可以听进去。“人身牛”，长着人的身子，日子过得跟牛一样。</p>
+
+<p>龙树把话撂在这儿了，延寿怕你一溜烟念过去，就一间一间领着你进去看。</p>
+
+<h3><span class="n">二</span>黑屋子里的好眼睛</h3>
+
+<div class="yuan">且如有慧无多闻者，况如大暗中，有目而无所见。虽有智眼，而不能遍知万法、法界缘起、诸识熏习等，如处大暗之中，一无所见。是以实相遍一切法，一切法即实相，未曾有一法而出于法性。若不遍知一切法，则何由深达实相？故云亦不知实相。</div>
+
+<p>头一种人，有慧，没听过多少。延寿说他好比在一间漆黑的屋子里，眼睛是好的，可什么也看不见。他虽然有智慧的眼，却不知道世上种种事情，不知道万事万物怎么互相牵连着生起来，不知道心里那些识是怎么一回一回熏出来的。</p>
+
+<p>这种人你身边多半有。天生通透，一点就着，书没读过几本，说出话来句句在点子上。他可能在某个下午，看着窗外的树，忽然心里一空，什么都明白了，那一下是真的，一点不掺假。</p>
+
+<p>然后麻烦来了。过了三天，他跟家里人大吵了一架，摔了一个杯子。摔完了站在那里发愣：我不是明白了吗？</p>
+
+<p>没有人告诉过他“熏习”是怎么回事。</p>
+
+<p>“熏习”这个词，你闻过老衣柜就懂。樟木箱子里放过几年的衣裳，拿出来，抖一抖，还是那个味儿，晾在风里吹一天，还有一点。人的脾气、怕的事、容易上火的那个地方，都是几十年一点一点熏进去的。那天下午看见树的那一眼，等于开了一扇窗，风进来了，可衣裳上的味道，得一天一天地散。</p>
+
+<p>要是有人早跟他说过这个，他摔了杯子，心里会说：哦，老味道又上来了。蹲下去把碎片扫了，接着过日子。没有人说过，他就容易走到两条岔路上去。一条是，算了，那天下午是假的，我自己骗自己。一条更糟，他说，我是明白了的人，明白人发的火，那也是明白。</p>
+
+<p>你看，眼睛是好眼睛，屋里没灯，照样一头撞在桌角上。</p>
+
+<p>“法界缘起”也是一样。孩子放学回来，砰的一声把门摔上了。眼睛好的人一眼就看出来，他在生气，看得很准。可是气从哪儿来的？他不知道，就容易站在门外，光对着那扇门说话。屋里要是有灯，就看得见这一声门响底下牵着一张网：下午那场考试，中午跟同桌闹的别扭，昨晚睡得太晚，还有他进门的时候，你正拿着电话大声跟人争什么。看得见那张网，手才知道该从哪个结上去解。</p>
+
+<p>后头几句，延寿往深处说了一层。<strong>“实相遍一切法，一切法即实相。”</strong>实相，就是事情真正的样子。有人以为实相是藏在事情背后的一样东西，把事情一件一件拨开，才能看见。延寿说，没有哪一样事情是跑到外头去的，实相就在这一件一件里头。</p>
+
+<p>好比有个人说，我懂茶，我懂茶的本味，至于龙井和碧螺春，那是枝节，我分不出来，也不用分。那他懂的是什么呢？离开了这一泡、那一泡，哪里还剩一个“本味”给他懂？所以说“不遍知一切法，则何由深达实相”。你说你明白了空，好，那你讲讲，昨天那场气，是怎么起来的？讲不出来，那个空，也就还隔着一层。</p>
+
+<h3><span class="n">三</span>大太阳底下的瞎子</h3>
+
+<div class="yuan">多闻无智慧者，况如大明中，有灯而无目。虽有多闻，记持名相，而无自证真智。圆解不发，唯堕无明；大信不成，空成邪见。如大明中，虽有日月灯光，无眼何由睹见？虽闻如来宝藏，一生传唱，听受无疲，己眼不开，但数他宝。智眼不发，焉辩教宗？如是之人，故是不知实相。</div>
+
+<p>第二种人正好掉个个儿。屋里灯火通明，太阳也出来了，可他眼睛没睁开。听得很多，名词记得牢，却没有自己亲身证到的那点真东西。佛的宝藏听了一辈子，唱了一辈子，从来不觉得累，自己的眼睛一次也没有开过，到头来还是在替别人点数。</p>
+
+<p>“一生传唱，听受无疲”，这八个字读着有点心酸。他不懒，他比谁都勤快。美术馆里那种挂在脖子上的讲解机你用过吧，走到一幅画跟前，它就开口，哪一年画的，用的什么颜料，画家那时候正在失恋，讲得一字不差，一天讲几百遍，从不喊累。它没有看见过一眼那幅画。</p>
+
+<p>这个比方好笑，可延寿说的后果不好笑：“圆解不发，唯堕无明；大信不成，空成邪见。”没有自己的明白，就落进无明里；信心立不起来，白白养出一堆邪见。</p>
+
+<p>你可能纳闷，读了那么多正经书，怎么反倒养出邪见来了？</p>
+
+<p>你想想看，一个人眼睛没开，书却读得很多，这些书会替谁干活？会替他原来那点脾气干活。他本来就懒，就能找出三段经文来证明不用修；他本来就爱管人，就能找出五条戒律来管人；他看谁不顺眼，也总能引出一位祖师来，替他说一句难听的。书读得少的人，有时候吵架吵不过，低头想一想，说不定还能想明白。书读得多，眼没开，学问就成了他请来的律师，专门替他打赢官司，官司打一场赢一场，人就再也回不了头了。</p>
+
+<p>“大信不成”也值得停一停。信心不是听的次数堆起来的。有人听过一千遍“井水是甜的”，不如哪年夏天渴极了，趴在井沿上喝一口。喝过那一口，往后谁来跟他说水是苦的，他笑一笑就过去了。没喝过的呢，今天这个人说甜，他信甜，明天那个人说苦，他又信苦，听得越多越没有主意，最后挑一个最合自己胃口的信了，还以为是自己选的。</p>
+
+<p>所以灯多了没有眼，比没有灯更险一点。黑屋子里的人，还知道自己看不见。</p>
+
+<h3><span class="n">四</span>灯亮着，眼也睁着</h3>
+
+<div class="yuan">闻慧具足，方达实相之原；闻慧俱无，如牛羊之眼，岂辩万法性相总别之方隅耶？</div>
+
+<p>两样都有，才走得到实相的源头。两样都没有呢，像牛羊的眼睛，哪里分得清万事万物的根本和样子、整体和局部？</p>
+
+<p>先说两样都有的。偈子里说这种人“是所说应受”，他说的话，你该听。这一句，是龙树送给听话的人的一把尺子。往后碰到讲道理的人，不论名气多大，你拿两样东西量一量他。头一样，他说的有没有来历，经不经得起你回去查一查，这是灯。第二样，他说的话，跟他自己过的日子对不对得上，这是眼。只有眼，话会很动人，可那常常只合他一个人的脚，你照着走，说不定就走到沟里去了。只有灯，句句有出处，听完了你心里却纹丝不动。两样都在，才可以放心地听。这把尺子，你拿来量我也行，量完了再喝茶。</p>
+
+<p>“性相总别”，拿一座房子来想。站远了看是一座房子，这是总；走近了看是梁、柱、砖、瓦，这是别。梁是横的，瓦是青的，这是相；都是这块地上长的木头、烧的土，这是性。人要是灯和眼都齐了，一座房子看过去，远的近的，里的外的，都看得见，还知道哪一根柱子不能抽。</p>
+
+<p>牛羊呢？牛站在房子跟前，也睁着眼，也看见了。它看见的是墙根底下那一丛草。</p>
+
+<p>这话说牛，是委屈了牛。牛一辈子就管吃草，它没有误了什么。人可不一样。早上睁开眼先摸手机，看见谁发了什么；中午看见打折的；晚上看见别人家的房子车子。看了一天，看见的全是草。</p>
+
+<h3><span class="n">五</span>一盏灯，吹灭了</h3>
+
+<p>讲到灯和眼睛，有个人非请出来不可，他两间屋子都住过。</p>
+
+<p>德山和尚，年轻时候在四川，专讲《金刚经》，讲得好，人家叫他周金刚。他听说南方有一帮禅和子，说什么“直指人心，见性成佛”，气坏了：出家人千劫万劫学佛的威仪，都不敢说成佛，这帮家伙倒敢！他把一担子《金刚经》的注疏挑上肩，出川往南，要去端了人家的老窝。</p>
+
+<p>走到半路，肚子饿，见路边有个婆子卖饼，就放下担子买点心。婆子问：担子里是什么？他说：《金刚经》的注。婆子说：那我考你一句，答得上来，点心白送。经上说，过去心不可得，现在心不可得，未来心不可得，<strong>上座要点的，是哪一个心？</strong></p>
+
+<p>一担子灯油，这时候一滴也点不着。他答不上来，饿着肚子走了。</p>
+
+<p>后来他到了龙潭和尚那里。有天晚上站在师父旁边，站到夜深，龙潭说：怎么还不下去歇着？他道了珍重，掀开帘子出去，外头伸手不见五指，又退回来，说：外面黑。龙潭就点了一支纸烛，递给他。他刚要伸手去接，龙潭噗的一口，把火吹灭了。</p>
+
+<p>德山在那一片黑里，忽然大悟，跪下来就拜。</p>
+
+<p>你看这个故事像不像专门为这四间屋子编的？他挑着满满一担子灯走了几千里，眼没有开。到了那天夜里，灯递到手边，又没了，就在光刚刚灭掉的那一下，他再也没有东西可以靠，自己的眼睛睁开了。</p>
+
+<p>客人听到这里，大概要拍桌子：对啊！这不正好说明灯没用吗？德山第二天就把那一担子注疏堆在法堂前，一把火烧了！</p>
+
+<p>别忙。你想想那天晚上，要是站在帘子外头的，是一个从来没点过灯、也没赶过夜路的人，龙潭噗地一口吹下去，会怎么样？他会说：哎，你吹灭了我怎么走啊？一片黑，还是一片黑。那口气能把德山吹醒，是因为他挑了那么多年，走了那么远，答不上来的那一句，在肚子里翻来覆去滚了一路。龙潭手里那支烛，也得<strong>先点着了</strong>，才有得吹。</p>
+
+<h3><span class="n">六</span>三省</h3>
+
+<div class="yuan">夫学般若菩萨，不可受人牛之诮；绍佛乘大士，宁甘堕虫木之讥？若乃智人，应须三省。</div>
+
+<p>学般若的菩萨，不能让人笑话是人身牛；要继承佛的家业的大丈夫，难道甘心叫人讥讽是啃木头的虫？真是有智慧的人，应当反复照一照自己。</p>
+
+<p>他把前一讲的虫和这一讲的牛牵到一起来，一个有样子没有眼，一个样子和眼都没有。末尾落在“三省”两个字上，这是《论语》里曾子的话，一天反省自己好几回。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>四种人一摆出来，人的手就痒，想往格子里填名字。老李是有慧无多闻，小王嘛，典型的有灯没有眼。填得正高兴，忘了偈子末尾那一问是冲着自己来的。</p>
+<p>我倒觉得，不如把它看成四间屋子，咱们一个人，一天里头就要串好几间。在自己干了二十年的那一行里，你灯也亮眼也明，新来的年轻人问你什么，一看就知道病在哪儿。回到家，跟孩子说话，育儿书读了一摞，道理全懂，火一上来全忘了，这时候你在第二间。碰上自己从没经过的事，比如头一回陪老人住院，心里清楚得很要好好待他，可流程一样不懂，急得团团转，这是第一间。到了夜里十二点，躺着刷手机，一条接一条，什么也没往心里去，那是第四间，跟牛做邻居。</p>
+<p>知道自己这会儿站在哪一间，就知道该干什么了。缺灯，去问人，去读书。缺眼，把书合上，自己看一眼。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>找一件最近老是办不好的事，就一件，问自己两句。</p>
+
+<p>头一句：这件事，我是真不知道，还是知道了没看见？</p>
+
+<p>要是真不知道，别逞强，也别说“我凭感觉”。该打听就打听，该看书就看书，借灯不丢人。龙树写书，延寿写书，都是怕后头的人摸黑。</p>
+
+<p>要是早就知道了，那再读十本也没有用，你缺的不是油了。第二句就问：我这会儿，能不能什么道理也不带，只看它一眼？看那个孩子的脸，看那封没回的信，看自己胸口那一团。灯都在那里，亮了好多年了，就等你抬一下眼皮。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>灯是听来的，眼是自己的。灯可以借给你，眼睛没有人能替你睁。</li>
+<li>有眼没灯的人，明白过一下，就怕不懂熏习。老味道上来了，不必当成前功尽弃，也别硬说那是明白。</li>
+<li>有灯没眼的人更险。学问会变成他的律师，专替他原来的脾气打赢官司。</li>
+<li>实相不在事情背后。昨天那场气怎么起来的讲不清楚，说懂了空，就还隔着一层。</li>
+<li>龙潭那口气能吹醒德山，得先有一支点着的烛，还有一个赶了几千里夜路的人。</li>
+<li>四种人，其实是一个人一天里要串的四间屋子。</li>
+</ul></div>
+<p class="q">停一下，想一想：就说今天，从早上到现在，你在哪一间屋子里待得最久？</p></div>
+</section>
+<div class="hui" id="h3"><span class="brush">第三回</span><b>一颗心，两副样子</b></div>
+<section class="lec" id="l5">
+<header>
+<p class="kicker brush">第五讲</p>
+<h2>天上那棵随人心意的树</h2>
+<p class="dek">有位菩萨静坐七天，站起来问佛：有没有一把钥匙，能开八万四千道门？佛说有。延寿替佛把钥匙的名字翻译了一遍，只用了三个字。</p>
+</header>
+
+<h3><span class="n">一</span>住惯了柴房的人</h3>
+
+<div class="yuan">是以未知心佛之宝，甘处尘劳；才闻性觉之宗，便登圣地。</div>
+
+<p>上一讲讲完灯和眼，延寿舒了一口气，说：所以啊，不知道自己心里有佛这件宝贝的人，就甘心待在尘劳里头；一听见“本性就是觉”这个道理，当下就站到圣人的地面上去了。</p>
+
+<p>这两句里，我最留意的是那个“甘”字。甘，是情愿。一个人受苦，要是心里不情愿，他迟早会往外挣。最难办的是他觉得，我就是这么个人，我就配过这样的日子。</p>
+
+<p>《法华经》里讲过一个穷孩子。他小时候离开家，在外头流浪了几十年，有一天糊里糊涂走到一座大宅子门前，那正是他父亲的家。父亲一眼认出他来，派人去追，他吓得当场昏倒在地上，以为要抓他去做苦工。父亲没有办法，只好叫人换上破衣裳去找他，说，那边有个扫粪的活，工钱加倍，你干不干？他一听，高高兴兴就来了。从此他天天在自己家里扫粪，进进出出，晚上住在门外的草棚子里，一住二十年。</p>
+
+<p>他缺什么？屋子是他家的，粮仓是他家的，他一样也不缺，就缺一句“这是你的”。你看他“甘处”草棚，心里可踏实了，叫他进正屋坐一坐，他倒要出一身汗。</p>
+
+<p>“才闻性觉之宗，便登圣地”，说的就是有人告诉了他这句话。不过你也别把“才闻”两个字想得太轻巧。经里那位父亲，为了让儿子听得进这句话，陪他慢慢熬了二十年。</p>
+
+<h3><span class="n">二</span>坐了七天以后的一个问题</h3>
+
+<div class="yuan">如《贤劫定意经》云：
+<p>喜王菩萨，宴坐七日。过七日已，诣佛启请：“行何三昧，能悉通达八万四千诸度法门？”</p>
+<p>佛告喜王：“有三昧门，名了诸法本。菩萨行时，便能通达诸度法门。”</p>
+诸度法门者，诸佛有三百五十功德，一一德各修六度为因。</div>
+
+<p>喜王菩萨安安静静坐了七天，起来以后，走到佛跟前问：修哪一种三昧，能把八万四千种到彼岸的法门全都通达？佛说：有一种三昧，名叫“了诸法本”，看清一切法的根本。菩萨修它，那些法门就都通了。</p>
+
+<p>这个问题问得真像咱们。八万四千，谁学得完？布施有布施的学问，忍耐有忍耐的学问，每样学一天，也得学两百多年。所以人人心里都想问一句，师父，有没有一样东西，学会了，别的就都会了？</p>
+
+<div class="box"><b>插一句</b><p>八万四千这个数，平常当“很多很多”用就行了。不过在这部经里，它真是一笔一笔乘出来的：佛有三百五十种功德，每一种都拿六度去修，得二千一百；人有贪心重的、嗔心重的、愚痴重的、三样差不多的，四类各来一遍，得八千四百；再各分十样，正好八万四千。看着这笔账你就明白，喜王为什么坐完七天要来问这一句了。</p></div>
+
+<p>佛没有说“你再努力一点”，也没有说“你先学前一百个”。他说，有，去看它们的根。</p>
+
+<p>一棵大树，叶子有几万片，你要是一片一片浇水，浇到明年也浇不完。会种树的人，蹲下来，往根上浇一桶。</p>
+
+<p>这名字听着玄，“了诸法本三昧”，好像得躲进深山里，练出什么异样的本事来。延寿引到这里就停了，我把经里后面的话给你接上几句。佛自己问自己：什么叫了诸法本三昧呢？你猜他怎么往下说？他说的是，身子、嘴巴、心里都存着慈，<strong>说的和做的对得上</strong>；答应过的事不失信；说起话来柔和，像甘露一样；心里明白，像太阳一样。就是这么些话。你要是等着看他从袖子里掏出一颗夜明珠，大概要失望了。</p>
+
+<p>可你再想一想，“言行相应”，说的和做的对得上，这不正是延寿从第一句话起就在说的那件事吗？嘴到了，脚也到了，这个人就摸着根了。</p>
+
+<h3><span class="n">三</span>根在哪里</h3>
+
+<div class="yuan">释曰，诸法本者，即众生心。若随善心，成六度门；若随恶心，作三涂道。当乐土而为苦境，皆是心成；处地狱而变天堂，悉由心转。或即刹那成佛，或即永劫沉沦，只在最初一念之力。</div>
+
+<p>佛只说了三昧的名字，没有说那个“本”是什么。延寿接过来，说得又短又实：诸法的本，就是<strong>众生心</strong>。</p>
+
+<p>你留神，他说的是众生心，没有说佛心，没有说清净心。就是你、我、门口卖菜的大姐，这会儿正在用的这一颗。佛经那么高，喜王坐了七天才问出来的钥匙，延寿说，就在你身上揣着，还是热的。</p>
+
+<p>这颗心顺着善走，布施、持戒、忍辱、精进、禅定、智慧，六道门就一扇一扇开了；顺着恶走，地狱、饿鬼、畜生，三条路也就在脚下了。同是一颗心，两副样子。</p>
+
+<p>这三条苦路，你先别急着推到来世去。书上画饿鬼，肚子大得像一面鼓，喉咙细得像一根针，永远吃不饱。夜里一点钟，有人躺在床上往购物车里添东西，添了二十几样，每添一样高兴三秒钟，然后接着往下划。那会儿他肚子有多大，喉咙有多细，自己知道。吵架吵到摔门，浑身发烫，看什么都想一把火烧了，那是哪一条路，你也认得。所以六度也好，三涂也好，说的都是这颗心今天下午走到哪里去了。</p>
+
+<p>“当乐土而为苦境，皆是心成。”你见过没有？一家人高高兴兴出门旅行，订了海边最好的房间，推开窗就是海，蓝得没话说。为了谁忘带充电器，两口子吵了一架。于是那一天，海是冷的，床是硬的，早饭难吃，孩子也烦人。海还是那片海，早上照样有别人在沙滩上笑着跑过去。</p>
+
+<p>“处地狱而变天堂，悉由心转。”这个也见过。医院的六人间，半夜灯也不关，有人咳嗽有人哼。靠窗那张床的老太太，手上还打着吊针，把一个橘子掰成六份，挨个床递过去。就那么一会儿工夫，屋里的人都坐起来了，互相问，你是哪里人呀。墙还是那面墙，药味还是那个药味。</p>
+
+<p>后头一句最要紧：刹那成佛，还是永劫沉沦，<strong>“只在最初一念之力”</strong>。</p>
+
+<p>火车站外头有个东西叫道岔，两根铁轨轻轻挪一挪，也就挪几寸。火车在这里走得很慢，坐在车上的人什么也觉不出来。可是一个钟头以后，一列往北，一列往南，隔着几百里地了。你在几百里以外使多大劲去推那火车，也推不回来；要是站在道岔跟前，一个人，一只手，就够。</p>
+
+<p>你还记得“你怎么又这样”那句话吗？声音进来，认出是句话，“又”字勾出旧账，胸口一紧，最后才是“他看不起我”。人到了最后那一步，已经是开出几百里的火车了。最初那一念在哪里？在“又”字刚响的那一下。</p>
+
+<p>这里我怕你叹气，说完了，我的“最初一念”早就过去了，都多少年了。不是的。最初一念不是说你三岁那年。每一回声音进来，每一回推开一扇门，都有一个新的最初。刚才那一趟没赶上，下一趟这就进站了。</p>
+
+<h3><span class="n">四</span>一棵没有定样子的树</h3>
+
+<div class="yuan">故云法无定相，但随人心。如天意树，随天意转。可谓变通立验，因果现前。</div>
+
+<p>“天意树”，这个名字真好听。这里的“天”，指天上住的那些天人。传说他们那里有一种树，天人心里想要什么，树上就现出什么来。想要衣裳，枝头挂的是衣裳；想听音乐，叶子就响起来。你要问，那这棵树本来结什么果子？它没有本来的果子，谁来了，就随谁的心意。</p>
+
+<p>延寿说，一切法都是这样的树，“法无定相，但随人心”。</p>
+
+<p>找个地上的例子。晚上八点，楼上传下来一段钢琴声，磕磕绊绊，同一句弹了十几遍。楼下住着三户人家。弹琴的孩子，他妈妈站在厨房里听着，手里的碗都忘了洗，心想，比上礼拜顺多了。隔壁那位要上夜班，这会儿正想睡两个钟头，每一个音都像敲在他脑门上。再隔壁有位老先生，小时候家里也有一架琴，后来没有了。他坐在黑屋里，没有开灯，听着听着，自己变成了十岁。</p>
+
+<p>楼道里总共只有一段琴声。那它到底是好听，是难听，还是伤心？你看，树上什么果子都没有，三个人站在树底下，各摘了各的走。</p>
+
+<p>“变通立验，因果现前”，这种变化，当场就应验，不用等来世。夜班那位往枕头上一摔，烦的是他自己，立时三刻就烦上了。</p>
+
+<h3><span class="n">五</span>窗户缝里的天</h3>
+
+<div class="yuan">不动丝毫，遍穷法界。如牖隙之内，观无际之空；似径尺镜中，见千里之影。</div>
+
+<p>一丝一毫也没有动，却走遍了整个法界。好比从窗户的一条缝里，看见没有边的天；从一面一尺宽的镜子里，照见千里以外的影子。</p>
+
+<p>“牖隙”，就是窗缝。你小时候有没有趴在门缝上往外看过？缝只有一指宽，可你看见的那片蓝，是一指宽的天吗？那就是整个天，没有哪一块天是专门切小了，塞进你门缝里的。</p>
+
+<p>这个比方，回答的还是喜王那个问题。他担心八万四千样学不过来。延寿说，用不着把窗户拆光，你就守住一条缝，看真了，看见的就是全部的天。因为每一条缝后头，都是同一个天；每一件小事底下，都是这一颗心在动。你把“他没跟我打招呼”这么一件芝麻大的事看透了，心怎么起来，怎么添油加醋，怎么把自己套住，全看清楚了，那么别的八万三千九百九十九件，换的不过是衣裳。</p>
+
+<p>镜子也是这样。它挂在墙上，一步没挪，外面几十里的山，全在里头。你坐在家里没出门，心里一个念头，已经到了二十年前，又到了明年春天。这个本事，你天天在用，用得太顺手了，从来没觉得稀奇。</p>
+
+<h3><span class="n">六</span>把金子看成蛇</h3>
+
+<div class="yuan">有斯奇特，昧者不知。如见金为蛇，误执宝成砾。</div>
+
+<p>有这么奇妙的东西，糊涂的人偏偏不知道。就像看见一块金子，当成是蛇，吓得跳开；手里明明是宝贝，硬说是碎石子，随手扔了。</p>
+
+<p>你想想，那块被当成蛇的金子，指的是什么？</p>
+
+<p>学佛、学禅的人，很容易跟自己的心结下仇。这颗心，一会儿生气，一会儿嫉妒，一会儿又无缘无故难过，真是一条蛇，盘在那里，得想法子把它打死。可是你回头看这一讲：是谁把海边的好房间变成了一个冰窖？这颗心。是谁把医院的六人间变成了一屋子亲人？也是这颗心。它有本事把一段琴声变成三样东西，把二十年前的一句话留到今天还烫手。</p>
+
+<p>这么大的力气，你说它是蛇，还是金子？</p>
+
+<p>力气没有错，它一直在给你干活，不过是你没看清的时候，它朝着那一头使。能把天堂变成地狱的那股劲儿，掉过头来，就是能把地狱变成天堂的那股劲儿，一两也没有多，一两也没有少。你要是把它打死了，那边的地狱是没有了，这边的天堂也没有了。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>“但随人心”四个字，今天最容易被听成“心想事成”，天天对着镜子念三遍，好车好房就来了。延寿讲的树不结这个果子。楼上那段琴声，三个人谁也没能叫它停下来。变的是琴声到了你这里，成了什么。</p>
+<p>更要当心的一种，是拿这句话去教训正在受苦的人：你觉得苦，是你心态不好，境随心转嘛。人家骨头断了，丢了工作，你站在旁边说这个，这叫往伤口上撒盐。你记住，这几句话是一面镜子，只能拿来照自己。对着别人的时候，该递橘子就递橘子。那位老太太一个字的道理也没有讲。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>咱们去守一回道岔。地点我替你选好了，就在你家门口。</p>
+
+<p>今天回家，手搭在门把手上，先别推，停一下，就一口气的工夫。看一眼，自己这会儿手里端着什么。是会上受的那口气，还是路上堵车堵出来的火？你要是不看，门一开，它就跟着你一块儿进去了，屋里的人还什么都不知道，已经站在你的天气里头了。</p>
+
+<p>看见了，也不用非得换成笑脸。你知道自己端着一碗什么进门，手就会稳一点，不至于一抬脚就泼人家一身。</p>
+
+<p>这一口气的工夫，就是“最初一念”。几寸长的一段铁轨，一只手就扳得动。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>“甘处尘劳”，难就难在那个甘字。在自己家里扫粪扫惯了，请他进正屋反倒出汗。</li>
+<li>八万四千门的根，是众生心，就是你这会儿正在用的这一颗。</li>
+<li>大事定在最初一念。它不在三岁那年，下一回声音进来，又是一个新的最初。</li>
+<li>一段琴声，三户人家各听各的。树上没有现成的果子。</li>
+<li>守住一条窗缝看真了，看见的就是整个天。一件小事看透，别的只是换了衣裳。</li>
+<li>能把天堂变成地狱的，和能把地狱变成天堂的，是同一股劲。别把金子当蛇打死。</li>
+</ul></div>
+<p class="q">停一下，想一想：有没有哪个地方、哪个人、哪件事，你一直说“它就是这样的”？要是换一个人站在你的位置上，树上结的会不会是另外一种果子？</p></div>
+</section>
+<section class="lec" id="l6">
+<header>
+<p class="kicker brush">第六讲</p>
+<h2>一条蛇，两个头</h2>
+<p class="dek">这一讲的原文是两首偈子，讲心里最深的那一层。里头有野人拿宝石不当回事，有长了青苔的玉，还有一条两头蛇。听完那条蛇，你再跟谁生气，恐怕会忍不住多看自己一眼。</p>
+</header>
+
+<h3><span class="n">一</span>同一块石头</h3>
+
+<div class="yuan">故《密严经》偈云：
+<p class="verse"><span>譬如殊胜宝，野人所轻贱；</span><span>若用饰冕旒，则为王顶戴。</span><span>如是赖耶识，是清净佛性；</span><span>凡位恒杂染，佛果常保持。</span></p></div>
+
+<p>乡下人在地里刨出一块石头，亮晶晶的，他不认识，拿回家垫了桌脚。桌子不晃了，他挺满意。后来这块石头到了会看的人手里，磨一磨，镶在王冠正当中，国王天天顶在头上。</p>
+
+<p>你说，从桌脚底下到王冠上，石头自己变了没有？它一点没变。变的是人认不认得。</p>
+
+<p>经上说，赖耶识就是这样。</p>
+
+<p>这个词第一次正式出场，咱们认识一下。<strong>赖耶识</strong>，全名阿赖耶识，意思是一座仓库，也叫藏识。咱们平常知道的心，能看，能听，能想，都是在柜台前头忙活的伙计。柜台后面还有一间大库房，你说过的话，动过的念头，见过的人，尝过的滋味，一样一样都存进去，变成种子，悄悄搁着。有一天碰上合适的天气，种子就冒出芽来。你闻见一种花露水的味道，忽然鼻子一酸，自己都不知道为什么，那就是后头库房里有个抽屉，自己弹开了。</p>
+
+<p>这间库房，里头什么没有？多年的怨，丢人的事，小时候挨的一巴掌，全在。所以一听说有这么一间库房，人都皱眉头，这得清理到什么时候？</p>
+
+<p>可是《密严经》说了一句吓人一跳的话：<strong>“如是赖耶识，是清净佛性。”</strong>就这间塞满破烂的库房，它就是清净佛性。在凡夫手里，它一直搅着脏东西；到了佛那里，它一直好好地护持着。库房还是那一间。</p>
+
+<div class="box"><b>插一句</b><p>讲唯识的老师们在这里口径不一样。有一派把赖耶识看成偏在妄染的一边，要一直转到变成智慧为止；《密严经》《楞伽经》这一路，把它看成真的妄的都在里头，像一块蒙了泥的宝。延寿走的是后面这条路。你先知道他站在哪一边，下面几句就好懂了。</p></div>
+
+<h3><span class="n">二</span>水里的玉</h3>
+
+<div class="yuan"><p class="verse"><span>如美玉在水，苔衣所缠覆；</span><span>赖耶处生死，习气萦不现。</span></p></div>
+
+<p>一块美玉沉在水里，日子久了，身上裹了一层青苔。赖耶识在生死里头，叫习气一圈一圈缠着，显不出来。</p>
+
+<p>你捞起来一看，绿乎乎，滑溜溜，跟旁边的烂石头没有两样。</p>
+
+<p>这个比方好在青苔两个字。青苔不是谁打进来的敌人，也不是哪一天忽然盖上去的一床被子。它一天长一点点，薄得看不见，今天懒一下，明天躲一下，后天又照着老样子发了一回火，每次都是薄薄的一层。过了三十年，你说，我这个人天生就这样。</p>
+
+<p>青苔再厚，也长不进玉里去。所以经上教人的活儿，是洗，没有叫你造一块玉出来。你要是拿着这块绿疙瘩发愁，想的是“我怎么才能变成一块玉”，那就想岔了，活儿也越干越苦。</p>
+
+<h3><span class="n">三</span>那条蛇</h3>
+
+<div class="yuan"><p class="verse"><span>于此赖耶识，有二取生相；</span><span>如蛇有二头，随乐而同往。</span></p></div>
+
+<p>好，今天的正主儿来了。</p>
+
+<p>在这个赖耶识上头，生出两样“取”来，像一条蛇长着两个头，看见喜欢的，就一块儿往那边去。</p>
+
+<p><strong>二取</strong>，一个叫<strong>能取</strong>，一个叫<strong>所取</strong>。能取，是伸手去抓的那个；所取，是被抓的那个。说白了，一个头叫“我”，一个头叫“它”。</p>
+
+<figure class="two">
+<svg viewBox="0 0 720 230" role="img" aria-label="一条蛇盘着身子，左右各有一个头，左边的头是能取，叫作我，右边的头是所取，叫作它">
+<path class="b" d="M150 74C186 96 176 150 232 168C300 190 324 118 360 118C396 118 420 190 488 168C544 150 534 96 570 74"/>
+<path class="s" d="M176 104C184 128 196 152 238 163C300 178 326 112 360 112C394 112 420 178 482 163C524 152 536 128 544 104"/>
+<path class="h" d="M160 84C140 88 118 78 108 62C120 50 146 48 162 62C170 70 170 80 160 84Z"/><path class="h" d="M560 84C580 88 602 78 612 62C600 50 574 48 558 62C550 70 550 80 560 84Z"/>
+<circle class="e" cx="138" cy="62" r="3.4"/><circle class="e" cx="582" cy="62" r="3.4"/>
+<path class="t" d="M108 62L90 58M90 58L80 52M90 58L80 62M612 62L630 58M630 58L640 52M630 58L640 62"/>
+</svg>
+<div class="ends"><span><b>能取</b>我，我想要，我受不了</span><span><b>所取</b>它，好诱人，太可恨</span></div>
+<figcaption>两个头，一个身子。喂一个，两个一起长肉。</figcaption>
+</figure>
+
+<p>咱们平时是怎么想的？这边先有一个我，好端端坐着；那边先有一块蛋糕，好端端摆着。然后我看见了它，想吃它。两样东西，隔着一段距离，各是各的。</p>
+
+<p>经上说不对，你再看一遍。</p>
+
+<p>你从街上走过，橱窗里有一块蛋糕。你在想别的事，它对你来说跟橱窗玻璃没有两样。这时候有没有“诱人的蛋糕”？没有。有没有“馋的我”？也没有。忽然你肚子里咕噜一声，眼睛落在那层奶油上，就在这一下，<strong>两个头一齐抬起来了</strong>：那边的蛋糕一下子变得发光，这边冒出来一个咽口水的我。你说哪个在先？分不出先后。等你一口气吃下去三块，撑得难受，蛋糕不发光了，馋的那个我也找不着了，两个头又一齐缩回去了。</p>
+
+<p>甜的如此，苦的更如此。你恨一个人的时候，屋里就多出两个人来，一个可恶的他，一个受委屈的我。你仔细看看，这两个是不是一起来的？他每可恶一分，我就多委屈一分。你越往下想他有多坏，自己就越可怜；你越心疼自己可怜，他就越坏。你喂的是这个头，那个头也跟着长肉，肚子只有一个。</p>
+
+<p>偈子末一句“随乐而同往”，也说得很活。乐，是喜欢。蛇看见喜欢的，两个头一起朝那边探，身子就跟着过去了。你去超市，本来只买一瓶酱油，回来的时候拎了两大袋。你要问自己，是我想买的，还是那些东西勾我的？说不清。反正是一块儿去的，也是一块儿回来的。</p>
+
+<p>人想不生气，一般都怎么办？都去对付那个头，把他从我脑子里赶出去，不想他，删了他，换个城市。可是委屈的那个我，咱们舍不得动，还给它披了件大衣，抱在怀里。蛇身子还暖和着呢，过两天，换了个人，那边的头又伸出来了。</p>
+
+<h3><span class="n">四</span>一只鸟的故事</h3>
+
+<p>佛讲过一个故事，跟这条蛇是一家人。</p>
+
+<p>从前雪山底下有一只鸟，一个身子，两个头，两个头轮着睡觉。有一回，左边这个头睡着了，树上飘下来一朵香花，落在右边那个头跟前。右边的头心想，我吃了，咽到肚子里，咱俩都饱，就没叫醒它，自己吃了。</p>
+
+<p>左边的醒过来，打了个嗝，满嘴香。一问，火了：你吃好东西，不叫我？从此记下了。</p>
+
+<p>后来有一天，它们碰到一朵毒花。左边的头说，你睡吧，我来守着。等右边那个睡熟了，它一口把毒花吞了下去。它心里想的是：<strong>我要你死。</strong></p>
+
+<p>右边的头醒过来，嗓子已经哑了，问它：你吃了什么？它说：毒花，我恨你。</p>
+
+<p>你说后来死了几个？</p>
+
+<p>每回听见有人咬着牙说“我要让他后悔一辈子”，我就想起这只鸟。那朵毒花，是从谁的嗓子里咽下去的？</p>
+
+<h3><span class="n">五</span>梦里的老虎</h3>
+
+<div class="yuan"><p class="verse"><span>赖耶亦如是，与诸色相俱；</span><span>一切诸世间，取之以为色。</span><span>恶觉者迷惑，计为我我所；</span><span>若有若非有，自在作世间。</span><span>赖耶虽变现，体性恒甚深；</span><span>于诸无智人，悉不能觉了。</span></p></div>
+
+<p>这几句再往下挖了一层：赖耶识跟种种样子一起现出来，世上的人就把这些样子抓住，当成外头实实在在的东西。想岔了的人更糊涂，说这是我，这是我的，或者争它有，争它没有，或者说有一位大自在的主宰造出了这个世界。赖耶虽然变现出这么多花样，它自己的体性一直很深很深，没有智慧的人，全都觉察不到。</p>
+
+<p>拿做梦来想，就不费劲了。</p>
+
+<p>你梦见一只老虎，在后头追你，你在前头跑，一头一脸的汗。现在我问你，老虎是谁做出来的？是你，床上睡着的那个你。那么那个拼命跑的你呢，又是谁做出来的？也是床上那个。老虎和逃命的人，两个头，一条身子。山是你做的，路是你做的，连那块绊了你一跤的石头，都是你做的。可在梦里，你绝不会这么想，你只知道一件事，跑！</p>
+
+<p>偈子里说的几种糊涂，梦里全有。把老虎当成真老虎，这是“取之以为色”。抱住那个逃跑的，说这是我，我的腿好疼，这是“计为我我所”。跑着跑着停下来跟人辩论，到底有虎还是没虎，这是“若有若非有”。还有的跪在地上磕头，说一定有位虎神在安排这一切，这就是“自在作世间”。</p>
+
+<p>要紧的只有一件，就是醒。醒了，用不着去打老虎，也用不着去救那个跑的人。</p>
+
+<h3><span class="n">六</span>来就是来，去就是去</h3>
+
+<div class="yuan">是以若能觉了，即察动心，万境万缘，皆从此起。若心不动，诸事寂然，入如实门，住无分别。如《入楞伽经》偈云：
+<p class="verse"><span>但有心动转，皆是世俗法；</span><span>不复起转生，见世是自心。</span><span>来者是事生，去者是事灭；</span><span>如实知去来，不复生分别。</span></p></div>
+
+<p>那怎么醒呢？延寿给了四个字，<strong>“即察动心”</strong>。察，是瞧见。瞧见它动的那一下。千千万万的事，都从那一下来。那一下，也就是蛇抬起两个头的那一下。</p>
+
+<p>你会说，这一下太快了，我哪里瞧得见。那就先借一借身子。蛇要抬头，草一定会动。心动的时候，身上总有个地方先知道：有人是后脖子发紧，有人是胃里往下一沉，有人是手指头开始抠桌子边。你跟自己打了这么多年交道，它常在哪个地方动，你留心几回就找着了。往后那个地方一紧，你心里就多出一句话来：噢，动了。瞧见的那一刻，两个头还没有完全抬起来，事情还小着呢。</p>
+
+<p>“若心不动”，又是一句容易听拧的话。不动，不是要你硬邦邦的，像一尊石像。《楞伽经》的偈子紧跟着就告诉你是怎么个不动法：来了，是一件事生起来；去了，是一件事灭掉了。照着原样知道它来、知道它去，不再往上生分别。</p>
+
+<p>“无分别”三个字也要讲一讲，不然有人要害怕：没有了分别，我是不是连盐和糖都分不清了？分得清。一位母亲看两个孩子，老大高，老二矮，老大爱哭，老二爱闹，她心里明明白白，谁也不会认错。可你要问她，哪个是我的，哪个是外人，哪个该疼，哪个该扔，她没有这一问。清清楚楚照见，后面不再拖着“我喜欢这个、我讨厌那个”的尾巴，这就是无分别。炒菜的时候，盐还是盐，糖还是糖。</p>
+
+<p>“来者是事生，去者是事灭”，这话平常得很，你拿牙疼来试一试。</p>
+
+<p>夜里两点，牙疼来了。疼，这是一件事生起来。要是就到这里为止，疼一下，知道一下，也就是疼。可咱们一般到不了第二下，就开始劈了：怎么偏偏是今晚？明天还有要紧事！我怎么这么倒霉？这颗该死的牙！你听，两个头全起来了，一个是倒霉的我，一个是该死的牙。从这会儿起，疼的一分归牙，剩下的九分，归这条蛇。</p>
+
+<p>牙疼来了，就是牙疼来了。该吃药吃药，天亮去看医生。它走的时候，也就是走了，用不着敲锣打鼓。日子里那么多来来去去的事，有哪一件是冲着你来的？天下雨，也没有专门挑你忘带伞的那一天。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>头一种读歪，是听完大喜：原来我里头有一个这么深、这么好的赖耶识，这才是真正的我呀！偈子早就防着这一手了，“恶觉者迷惑，计为我我所”。你把那间库房认作真我，不过是蛇又多抬起一个头来，抬得高一点，照样咬人。</p>
+<p>第二种，是拿“心不动”当功夫，盯住自己，一有动静就按下去。你想想，按的是谁，被按的是谁？又是两个头。察动心，只要你瞧见，没有叫你动手。蛇在草里，你一瞧见，自己就停住脚了。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>这几天要是有谁让你不痛快，来，咱们做一件反着来的事。</p>
+
+<p>平时气上来，眼睛全盯着他，他怎么说的，他那副嘴脸。这回你把头扭过来，看一看另外那一头：<strong>这会儿坐在这里的这个“我”，长什么样？</strong>多大年纪？摆着什么姿势？在盼着谁来替他说句公道话？</p>
+
+<p>你多半会看见一个有点面熟的小人儿，气鼓鼓的，跟好多年前在哪个角落里站着的那个，一模一样。</p>
+
+<p>别骂他，也别急着哄他，就看着。看着看着，你会发现一件怪事，这边的头一低下去，那边那个可恶的人，嘴脸也跟着淡了。你一根指头也没有碰他。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>宝石从桌脚到王冠，自己没有变过，变的是认不认得。</li>
+<li>青苔是一天一天长的，长不进玉里。活儿是洗，不必另造一块玉。</li>
+<li>能取和所取，一个头叫我，一个头叫它，一齐抬起来，一齐缩回去，肚子只有一个。</li>
+<li>恨人的时候，可恶的他和委屈的我是一对双胞胎。只赶他，不看自己，蛇还活着。</li>
+<li>梦里的老虎和逃命的人，都是床上那个人做的。</li>
+<li>来就是来，去就是去。牙疼归牙，剩下那九分是自己添的。</li>
+</ul></div>
+<p class="q">停一下，想一想：你心里有没有一个想起来就生气的人？先别看他，看看跟他一块儿来的那个“我”。那个“我”，你留了多少年了？</p></div>
+</section>
+<div class="hui" id="h4"><span class="brush">第四回</span><b>这部书为谁写</b></div>
+<section class="lec" id="l7">
+<header>
+<p class="kicker brush">第七讲</p>
+<h2>医生不找没病的人</h2>
+<p class="dek">客人的话他一直记着：抄这些经论，到底有没有用？讲完了心里最深的那一层，延寿转过身来，正正经经答这一句。他替古人算了一笔账，也说了自己有几斤几两。</p>
+</header>
+
+<h3><span class="n">一</span>先替古人算一笔账</h3>
+
+<div class="yuan">又若执经论无益，翻成诸圣虚功，则西土上德声闻，徒劳结集；此方大权菩萨，何假翻经？如抱沉疴之人，不须妙药；似迷险道之者，曷用导师？</div>
+
+<p>他说：要是一口咬定经论没有用处，那古来的圣人就全白忙了。印度那些德行高的弟子，何苦聚在一起，把佛的话一句一句结集下来？来到中国的大菩萨们，又何必费力气翻译？这就好比病得很重的人说，我不要药；在险路上迷了道的人说，我要向导干什么。</p>
+
+<p>“徒劳”“何假”，这几个字轻轻一带就过去了，可每个字后头都是一条人命。</p>
+
+<p>先说结集。佛走了以后，弟子们怕他的话散掉，上千位修行人聚到一处，请阿难坐上去，把听过的一句一句背出来。就是第三讲里那位听得最多、站得最不稳的阿难。他坐上去，开口第一句是，<strong>“如是我闻”</strong>，我当时听到的，是这样。《大智度论》里写，满座的人听见这一句，都叹起气来：无常的力气真大啊，<strong>我们是亲眼看着佛说法的，今天竟说起“我听说”来了。</strong>每一部经打头都有这四个字，咱们念得顺溜，一口气就滑过去了，不大想得到里头有一屋子人的心酸。</p>
+
+<p>再说翻译，也只说一个人。玄奘法师往西边去取经，过莫贺延碛，八百里的沙漠，天上没有飞鸟，地下没有走兽。走了一百多里，他迷了路，取下水袋想喝口水，袋子重，手一滑，全洒在沙子里了。一千里路的水，一下子没有了。他掉转马头往回走，走了十来里，忽然问自己：我当初发过愿，不到天竺，决不往东退一步，现在我这是在往哪儿走？<strong>宁可往西走着死，不能往东回去活。</strong>他把马头又拨过去了。后来四夜五天，一滴水也没有进嘴。</p>
+
+<p>他拿命去换的，是什么？是一捆一捆的贝叶，上头写着字。</p>
+
+<p>今天有人坐在沙发上，喝着茶，说，经论嘛，不过是文字，文字是指月亮的手指头，不看也罢。话是好话。可你想一想那只洒空了的水袋，再把这句话说一遍，声音大概会小一点。</p>
+
+<h3><span class="n">二</span>不过，医生也不找没病的人</h3>
+
+<div class="yuan">良医终不救无病之人，导师亦不引识路之者。嘉肴美膳，岂可劝饱人之餐；异宝奇珍，未必动廉士之念。</div>
+
+<p>替古人把公道讨回来，他马上又把话让了一步。好医生不去救没病的人，向导也不会拉着认得路的人走。再好的一桌菜，你不能逼着吃饱的人再吃；再稀罕的宝贝，不贪心的人看都不看一眼。</p>
+
+<p>劝人读书的话，一般到这儿就该使劲了：所以啊，人人都该读一读。你留意他这个让步让得多干净。他没有说“人人都该读我的书”。他说的是，你要是真没病，真认得路，真吃饱了，真不缺，那我这里的东西，对你一点用也没有，请便。</p>
+
+<p>四个比方摆在一块儿，看着重复，味道可不一样。没病的不用药，认路的不用人领，这两样说的是<strong>不需要</strong>。吃饱的不想吃，廉洁的不动心，这两样说的是<strong>不稀罕</strong>。不需要的人，你给他，他会客气地谢谢你；不稀罕的人，你摆在他眼前，他心里连一丝风也没有。客人要是到了后一层，还用得着来敲门吗？你想，一个真吃饱了的人，会不会走三里地去跟厨子说，你这菜做得多余？</p>
+
+<h3><span class="n">三</span>饱不饱，只有自己的肚子知道</h3>
+
+<div class="yuan">见与不见，全在心知；行之不行，唯关意密。</div>
+
+<p>那我怎么知道自己有没有病，吃没吃饱呢？延寿说，见到了没有，全在你自己心里明白；做到了没有，只有你最里头那一处知道。</p>
+
+<p>“意密”，是心里最隐秘的地方，对着别人可以不说，对着自己瞒不过去。</p>
+
+<p>说自己没病的，有两种人。一种是真没病。还有一种，喝醉了的人都说自己没醉。从外头看，这两种人说的话一字不差，走路的样子一开始也看不出来。所以延寿不来判断你，他把这件事整个还给你自己。这也是没办法，肚子饿是没有人能替你觉出来的。</p>
+
+<p>可是半夜两点，你躺在床上，灯也关了，手机也放下了，没有人在看你。这时候你问自己一句：我这会儿，是饱的，还是饿的？这一问很灵，白天能蒙过去的，到这个钟点都蒙不过去。</p>
+
+<p>我倒觉得，能老老实实答一句“我饿”，这个人就有福气了。他看见饭会香。最难伺候的，是饿得胃疼，还坐在那里讲吃饭是一种执着。</p>
+
+<h3><span class="n">四</span>竹管里的天，墙缝里的光</h3>
+
+<div class="yuan">实不敢以己妨于上上机人，但一心为报佛恩，依教略而纂录。如漏管中之见，莫测义天；似偷壁罅之光，焉裨法日？</div>
+
+<p>说到自己，他的腰弯下去了。他说，我实在不敢拿自己这一套去挡住那些根机最高的人，不过是一心想报佛的恩，照着经教，简简单单编了这么一部。我的见识，好比从一根竹管子里看天，哪里量得出义理的天有多大？好比从墙缝里偷来的一点光，对佛法那个大太阳，能添什么？</p>
+
+<p>墙缝里偷光，你一定想起匡衡了。穷人家的孩子，夜里没有灯，在墙上凿了个洞，借隔壁一点光看书。延寿把自己放在那个孩子的位置上。八十多万字的大书写在那里，他说，这光不是我的，隔壁漏过来的。</p>
+
+<p>你听到这儿，有没有觉得这条缝有点眼熟？上一回他刚说过，<strong>“如牖隙之内，观无际之空”</strong>，从窗户缝里，看见没有边的天。同是一条缝，那回说的是，你看见的就是整个天；这回说的是，我这条缝可窄得很。</p>
+
+<p>两句话，哪一句是真的？都是真的。天没有边，这是天的事；缝很窄，这是我的事。人最容易把这两件事弄颠倒：明明只有一条缝，看见了一点蓝，就以为自己跟天一样大了；要不就是嫌自己这条缝太窄，干脆说，外头哪有什么天。延寿两样都没有错。他知道自己看见的是真天，也知道自己站的是一条缝。所以他敢写一百卷，写完了，又敢说这没什么。</p>
+
+<h3><span class="n">五</span>三样礼物，哪一样先给</h3>
+
+<div class="yuan">今遵慈敕，教有明文，法尔沙门，须具三施，三施之内，法施为先。</div>
+
+<p>他接着说：我照佛的吩咐做，经上写得清楚，出家人本来就该有三种布施，三种里头，法施排在前头。</p>
+
+<p><strong>财施</strong>，给人东西，给人钱，给一口饭。<strong>无畏施</strong>，人家害怕的时候，你站在他旁边，叫他不怕。<strong>法施</strong>，把一点真明白的，说给他听。</p>
+
+<p>为什么法施排在前头？《维摩经》里有个说法，叫无尽灯。一支点着的蜡烛，去点另一支，那一支亮了，它自己有没有暗下去一点？没有。再点一百支，一千支，它还是那么亮。一碗饭分给十个人，每人就剩一口；一点明白分给十个人，每个人得的都是整个儿的，屋子里还更亮了。</p>
+
+<p>可你别因为这个“先”字，就觉得财施低人一等。南方传的《法句经》老注里有个故事。佛有一回到一个地方，全村的人都到齐了，斋也用过了，大家静静坐着等他开口。佛不说话。他在等一个人，一个穷庄稼汉，早上丢了一头牛，满山找了一上午，才气喘吁吁赶来。他来了，站在人群后面。佛做的第一件事，是问管事的：<strong>还有剩下的饭没有？先给他盛一碗。</strong>等他坐下来吃完了，佛才开始讲。</p>
+
+<p>路上弟子们议论，世尊从来没有这样过。佛说，那个人饿着，我讲什么他也听不进去，饿是最难受的一种病。</p>
+
+<p>所以“法施为先”，说的是分量，它能管到最远的地方去。可到了眼前这个人身上，先端哪一碗，得看他。</p>
+
+<h3><span class="n">六</span>圣人和你，用的是同一副家伙</h3>
+
+<div class="yuan">此八识心王，性相分量，上至极圣，下至凡夫，本末推穷，悉皆具足。只于明昧，得失似分。诸圣了之，成真如妙用，尽未来际建佛事门；众生昧之，为烦恼尘劳，从无始来造生死事。</div>
+
+<p>那他要施的是个什么法呢？他说，就是这八识心王。</p>
+
+<p>八识，前头五个是眼、耳、鼻、舌、身，管看、听、闻、尝、碰；第六个是意识，管想；第七个叫末那，一天到晚在里头念叨“我，我，我”；第八个就是上一讲那间大库房，赖耶。它们各自都能做主知道东西，所以称作“王”。</p>
+
+<p>光背名字没有意思，咱们看它们怎么一块儿干活。你在屋里坐着，厨房里水壶叫了。耳朵先听见一声尖响，这是耳识。跟着心里有个声音说，水开了，得去关火，这是第六识。紧接着又冒出来一句：<strong>怎么又是我去？他们都没有听见吗？</strong>这一句，就是第七识，它不管水，它只管“我”。你走过去，伸手要提壶，手到半空自己缩了一下，去找了块抹布垫着。你没有想过为什么。那是七岁那年叫开水烫过一回，这件事一直存在库房里，今天壶一响，它自己出来了，这就是第八识。从壶响到提壶，也就十几秒，满屋子的王都出来走了一遭。</p>
+
+<p>“性相分量”说的就是这个：它们各自的底子是什么，露出来是个什么样，一样一样管多大的一摊。延寿在后头几十卷里会细细地算。咱们今天认个脸就行。</p>
+
+<p>要紧的在后头：从最高的圣人，到最平常的凡夫，从头查到尾，<strong>这八样，个个都是齐的。</strong>圣人没有多出一个第九样，你也没有少哪一样。差别只在一个明白，一个糊涂，“得失似分”，看着像是分出了得和失。</p>
+
+<p>这个“似”字用得真仔细，好像，仿佛。厨房里有一把好刀，会用的人，切出一桌子菜；不会用的人，一刀下去切了手指头。你不能说这是两把刀，一把好刀，一把坏刀。手指头流血的那位，也不用出去另买一把。</p>
+
+<p>末尾这两句，对得很有意思，你把它们并排放着看：</p>
+
+<div class="pair">
+<div><b>圣人明白了它</b>变成真如的妙用，<strong>尽未来际</strong>，一直到没有尽头的将来，都在做利益人的事。</div>
+<div><b>众生糊涂着它</b>变成烦恼尘劳，<strong>从无始来</strong>，从说不出有多早的从前，就在造生死的事。</div>
+</div>
+
+<p>两边都没有歇着。咱们总以为，修行修到头，就可以退休了，往莲花上一坐，什么都不用管。延寿说圣人也忙，忙到没有尽头的将来。凡夫忙，是同一个圈子转了又转，回头一看，全是从前。圣人忙，是一件一件往前做。忙是一样的忙，一个脸朝后，一个脸朝前。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>一种是听见“良医不救无病之人”，就悄悄把自己放到没病的那一堆里去了，点点头说，对，我属于不用读的。那你半夜两点再问自己一回。</p>
+<p>另一种正相反，听见“上上机人”，赶紧往后缩：我根器太差，那都是大人物的事。这话听着谦虚，细品是在请假。延寿说了，八样家伙，你一样不少。谦虚的人说“我这条缝很窄”，说完了接着往外看；请假的人说“我这条缝很窄”，说完就把窗帘拉上了。</p>
+<p>还有一种要提醒爱讲道理的人，法施，施的是对方用得上的那一点。人家没有问，你追着讲，那不叫点灯，那叫拿手电筒照人家眼睛。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>今天去做一回法施，做个小的。</p>
+
+<p>挑一样你真懂的，不用是佛法，怎么把米饭煮得不粘锅，怎么认路，怎么跟脾气大的客户说话，都行，得是你自己手上练出来的。再找一个正用得着它的人，新来的同事也好，刚学做饭的孩子也好。讲给他听，讲到他能自己动手就停，一句也不多添。</p>
+
+<p>你留心看看两件事。一件是，讲完了，你自己那点本事少了没有。一件是，当你想多说几句、想让他知道你有多懂的时候，嘴边是不是有点痒。那个痒的，就是第七识，末那先生，他又在里头念叨“我”了。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>说文字没用之前，先想一想那只洒在沙漠里的水袋。</li>
+<li>好医生不找没病的人。真饱了的人，也不会专程去跟厨子说菜做多了。</li>
+<li>饱不饱，别人看不出来，半夜两点问自己的肚子。</li>
+<li>天没有边，是天的事；缝很窄，是我的事。看见的是真天，站的是一条缝，两样都要认。</li>
+<li>法施像点灯，分出去自己不少。可人家饿着肚子的时候，先盛饭。</li>
+<li>圣人和你，八识样样都齐。刀是一把刀，圣人也没有歇着。</li>
+</ul></div>
+<p class="q">停一下，想一想：有谁曾经在你正需要的时候，不多不少，跟你说过一句话，或者教过你一样东西？他那支蜡烛，是谁给他点的？</p></div>
+</section>
+<section class="lec" id="l8">
+<header>
+<p class="kicker brush">第八讲</p>
+<h2>从一间暗屋，到另一间暗屋</h2>
+<p class="dek">一百卷的书，延寿在这里交了底：我为什么写它。这一段写得又沉又急，像一个人夜里敲着别人的窗户喊话。咱们今天慢一点听。</p>
+</header>
+
+<h3><span class="n">一</span>天天用着，就是不认得</h3>
+
+<div class="yuan">于日用中，以不识故，莫辩心王与心所，宁知内尘与外尘？如有目之人，处暗室之内；犹生盲之者，居宝藏之中。无般若之光，何由辩真识伪？阙智眼之鉴，焉能别宝探珠？</div>
+
+<p>他说：这八识天天在用，因为不认识它，连哪个是心王、哪个是心所都分不清，又哪里知道什么是内尘、什么是外尘？像有眼睛的人待在黑屋子里，像生来眼盲的人住在宝库当中。没有般若的光，真的假的拿什么分？没有智慧的眼，又怎么挑得出宝贝、摸得着珍珠？</p>
+
+<p>两对新词，都好懂。</p>
+
+<p><strong>心王</strong>，是心里能知道的那个本身。<strong>心所</strong>，是跟着它一块儿来的那些伙计，喜欢、讨厌、生气、惦记、懒、羞愧，一大帮子。你站在街上，听见一家店里吵翻了天，有人摔算盘，有人拍桌子，你说，这家老板脾气真坏。走进去一看，老板好好地坐在柜台后面，闹的是伙计。</p>
+
+<p>咱们说“我气死了”，就是把伙计认成了老板。你换个说法试试，“店里这会儿有一阵气”。气还在，声音还挺大，可你从那阵气里头，坐回柜台后面去了。</p>
+
+<p><strong>外尘</strong>，是外头的事情；<strong>内尘</strong>，是这件事情落在你心里的那个影子。走廊里那个同事是外尘，跟你怄了一上午气的那个冷脸是内尘。分不清这两样，人就会拿着心里的影子，去跟外头的真人算账，账当然算不拢。</p>
+
+<p>“有目之人处暗室，生盲之者居宝藏”，灯和眼睛，前头讲过四间屋子。这里把两样毛病说到一个人身上去了：眼是有的，屋子黑；宝是有的，看不见。天天在宝库里头磕磕碰碰，踢到一颗夜明珠，还骂了一句，谁把石头放在这儿。</p>
+
+<h3><span class="n">二</span>两个“不应该”</h3>
+
+<div class="yuan">遂乃以妄为真，执常为断。不应作而作，投虚妄之苦轮；不应思而思，集颠倒之恶业。只为不遇出世道友，未闻无上圆诠，任自胸襟，纵我情性，取一期之暂乐，积万劫之余殃。</div>
+
+<p>看不清，后头就一串全错了。假的当真，本来常在的又当它断了没了。不该做的去做，一头扎进苦的轮子里；不该想的去想，攒下一堆颠倒的业。为什么呢？只因为没碰上能带他出来的道友，没听到过圆满的道理，由着自己的脾气，顺着自己的性子，贪这一辈子一会儿的痛快，积下没完没了的祸。</p>
+
+<p>“以妄为真”，就像夜里走路，看见墙角蹲着个人，吓得腿都软了，走近一看，是一件搭在椅背上的雨衣。人是假的，那一身冷汗是真的。咱们一天里头的冷汗，有多少是这么出的：他没回我消息，一定是生气了；老板关着门说话，一定是在说我。</p>
+
+<p>“执常为断”，正好反过来，把一直都在的，当成没有了。人在最难受的那几天，会说“我整个人都垮了”。可你仔细想，垮的是什么？计划垮了，胃口垮了，体面垮了，这些都不假。但是哪一个钟头难受得重一点，哪一个钟头轻一点，你一清二楚。那个清清楚楚的，它一天也没有垮过。人哭着说灯灭了，是借着那盏灯看见自己在哭的。</p>
+
+<p>“不应作而作”，咱们都懂。话到嘴边，心里明明有个小声音说，别说，别说。说了。痛快了三秒钟，收拾了三年。</p>
+
+<p>“不应思而思”，懂的人就少一点。想，也算毛病？夜里躺着，把那件事从头到尾再过一遍，把明天还没发生的吵架先在脑子里吵完，还替对方配好了台词，越想越气，坐起来喝了杯水。你什么也没做，躺在床上而已，可是身子累得像搬了一夜的砖。这种活儿，没有人派给你，也没有工钱。</p>
+
+<p>最扎眼的是这八个字，“任自胸襟，纵我情性”。放到今天，差不多就是那句很好听的话，<strong>做我自己</strong>。</p>
+
+<p>做自己没有错，延寿问的是，你做的那个，是自己吗？一上来就炸的那个脾气，是你爸爸传给你的；见了便宜就想占，是小时候穷怕了留下的；非要赢，是十四岁那年叫人笑话过。它们几个在柜台前头吆五喝六，你在后头说，看，这就是我，我就是这么真性情。一匹马拖着人满街跑，马背上那位还冲两边挥手，说，我想去哪儿就去哪儿。</p>
+
+<h3><span class="n">三</span>一只没拆过的纸箱</h3>
+
+<p>下面这一段，你自己出声念一遍。慢一点。</p>
+
+<div class="yuan">以日继时，罔知罔觉；从生至老，不省不思。以无明俱时而生，以无明俱时而死。从一暗室，投一暗室；出一苦轮，入一苦轮。历劫逾生，未有休日。此身他世，几是脱时？宗镜本怀，正为于此。</div>
+
+<p>一个钟点接着一个钟点，一点也不觉得；从生下来到老，没有停下来想过。带着糊涂一起生，带着糊涂一起死。从一间暗屋出来，投进另一间暗屋；从一个苦的轮子上下来，又上了另一个苦的轮子。过了多少劫，多少生，没有一天歇过。这个身子，下一个身子，哪一天才是脱身的时候？</p>
+
+<p>然后他说，<strong>《宗镜录》真正的心思，就为这个。</strong></p>
+
+<p>“以日继时，罔知罔觉”，念着念着，你可能会想起昨天。吃过晚饭，在沙发上坐下，想着看五分钟手机。再抬头，十一点四十了。这三个多钟头里看了些什么，一样也说不上来，只是脖子酸。这是一个晚上。“从生至老，不省不思”，就是把这样的晚上一个一个接起来，接到最后一个。</p>
+
+<p>我不想把这一段拆得太碎。你就再看一个“投”字。投，是自己扑进去的，像飞蛾投火，像倦了的人投店。没有人在后头推。从这间屋子出来，天都没有看一眼，看见前面又有一个门，赶紧跑过去，心里还高兴，这回好了，这回是新的。</p>
+
+<p>说来世，咱们没见过，不好比画。说这辈子，就看得见了。你想象这么一个人，十年里头搬了五次家。每次搬家都说，换个地方，重新开始。第一处嫌吵，第二处嫌远，第三处邻居不好。每回去帮忙搬的人，都会碰见一只纸箱，胶带都发黄了，上头写着两个字，杂物。问他里头是什么，他说，忘了，先搬过去再说。</p>
+
+<p>五间屋子，一间比一间亮堂，那只箱子一次也没有拆开过，跟着他进了每一扇新门。</p>
+
+<p>换一个工作，换一座城，换一个人过日子，有时候真是该换。可要是那只箱子没有打开看过，换来换去，换的只是屋子。暗，是跟着人走的。</p>
+
+<p>“以无明俱时而生，以无明俱时而死。”延寿说的就是这只箱子，从一辈子搬到另一辈子，胶带一次也没揭过。</p>
+
+<p>前头他还在跟客人一来一往，讲三量，讲四分，讲灯讲油，讲得有条有理。到这里，他把道理放下了。你听得出来，这几句话没有一句是说给聪明人听的。他是站在门外头，看着屋里的人摸黑走来走去，一回一回撞在桌角上，自己心里着急。</p>
+
+<h3><span class="n">四</span>黑了一千年，和黑了一夜</h3>
+
+<div class="yuan">是以照之如镜，何法而不明？归之如海，何川而不入？若千年暗室，破之唯一灯；无始尘劳，照之唯一观。</div>
+
+<p>急归急，下面这几句，是全段的一口热茶。</p>
+
+<p>拿这颗心像镜子一样照，哪样东西照不明白？让一切都回到这颗心，像回到大海，哪条河流不进来？黑了一千年的屋子，要它亮，一盏灯就够了。从来就有的烦恼，要照破它，一个回头看，就够了。</p>
+
+<p>河和海这个比方，也值得停一停。河在路上的时候，各有各的名字，各有各的脾气，这条浑，那条清，这条走得急，那条老拐弯。一进了海，名字就用不着了，水一滴也没有少。你心里那些事也是这样，生气有生气的名字，委屈有委屈的名字，嫉妒的名字最不好听，咱们一般还不肯叫。延寿没有让你把哪条河堵上，他说，让它流到底，看看它最后流进哪里去。一口气顺着看到底，都进了同一颗能知道的心，没有哪一条是流到外头去的。</p>
+
+<p>你掂量掂量“千年暗室”这个比方。一间屋子锁了一千年，另一间屋子，昨天晚上才拉的灯。你说，锁了一千年的那间，是不是黑得更厚一些？要不要多点几盏？要不要先花一百年，把头一层黑刮掉，再花一百年，刮第二层？</p>
+
+<p>不用。<strong>黑没有厚薄。</strong>黑不是一样东西堆在那里，它只是没有光。灯一亮，一千年的黑和一夜的黑，一样快，说没就没了，连个去处都找不着。</p>
+
+<p>这话是专门说给那些觉得“太晚了”的人听的。我都五十了，我这脾气带了一辈子了，我做过那么多错事，来不及了吧。延寿说，你算的是黑的年头，灯不看年头。</p>
+
+<p>可灯亮了以后呢？你别忘了那只箱子还在墙角。灯一亮，屋里有什么，一下子全看见了，这一下是整个儿的，不分先后。看见了以后，箱子得一只一只拆，杯子得一只一只洗，这就要慢慢来了。《楞严经》里有两句话，说的就是这个分寸：“理则顿悟，乘悟并销；事非顿除，因次第尽。”亮是一下子的，收拾是一天一天的。黑着灯收拾了半辈子的人，最知道这盏灯值多少。</p>
+
+<h3><span class="n">五</span>现成的</h3>
+
+<div class="yuan">此具足诠旨，信入而不动神情；成现法门，谛了而匪劳心力。若更不信，徒抱惛迷。深嘱后贤，无失法利。</div>
+
+<p>他说，道理在这里都说全了，信得进去，用不着龇牙咧嘴；门是现成的，看真切了，也用不着费多大的心力。要是还不信，那就只好抱着糊涂过下去了。我郑重地嘱咐后来的人，别错过了这份好处。</p>
+
+<p>“成现法门”，成现，就是咱们说的现成。这门没有锁，也不用现打一把钥匙，门框都擦干净了，就等你抬脚。</p>
+
+<p>“不动神情”，这四个字真可爱。你见过有人用功，眉头拧着，牙关咬着，好像在跟谁掰手腕。延寿说，开灯是不用咬牙的，伸手找着那个开关就行。使那么大劲，多半是摸错了地方，在那儿推墙呢。</p>
+
+<h3><span class="n">六</span>拿苦去赶苦</h3>
+
+<div class="yuan">故《法华经》偈云：
+<p class="verse"><span>不求大势佛，及与断苦法；</span><span>深入诸邪见，以苦欲舍苦。</span><span>为是众生故，而起大悲心。</span></p></div>
+
+<p>不去找有大力量的佛，也不去找能断苦的法，一头钻进各种错的见解里，拿苦来赶苦。为了这样的众生，佛起了大悲心。</p>
+
+<p><strong>“以苦欲舍苦”</strong>，五个字，把人写尽了。</p>
+
+<p>渴了，手边只有一杯盐水，咕咚咕咚喝下去，更渴了，那就再来一杯。心里空，买一样东西填进去，拆包裹的时候热乎了五分钟，更空了，那就再买。想要孩子安静，冲他大吼一声，屋里是静了，静得吓人，第二天他跟你说话隔着三尺远，你心里又难过，难过了又想吼。你说这些人是不想离苦吗？他们比谁都想。手里的办法，偏偏就是苦做的。</p>
+
+<div class="yuan">为不依正觉广大威势之力，及正念一心法威德力，于心外取法，成诸邪见。以生灭为因，以生灭为果，本出生死，重增生死。为是等故，而起大悲，拔其妄苦。</div>
+
+<p>延寿把偈子再往里讲一层。“大势佛”，他说就是正觉的那股大力量，“断苦法”，就是正念这一颗心的力量。两样都在里头，人不去靠，偏到心外头去抓。抓来的都是有生有灭的东西，拿会散的做因，得的果也会散。本来想从生死里出来，倒又添了一层生死。</p>
+
+<p>“等我把所有的事都安排妥当，我就安心了。”这句话是不是很耳熟？事情是会散的，安排好这一件，那一件又松了。拿一堆会散的东西，去垫一个不散的安心，怎么垫都差一块。</p>
+
+<p>你再看经文收在哪里。看见这样的人，佛没有说，你看你，活该。他说的是，为了这些人，起了大悲心。</p>
+
+<p>这下你明白第一讲里那口气是什么了。“窃见今时学者”，他叹的那一口，没有嫌弃在里头。一个人站在岸上，看见水里的人越使劲越往下沉，他喊出来的话可能很急，可能不太好听，可他手已经伸出去了。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>读完“从一暗室投一暗室”，人容易往两头跑。一头是吓着了，觉得活着真没意思，这辈子就是个黑屋子。你看他怎么说的，暗，“破之唯一灯”，他前脚说黑，后脚就把灯递过来了。他说得那么惨，是要你去摸那个开关，没有要你坐在地上哭。</p>
+<p>另一头是听见“一灯”“现成”“不劳心力”，乐了，那还不容易。容易是容易，可你点了没有？开关就在墙上，跟我已经把灯打开了，是两回事。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>找一找你的那只纸箱。</p>
+
+<p>你换过地方，换过工作，换过朋友，有没有哪一样麻烦，是跟着你一起搬过来的？在上一家公司，总觉得领导针对你，到了这一家，又来了个针对你的。跟上一个人在一起，总觉得他不够在乎你，换了一个，怎么又不够在乎你。</p>
+
+<p>要是找到了，恭喜你，这可是值钱的发现。别急着拆，也别急着怪自己。拿笔在箱子上，把“杂物”两个字划掉，写个真名字，叫“怕人瞧不起我”也行，叫“怕没有人要我”也行。</p>
+
+<p>名字写对了，屋里就已经亮了一点。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>店里吵架的是伙计，老板还坐在柜台后面。“我气死了”，换成“这会儿有一阵气”。</li>
+<li>不该做的做了，苦；不该想的想了一夜，也苦，还没有工钱。</li>
+<li>“做我自己”之前，看看马背上那位，是人骑着马，还是马拖着人。</li>
+<li>屋子换了一间又一间，那只没拆过的箱子一直跟着。暗是跟着人走的。</li>
+<li>黑没有厚薄。黑了一千年，一盏灯也就亮了。亮是一下子，收拾是一天一天。</li>
+<li>拿苦赶苦，像渴了喝盐水。看见这样的人，佛起的是大悲心，对自己也该这样。</li>
+</ul></div>
+<p class="q">停一下，想一想：你为了不难受，常常伸手去拿的那一样东西，是什么？拿完以后，过一个钟头，你更渴了，还是解渴了？</p></div>
+</section>
+<div class="hui" id="h5"><span class="brush">第五回</span><b>寿命这支箭</b></div>
+<section class="lec" id="l9">
+<header>
+<p class="kicker brush">第九讲</p>
+<h2>四支箭一齐射出去</h2>
+<p class="dek">刚说完一盏灯破千年暗，延寿忽然说起死来。先把茶续上，别紧张。他要咱们看清的，是一样比箭还快的东西，你这会儿手里正拿着它。</p>
+</header>
+
+<h3><span class="n">一</span>一口气打了八个比方</h3>
+
+<div class="yuan">以生死是众苦之本，虽年百岁，犹若刹那。如东逝之长波，似西垂之残照，击石之星火，骤隙之迅驹，风里之微灯，草头之悬露，临崖之朽树，烁目之电光。若不遇正法，广大修行，则万劫沉沦，虚生浪死。</div>
+
+<p>生死是一切苦的根。就算活到一百岁，也跟一眨眼差不多。像往东流去的长水，像西边剩下的那点太阳，像石头上打出来的火星子，像从门缝前头一闪而过的快马，像风里的小灯，草尖上的露水，悬崖边上的朽树，刺了一下眼的闪电。要是没遇上真正的道理，好好地修一场，那就一直往下沉，白白地活一回，随随便便地死一回。</p>
+
+<p>延寿写文章平时很收得住，这里一气打了八个比方，有点像一个人在桌上连着敲了八下。八下敲的可不是同一个地方，分开摆一摆，你就听出来了。</p>
+
+<div class="trio">
+<div><i>火星、快马、闪电</i><b>快</b>还没看清楚，已经过去了。</div>
+<div><i>小灯、露水、朽树</i><b>脆</b>好好地在那儿，来一阵风就不好说了。</div>
+<div><i>东流水、西斜的太阳</i><b>不回头</b>慢是慢，可是没有一步是往回走的。</div>
+</div>
+
+<p>这三样里头，咱们最容易忘的是第三样。太阳落山不赶时间，你坐在那儿看，觉得它一动也没动，低头跟人说了两句话，再抬头，只剩个边了。</p>
+
+<p>你去问一位八十岁的老人家，八十年长不长？多半是这么答你的：回头看，也就是一转眼的事。年轻时候怎么过的河，怎么结的婚，跟昨天一样。<strong>“虽年百岁，犹若刹那”</strong>，这句话用不着查经，家里的老人就会说，只是咱们从来没有当真听过。</p>
+
+<h3><span class="n">二</span>“虚生浪死”，这四个字不好听</h3>
+
+<p>“浪”是随随便便，没个着落。浪死，就是稀里糊涂地死了。</p>
+
+<p>你会发现，延寿在意的不是人会死。人会死，这有什么好说的，谁不会呢。他心疼的是前头那个“虚”字，来都来了一趟，空着手回去了。就好比买了票，排了队，好不容易进了山，一路低着头回消息，走到出口抬起头来，人家说，关门了。票钱事小，那座山就在你身边，从头到尾没看见你抬一次眼睛。</p>
+
+<p>所以今天这一讲说死，句句都是在说活。这一层你先收着，后面走到哪儿心里都不慌。</p>
+
+<h3><span class="n">三</span>一步一步，走在街上</h3>
+
+<div class="yuan">如《大涅槃经》云：“复次，菩萨修于死想，观是寿命，常为无量怨雠所绕，念念损减，无有增长。犹山瀑水，不得停住；亦如朝露，势不久停；如囚趣市，步步近死；如牵牛羊，诣于屠所。</div>
+
+<p>他把《大涅槃经》请出来。经上教菩萨练一样功夫，名字叫<strong>死想</strong>，就是认认真真把死这件事想清楚。看着自己这条命，四周围满了数不清的对头，一念一念，只有减少，没有增加。像山上冲下来的瀑布，停不住；像早上的露水，待不长；像犯人被押着往刑场走，走一步近一步；像牛羊让人牵着，往屠场去。</p>
+
+<p>“怨雠所绕”，对头在哪儿呢？四下看看，屋里挺太平的。可你想，今天三顿饭少吃两顿，试试看？冷一点不行，热一点不行，睡不够不行，睡太多也不行，一颗米粒大的东西堵在不该堵的地方，人就不行了。咱们管这叫过日子，经上换了个说法，叫四面都是要小心应付的对头，应付了一整天，才刚刚打成平手。</p>
+
+<p>“无有增长”，这句话跟咱们平常的算法正好拧着。过生日，说又长了一岁，蜡烛多插一根。涅槃经说，这是减法。一本日历挂在墙上，撕一张，看着是翻到了新的一天，手里可是薄了一张。</p>
+
+<p>最重的是“如囚趣市，步步近死”。古时候行刑，在热闹的街市上。犯人一路走过去，两边是卖菜的，卖布的，吃着馄饨看热闹的。你想想那条街上，谁在往死里走？咱们都会指着中间那个戴枷的。涅槃经的意思是，你再看看两边，<strong>卖布的那位，看热闹的那位，也在走，方向是一样的，只是没有人给他们敲锣。</strong></p>
+
+<p>牛羊那一句，看着轻，其实更叫人心里一紧。牛羊不知道自己往哪儿去。走到半路，看见道边有一丛嫩草，它还停下来，伸头去够了一口。</p>
+
+<h3><span class="n">四</span>四个神箭手</h3>
+
+<p>这时候迦叶菩萨举手提问了。他问得很细：世尊，您说智者看得见“念念灭”，一念一念地灭，这个怎么个看法？</p>
+
+<div class="yuan">迦叶菩萨言：“世尊，云何智者观念念灭？”“善男子，譬如四人，皆善射术，聚在一处，各射一方，俱作是念：‘我等四箭，俱发俱堕。’复有一人作是念言：‘如是四箭，及其未堕，我能一时以手接取。’善男子，如是之人，可说疾不？”迦叶菩萨言：“如是，世尊。”</div>
+
+<p>佛没有讲道理，他讲了个画面。</p>
+
+<p>有四个人，都是神箭手，背靠背站在一处，每人对着一方。四个人约好了，咱们四支箭，同时射出去，同时落地。弓拉满了。这时候旁边站出来一个人，说：你们只管射，四支箭落地以前，我都能用手把它们接住。</p>
+
+<figure class="arrows">
+<svg viewBox="0 0 640 330" role="img" aria-label="四个人背靠背，向四方各射出一支箭；一条飞快的弧线绕了一圈，把四支箭都接到">
+<defs><linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="var(--dai)" stop-opacity="0"/><stop offset="1" stop-color="var(--dai)"/></linearGradient></defs>
+<ellipse class="gd" cx="320" cy="172" rx="292" ry="142"/><ellipse class="gd2" cx="320" cy="172" rx="62" ry="30"/>
+<path class="run" d="M352 196C420 262 560 232 566 160C570 96 470 48 320 46C170 46 66 96 74 172C82 246 210 294 322 290C372 288 404 276 420 262"/>
+<g class="ar"><path d="M352 170H556"/><path d="M288 172H84"/><path d="M320 148V58"/><path d="M320 200V280"/></g>
+<g class="hd"><path d="M572 170l-20-7v14z"/><path d="M68 172l20-7v14z"/><path d="M320 42l-7 20h14z"/><path d="M320 296l-7-20h14z"/></g>
+<g class="man"><circle cx="336" cy="158" r="7"/><path d="M328 184q0-17 8-17t8 17z"/><circle cx="304" cy="158" r="7"/><path d="M296 184q0-17 8-17t8 17z"/><circle cx="320" cy="146" r="7"/><path d="M312 172q0-17 8-17t8 17z"/><circle cx="320" cy="170" r="7.5"/><path d="M311 199q0-20 9-20t9 20z"/></g>
+<g class="fast"><circle cx="430" cy="236" r="8"/><path d="M417 266q3-22 14-20t9 18z"/></g>
+</svg>
+<figcaption>四支箭朝四方飞，红的那一道，是那个伸手去接的人。</figcaption>
+</figure>
+
+<p>佛问，这个人，快不快？</p>
+
+<p>你先在心里把这一幕放一遍。箭已经离弦了，他得先往东边跑，追上一支，回身往西，再往南，再往北，四支都攥在手里，走回来，拍拍身上的土。</p>
+
+<p>迦叶说，快。</p>
+
+<div class="yuan">佛言：“善男子，地行鬼疾，复速是人；有飞行鬼，复速地行；四天王疾，复速飞行；日月神天，复速四天王；坚疾天，复疾日月；众生寿命，复速坚疾。</div>
+
+<p>佛说，在地上跑的鬼，比他还快。天上飞的鬼，比地上跑的快。四天王，又比飞的鬼快。推着太阳、月亮走的天神，比四天王快。有一种叫坚疾天的，比太阳月亮还快。一层一层，像爬梯子，迦叶的脖子大概越仰越高了，心想，坚疾天上面还能有谁呢？</p>
+
+<p><strong>佛说，众生的寿命，比坚疾天还快。</strong></p>
+
+<p>你听到这儿，有没有觉得脚底下忽然一空？仰着头看了半天神仙，最后那一样，在自己身上。</p>
+
+<h3><span class="n">五</span>坐着没动，怎么会快</h3>
+
+<div class="yuan">善男子，一息一眴，众生寿命四百生灭。智者若能观命如是，是名能观念念灭也。</div>
+
+<p>你可能要问：我好好坐在这儿，喝着茶，哪儿也没去，怎么就比太阳还快了？</p>
+
+<p>经上说的快，不是从这儿跑到那儿的那种快。它说，喘一口气，眨一下眼，这条命已经生了又灭，灭了又生，四百回。</p>
+
+<p>四百这个数，你不用去掐表，就当它说的是“比你能察觉到的细得多”。你手里正看着的这块屏幕，就是现成的例子。它看着是一幅安安静静的画，字稳稳当当停在那里。可它一秒钟要重新亮几十回，前一回亮的已经没了，后一回亮的又来了。因为接得太紧，你就觉得一直是同一幅。</p>
+
+<p>命也是这么接起来的。刚才翻开这一讲的那个人，跟现在读到这一行的这个人，你说是同一个吧，中间多了一些字，凉了半杯茶，心里转过了好几个念头，有一个念头你自己都没留神；你说不是同一个吧，名字还是那个名字。咱们说“我这个人就这样”，说得像一块石头。佛说，凑近了看，是一挂瀑布，远远望着像一匹白布挂在那儿，走到跟前，没有一滴水是停着的。</p>
+
+<p>这下说到要紧处了。咱们光听见“四百灭”，心里发凉。可他说的是四百<strong>生灭</strong>。灭了四百回，也就生了四百回。</p>
+
+<p>这意思就大不一样了。早上吵的那一架，照理早就灭了四百回又四百回了。到晚上它还热腾腾的，那是怎么回事？是你每隔一会儿，就给它添一把柴，它才又生出来一回。没有一样怒气，自己能活过一个下午。再比方说，“我这个人胆子小”，这也不是一块刻死了的碑，它也得一念一念地接着生，才能一直在那儿。只要有一念没接上，那儿就是一条缝，新的东西就能从那儿进来。</p>
+
+<p>要是命真的是一块石头，那才没有指望呢。正因为念念灭，所以念念新。</p>
+
+<h3><span class="n">六</span>六副样子的死王</h3>
+
+<div class="yuan">善男子，智者观命，系属死王：‘我若能离如是死王，则得永断无常寿命。’复次，智者观是寿命，犹如河岸临峻大树；亦如有人，作大逆罪，及其受戮，无怜愍者；如师子王，大饥困时；亦如毒蛇，吸大风时；犹如渴马，护惜水时；如大恶鬼，嗔恚发时。众生死王，亦复如是。善男子，智者若能作如是观，是则名为修集死想。</div>
+
+<p>智者看这条命，看见它归死王管着。他心里就起了一个念头：我要是能离开这个死王，那无常的寿命，也就断了。</p>
+
+<p>接着是六副样子。像长在陡岸边的大树，底下的土天天叫水掏着；像犯了弥天大罪的人，到了那一天，没有人来替他说一句情；像饿急了的狮子王；像迎着大风吞气的毒蛇；像渴坏了的马，死死守着那一口水；像火头上的恶鬼。</p>
+
+<p>这六样，咱们平常一看就怕，可是你慢慢看，会看出一件奇怪的事，<strong>里头没有一个是跟你有仇的。</strong>狮子饿了，它没有恨你。渴马守着水，它连看都没看你。河水掏岸，它也没有打算叫哪棵树倒。它们只有一样是相同的：不听你解释。我孩子还小，我刚退休，我这本书还差两章，跟渴马说这些，它一个耳朵都不动。</p>
+
+<p>你看明白这一层，心里那股“凭什么是我”，倒能松开一点。没有谁在针对你。</p>
+
+<p>再看智者那句话，“我若能离如是死王”。他没有说，我要想办法多活二十年。多活二十年，还是归死王管，不过是晚一点交账。他问的是另外一件事：<strong>我身上，有没有一样东西，从来就不归它管？</strong></p>
+
+<p>前头那面镜子，这会儿又该想起来了。影子来一个走一个，一息四百回，镜子跟着碎了几块没有？延寿抄这一大段，不是要你坐在地上数还剩几天。他是要你在这么急的水里头，回过头来，问出这一句。至于答案，后面几讲他会慢慢地说，这会儿先把这个问题焐热了。</p>
+
+<h3><span class="n">七</span>看见鞭影就走的马</h3>
+
+<p>那为什么非要拿死来说事？说点别的，不能叫人用功吗？</p>
+
+<p>《杂阿含经》里，佛讲过四种马。头一种马，看见地上鞭子的影子一晃，就知道主人的心思，抬脚走了。第二种，要等鞭子碰到毛尾巴。第三种，要等鞭子抽着皮肉。第四种，得拿锥子扎到骨头，才肯挪步。</p>
+
+<p>人呢，也是这四种。头一种人，听说远处一个村子里，有个不认识的人病了、没了，他心里就动了一下，回头看看自己是怎么过日子的。第二种人，要亲眼看见。第三种人，要等到自己身边亲近的人出了事。第四种，得等到躺在病床上，盯着天花板，那才想起来，哎呀，我有好多话没有说。</p>
+
+<p>佛没有骂第四种，他说这也是良马，到底还是走了。不过你想想，这一讲又没有流血，也没有住院，不过是说了四支箭，一点水，一匹马。这就是地上那一道鞭影。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>有人读完，说，既然这么短，那赶紧吃喝玩乐吧。你看他玩的时候，心里急得像赶场子，这一口还没咽下去，眼睛已经在看下一盘了。那不叫享受，那叫逃。真看见短的人，倒是会慢下来，因为这一口没有第二回。</p>
+<p>也有人读完，觉得活着没意思。这就把药吃反了。从前佛身边有些弟子，练这一类功夫用得太狠，对自己这个身子起了厌烦，佛知道以后，马上换了一味药，教他们安安静静坐着，看气进来，看气出去。所以这是味猛药，得看身子骨。“想一想死”，是为了好好地活；要是你最近心里正难，夜里会冒出不想活的念头，那这一讲先合上，今天就去找一个信得过的人，把这话说给他听，让他陪着你，也找医生看一看。茶等你回来再喝，不要紧的。</p>
+</div>
+
+<h3><span class="n">八</span>带到日子里去</h3>
+
+<p>你小的时候，有一天，爸爸或者妈妈把你抱起来，走了一段路，放下了。从那以后，再也没有抱过你，因为你长大了，抱不动了。那一天是哪一天？没有人知道。他们不知道，你也不知道，那天太平常了，放下来，就各忙各的去了。</p>
+
+<p>日子里的“最后一次”，差不多都是这个样子，来的时候不敲锣。</p>
+
+<p>所以今天有一件小事，请你做做看。挑一件天天做的事，送孩子到校门口，给老人剪指甲，跟谁说一声“我走了啊”。做的时候，心里轻轻加一句：<strong>这一回，只有这一回。</strong>不用跟人说，也别做出一副生离死别的样子来，把人家吓着。</p>
+
+<p>你就看看，加了这一句，你的手是不是慢了一点，眼睛是不是在他脸上多停了一会儿。那多停的一会儿，就是从四支箭底下，接回来的。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>八个比方，说的是快、脆、不回头。不回头的那一种，最不声不响。</li>
+<li>延寿心疼的是“虚”字：来了一趟，山就在旁边，没有抬头看过。</li>
+<li>比四支箭快，比日月快的，是你自己这条命。</li>
+<li>一息四百生灭，灭多少回，就生多少回。怒气要你添柴才活得到晚上，“我就这样”也一样。</li>
+<li>死王不听解释，也不跟谁有仇。要紧的一问是：我身上有没有一样东西，从来不归它管？</li>
+<li>看见鞭影就可以走了，不必等锥子扎到骨头。</li>
+</ul></div>
+<p class="q">停一下，想一想：有没有一句话，你一直打算“过阵子”再跟谁说？那个“过阵子”，你是照着谁的日历算的？</p></div>
+</section>
+<section class="lec" id="l10">
+<header>
+<p class="kicker brush">第十讲</p>
+<h2>只剩一口气，还做什么</h2>
+<p class="dek">寿命比箭快，这话说完了，总得有个下文。要是只剩七天呢？只剩一天呢？只剩这一口气呢？这一讲里有一个人，一百把刀架在面前，他没有挪脚。</p>
+</header>
+
+<h3><span class="n">一</span>一张很奇怪的单子</h3>
+
+<div class="yuan">善男子，智者复观：‘我今出家，设得寿命七日七夜，我当于中精勤修道，护持禁戒，说法教化，利益众生。’是名智者修于死想。</div>
+
+<p>智者又这么想：我现在出了家，假如只剩七天七夜的寿命，那我就在这七天里头，好好修道，守住该守的，给人讲讲佛法，做点对大家有好处的事。</p>
+
+<p>“只剩七天，你想做什么？”这个题目，如今饭桌上也有人拿来玩。答案都挺像。去看一次海。把想吃的吃个遍。找到某某人，当面问他一句，当年你为什么不来。有人说，先把工作辞了，摔门的那种辞法。</p>
+
+<p>再看智者这张单子。修道，守戒，讲法，帮人。你有没有看出哪里奇怪？<strong>这不就是他昨天做的事吗。</strong></p>
+
+<p>别人一听只剩七天，头一件事是赶紧掉头，因为平常过的那个日子，不是自己想过的。他听见只剩七天，把扫帚拿起来，接着扫昨天没扫完的那条路。</p>
+
+<p>这个法子真好用，可以照一照自己。你把“只剩七天要做的事”写在左边，把“这个礼拜做了的事”写在右边。两边差得越远，心里那口气就憋得越久。用不着马上辞职，也用不着去看海，先看看两边有没有哪怕一样，是重着的。</p>
+
+<h3><span class="n">二</span>七天太多了</h3>
+
+<div class="yuan">复以七日七夜为多，若得六日、五日、四日、三日、二日、一日、一时，乃至出息入息之顷，我当于中精勤修道，护持禁戒，说法教化，利益众生，是名智者善修死想。”</div>
+
+<p>他又想，七天太多了。要是只有六天？五天？四天、三天、两天、一天？要是只有一个时辰？最后，要是只有一口气出去，一口气进来，那么一点工夫？</p>
+
+<p>你把这一串念出声来，会觉得墙在往里头合，越合越窄，合到最后，就剩一口气那么宽。</p>
+
+<p>窄成这样了，他的单子上写什么呢？<strong>一个字没改。</strong>还是修道，守戒，讲法，帮人。</p>
+
+<p>这就怪了，一口气的工夫，道怎么修？法怎么讲？站起来都来不及。</p>
+
+<p>咱们觉得来不及，是因为心里装的是“做完”。一部经要念完，一件事要办完，一个人要帮到底，那别说一口气，七十年也未必够。可你换一个字，把“做完”换成“做”，一口气就很宽敞了。孩子推门进来，喊你一声，你抬起头来，看着他，“哎”。这一声“哎”，是带着笑的，还是带着烦的，就在这一口气里头。利益众生，这一口气里已经做了。一股火拱到嗓子眼，你看见了它，没有让它出去。守戒，这一口气里也已经守了。</p>
+
+<p>所以一口气做不完任何一件事，可也没有哪一件好事，是在一口气之外做成的。</p>
+
+<p>《四十二章经》里有几句问答，跟这里是一个意思。佛问弟子：人的命，在多长的工夫里？一个说，几天之间吧。佛说，你还没有入门。又问一个，说，吃一顿饭的工夫。佛说，你也没有入门。再问一个，那个说，<strong>呼吸之间。</strong>佛说，好啊，你可以算是个修道的人了。</p>
+
+<p>前两个答得错在哪儿？他们都还给自己留着一截呢。几天，那今天可以先算了；一顿饭，那这几口可以先糊弄过去。只要后头还留着一截，眼前这个就不用当真。</p>
+
+<p>还有个字，你回头比一比。说七天的时候，经上讲“是名智者<strong>修于</strong>死想”；说到一口气，换成“是名智者<strong>善修</strong>死想”。多出来一个“善”字。七天，是练。一口气，是练会了。</p>
+
+<h3><span class="n">三</span>一百个和尚，一百把刀</h3>
+
+<p>道理说到这儿，延寿讲了个故事。</p>
+
+<div class="yuan">又梁朝有高僧，奉帝请百大德，试有道者。请至朝门，严备一百甲兵，旌旗耀日，怖百大德。九十九人，悉皆惊走，唯有一大德而无惊怖。王问：“和尚，何故不怕？”僧答云：“怕何物？我初生姟童之时，刹那刹那，念念已死。”</div>
+
+<p>梁朝有一回，皇帝要请一百位大德，想试试里头谁是真有道的。请帖送得很体面，大师们一早换了干净袈裟，结伴进宫，路上大概还互相谦让，你先请，你先请。到了朝门口，抬头一看，一百个披甲的兵排在两边，旗子把太阳都晃花了，刀都亮出来了。</p>
+
+<p>呼啦一下，九十九个掉头就跑。</p>
+
+<p>先别笑他们。换成咱们，多半是跑在前头的那几个，鞋都不一定找得着。这九十九位，也都是讲得出“诸法无常”的人，昨天说不定刚在台上讲过，讲得底下人直点头。平常说得出，刀光一闪，腿就替他说了实话。你看，这一卷第一讲里那句“嘴上知道，脚下走不到”，就在这个朝门口，一下子验了九十九回。</p>
+
+<p>剩下一个，站在原地。</p>
+
+<p>皇帝问他，和尚，你怎么不怕？</p>
+
+<p>他说：<strong>怕什么东西？我从刚生下来，还是个奶娃娃的时候，一刹那，一刹那，念念之间，早就死过了。</strong></p>
+
+<p>你把上一讲那个“四百生灭”拿过来，搁在这儿，这句话就亮了。他没有说我胆子大，也没有说我不怕疼。他说的是，陛下要拿来吓我的那一样东西，我熟得很，从做小娃娃那天起，一口气里就要见它四百回。那个奶娃娃早就没有了，那个头一回剃头的小沙弥也没有了，今天早上换袈裟的那个，也没有了。你这会儿要来杀的，是哪一个呢？</p>
+
+<p>怕，总得有一样东西捂在怀里，怕人拿走。他松着手站在那儿，刀再快，没有地方下。</p>
+
+<h3><span class="n">四</span>抄故事的这个人</h3>
+
+<p>说起来，抄这个故事的延寿自己，也走过一回那样的街。</p>
+
+<p>《佛祖统纪》里记着，他年轻时候还没出家，在吴越国管税务，手里过的是官家的钱。他看见鱼虾活蹦乱跳地被人拎去下锅，心里受不了，就拿钱买下来，放回水里去。一次，两次，窟窿越来越大，事情就败露了，按律是死罪，要押到街市上去斩。</p>
+
+<p>吴越王听说了这桩案子，交代去看的人：<strong>你看他的脸色。脸色变了，就斩；没有变，就放了他。</strong></p>
+
+<p>他一路走过去，脸色没有变。</p>
+
+<p>他就这么活下来了，后来剃了头发，进了山，再后来写了这一百卷《宗镜录》。官钱当然不能学着拿。可你现在回头，再看上一讲里他抄下来的那四个字，“如囚趣市”，像犯人走在往刑场去的街上，那就是另外一番滋味了。别人抄到这四个字，抄的是个比方。他抄到这里，两边卖菜的、看热闹的是个什么光景，他都记得。</p>
+
+<p>所以他说死，说得这么急，却一点也不阴。那条街他走完过，知道街那头还有路。</p>
+
+<h3><span class="n">五</span>你推我一下，我推你一下</h3>
+
+<div class="yuan">故知诸佛苦心，菩萨誓志，为救众生，如是悲切。应须递相警策，不可倏尔因循。</div>
+
+<p>所以说，佛的那一片苦心，菩萨的那些大愿，为着救人，恳切到了这个地步。咱们应当互相提醒，不能一晃一晃地拖下去。</p>
+
+<p>“因循”，就是拖。拖有个好处，拖的时候一点也不疼。没有人说“我决定这辈子算了”，大家说的都是，“过了这一阵再说”。</p>
+
+<p>“递相警策”，你提醒我，我提醒你。延寿很懂人，他知道光靠自己是靠不住的，一个人待着，道理再明白也会睡过去。禅堂外头常挂着一块木板，早晚拿槌子敲，板上写的就是“生死事大，无常迅速”一类的话。敲的年头久了，木板正中间凹下去一个窝。你说那是谁敲的？是一百年里，一个一个人，替后头还在睡的人敲的。</p>
+
+<p>你身边要是有一个人，你一松劲他就问你一声，“最近还看书吗”，这个人比十本书都金贵。</p>
+
+<h3><span class="n">六</span>天帝趴在地上那一会儿</h3>
+
+<div class="yuan">且三界受身，未脱死地，新新生灭，念念轮回。直饶天帝五欲之荣，轮王七宝之富，泰来运合，赏悦暂时；报尽缘终，悲忧长久。物极则返，因果相酬，处业系中，谁能免者？</div>
+
+<p>只要还在这个世界里领一个身子，就没有走出死的地盘，一茬一茬地生灭，一念一念地打转。哪怕你有天帝那样的享受，有转轮圣王那样的七宝，运气来了，高兴一阵子；福气用完，缘分到头，难过起来可就长了。到了顶就要往回走，种什么收什么，让业绳子拴着的，谁躲得过去？</p>
+
+<p>天帝也躲不过去吗？《法句譬喻经》里正好有一个天帝的故事，挺滑稽，又叫人笑不大出来。</p>
+
+<p>有一天，天帝释发现自己不对劲了。身上的光没了，头上的花蔫了，坐在宝座上怎么坐怎么不舒服，胳肢窝里出汗，还有味儿，灰尘也往身上落。他心里明白，福用完了。他再一看自己要去哪儿，看见了，山下有一户烧陶器的人家，养着一头母驴。</p>
+
+<p>前一刻还是天帝，下一站是驴。</p>
+
+<p>他慌了，一路飞奔去找佛，扑通一声趴在地上磕头，嘴里念着归依。头还没抬起来，命就断了。神识一晃，已经进了驴肚子。那头母驴正巧挣脱了绳子，在晾陶坯的场院里乱跑，噼里啪啦踩碎一地瓦罐，主人气坏了，抡起棍子就打，小驴没有保住。他这一惊，又回来了。睁开眼一看，自己还趴在佛跟前，头还没抬起来呢。</p>
+
+<p>你看，一个头磕下去到抬起来，他从天上到驴棚，走了一个来回。佛从定里出来，说了一句：<strong>好啊，天帝，你在这个节骨眼上，还晓得往哪儿归依。</strong></p>
+
+<p>我看这个故事，最有意思的地方，在他头上那朵花蔫了的那一刻。他在天上享了多少年的福，从来没有想起过要来看佛。那朵花，就是上一讲说的鞭影。花不蔫，他还坐着呢。</p>
+
+<h3><span class="n">七</span>别说“我不怕”</h3>
+
+<div class="yuan">故《法界箴》云：
+<p class="verse"><span>莫言无畏，其祸鼎沸；</span><span>勿言无伤，其祸犹长。</span></p></div>
+
+<p>“箴”是写来扎自己一下的话。别说没什么可怕的，祸来的时候，像一锅开水翻上来。别说没伤着哪儿，祸根子长着呢。</p>
+
+<p>你听到这儿，该拦我一下了：等等，刚才那位和尚站在刀前头，说“怕什么东西”，延寿夸得不得了。怎么一转身，又叫咱们“莫言无畏”？</p>
+
+<p>问得好，这两个“不怕”，差着一条街。</p>
+
+<div class="pair">
+<div><b>和尚的不怕</b>刀已经到了眼前，人家问他，他才说。他先有几十年看着念念生灭，后有这一句话。</div>
+<div><b>咱们的不怕</b>刀还没有影子，坐在沙发上，先说了。医生让戒烟，摆摆手：人固有一死，怕什么。</div>
+</div>
+
+<p>一个是看清了，手里没有东西可丢。一个是不敢看，拿被子蒙着头，还说外头没有老虎。分辨起来也不难，前头那种不怕，人会变得更仔细，对人更软和，因为知道这一回只有这一回。后头那种不怕，人会变得更粗，烟照抽，气照生，话照样伤人，还特别潇洒。</p>
+
+<p>“勿言无伤”，说的是小事。就说了他一句，没事的。就这一回，没事的。真没事的事，人是不会特地说一声“没事的”的。</p>
+
+<h3><span class="n">八</span>一念，就够掉个头</h3>
+
+<div class="yuan">争如一念还原，绍隆佛种，念念不忘利物，步步与道相应？究竟同归，莫先宗镜。</div>
+
+<p>“争如”，哪里比得上。天帝的享受，轮王的宝贝，哪里比得上一念之间回到本来的地方，把佛的种子接过来传下去，每一念不忘对别人有好处，每一步走在道上？说到底，大家都要回到那里去，要讲回去的路，没有比宗镜更近的。</p>
+
+<p>你看他用的又是“一念”。这一回开头，说的是一念一念地灭，叫人发慌。到了结尾，还是一念，却成了好消息。命短到只有一念那么宽，可掉个头，也只要一念那么宽。它要是宽得很，你反倒要去量、要去算，今天掉一半，明天再掉一半。</p>
+
+<p>再看“一念还原”后头跟着什么，<strong>“念念不忘利物”</strong>。利物，就是利益别的人、别的生命。一个人看见自己这么短，眼睛一抬，看见别人也这么短，心里自然就软下来了。卖布的那位，看热闹的那位，原来大家在一条街上。</p>
+
+<p>下一回，延寿就要带咱们去看街上的这些人，菩萨是拿什么样的眼睛看的。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>“只剩一口气”，有人读成了拼命：觉也别睡了，饭也别吃了，天天当末日过。这个劲头，三天就泄了。你看智者那张单子，七天是那几样，一口气还是那几样，他没有越来越赶，他是一直没变。真把这一口气当回事的人，走路倒是稳的。</p>
+<p>也别拿“你怎么不怕死”去考别人，更别拿来考自己，跑了就觉得自己不行。那九十九位跑掉的，后来总有人喘匀了气，在宫墙外头站住，想起自己昨天讲的那一堂课。那一下脸红，正是他用功的开头。</p>
+</div>
+
+<h3><span class="n">九</span>带到日子里去</h3>
+
+<p>今天的功课，只要三口气，散在一天里，不占地方。</p>
+
+<p>头一口气，用在动筷子以前。筷子拿起来，先别忙着夹，看一眼这碗饭，还冒着热气呢，这一口气里，就只有这碗饭。第二口气，用在开口以前，专挑那种你一说准会呛起来的话，先喘一口，再看看那句话还想不想出来。第三口气，放在关灯以后。躺平了，出一口气，心里说，今天就到这里了。就当它真的到这里了，然后看看，胸口有没有哪一样东西，还攥着没有松。</p>
+
+<p>三口气，算下来不到半分钟。你会发现，一口气里头，地方大得很。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>把“只剩七天要做的事”和“这个礼拜做的事”并排放一放，看有没有一样重着。</li>
+<li>一口气做不完任何事，可每一件好事，都是在一口气里做的。</li>
+<li>九十九个人跑了，不丢人。刀光面前，腿会替嘴说实话。</li>
+<li>站住的那一位，没有逞强。他从奶娃娃时候起，就见惯了念念生灭，手里没有东西可丢。</li>
+<li>“怕何物”和“莫言无畏”，一个是看清了，一个是蒙着头。看清的人更仔细，蒙头的人更粗。</li>
+<li>一念那么短，可掉个头，也只要一念。</li>
+</ul></div>
+<p class="q">停一下，想一想：你最近一回说“没事的”，是在什么时候？当时心里头，是真的没事，还是有个小东西动了一下，让这三个字盖过去了？</p></div>
+</section>
+<div class="hui" id="h6"><span class="brush">第六回</span><b>看见别人的苦</b></div>
+<section class="lec" id="l11">
+<header>
+<p class="kicker brush">第十一讲</p>
+<h2>十种心，九个念头</h2>
+<p class="dek">一条街上人人都在走，菩萨站在街边看。他看见的那些人，跟咱们看见的是同一批。只是他看完以后心里冒出来的那句话，跟咱们冒出来的，差得有点远。</p>
+</header>
+
+<h3><span class="n">一</span>一个爱干净的人</h3>
+
+<div class="yuan">所以《华严经》云：“佛子，此菩萨摩诃萨，复于一切众生，生利益心、安乐心、慈心、悲心、怜愍心、摄受心、守护心、自己心、师心、大师心。</div>
+
+<p>这一段从《华严经》里来，讲的是菩萨走到第二站，叫离垢地。垢，是脏东西。走到这一站的人，不杀，不偷，不骗人，连话都不说一句粗的，心里头干干净净。</p>
+
+<p>这样的人，最容易得一种病。你想想，家里要是有一位特别爱干净的，地板擦得能照见人，这时候你穿着鞋进来了。他看你那双鞋的眼神，你记得吧？</p>
+
+<p>人一干净，就容易嫌别人脏。自己戒了烟，闻见烟味就皱眉头；自己不说谎，听见别人撒个小谎，心里就给人家划掉了。规矩守得越好，眼睛越尖，看谁都不顺眼。《华严经》就在这个节骨眼上，说这位干净的菩萨，对着<strong>一切众生</strong>，生起十种心来。</p>
+
+<p>后来日本有位盘珪禅师，他带人静修，有个徒弟偷东西，叫人当场拿住了。大家告到师父这儿，他没有理会。过几天又偷，又拿住了。这下众人火了，联名写了张状子：您要是不赶他，我们就都走。盘珪把大家叫拢来，说：你们都是明白人，知道什么对，什么不对，要走，到哪儿都能学。这个兄弟连对错都还分不清，<strong>我不教他，谁教他呢？你们都走了，我也要留他。</strong>那个偷东西的听了，眼泪刷地下来，从此再也不想偷了。</p>
+
+<p>那些联名的徒弟，个个都站在第二地的门口，干干净净。盘珪比他们多走了一步。</p>
+
+<h3><span class="n">二</span>十种心，给十种人</h3>
+
+<p>这十种心，粗看像是一口气堆了十个好词。《十地经论》把它们拆开来，一种一种配给不同的人，这么一配，每个词就都有了脸：</p>
+
+<div class="scroll"><table>
+<tr><th>心</th><th>对着谁</th><th>怎么个意思</th></tr>
+<tr><td>利益心</td><td>做坏事的人</td><td>想叫他走到好路上来，这才是真替他打算</td></tr>
+<tr><td>安乐心</td><td>正受苦的人</td><td>想叫他舒坦，舒坦得长久些</td></tr>
+<tr><td>慈心</td><td>跟我有仇的人</td><td>不去想怎么还他一下</td></tr>
+<tr><td>悲心</td><td>穷困的人</td><td>想叫他从那个苦里出来</td></tr>
+<tr><td>怜愍心</td><td>日子正得意的人</td><td>怕他乐昏了头，把路忘了</td></tr>
+<tr><td>摄受心</td><td>信别的道理的人</td><td>伸手把他接过来</td></tr>
+<tr><td>守护心</td><td>一同走路的伙伴</td><td>怕他半道上打退堂鼓</td></tr>
+<tr><td>自己心</td><td>也想求觉悟的人</td><td>看他就是看我自己</td></tr>
+<tr><td>师心</td><td>走在大道上的人</td><td>把他当老师</td></tr>
+<tr><td>大师心</td><td>功德圆满的人</td><td>敬他，像敬佛一样</td></tr>
+</table></div>
+
+<p>有两处，你在这儿停一下。</p>
+
+<p>一处是第五样。得意的人，有钱有闲，满面红光，用得着谁去怜愍？菩萨说，用得着。上一讲那位天帝，头上的花蔫了才晓得害怕，花不蔫的时候，谁去跟他说一声呢？都忙着羡慕他呢。</p>
+
+<p>另一处是这十样的走法。头几样，菩萨站得高一点，伸手往下，去扶人。走到“自己心”，两个人站平了。再往后，“师心”，“大师心”，他把头仰起来了。同一群人，从要我去帮的，变成我自己，又变成我的老师。<strong>一个人的慈悲是真是假，就看他后来有没有仰起过头。</strong>一辈子只会往下伸手的，多半是舍不得那个高处。</p>
+
+<h3><span class="n">三</span>头三个念头：迷路的、吵架的、抱着钱的</h3>
+
+<p>有了这十种心，再去看街上的人，九个念头就一个跟着一个来了。</p>
+
+<div class="yuan"><p>作是念言：“众生可愍，堕于邪见、恶慧、恶欲、恶道稠林。我应令彼住于正见，行真实道。”</p><p>又作是念：“一切众生，分别彼我，互相破坏，斗诤嗔恨，炽然不息。我当令彼住于无上大慈之中。”</p><p>又作是念：“一切众生，贪取无厌，唯求财利，邪命自活。我当令彼住于清净身语意业正命法中。”</p></div>
+
+<p><strong>头一个念头</strong>，看见有人掉进错的见解里去了。“恶慧”，是聪明用歪了；“稠林”，是密得不透光的林子。你留神，他开口第一句是“众生可愍”，真叫人心疼。咱们看见一个聪明人拿聪明去害人，心里冒出来的词，大概没有这么客气。菩萨看见的，是一个在林子里走丢了的人，越聪明，走得越快，也就走得越深。</p>
+
+<p><strong>第二个念头</strong>，看见人分你的我的，互相拆台，那火一直烧着。楼底下两家人，为了一个车位，能吵三年。车一天只停几个钟头，气是二十四小时停在那儿的。菩萨怎么办？他没有说，我去评评理，这车位到底归谁。他说，我要让他们住到大慈里头去。住进去了，车位就只是一块水泥地。</p>
+
+<p><strong>第三个念头</strong>，看见有人怎么也捞不够，为了钱，用歪路子过日子。“邪命”，就是靠不正当的营生活着。他给这个人安排的去处是“正命”，干干净净地挣钱吃饭。他没有要人家把钱都扔了去喝西北风，他只想让那个人夜里睡得着。</p>
+
+<h3><span class="n">四</span>再三个：着火的、眼睛蒙住的、跟错了人的</h3>
+
+<div class="yuan"><p>又作是念：“一切众生，常随三毒、种种烦恼，因之炽然，不解志求出要方便。我当令彼除灭一切烦恼大火，安置清凉涅槃之处。”</p><p>又作是念：“一切众生，为愚痴重暗、妄见厚膜之所覆，故入荫翳稠林，失智慧光明，行旷野险道，起诸恶见。我当令彼得无障碍清净智眼，知一切法如实相，不随他教。”</p><p>又作是念：“一切众生，在于生死险道之中，将堕地狱、畜生、饿鬼，入恶见网中，为愚痴稠林所迷，随逐邪道，行颠倒行。譬如盲人，无有导师，非出要道，谓为出要。入魔境界，恶贼所摄，随顺魔心，远离佛意。我当拔出如是险难，令住无畏一切智城。”</p></div>
+
+<p><strong>第四个念头</strong>，看见贪、嗔、痴三把火烧着人，人在火里头，还不晓得要找门。《法华经》里也说过这么一间着火的房子，屋顶都塌了，孩子们在里头玩得正高兴，喊都喊不出来。火当然吓人，更叫人着急的是“不解志求”，他压根没有想过要出来。</p>
+
+<p><strong>第五个念头</strong>，看见人眼睛上蒙着一层厚膜，在野地里走险路。菩萨要给他的，是一双干净的眼睛，能照着事情本来的样子去看。末尾那四个字，你一定要看见，<strong>“不随他教”</strong>，不用再跟着别人的话走。</p>
+
+<p>这话说得真大方。多少当老师的，教了一辈子，最怕的就是学生不跟着自己走。菩萨替人治眼睛，治好了，把拐棍收回来，说，走吧，往后你自己看，我说的你也别当拐棍使。</p>
+
+<p><strong>第六个念头</strong>，看见一个眼盲的人，没有向导，把死路当成了出路。“非出要道，谓为出要”，这种错最冤枉。他不是不想出去，他正使着劲往外走呢，只是方向反了，走得越卖力，离得越远。上一回说过的拿苦赶苦，跟这是一回事。</p>
+
+<h3><span class="n">五</span>第七个：大水里的一座小土岗</h3>
+
+<div class="yuan">又作是念：“一切众生，为大瀑水波浪所没，入欲流、有流、无明流、见流，生死洄洑，爱河漂转，湍驰奔激，不暇观察。为欲觉、恚觉、害觉，随逐不舍。身见罗刹，于中执取，将其永入爱欲稠林。于所贪爱，深生染着，住我慢原阜，安六处聚落，无善救者，无能度者。我当于彼起大悲心，以诸善根而为救济，令无灾患，离染寂静，住于一切智慧宝洲。”</div>
+
+<p>九个念头里，这一个最长，简直是一整场戏。名词多，你别忙着记，跟着那个人走一趟就懂了。</p>
+
+<p>发大水了，一个人叫浪头打进水里。水有四股：<strong>欲流</strong>，要这个，要那个；<strong>有流</strong>，总想接着“有”下去，舍不得散场；<strong>无明流</strong>，糊里糊涂；<strong>见流</strong>，抱着自己的看法不撒手。四股水拧成漩涡，他在里头转，“不暇观察”，连看一眼自己在哪儿的工夫都没有。这四个字，说的是不是一个普普通通的星期三？</p>
+
+<p>后头还有东西追他，三样，想占的念头，恨人的念头，害人的念头。水里又冒出一个罗刹鬼来，一把攥住了他。这鬼有名字，叫<strong>身见</strong>，就是那一句“这是我”。它攥着他，一直拖到爱欲的密林子里去。</p>
+
+<p>好不容易，他脚底下踩着了东西。水当中有一座小土岗。他爬上去，站直了，抖抖身上的水，往四周一看，别人都还在水里扑腾呢。他心里舒坦了：<strong>我可比他们强多了。</strong></p>
+
+<p>这座土岗，经上叫“我慢原阜”。原阜就是土坡，我慢，就是觉得我比你高。你看这个比方多准，他站的那个地方，真的高出水面一点，这不假。可四面都是大水，土岗哪儿也不通，水还在涨。</p>
+
+<p>他不走了。他在土岗上砍树，搭棚子，盖起一个小村子来，六户人家，就是眼、耳、鼻、舌、身、意。日子过起来了，墙上还挂了张画。你划条船过去救他，他站在门口，客客气气地跟你说：我家在这儿呢，你说的什么大水？</p>
+
+<p>菩萨看见这个，起的是大悲心。他要送那个人去的地方，也在水里，叫宝洲，可那是一块真正的陆地。</p>
+
+<h3><span class="n">六</span>末两个：坐牢的，搂着蛇的</h3>
+
+<div class="yuan"><p>又作是念：“一切众生，处世牢狱，多诸苦恼，常怀爱憎，自生忧怖。贪欲重械之所系缚，无明稠林以为覆障，于三界内，莫能自出。我当令彼永离三有，住无障碍大涅槃中。”</p><p>又作是念：“一切众生，执着于我、诸蕴窟宅，不求出离。依六处空聚，起四颠倒行，为四大毒蛇之所侵恼，五蕴怨贼之所杀害，受无量苦。我当令彼住于最胜无所着处，所谓灭一切障碍，住无上涅槃。”</p></div>
+
+<p><strong>第八个念头</strong>，看见人在牢里。你看这牢里的刑具都是什么：爱这个，恨那个；担心、害怕，还注明了，“<strong>自</strong>生忧怖”，自己生出来的。手铐脚镣是贪欲打的。你四下里找看守，找了一圈，一个都没有。门里头那一侧，插着钥匙。</p>
+
+<p><strong>第九个念头</strong>，看见人把身心这一堆东西当成老窝，死活不肯搬。里头说到毒蛇、怨贼、空村子，这几样凑在一块儿，本来是《杂阿含经》里的一个故事，连着看才有味道。</p>
+
+<p>有个人，手里被塞了一只小箱子，里头四条毒蛇，叫他好生养着，喂食，洗澡，哪一条伺候得不高兴了，都能要他的命。他吓得丢下箱子就跑。后头又追上来五个拿刀的。他一路跑，跑进一个村子，挨家推门，全是空的，锅碗瓢盆一碰就碎。有人告诉他，你可别在这儿歇脚，强盗就要来了。他再跑，前头一条大河，水急得很，没有桥，也没有船。对岸倒是又清静又太平。他就捡些草和树枝，捆成一只筏子，趴在上头，<strong>手划脚蹬</strong>，横着渡过去了。</p>
+
+<p>四条蛇，是咱们身上的地、水、火、风，冷了热了，干了湿了，一个不和，人就躺下了。五个拿刀的，是五蕴，就是这一套身和心。空村子，是六根。那条急水，就是刚才那四股流。</p>
+
+<p>这个故事好在末了那只筏子。草和树枝，哪儿来的？就是这边岸上捡的。没有从天上掉下一条船来。你手边有什么，就捆什么。还有“手划脚蹬”这四个字，延寿一定喜欢，这一卷翻来覆去说的，不就是别光站在岸上夸对岸好嘛。</p>
+
+<h3><span class="n">七</span>他看见的是地方</h3>
+
+<p>九个念头走完了。你回头找一找，这里头，有没有哪一个念头是在责怪谁？</p>
+
+<p>一个也没有。可菩萨也没有装作看不见，人家贪，他说贪，人家斗，他说斗，一样一样，说得比谁都狠。话说得这么狠，听起来又不像骂人，这是怎么做到的？</p>
+
+<p>你把九段再翻一遍，看看里头的名词：稠林，旷野，险道，着火的屋子，大瀑水，土岗，牢狱，窟宅。全是<strong>地方</strong>。再看他要把人送到哪儿去：清凉之处，智城，宝洲，无所着处。还是<strong>地方</strong>。</p>
+
+<p>咱们看见一个讨厌的人，嘴里出来的是，“他这个人就是自私”，“他这个人没救了”，说的是他<strong>是什么</strong>。菩萨看见同一个人，心里说的是，他<strong>掉在哪儿了</strong>。</p>
+
+<p>这一字之差，后头的路就全不一样。他要是“就是”个自私的人，那没什么好办的，躲远点吧。他要是掉进沟里了，满身是泥，张牙舞爪，见谁抓谁，那就有得办，你至少会先看看那条沟有多深，附近有没有绳子。泥是沟里的，人不是泥做的。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>有人读完，拿着九个念头出门去了，看谁都觉得可怜，“唉，这个人在贪欲的牢狱里啊”。这时候麻烦看看脚下，是不是站在那座土岗上。九段里头，每一段都写着“一切众生”，把自己也算进去，这药才是对的。</p>
+<p>还有人看见“我当令彼”四个字，劲头来了，我来叫你住在正见里，都是为你好。菩萨的“令彼”，是给人治眼睛，治到他不随他教为止；拽着别人非得走自己这条道，那是又多打了一副手铐。《华严经》在这段前头还先说了一句，自己没有做到的，想叫别人做到，没有这个道理。</p>
+</div>
+
+<h3><span class="n">八</span>带到日子里去</h3>
+
+<p>今天要是碰上一个叫你冒火的人，插队的，说话带刺的，群里又转那种东西的，你试着换一句话。</p>
+
+<p>把“这个人怎么这样”，换成“<strong>他这是掉在哪儿了</strong>”。</p>
+
+<p>你不用去救他，也不用原谅他，就在心里猜一猜。插队的那位，兴许是在大水里头转，“不暇观察”；说话带刺的那位，兴许是蹲在土岗上，正怕水涨上来。猜得对不对都不要紧。</p>
+
+<p>等到晚上，把这句话留给自己用一回。今天冲人发火的那一阵，我掉在哪儿了？</p>
+
+<p>顺便告诉你，《华严经》说第二地的这位菩萨，对人的好处有好几样，其中有一样他做得最多，叫<strong>爱语</strong>。就是说话好听，说得人家心里暖和。一个最守规矩的人，练到后来，练出来的是一张温柔的嘴。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>人一干净，就容易嫌别人脏。干净的菩萨，偏在这时候生起十种心。</li>
+<li>慈悲先是往下伸手，后来站平了，再后来仰起头，把人家当老师。</li>
+<li>得意的人也要人心疼，都在羡慕他，没有人提醒他花要蔫了。</li>
+<li>大水里的小土岗，名字叫“我比他们强”。真高出一点，可哪儿也不通。</li>
+<li>救人的眼药，治到“不随他教”，拐棍收回去。</li>
+<li>别说他是什么，先看他掉在哪儿。对自己，也这么看。</li>
+</ul></div>
+<p class="q">停一下，想一想：林子，火屋，大水，土岗，牢房，这几处地方，你这一阵子住得最久的，是哪一处？你还给它挂上画了没有？</p></div>
+</section>
+<section class="lec" id="l12">
+<header>
+<p class="kicker brush">第十二讲</p>
+<h2>六样好东西，一个地址</h2>
+<p class="dek">菩萨说了好几遍“我当令彼”，要把人送到清凉处，送到智城，送到宝洲。听着像六个好地方。延寿把六张地址并排铺在桌上，拿手指头一张一张点过去，叫你自己看。</p>
+</header>
+
+<h3><span class="n">一</span>六张地址条</h3>
+
+<div class="yuan">所以如上经云：“我当令彼住于正见，行真实道。”又云：“令彼安置清凉涅槃之处。”又云：“令彼知一切法如实相，不随他教。”又云：“令住无畏一切智城。”又云：“住于一切智慧宝洲。”又云：“令彼住于最胜无所着处。”故知句句，悉皆指归宗镜。何者？</div>
+
+<p>延寿抄经，有个习惯，抄完了一定要回头。九个念头那么长，他回过头去，从里头拈出六句话来，都是说把人送到哪儿去的：正见，涅槃，实相，智城，宝洲，无所着处。</p>
+
+<p>打个比方吧。你收到六封请帖，六家请你去做客。一家说，我这儿凉快；一家说，我这儿没有人能吓着你；一家说，我这儿遍地是宝贝。你高兴坏了，翻出地图，打算排个日程，先去哪家，再去哪家，路上怎么倒车。翻到信封背面一看地址，六封，写的是<strong>同一条街，同一个门牌</strong>。再仔细一看，就是你自己家。</p>
+
+<p>“故知句句，悉皆指归宗镜”，就是把信封翻过来的那一下。宗镜，照见一切的那面镜子，说的是这颗心。</p>
+
+<p>不过这么一说，很容易滑过去。“哦，都是心嘛。”头点得很快，点完了什么也没有落下。延寿大概也知道咱们有这个毛病，他自己问了一声，“何者？”凭什么这么说？然后一张一张讲给你听，每一张都给个理由，还请一位证人。咱们也别急，跟着他一张一张看。</p>
+
+<h3><span class="n">二</span>第一张：正见</h3>
+
+<div class="yuan">若悟自心，即是正见，离颠倒故。《楞伽经》云：“心外见法，名为外道。”</div>
+
+<p>认得自己这颗心，就是正见，因为不再颠倒了。证人是《楞伽经》，经上说，在心的外头看见有个法，这就叫外道。</p>
+
+<p>“外道”这两个字，咱们听惯了，像骂人，好像是说别的教门的人。你照字面看，就是<strong>走到外头去了</strong>。跟穿什么衣服，拜哪尊像，都没有关系。</p>
+
+<p>有个老笑话，你多半听过。夜里有个人趴在路灯底下找钥匙，过路的帮他找了半天，找不着，就问，你到底掉在哪儿了？他说，掉在屋里了。那你怎么在这儿找？他说，屋里黑，<strong>这儿亮。</strong></p>
+
+<p>笑完了想想自己。心里不踏实，这是在屋里丢的。可屋里黑，看不清，还有点怕，于是到外头去，外头亮堂，有人，有货架，有排行榜。找得很用功，满头大汗，路过的人还夸你勤快。钥匙要是掉在外头了，这么找当然对。延寿就是问你一声，你掉在哪儿了？</p>
+
+<h3><span class="n">三</span>第二张、第三张：涅槃和实相</h3>
+
+<div class="yuan"><p>若悟自心，即是涅槃，离生死故。论云：“心外有法，生死轮回；若了一心，生死永绝。”</p><p>若悟自心，即是实相，离虚妄故。《法华经》云：“唯此一事实，余二即非真。”</p></div>
+
+<p>认得这颗心，就是涅槃，因为离了生死。心外头真有个东西可得可失，那你就跟着它的得失，一会儿生，一会儿死；明白了就是这一颗心，那个来来回回的，就断了。</p>
+
+<p>上一回说死，说得人心里发紧，这一句正好接上。有个小故事，讲海上有一朵小浪，一路跑得很欢，忽然看见前头的浪，一个一个撞在岸上，碎了。它吓坏了，说，完了，咱们全都要没了。旁边一朵老浪说，你怕什么，<strong>你又不光是一朵浪，你是海水呀。</strong></p>
+
+<p>小浪没有说错，浪是要碎的，一朵也留不住。老浪也没有哄它，水一滴都没有少。涅槃这个词，听着像很远的一个地方，要坐船去，还得死了才能去。照延寿的说法，小浪不用跑去找海，也不用等到碎了那一天，它这会儿低头看一眼，自己从头到脚，哪一处不是水？</p>
+
+<p>第三张，实相，就是事情本来的样子。证人是《法华经》，“唯此一事实，余二即非真”，只有这一件是真的，说有第二件，就不真了。</p>
+
+<p>《法华经》里自己就有个好比方。一队人走远路去找宝贝，走到半道，累得要命，说不走了，回去算了。带路的人心疼他们，就在前头变出一座城来，说，你们看，城到了，进去歇歇。大伙儿高兴得不得了，进城吃饱睡足。等他们缓过来了，带路的人把城收了，告诉他们：真的宝所就在跟前了，刚才那座城，是我变出来让你们歇脚的。</p>
+
+<p>六张请帖上那些好名字，清凉处，智城，宝洲，多少也有点像这座城。说给走累了的人听，叫他有个奔头，再走两步。走到了，你去问带路的人，城呢？他就笑一笑。</p>
+
+<h3><span class="n">四</span>第四张：智城，要拿面粉来盖</h3>
+
+<div class="yuan">若悟自心，即是智城，离愚痴故。《思益经》云：“愚于阴界入，而欲求菩提。阴界入即是，离是无菩提。”</div>
+
+<p>认得这颗心，就是智慧的城，因为离了糊涂。这一张的证人说得最绕，也最有嚼头，咱们多待一会儿。</p>
+
+<p>“阴界入”，是三套名词。五阴，色受想行识；十二入，眼睛对着颜色，耳朵对着声音，六对，十二个门；十八界，再把中间生出来的那六样知觉也算上。你不用背，合在一起，说的就是<strong>你坐在这儿，看见，听见，冷了，热了，高兴，心烦，这整个一摊子。</strong></p>
+
+<p>《思益经》说，有的人，对这一摊子一点也不明白，却想去求觉悟。这一摊子就是，离了它，没有觉悟。</p>
+
+<p>这就像有个人要蒸馒头，嫌面粉脏，沾得满手都是，全倒了，洗干净手，端端正正坐着，等馒头。</p>
+
+<p>咱们也常这么干。心里一烦，就想，等我不烦了，再来好好修。家里一吵，就想，等我找个清静地方，再来好好修。孩子闹，邻居装修，身上这儿疼那儿疼，都是绊脚的东西，搬开它们，才好上路。《思益经》说，你搬走的，就是面粉。烦的那一下，你认得它是怎么起来的，在哪儿，怎么没的，这不就是智慧嘛。没有那一下烦，你拿什么去认？</p>
+
+<p>前一段日子最叫你头疼的那件事，说不定就是那袋最好的面。</p>
+
+<h3><span class="n">五</span>第五张：宝洲，就是现在问话的这个</h3>
+
+<div class="yuan">若悟自心，即是宝洲，具法财故。《华严论》云：“宝洲在何处？即众生心是。”</div>
+
+<p>认得这颗心，就是宝洲，因为财宝都齐了。《华严论》自己问自己答，宝洲在哪儿？众生的心就是。</p>
+
+<p>这一张，我想起你的一位老熟人来，大珠慧海。他从越州走了老远的路，去江西参马祖。马祖问，来干什么？他说，来求佛法。马祖说：</p>
+
+<div class="yuan bi">自家宝藏不顾，抛家散走作什么？我这里一物也无，求什么佛法？</div>
+
+<p>他就拜下去，老老实实地问，那哪一个是慧海自己的宝藏呢？马祖说：</p>
+
+<div class="yuan bi">即今问我者，是汝宝藏。一切具足，更无欠少，使用自在，何假向外求觅？</div>
+
+<p>你看马祖答得多近。他没有说，在你心里。这么说，大珠又要低头到心里去翻，翻出一样什么来。他说，<strong>现在问我的这个，就是。</strong>你刚才拜下去的那一拜，你张嘴的那一声，你这会儿竖着耳朵在等，这不正用着嘛。</p>
+
+<p>那么这会儿呢？正在读这一行字，心里嘀咕着“我怎么没觉得有什么宝贝”的，是哪一个？你拿来嘀咕的，就是它。</p>
+
+<h3><span class="n">六</span>第六张：什么都粘不住的地方</h3>
+
+<div class="yuan">若悟自心，即是最胜无所着处，离住相故。若心外立法，则随处生着。《法华经》云：“拔出众生，处处贪着。”</div>
+
+<p>最后一张最怪，“最胜无所着处”，最好的一个住处，是哪儿也粘不住的地方。粘不住，怎么住呢？</p>
+
+<p>你看下雨天的荷叶。雨点打上来，滚成一颗珠子，亮晶晶地在叶子上走，走到边上，滑下去了。荷叶没有躲雨，也没有把雨挡在外头，每一颗它都接住了，颗颗都看得清清楚楚。可雨停了以后，你去摸，它是干的。</p>
+
+<p>“若心外立法，则随处生着”，要是在心外头立起一样东西来，认定了那是真的，非得到不可，或者非躲开不可，那就走到哪儿粘到哪儿。夸我一句，粘上了，三天都在想。损我一句，粘得更牢，三年都揭不下来。连打坐坐得舒服了，也粘上，第二天一坐，昨天那个舒服呢，怎么没来？</p>
+
+<p>《法华经》说“拔出众生，处处贪着”。这个“拔”字用得真准，像从泥里头拔一条腿出来，咕叽一声，这只脚出来了，那只脚又陷进去了。</p>
+
+<div class="scroll"><table>
+<tr><th>信封上写的</th><th>延寿说就是自心，因为</th><th>过日子的时候，它长这个样子</th></tr>
+<tr><td>正见</td><td>离颠倒</td><td>在哪儿丢的，就回哪儿找</td></tr>
+<tr><td>涅槃</td><td>离生死</td><td>浪低头看见自己是水</td></tr>
+<tr><td>实相</td><td>离虚妄</td><td>歇脚的城收起来了，宝所就在跟前</td></tr>
+<tr><td>智城</td><td>离愚痴</td><td>不倒掉面粉</td></tr>
+<tr><td>宝洲</td><td>具法财</td><td>正在问话的这一个</td></tr>
+<tr><td>无所着处</td><td>离住相</td><td>荷叶接住每一颗雨</td></tr>
+</table></div>
+
+<h3><span class="n">七</span>眼睛睁开，看见的是更多</h3>
+
+<div class="yuan">《金刚经》云：“若菩萨心不住法而行布施，如人有目，日光明照，见种种色。”是知心目开明，智日普照，光吞万像，法界洞然。岂更有一纤尘而作障翳乎？</div>
+
+<p>六张看完，他用《金刚经》收住。心里不粘着什么，这样去布施，就像一个有眼睛的人，太阳又正好出来了，看见各种各样的颜色。</p>
+
+<p>《金刚经》这句前头还有半句：心里粘着东西去布施，“如人入闇，则无所见”，像走进黑屋子，什么也看不见。</p>
+
+<p>这两句放在一起，跟咱们平常想的恰好相反。一听“不住”“不着”“放下”，咱们脑子里出来的，往往是个灰扑扑的样子：什么都无所谓了，菜咸菜淡一个样，孩子考好考坏一个样，春天来了，哦，来了。人像蒙了一层塑料布。</p>
+
+<p>《金刚经》说，<strong>不住，是看见了种种色。</strong>红的真红，绿的真绿，老妈头上的白头发，一根一根都看得见。粘住的时候，你反倒什么也看不见。你心里正惦记着涨工资，坐在你对面的人眼圈红了，你看得见吗？那时候你就在黑屋子里。</p>
+
+<p>给人东西也是一个道理。送出去一样东西，心里粘着“他该谢我”，那你一整个下午就只看得见一样东西，就是他谢了没有。把这个揭下来，你才看得见他接过去的时候，手是冷的，手指头上有个新裂的口子。</p>
+
+<p>“光吞万像，法界洞然”，光把万样东西都吞进去了。吞进去，可没有嚼碎，一样一样都好好地在里头，亮堂堂的。这时候再问，还有哪一粒灰能挡住你？</p>
+
+<p>你把这一粒灰记住。下一讲延寿接着就说，连一粒灰也看不见了，会怎么样呢？会是一片空空荡荡，还是正好相反，样样都齐了？</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>头一样，也是最伤人的一样，拿“都是你的心”去说别人。人家丢了工作，人家病了，人家挨了欺负，你说一句，境由心生，你要从自己心上找。这话在延寿这儿，次序是很清楚的：对着别人的苦，他抄了整整九段，要送衣送药，要伸手去拉；<strong>回到自己，才说“若悟自心”。</strong>这面镜子是拿来照自己的，举起来照别人，晃得人眼睛疼。</p>
+<p>第二样，听见“心外无法”，觉得那我想什么就是什么了。路灯底下那位，也觉得钥匙应该在亮的地方。认得自心，恰恰是不再由着自己想当然，老实看见种种色是种种色。</p>
+<p>第三样，抱着六个好名字，觉得自己已经住进去了。请帖收了一抽屉，人还在外头站着呢。</p>
+</div>
+
+<h3><span class="n">八</span>带到日子里去</h3>
+
+<p>拿张纸，写下你这一阵子最想要的一样东西。别写钱，写钱是为了什么。写到底，多半是这么几个字：清静，踏实，有人懂我，自由。</p>
+
+<p>写好了，不忙着去找。先往回想，<strong>最近这一个礼拜，有没有哪一分钟，它已经来过了？</strong></p>
+
+<p>一定有的，就是短，短得你没有当回事。洗碗的时候，水是温的，窗外头有人在喊孩子回家吃饭，那半分钟里，你谁也不是，什么也不缺。然后你想起来有个消息没有回，它就过去了。</p>
+
+<p>你把那一分钟写在那几个字旁边，再写上地点。你会发现，那个地点都很近，水池边上，公交车靠窗的座位，床沿上。请帖上的地址，就是这么一回一回自己露出来的。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>六封请帖，六个好名字，翻过来是同一个门牌。</li>
+<li>外道，就是走到外头去了。钥匙丢在屋里，别在路灯底下找。</li>
+<li>嫌面粉脏，全倒了，坐着等馒头。烦恼就是那袋面。</li>
+<li>宝藏在哪儿？“即今问我者”，现在问话的这一个。</li>
+<li>不粘，看见的是更多。荷叶接住每一颗雨，雨停了，它是干的。</li>
+<li>“都是心”这句话，只拿来照自己。对着别人的苦，伸手。</li>
+</ul></div>
+<p class="q">停一下，想一想：你心里有没有一样东西，你认定它在“外头”，非得等谁点头，等哪件事办成，它才肯来？它最近一次不请自来，是在哪儿？</p></div>
+</section>
+<div class="hui" id="h7"><span class="brush">第七回</span><b>手里空了</b></div>
+<section class="lec" id="l13">
+<header>
+<p class="kicker brush">第十三讲</p>
+<h2>什么都没有拿，六样都齐了</h2>
+<p class="dek">连一粒灰都看不见了，那还拿什么去布施，守什么规矩，忍谁的气？客人心里大概正这么嘀咕。延寿说，正是这个时候，六样才头一回真的齐了。</p>
+</header>
+
+<h3><span class="n">一</span>拳头和巴掌</h3>
+
+<div class="yuan">如是则空心不动，具足六波罗蜜。何者？</div>
+
+<p>他接着上一讲那粒灰说：到了这一步，心是空的，也不动摇，六波罗蜜一样不缺。凭什么这么说呢？</p>
+
+<p><strong>六波罗蜜</strong>，波罗蜜是到对岸去，六样到对岸去的功夫：布施，给出去；持戒，守住自己；忍辱，受得了气；精进，肯用功；禅定，静得下来；般若，看得透。平常说起来，这就是六门功课，一门一门修，今天给了多少，忍了几回，坐了多久，心里都有个数。</p>
+
+<p>延寿说，空了，反倒齐了。这话听着像绕口令，你伸出手来就明白。</p>
+
+<p>把手攥紧，攥成一个拳头。拳头里头可以攥一样东西，一枚铜钱，一张纸条。攥着它，这只手还能做什么呢？只剩一样，打人。现在把它松开。松开的手，什么也没有拿，可它能接，能给，能扶人一把，能给孩子擦眼泪，能端茶，能拍拍谁的肩膀。<strong>手里空了，一只手的本事才全回来了。</strong></p>
+
+<p>下面他一样一样讲，你就拿自己这只手，一样一样比着听。</p>
+
+<h3><span class="n">二</span>布施：奶奶说她爱吃鸡脖子</h3>
+
+<div class="yuan">若不见一尘，则无所取；若无所取，亦无可与，是布施义，是大舍义。故经云：“无可与者，名曰布施。”</div>
+
+<p>要是眼里没有一粒灰那么大的“我的东西”，也就没有什么要抓过来的；没有什么抓在手里，也就没有什么可以给出去的。这才是布施，这才叫大大地舍。经上说，没有什么东西可以给，这就叫布施。</p>
+
+<p>没有东西可给，怎么倒成了布施？</p>
+
+<p>你想想小时候吃饭。一只鸡端上来，奶奶把腿夹给你，自己夹了个脖子，啃得很香。你说，奶奶您也吃肉呀。她说，<strong>奶奶就爱吃脖子。</strong>你就信了，信了好多年。直到自己当了家，有一回也把腿夹给了别人，脖子留在自己碗里，才忽然筷子停住了。</p>
+
+<p>她没有说“我给你”。她说的是，这个我不爱吃。她把“给”这件事，从桌子上擦掉了，擦得干干净净，叫你连个谢字都没处放。你要是去问她，您当年给了我多少？她会愣一下，说，给什么了？没有啊。</p>
+
+<p>这就是“无可与者”。鸡腿真真切切地给出去了，可在她心里，没有一个给的人，没有一个受的人，也没有一件给出去的东西，立在那儿等着算账。</p>
+
+<div class="yuan">如是则悭施同伦，取舍平等。不归宗镜，何以裁之？如一钵和尚歌云：
+<p class="verse"><span>悭时舍，舍时悭，</span><span>不离内外及中间。</span><span>亦无悭，亦无舍，</span><span>寂寂寥寥无可把。</span></p></div>
+
+<p>到了这里，小气和大方成了一类，拿和给也平了。他赶紧补了一句，“不归宗镜，何以裁之”，要是不回到这颗心上来看，这话你怎么断得了？他也知道，这话单拎出去，会闯祸。</p>
+
+<p>然后他请来一位一钵和尚，这和尚身边就一只要饭的钵，走到哪儿唱到哪儿。<strong>“悭时舍，舍时悭。”</strong>小气的时候是舍，舍的时候是小气。</p>
+
+<p>后半句先懂。“舍时悭”，你见过这样的人吧，钱是借给你了，礼也送到了，往后每回见面，话里话外都要拐到那件事上去。东西出了手，他那只手没有松。手指头还捏着一个角呢，你往回拿，他就往回拽。</p>
+
+<p>前半句，“悭时舍”，要慢一点。有一天，你该给，舍不得，手缩回来了。缩回来的那一下，你自己看见了：哎，我这是舍不得。没有替自己找理由，没有说他反正也不缺，也没有骂自己真小气，就是清清楚楚看见了手在那儿攥着。你信不信，看见的那一刹那，手指头已经松了一点了。</p>
+
+<p>唱到最后，“寂寂寥寥无可把”，安安静静，空空落落，没有哪儿是个把手，可以叫你抓住，说，这就是悭，这就是舍。</p>
+
+<h3><span class="n">三</span>说话也算，不说话也算</h3>
+
+<div class="yuan">又《证道歌》云：
+<p class="verse"><span>默时说，说时默，</span><span>大施门开无壅塞。</span><span>有人问我解何宗，</span><span>报道摩诃般若力。</span></p></div>
+
+<p>他又拿来永嘉大师《证道歌》里的几句。不作声的时候在说，说话的时候是静默的，布施的大门敞开着，没有东西堵在那儿。有人问我懂的是哪一宗，告诉他，是大般若的力量。</p>
+
+<p>“默时说”，好懂。你难过的时候，有个人坐在你旁边，一句话也没有，坐了两个钟头。这两个钟头里他说了多少话，你心里全听见了。</p>
+
+<p>“说时默”，说话的时候，心里没有另外一个声音在旁边算计：这句说得漂亮不漂亮，他听进去了没有，我是不是显得很懂。那个声音一停，话说得再多，里头也是安静的。</p>
+
+<p>这样的门，才叫敞开着。咱们给东西的时候，门常常是开了一半，人家刚要进来，我们从门后头伸出个头，问，你知道是我开的门吧？</p>
+
+<h3><span class="n">四</span>持戒：疮好了，才不用纱布</h3>
+
+<div class="yuan">又若不见一尘，则无持无犯。故云：
+<p class="verse"><span>若觅戒三毒，</span><span>疮痍几时差？</span></p></div>
+
+<p>又，眼里没有一粒灰了，也就没有什么要守，也没有什么可犯。所以说，你要是一个劲儿去寻个“戒”来守着，三毒那个疮，哪年哪月才好得了？这个“差”字读成“钗”去声，就是病好了的意思。这两句也是一钵和尚唱的。</p>
+
+<p>减过肥的人，听这两句最有感觉。心里说，不能吃蛋糕，不能吃蛋糕，不能吃蛋糕。结果这一天从早到晚，脑子里全是蛋糕，上头还有颗樱桃。守得越紧，蛋糕越大。</p>
+
+<p>可是旁边有个人，本来就不好这一口。蛋糕摆在他跟前，他看一眼，接着说话。你夸他，哎呀，你真能忍。他莫名其妙，忍什么？在他那里，没有守，也没有犯，没有这件事。</p>
+
+<p>戒，守到了头，是这个样子的。不偷东西的人走进别人家，心里不会一直念着“我不偷，我不偷”。</p>
+
+<p>不过你看人家打的比方，是<strong>疮</strong>。疮好了，纱布自然就掉了，谁也不会再缠着它满街走。疮还流着水呢，听人家说“无持无犯”，一把将纱布揭了，那就要烂了。所以先别忙着揭，低头看看，好了没有，自己是知道的。</p>
+
+<h3><span class="n">五</span>忍辱：那条船里没有人</h3>
+
+<div class="yuan"><p class="verse"><span>辱境如龟毛，</span><span>忍心不可得。</span><span>精进心不起，</span><span>无法可对治。</span></p></div>
+
+<p>后头这几句，像一首短歌。受辱的那件事，好比乌龟身上的毛，那么能忍的这个心，也就找不着了。用功的念头不起来，没有什么法要拿来对付谁。</p>
+
+<p>乌龟身上没有毛，“龟毛”就是说，根本没有这个东西。可是人家骂我，是真骂了呀，怎么能说没有呢？</p>
+
+<p>《庄子》里有个好比方。你划着船过河，有条船横着漂过来，砰地撞了你一下。你抬头一看，<strong>船上没有人。</strong>再是个急性子，也发不出火来，拿桨推开它就完了。要是船上坐着一个人呢？你准得喊，看着点！喊一声不应，喊两声不应，第三声，难听的话就出来了。</p>
+
+<p>同样是撞了一下，同样是湿了半条裤腿。前头不气，后头气，差的那一样东西，是你在那条船上看见了一个<strong>存心撞我的人</strong>。</p>
+
+<p>你回想一下最近生的一场气，有多少是船撞的，有多少是你给那条船安上去的那个人气的。他就是故意的，他从来就看不起我。多数时候，那位开船的自己也正晕着呢，连桨掉在水里都不知道。这个“故意”，就是乌龟身上的毛。</p>
+
+<p>找不着那根毛，也就用不着咬着牙忍了。“忍心不可得”，说的是这个。</p>
+
+<h3><span class="n">六</span>精进和禅定：玩泥巴的孩子，屋里的监工</h3>
+
+<p>“精进心不起，无法可对治”，听着像是在劝人别用功。你去看一个孩子玩泥巴，蹲在那儿，一下午，太阳晒着，腿麻了也不知道，喊他吃饭三遍都没有听见。谁会说，这孩子真精进？他没有起一个念头说“我要用功”，也没有什么要克服，他就是在玩。<strong>用功用到最好的时候，用功这两个字掉了。</strong></p>
+
+<p>咱们用功的时候，一边做，一边总有个声音，我今天又坚持了，我真不容易。做的力气，倒有一半叫这句话吃掉了。</p>
+
+<div class="yuan"><p class="verse"><span>内外心不生，</span><span>定乱俱无寄。</span><span>悉入无生忍，</span><span>皆成般若门。</span></p></div>
+
+<p>里头外头都不起心，那么定也好，乱也好，都没有地方寄放。</p>
+
+<p>坐下来想静一静的人，多半都碰见过这么一位，屋里不知什么时候进来一个监工。你刚坐稳，他说，不错，静了。过一会儿，他说，哎，走神了。你赶紧回来，他又说，回来得还行，比昨天快。一屋子全是他的声音。乱是他说的，定也是他说的，他两样都不缺，就是不肯出去。</p>
+
+<p>“定乱俱无寄”，就好比挂衣服的那颗钉子拔掉了。衣服还有，可是没处挂了，它就落下来了。监工没有本子可记，也就下班了。</p>
+
+<p>最后两句收总。“无生忍”，这个忍跟忍气的忍不是一回事，是心里认可了，踏实了，站得住了：看清楚了，这一场一场的来去，底下没有一样东西真的生出来过。悭也好，辱也好，乱也好，都是水上的浪。认下了这一条，前头五样，样样都成了般若的门，推开哪一扇，进去都是同一间屋子。</p>
+
+<div class="scroll"><table>
+<tr><th>六样</th><th>手攥着的时候</th><th>手松开的时候</th></tr>
+<tr><td>布施</td><td>你知道是我给的吧</td><td>奶奶就爱吃脖子</td></tr>
+<tr><td>持戒</td><td>不能吃蛋糕，不能吃蛋糕</td><td>忍什么？</td></tr>
+<tr><td>忍辱</td><td>他就是故意的</td><td>那条船上没有人</td></tr>
+<tr><td>精进</td><td>我今天又坚持了</td><td>喊吃饭，没有听见</td></tr>
+<tr><td>禅定</td><td>不错，这会儿静了</td><td>监工下班了</td></tr>
+<tr><td>般若</td><td>我看透了</td><td>手里什么也没有，样样都做得</td></tr>
+</table></div>
+
+<p>说到手，禅门里有一段问答，正好放在这儿。观音菩萨有一尊像，一千只手，一千只眼睛。云岩问他的师兄道吾：<strong>菩萨要那么多手眼，做什么用？</strong>道吾说，好比人夜里睡着，背过手去，摸枕头。</p>
+
+<p>你夜里做过这件事没有？枕头滑下去了，黑灯瞎火，人还迷迷糊糊的，手自己伸到背后，一摸，摸着了，拽回来，垫好，接着睡。没有想我要去找枕头，也没有想我找得准不准，早上起来，压根不记得有这回事。菩萨那一千只手去救人，就是这么伸出去的。六样都齐了，齐到这个地步，自己都没有留神。</p>
+
+<h3><span class="n">七</span>第二次敲门，答到这里</h3>
+
+<p>这位客人第二次来，问的是：佛祖看重的是真去做，你抄这些道理有什么用？</p>
+
+<p>延寿这一答，答了十一讲。从灯和眼睛说起，说到心有两副样子，说到这部书是替谁写的，说到命比箭快，说到菩萨怎么看街上的人，最后落在一双空了的手上。你有没有听出来，他从头到尾没有跟客人争“做”和“道理”哪个要紧。他一直在说同一件事：<strong>看清楚了，手自己会松；手松了，做起来才像个样子。</strong></p>
+
+<p>客人听完，喝了口茶，点点头，站起来走了。走到半路，又折回来了。这回他换了个问法，下一讲咱们去给他开门。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>“悭施同伦”，听见这句最高兴的，是本来就不想给的人：反正小气大方都一样，那我就不掏了。你掂一掂这句话，说的时候手是松着的，还是攥得更紧了？奶奶说没有给，鸡腿可在你碗里。鸡腿还在自己碗里，先说“无可与者”，那叫赖账。</p>
+<p>“那条船上没有人”，也要用对地方。这是拿来松开自己心里那股气的，可没有叫你坐在那儿，由着那条船一遍一遍地撞。船老来撞，把自己的船划开，该喊人喊人，该报官报官。心里没有恨，跟手脚麻利，两样可以一块儿来。</p>
+</div>
+
+<h3><span class="n">八</span>带到日子里去</h3>
+
+<p>今天去做一件没有名字的好事。</p>
+
+<p>楼道里倒了一辆自行车，扶起来。公用的水池子堵了，顺手掏干净。谁的快递淋着雨，往里挪一挪。挑一件小的，做完就走，有三样东西别带着：别拍照，别跟人说，<strong>晚上睡觉以前，也别拿出来再看一遍。</strong></p>
+
+<p>最后这一样最难。你会发现，嘴是管住了，心里那只手还捏着一个角，躺在床上，它把那件事摸出来，擦一擦，对着光看。看见了就行，不用骂它。看见了，手指头就松一点。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>拳头只会打人，松开的手样样都会。空了，本事才齐。</li>
+<li>“奶奶就爱吃脖子”，把“给”字擦掉的给，就是大施。</li>
+<li>给出去了还捏着一个角，叫舍时悭；舍不得的时候看见自己攥着，手已经在松了。</li>
+<li>疮好了，纱布自己会掉。没好，先别揭。</li>
+<li>撞你的那条船上，多半没有人。“他就是故意的”，那是乌龟身上的毛。</li>
+<li>用功用到最好，用功两个字掉了；静到最好，屋里没有监工。</li>
+</ul></div>
+<p class="q">停一下，想一想：有没有谁，曾经给过你一样东西，却让你一点也没有觉得他在给？你是过了多久，才明白过来的？</p></div>
+</section>
+<div class="hui" id="h8"><span class="brush">第八回</span><b>处处是门</b></div>
+<section class="lec" id="l14">
+<header>
+<p class="kicker brush">第十四讲</p>
+<h2>镯子不响了</h2>
+<p class="dek">第三次敲门。这回来的是个聪明人，一开口就说，你的意思我懂了。延寿没有考他懂没懂，倒跟他讲起花、镯子和一只猴子来。</p>
+</header>
+
+<h3><span class="n">一</span>“一听就懂”的客人</h3>
+
+<div class="yuan"><p><b class="who">问：</b>本宗大旨，举意便知，何待敷扬，劳神述作？</p><p><b class="who">答：</b>一切施为，无非佛事，尽堪悟道，皆是入门。</p></div>
+
+<p>客人说：你们这一宗的大意，念头一动我就知道了，哪里用得着这么铺开了讲，费神写它？</p>
+
+<p>你把他前两回说的话放在一块儿听，会发现这位客人的火气越来越小，门槛越来越高。头一回，他说祖师不讲话。第二回，他说做比说要紧。这一回，他两样都不争了，微微一笑：我懂了呀，还写什么呢。</p>
+
+<p>这一种最难接。你跟他说道理，他点头，对对对。你再说，他接着点头，比你点得还快。他站在门口，手扶着门框，跟你说，我知道，这是门，木头的，朝南开。话都对，<strong>就是不进去。</strong></p>
+
+<p>延寿怎么回的呢？他没有说“你没懂”。他说：一切的动作行为，没有一样不是佛事，样样都能叫人悟道，处处都是进去的门。</p>
+
+<p>你品一品，这话绵里藏针。既然处处都是门，花也是门，水也是门，那为什么偏偏墨写的字不是门？你说大意一听就懂，用不着书，那你就是在处处是门的地方，自己动手堵上了一扇。</p>
+
+<h3><span class="n">二</span>有的地方，看一眼就行</h3>
+
+<div class="yuan">所以普贤佛国，以瞪目为佛事；南阎浮提，以音声为佛事。乃至山海亭台，衣服饮食，语默动静，异相施为，一一提宗，皆入法界。</div>
+
+<p>他说，普贤佛的那个国土，拿<strong>瞪眼睛看</strong>当佛事；咱们这个世界，拿<strong>声音</strong>当佛事。再说开去，山，海，亭子，衣服，吃的喝的，说话，不说话，动，静，各种各样的事，一样一样都在提点你，都能走进去。</p>
+
+<p>瞪眼睛也能当佛事？你别笑。来客人的时候，孩子伸手要去抓第三块点心，妈妈在那边看了他一眼。就一眼，一个字也没有，孩子的手缩回去了，坐得端端正正。你看，这个道理说得多透彻。普贤的国土里，大家大概都有这个本事，抬起眼睛一看，全明白了。</p>
+
+<p>咱们不行。咱们这儿，得说，说了还得再说，说了三遍，他回你一句，你什么时候说过？所以释迦牟尼佛来到咱们这个世界，说了四十九年的话。延寿写一百卷，也是一样的缘故。<strong>话多，那是跟着咱们的耳朵来的。</strong></p>
+
+<p>说到穿衣吃饭也是门，想起一位盘山和尚，他是马祖的学生。有一天他在街市上走，路过肉铺，听见有个客人买肉，说，给我割一斤精的。掌柜的把刀放下，两手一拱：<strong>长史，哪一块不是精的？</strong></p>
+
+<p>客人听见的是，这掌柜的真会做买卖。盘山听见这一句，心里忽然亮了一大块。他没有在禅堂里，也没有师父在旁边，一股生肉味儿。那扇门开在猪肉案子上。</p>
+
+<h3><span class="n">三</span>花没了的那棵树</h3>
+
+<div class="yuan">但随缘体妙，遇境知心，乃至见色闻声，俱能证果；华飞钏动，尽可栖神。如论云：“有国王观华飞叶动，得辟支佛。”</div>
+
+<p>只要跟着遇到的事，去体会它妙在哪里，碰见什么境界，都认得出自己的心，那么看见颜色，听见声音，都能走到头。花飞了，镯子响了，都可以让心安顿下来。</p>
+
+<p>“随缘体妙，遇境知心”，八个字，后四个更要紧。遇上一样境界，咱们一般是只看见那个境界。堵车了，看见的是车屁股。被夸了，看见的是夸我的那张脸。延寿说，你顺便也看一眼自己这颗心。车堵在那儿，手指头在方向盘上敲得飞快，原来我急成这样了。人家夸了一句，脚底下忽然轻了二两，原来我这么爱听。<strong>境界像敲门的，心像应门的</strong>，光顾着看谁在敲，就错过了应门的那一位。</p>
+
+<p>接着他一口气要讲三个小故事，头一个只有一句，说有位国王看见花飞叶动，成了辟支佛。<strong>辟支佛</strong>，是在没有佛的年头里，自己看着世上的事看明白了的人，没有老师教。</p>
+
+<p>这个故事《大智度论》里讲得细一点。国王一早到园子里去玩，看见一棵树开满了花，好看得不得了，他在树底下站了好一会儿。吃过饭，他困了，躺下睡了一觉。他睡着的时候，夫人和宫女们都跑来摘花，你一枝，我一枝，把树也折坏了。国王醒来，抬头一看，还是那棵树，光秃秃的，几片叶子耷拉着。</p>
+
+<p>搁在别的国王身上，这会儿该发脾气了，谁干的？他没有。他看着那棵树，心里想：<strong>原来都是这样的。</strong>早上这么满，睡一觉的工夫，就这样了。不光是树。</p>
+
+<p>你看，花开得正好的时候，他也喜欢，也站在底下看。花没了，他也看见了，没有扭过头去。两头都看见了，中间那一觉的工夫，就成了他的门。</p>
+
+<h3><span class="n">四</span>减到一只</h3>
+
+<div class="yuan">钏动者，《禅经》云：“有国王令宫女摩身，为镮钏闹，令渐渐减钏，乃至唯一，则不复声。因思此声，从因缘生，悟辟支佛。”</div>
+
+<p>第二个是镯子。《禅经》里说，那是个大热天，国王在高楼上躺着，叫宫女拿香膏给他擦身子，好凉快凉快。宫女胳膊上戴了一串镯子，手一动，叮叮当当，叮叮当当，满耳朵都是。国王听烦了，说，摘掉一只。声音小了一点。再摘一只，又小了一点。一只一只摘下去，摘到只剩最后一只。</p>
+
+<p>忽然，没有声音了。</p>
+
+<p>镯子还在，手也还在动，可是没有声音了。国王躺在那儿，听着这个安静，想，刚才那么闹，那个闹是从哪儿来的呢？在这一只里头吗？这一只现在就戴在手上，它一声不响。<strong>要两只碰上，才有。</strong>那声音谁也没有藏着，碰一下，生出来，不碰，就没有。</p>
+
+<p>他再一想，我这个国家，这么多臣子，这么多事情，一天到晚闹得我头疼的，不也是这么叮叮当当碰出来的吗？就这么一下，他明白了。</p>
+
+<p>这个故事，你可千万别听成“那我一个人待着就好了”。一个人待着，胳膊上照样能戴一串。</p>
+
+<p>你留心一件事情来的时候，心里头是几只镯子。外头下雨了，这是一只。“怎么偏偏今天下雨”，这是第二只。叮。孩子考了七十分，这是一只。“我小时候可不是这样的”，又一只。“这样下去怎么得了”，再一只。叮叮当当。事情本身常常就是那么一只，光光的，不出声。<strong>吵得你一夜睡不着的，是后头自己一只一只套上去的那些。</strong></p>
+
+<p>国王聪明在哪里？他没有把宫女赶走，也没有把手剁了。他一只一只减，减到剩那一件事本身，然后，听。</p>
+
+<h3><span class="n">五</span>一只猴子当了老师</h3>
+
+<div class="yuan">亦如猕猴，见辟支佛坐禅，后于余处，见诸外道种种苦行，乃教外道加趺而坐，手捻其口，令合其眼。诸外道叹云：“必有胜法。”外道受教，皆证辟支佛。</div>
+
+<p>第三个故事最好玩。有只猴子，看见辟支佛坐禅。后来它走到别处，看见一群苦行的人，正在变着法子折腾自己。它就过去，教人家盘上腿坐好，拿手把人家的嘴捏拢，又把人家的眼皮合上。那些人互相看看，说，里头一定有好道理。就照着坐了。坐着坐着，全都成了辟支佛。</p>
+
+<p>《阿育王传》里，这段讲得更叫人心软。那只猴子常常去采花摘果子，供养坐禅的辟支佛，看人家坐，它就蹲在下首，学着把腿盘起来。有一天，辟支佛坐在那里过世了。猴子不知道，照样送花送果，那位不接。它去扯扯衣裳，不动；推一推，不动。它这才明白过来，难过得不行，一个人跑到山那一头去了。</p>
+
+<p>山那头，有五百个修苦行的，有的躺在荆棘上，有的一直举着一只手，有的把自己倒吊在树上，有的四面点着火烤。猴子看见了，上去就动手。荆棘，抱起来扔了。举着的手，拽下来。吊人的绳子，扯断。火，扑灭。然后，它自己走到这些人跟前，盘腿坐下了。</p>
+
+<p>它不会讲。它懂多少，谁也不知道。它只会一样，坐给你看。</p>
+
+<p>那五百个人，也真了不起。你换到他们的位置上想想，练了几十年的功夫，来了只猴子，把你的荆棘给扔了，还掰着你的腿叫你坐好。多数人会说什么？<strong>你懂什么。</strong>他们没有这么说，他们说，咱们试试看。</p>
+
+<p>说起来，那只猴子后来也没有白忙。《阿育王传》说，过了好多好多年，它生到人间，叫优波毱多，是历代祖师里头度人最多的一位。</p>
+
+<h3><span class="n">六</span>千佛也帮不上的那个人</h3>
+
+<div class="yuan">故知但遵教行者，依法不依人，无不证果。唯除不信人，千佛不能救。</div>
+
+<p>讲完猴子，他收了一句：所以说，只要照着教的去做，看重的是那个法，不去挑是谁说的，没有走不到的。只有一种人除外，他不信，那一千尊佛一起来，也救不了他。</p>
+
+<p>“依法不依人”，咱们平常大多倒过来。这句话是谁说的？哦，他呀，他自己家里都一团糟，他也配说这个。话好不好，先放一边，查了一遍户口，人不合格，话也就不要了。这么一来，咱们丢掉了多少只猴子送上门来的好东西，算都算不清。八岁的孩子说你一句，妈妈你也在看手机呀，这句话你依不依？</p>
+
+<p>这四个字反过来也护着你。名气再大的人，说的话要是不对，那也不能因为是他说的，就跟着走。</p>
+
+<p>再看“千佛不能救”，这话听着有点凶，像在吓唬人。其实它说的是一件很平常的事：门敞着，灯亮着，一千个人在里头朝你招手，可是没有哪一个能替你<strong>抬那一下脚</strong>。</p>
+
+<p>三个故事摆在一起，你会看见，一个是用眼睛看的，一个是用耳朵听的，一个是把腿盘起来坐的。门开在不同的地方，可有一样是相同的。客人说的那个字，是“知”，举意便<strong>知</strong>。三个故事末了的那个字，是“得”，是“悟”，是“证”，都是真有个人走了进去，衣服上沾着里头的香味儿出来的。</p>
+
+<p>你这才听出来，延寿拐了这么大一个弯，还是在跟门口那位客人说话。国王没有说“无常嘛，我早知道”，他抬头看了那棵树。五百个苦行人没有说“猴子你先讲讲原理”，他们坐下来试了。客人呢，什么都懂，还在门框上靠着。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>“处处是门”，有人听完就说，那我不用专门去做什么了，买菜也是修行，睡觉也是修行。这话对一半。门是处处都有，可你从门前头走过去，跟你走进门里头去，是两回事。那天园子里那么多宫女，个个都见过那棵树，手里还拿着花呢，回去只比了比谁的好看。</p>
+<p>也有人反过来，天天等着自己的那朵花落下来，那只镯子停下来，散步的时候都竖着耳朵，今天会不会开悟啊。国王要是这么等着，那天多半只听得见自己心里那个声音。他本来就是热了，乘个凉。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>今天挑一个让你觉得吵的东西，装修的电钻，隔壁的电视，办公室里那位说个没完的，都行。</p>
+
+<p>先听，听那个声音本身。它就是一只镯子。然后看看你心里，在它旁边又套上了几只：他们怎么没完没了，物业也不管，我今天本来就没睡好，我怎么这么倒霉。认出一只，心里说一声，这是第二只。再认出一只，这是第三只。</p>
+
+<p>不用使劲去摘。认出来的那一下，它就先不响了。</p>
+
+<p>等剩到最后一只，电钻还是电钻，你再听听看。国王躺在楼上听见的那个安静，说不定就在电钻响着的时候，你也听见了一点。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>站在门口说“这是门”，说得再对，人还在外头。</li>
+<li>有的地方看一眼就懂，咱们这儿得靠说。书是跟着咱们的耳朵来的。</li>
+<li>花开满的时候看见了，花没了也看见了，两头都不扭过脸去。</li>
+<li>声音要两只碰上才有。事情是一只，“怎么偏偏是我”是第二只。</li>
+<li>猴子也能当老师，只要学的人肯说一句，咱们试试看。</li>
+<li>一千尊佛招手，也没有谁能替你抬脚。</li>
+</ul></div>
+<p class="q">停一下，想一想：有没有一句话，你心里知道它说得对，只因为说的人叫你不服气，你就一直没有认？那句话是什么？</p></div>
+</section>
+<section class="lec" id="l15">
+<header>
+<p class="kicker brush">第十五讲</p>
+<h2>一只手，伸向宝贝，也伸向矛尖</h2>
+<p class="dek">上一讲停在一句重话上，不信的人，千佛也帮不上。那“信”究竟是个什么？你可能以为是点头，是磕头。经上说的那个字，长在你的手腕上。</p>
+</header>
+
+<h3><span class="n">一</span>信，是一只手</h3>
+
+<div class="yuan">如《华严经》中说：“信为手。如人有手，至珍宝所，随意采取；若当无手，空无所获。如是入佛法者，有信心手，随意采取道法之宝；若无信心，空无所得。”</div>
+
+<p>信，是手。一个有手的人，走到满是珍宝的地方，想拿哪样拿哪样；没有手，走一圈，还是空着出来。进到佛法里头来也一样，有信这只手，就拿得到；没有，什么也落不着。</p>
+
+<p>“信”这个字，咱们一听，心里头多半先往后仰一仰。总觉得一说信，就是叫我把脑子交出去，别问，跟着念就是了。经上打的这个比方，可一点那个意思也没有。它没有说信是<strong>膝盖</strong>，跪下去；也没有说信是<strong>脖子</strong>，点点头。它说信是手。手是干什么的？伸出去，够着，拿起来，掂一掂，凑近了看看真假。</p>
+
+<p>你再看，宝贝是本来就在那儿的，不是手变出来的。信得再用力，石头也信不成金子。手管的只有一件事，叫你跟那个已经在那儿的东西，<strong>碰上</strong>。</p>
+
+<p>学过游水的人，对这个最有体会。教的人跟你说，把头放进水里，身子松开，水会托着你。这话你信不信？信啊，水能托人，船都托得起来，何况我。道理一清二楚，考试能得满分。可是一下水，脖子梗着，十个手指头张得像耙子，越挣越沉。教的人在旁边喊，你倒是信它呀！你说我信我信，咕噜，喝了一口。</p>
+
+<p>直到有那么一下，不知怎么脖子松了，后脑勺往水里一靠，耳朵里嗡的一声，身子浮起来了。水还是刚才那些水，它一直都托得住你。<strong>就松的那一下，才叫信。</strong></p>
+
+<p>《大智度论》说到信，也打过一个比方，说像牛皮。没有揉过的牛皮，硬邦邦的，你想折它也折不动，什么也做不成；揉软了，做鞋做靴，都随你。你看，跟脖子梗着、脖子松开，是一回事。</p>
+
+<h3><span class="n">二</span>轮子都有，就是没有轴</h3>
+
+<div class="yuan">如昔人云：“人之无道，犹车之无轴。车无轴不可驾，人无道不可行。”又云：“君子无亲，非道不同。”何得一向略虚，不勤求至道？</div>
+
+<p>他又引古人的话。人没有道，就像车没有轴。车没有轴，套上马也走不了；人没有道，这一辈子也走不动。古人还说，君子没有什么特别要亲近的人，不在这条道上的，走不到一块儿去。话说到这儿，他问了一句：怎么能一直这么马马虎虎的，不去好好求一求那个最要紧的东西呢？</p>
+
+<p>车轴是个很有意思的东西。你去看一辆马车，看见的是轮子，又大又圆，转得飞快。轴藏在中间，看不见，也不好看。最妙的是，轮子在转，<strong>它不转。</strong>可要是把它抽掉，轮子各滚各的，滚进沟里去了，车厢坐在地上。</p>
+
+<p>咱们一天忙下来，轮子多得很。上班一个轮，孩子一个轮，手机一个轮，人情往来又是一个轮，个个转得冒烟。到了晚上，人瘫在床上，说，我今天也不知道忙了些什么。这就是听见车厢坐在地上那一声了。</p>
+
+<p>“一向略虚”，略是大概其，虚是没落实，合起来就是马马虎虎，差不多得了。你听听，这四个字是送给谁的？站在门口那位客人，刚说了一句“举意便知”。</p>
+
+<h3><span class="n">三</span>一堆宝贝，还能把心洗干净</h3>
+
+<div class="yuan">此《宗镜录》是珍宝聚，能得诸佛无上大菩提法宝、一切不可思议功德故；是清净聚，无六十二之邪见垢、八万四千之烦恼浊故。能满一切众生愿，能净一切众生心。</div>
+
+<p>手说完了，说手前头的宝贝。他说，这部《宗镜录》，是一大堆珍宝，也是一大堆清净。它能叫一切人满愿，也能叫一切人的心干净。</p>
+
+<p>你会不会愣一下？前头他不是才说过，自己不过是竹管子里看天，墙缝里偷光吗，怎么一转眼，夸起自己的书来了，还夸得这么满？</p>
+
+<p>不矛盾。墙缝是他的，光不是他的。说到缝，他腰弯得很低；说到光，他一点也不客气。一个人要是说到光也扭扭捏捏的，哪里哪里，也就那么回事，那他多半是把光也当成自己家的了。</p>
+
+<p>这里头有两句，平常是冤家，你留意一下，“能满愿”，“能净心”。咱们自己试过，愿满得越多，心越不干净。买到了，高兴一会儿，又看中下一个。当上了，坐稳两天，眼睛又往上瞟。愿是一个一个满了，心里倒像过完年的客厅，一地瓜子壳。反过来，想把心弄干净的人，又觉得第一件事是把愿望都掐死，这也不许想，那也不许要。</p>
+
+<p>他说有一样东西，能叫这两件事一起来。你想想，走夜路的孩子，最大的愿望是什么？天亮。天一亮，这个愿满了，怕也没了，路边那些鬼影子，也都干净了。<strong>一样光，两样事都办了。</strong></p>
+
+<h3><span class="n">四</span>该擦的是哪一块玻璃</h3>
+
+<div class="yuan"><p>如《大智度论》云：“是般若波罗蜜，乃至毕竟空亦不着，不可思议亦不着，是故名清净聚。尔时须菩提，应作是念：‘是般若波罗蜜是珍宝聚，能满一切众生愿，所谓今世乐、涅槃乐、阿耨多罗三藐三菩提乐。愚痴之人，而复欲破坏。’</p><p>是般若波罗蜜清净聚，如如意宝珠，无有瑕秽，加虚空无有尘垢。般若波罗蜜毕竟清净聚，而人自起邪见因缘，欲作留难破坏。譬如人眼翳，见妙珍宝，谓为不净。”故知空华生病眼，空本无华；邪见起妄心，法本无见。</p></div>
+
+<p>他引《大智度论》来作证。般若这样东西，干净到什么地步呢？连“毕竟空”三个字也不粘，连“不可思议”四个字也不粘。这才叫清净。</p>
+
+<p>它是一堆宝贝，给人这辈子的快乐，给人涅槃的快乐，一直给到成佛的快乐。你看它给得多实在，头一样就是“今世乐”，没有叫你先苦一辈子再说。可是糊涂的人，偏要来毁它。</p>
+
+<p>它像一颗如意宝珠，一点斑也没有，像虚空，落不住灰。那人为什么看着它不顺眼呢？好比眼睛里长了一层翳，看着上好的珠子，说，哎呀，怎么脏兮兮的。</p>
+
+<p>有位太太，天天站在窗前，看对面人家晒床单，跟她先生说，你看那家，床单从来洗不干净，也不知道怎么过日子的。说了半年。有天早上她一看，咦，奇怪了，今天那床单雪白的，他们家终于学会洗了？她先生在旁边说：<strong>我今天早起，把咱们家的玻璃擦了。</strong></p>
+
+<p>“空华生病眼，空本无华”，空中的花，是从有毛病的眼睛里开出来的，天空里本来没有花。你要是跑到院子里，搬个梯子去摘天上的花，摘到天黑，一朵也摘不下来。回屋去，洗把脸，把眼睛治一治，那满天的花，一朵没摘，全没了。</p>
+
+<h3><span class="n">五</span>还是这一只手</h3>
+
+<div class="yuan">又若以不信恶心，欲毁坏宗镜般若正义，但自招谤罪，妙旨何亏？如人以手障矛，但自伤其手，矛无所损。</div>
+
+<p>要是有人存着坏心，非要毁掉这个道理，那也只是给自己招祸，道理有什么亏损呢？就像拿手去挡一杆长矛，手破了，矛好好的。</p>
+
+<p>你把这一讲头一个比方拿回来，两幅画并排挂着看。</p>
+
+<div class="pair">
+<div><b>伸向宝贝的手</b>手心朝上，手指头是开的。它碰到什么，就能拿起什么。</div>
+<div><b>伸向矛尖的手</b>手心朝外，五个指头绷得紧紧的。它碰到什么，什么就伤着它。</div>
+</div>
+
+<p>都是伸手，都使了劲，用的还是<strong>同一只手</strong>，手腕子一翻，就是两番天地。一句话来到你跟前，你翻的是哪一面？</p>
+
+<p>《四十二章经》也说过一个差不多的，说恶人去害好人，像仰起头朝天吐唾沫，天是脏不了的，落下来，正好在自己脸上。</p>
+
+<p>你听延寿说这话的口气，他一点也不替那杆矛着急。真东西用不着保镖。他心疼的是那只手，上头还在流血呢。</p>
+
+<h3><span class="n">六</span>顺着自己的意思听</h3>
+
+<div class="yuan">夫般若说则福大，谤亦罪深。若随情谬解，乃至不信等，皆成谤。</div>
+
+<p>说般若，福气大；谤它，罪过也深。到这儿你可能松一口气，想，反正我又没有骂过它，没有我的事。</p>
+
+<p>慢着，后头还有一句，<strong>“若随情谬解，皆成谤”</strong>。顺着自己的意思，把它给解歪了，这也算谤。</p>
+
+<p>这一网撒得可就大了。答应人家的事没办，来一句，随缘嘛。跟人闹翻了，懒得去认错，来一句，放下了。自己偷懒，说我这是无为。看人家倒霉，说这是他的业。每一句拿出来，都是佛经里的好话，每一句，都让咱们裁剪过了，裁成正好能盖住自己那一小块地方。</p>
+
+<p>骂它的人，手是从正面挡的，好歹还看得见。裁它的人，手也在那儿，只是戴了副好看的手套。</p>
+
+<p>所以不管是讲的人，还是听的人，听见一句特别合自己胃口的话，心里舒服得直点头的时候，不妨多看一眼，<strong>是它说到了我，还是我把它裁成了我？</strong></p>
+
+<h3><span class="n">七</span>舌头怎么没有掉在地上</h3>
+
+<div class="yuan">如《大涅槃经》云：“我今为诸声闻弟子等，说毘伽罗论，所谓如来常存不变。若有说言‘如来无常’，云何是人舌不落地？”</div>
+
+<p>末了引《大涅槃经》：我现在给弟子们讲<strong>毘伽罗论</strong>，说的是，如来常在，永不变易。要是有人说如来是无常的，这个人的舌头，怎么还没有掉在地上呢？</p>
+
+<p>这话真吓人一跳。可这里头藏着一个很温和的故事。佛说，有位老人家，只有一个儿子，疼得不得了，把他送到先生那儿念书，又怕他念得太急，就先只教他认字母，叫“半字”。那部又大又深的文法书，叫毘伽罗论，先放着，没有给他看。是老人家小气，藏着不给吗？不是的，孩子还小呢。等孩子长大了，念得动了，就把那部大书，一页一页讲给他听。</p>
+
+<p>字母是什么？就是“一切无常”。大书是什么？<strong>“如来常存不变”。</strong></p>
+
+<p>你想起来没有，前头讲四支箭的时候，满篇说的都是无常，一息四百回生灭。那是字母，不认得它，后面一个字也念不下去。可那一段里还埋着一个问题，我身上有没有一样东西，从来就不归死王管？当时没有答。答案在这部大书里：有。影子来来去去，照见影子的，没有来，也没有去。经上管它叫如来。</p>
+
+<p>那为什么话说得这么重，舌头都要掉下来？你想，一个人念会了字母，就满街去说，世上只有字母，没有什么书。他拿“无常”两个字，把自己最后一点指望也给涂掉了。老人家听见，急得骂了一句，你这孩子，舌头不要啦！</p>
+
+<p>说到舌头，正好还有一位。鸠摩罗什译了一辈子经，临走的时候，对着大家发了个愿：我要是没有把意思传错，那就让我这身子烧完以后，舌头不要烧坏。《高僧传》里说，火灭了，别的都成了灰，<strong>只有舌头还在。</strong></p>
+
+<p>一条舌头，说错了话要落地；一条舌头，火也烧不坏。延寿把“说”这件事，看得就有这么要紧。客人问他，一听就懂的事，你费神写它干什么。他从花飞钏动，一路答到了这条舌头上。一个人肯为一句话有没有说准，拿自己的舌头去押，你大概也就知道，他为什么要写了。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>一种是把“信”听成了“不许问”。手长在你自己身上，拿起来掂一掂，对着光看看，这正是手该干的事。延寿这一整卷，就是让人家问了四回。不让你问的那种信，是把手捆起来了。</p>
+<p>一种是学会了“谤”字，拿去吓唬别人：你敢不信，你这是谤法，要遭报应的。你看他举的比方，矛自己不会追着人扎。追着人扎的，那是拿矛的人。</p>
+<p>还有一种，读到这里背上发凉，想，我从前也说过不好听的话，怎么办？手缩回来就是了。缩回来，翻过来，手心朝上，还是那只手，照样能拿宝贝。</p>
+</div>
+
+<h3><span class="n">八</span>带到日子里去</h3>
+
+<p>今天跟人说话的时候，请你留一点点心，看看自己的手。</p>
+
+<p>有人话说到一半，你心里“不对”两个字已经站起来了，后头他说什么，你都没听见，你在准备等一下怎么回他。这个时候，你那只看不见的手，五个指头绷得直直的，正挡在那儿呢。</p>
+
+<p>也不用逼自己赞成他。你就把放在膝盖上的真的这只手，<strong>翻过来，手心朝上</strong>，搁着，等他把话说完。很奇怪的，手心一朝上，肩膀会跟着下来一点，耳朵也像是打开了一点。</p>
+
+<p>听完了，你还是可以说不对。只是那时候，你是拿起来掂过了，才放下的。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>信是手，伸出去，够着，掂一掂。它管的是叫你跟已经在那儿的东西碰上。</li>
+<li>知道水能托人，和后脑勺靠下去，中间隔着一根梗着的脖子。</li>
+<li>轮子转得冒烟，先看看轴还在不在。轴不转，车才走。</li>
+<li>对面床单洗不干净，先擦自己家的玻璃。</li>
+<li>同一只手，手心朝上拿得到宝，手心朝外挡矛，伤的是自己。</li>
+<li>“无常”是字母，“常”是大书。别拿字母把书涂掉了。</li>
+</ul></div>
+<p class="q">停一下，想一想：有没有哪一句好话，你老拿它来盖着自己的一小块地方？把它揭起来，底下是什么？</p></div>
+</section>
+<div class="hui" id="h9"><span class="brush">第九回</span><b>门多，脚只有一双</b></div>
+<section class="lec" id="l16">
+<header>
+<p class="kicker brush">第十六讲</p>
+<h2>二十几个门，你走哪一个</h2>
+<p class="dek">刚说过处处是门。这话听着敞亮，可真站到一圈门中间，人反倒不会走了。今天去楞严会上看看，二十几位过来人，一个一个站起来，说自己是从哪儿进去的。</p>
+</header>
+
+<h3><span class="n">一</span>门都一样好，可是你</h3>
+
+<div class="yuan">若能正信，圆解无差，遍境遍空，皆同妙证。楞严会上，佛告阿难：“十方如来，于十八界，一一修行，皆得圆满无上菩提。于其中间，亦无优劣。但汝下劣，未能于中圆自在慧，故我宣扬，令汝但于一门深入。入一无妄，彼六知根，一时清净。”</div>
+
+<p>要是信得正，懂得圆，满眼的境界，整个的虚空，处处都一样能走到头。楞严会上，佛跟阿难说：十方的佛，在十八界里头，随便哪一处用功，都圆圆满满成了道，这中间没有谁高谁低。不过你呢，还差着一截，做不到处处自在，所以我才要讲，叫你就挑一扇门，走到底。进了这一扇，不再虚妄了，那六个能知能觉的地方，一下子全都干净了。</p>
+
+<p>十八界，前头讲过，眼睛耳朵这六样，颜色声音这六样，中间生出来的知觉六样，三六十八。佛说，这十八样，样样是门。</p>
+
+<p>“但汝下劣”，这四个字，当着满座的人说，可真不客气。阿难是佛的堂弟，听得最多，记得最牢，佛说过的话，他能一字不落背出来。二十几扇门，每一扇是什么木头，朝哪边开，合页上几颗钉子，全会场没有谁比他更清楚。</p>
+
+<p>就是<strong>一扇也没有进去过</strong>。</p>
+
+<p>你瞧，又是那位客人的影子。其实咱们也差不多。手机里存着一个收藏夹，里头有数呼吸的，有抄经的，有站桩的，有早起的，有写日记的，一共二十几条，条条都写得好。存的那一下，心里很踏实，好像已经做过了。打水的人都知道，东挖一锹，西挖一锹，挖了二十几个坑，个个三尺深，蹲在坑边上，还是渴。</p>
+
+<p>佛不跟他讲哪个坑好。佛说，就这儿吧，往下挖。</p>
+
+<h3><span class="n">二</span>一个一个站起来说</h3>
+
+<div class="yuan">是以憍陈那因声悟道，优波尼沙陀因色悟道，香严童子因香悟道，乃至虚空藏菩萨因空悟道。则知自性遍一切处，皆是入路。</div>
+
+<p>延寿在这里点了四个人的名。楞严会上，佛问大家，你们当初是从哪儿进去的？底下的人就一个一个站起来，行个礼，说自己的事。一共说了二十五位。那场面很动人，没有一个讲大道理的，说的都是自己。</p>
+
+<p>憍陈那站起来说，我是听见的。佛成道以后头一回开口，对着我们五个人讲，讲完问，懂了没有？<strong>我头一个说，懂了。</strong>就是那个声音，把我带进去的。</p>
+
+<p>优波尼沙陀说，我是看见的。看这个身子，看到底，不过是些白骨，白骨看到底，是些细尘，细尘看到底，是空。颜色这扇门，我是这么走穿的。</p>
+
+<p>香严童子说，我是闻见的。有一天我坐在静室里，外头有人在烧沉香，一缕香气，悄没声地进到我鼻子里来。我就想，它打哪儿来的？木头里？空中？烟里头？火里头？都不是。<strong>来，没有个来的地方；去，没有个去的地方。</strong>想着想着，心里那个东西就化掉了。</p>
+
+<p>虚空藏菩萨说，我什么都没有靠，我靠的是空。</p>
+
+<p>声音，颜色，香气，连“什么都没有”，都进得去。延寿就说，可见这个本来的性子，铺得到处都是，处处都有路口。</p>
+
+<h3><span class="n">三</span>他们的门，开在哪儿</h3>
+
+<p>延寿用了“乃至”两个字，把中间二十来位略过去了。我想替你请回来四位，因为他们的门开得很特别，你看完，大概就知道自己的门该往哪儿找了。</p>
+
+<ol class="steps">
+<li><b>周利槃特伽，记性最坏的一个</b>一句偈子教了一百天，记住前头忘了后头，记住后头忘了前头。佛就不叫他背了，叫他看自己的气，进来，出去。呼吸用不着背。他从那儿进去了。</li>
+<li><b>火头金刚，欲望最重的一个</b>他自己说，我从前贪欲特别大。佛没有叫他扑灭，叫他好好看着身上那股热，热在哪儿，怎么走。看着看着，欲火成了智慧的火。</li>
+<li><b>憍梵钵提，嘴巴老在动的一个</b>他有个毛病，像牛反刍一样，嘴里不停地嚼，人家都笑他。佛就叫他看“味道”，你尝的时候，知道有味道的那个，是什么？他从那儿进去了。</li>
+<li><b>持地菩萨，一辈子修路的一个</b>路上有坑，他填平；桥断了，他搭上；有人拿不动东西，他接过来扛，送到了放下就走，不要钱。修了不知多少辈子，有位佛摸着他的头说：你把心地也填平了，天下的地就都平了。他一下子就明白了。</li>
+</ol>
+
+<p>你看出来没有？记性坏的，不走记性那扇门。欲望大的，门就在欲望上。嘴停不下来的，门就在嘴里。一个只会填坑的老实人，门就在他填的那个坑底下。</p>
+
+<p><strong>他们的门，好多都开在自己的毛病上，不然就开在自己天天干的活儿上。</strong></p>
+
+<p>咱们找门，总爱往天上找，找一扇雕着花的，最好门口还有人排队。二十五位过来人站起来告诉你的是，低头看，你在哪儿老是绊跤，那儿多半有个门槛。有门槛的地方，就有门。</p>
+
+<p>那佛给阿难挑的是哪一扇呢？后来文殊菩萨替他选了耳朵。这一选真是妙。阿难这一辈子，长处全在耳朵上，听一遍就不忘；毛病也全在耳朵上，听了一肚子别人的话，没有回头听过自己。门就开在那儿，他每天从它前头过。</p>
+
+<h3><span class="n">四</span>进了一扇，六扇都开了</h3>
+
+<p>“入一无妄，彼六知根，一时清净”，这句话解了咱们心里一个疑：就走一扇门，那其他的呢？光练了耳朵，眼睛怎么办？嘴怎么办？</p>
+
+<p>你想象一座大厅，四面开着六扇门。你站在外头，绕着它走，觉得这是六个地方，得一个一个地去。等你从随便哪一扇推门进去了，站在厅堂当中，回头一看，<strong>六扇门都是朝这儿开的。</strong>没有谁进了大厅，还要跑出去，从第二扇门再进来一遍。</p>
+
+<p>过日子也有这个影子。一个人要是真在一件事上老实过，比方说真学会了把一碗饭吃完，一口是一口，不看手机，不想别的，过几个月，你会发现他听人说话也比从前安静了，走路也稳了。他没有去练听话，也没有去练走路。</p>
+
+<h3><span class="n">五</span>蚊子的脑子，小鸟的肚量</h3>
+
+<div class="yuan">岂局一门，而专以蚊蜹之愚，翻恃鹪鹩之量？且法无迟速，见有浅深，遮障之门，各任轻重。</div>
+
+<p>话锋一转，他又说了：哪里能只认定一扇门呢？拿着蚊子那么点脑子，倒仗着小鸟那么点肚量。法没有快慢，是人的眼光有深浅；挡着你的那扇门，各人轻重也不一样。</p>
+
+<p>刚才佛还说“但于一门深入”，怎么一转脸，又骂起只认一扇门的人来了？</p>
+
+<p>你把两句话听仔细，说的是两回事。佛说的是你的<strong>脚</strong>，脚只有一双，只能走一扇。延寿骂的是人的<strong>嘴</strong>，走进了一扇，回头对着外头喊，就这一扇是真的，那二十四扇全是墙。</p>
+
+<p>鹪鹩是一种小鸟，《庄子》里说，它在大林子里做窝，占一根树枝就够了。这本来是夸它知足。延寿说的毛病，是占了一根树枝，就说林子里只有这一根树枝。</p>
+
+<p>这种事你肯定见过。吃素吃出好处来的，看别人碗里的肉，眼神就不对了。打坐坐出好处来的，说念佛的是老太太的事。念佛念出好处来的，说打坐的都要走火。刚跑了三个月步的人，恨不得把全家都拎到操场上去。你得了好处，这是真的，可那扇门是照着你的个头开的，人家的个头，跟你不一样。</p>
+
+<p>“遮障之门，各任轻重”，这句话最体贴。挡着我的是火气，挡着你的是愁，挡着他的是懒。拿治我火气的凉药，灌给一个手脚冰凉的人，他喝完得躺下。</p>
+
+<div class="yuan">是以文殊菩萨颂云：
+<p class="verse"><span>归元性无二，方便有多门；</span><span>圣性无不通，顺逆皆方便。</span><span>初心入三昧，迟速不同伦。</span></p></div>
+
+<p>他用文殊菩萨的偈子，把两边合了起来。回到根子上，只有一个，没有两个；走回去的法子，门可就多了。对圣人来说，没有哪儿不通，顺的是门，倒着的也是门。可是刚起步的人，进去有快有慢，不能一概而论。</p>
+
+<p>“归元性无二，方便有多门”，这十个字，你可以记一辈子。跟人争起来的时候，记前半句，争什么，都是回一个家。自己挑花了眼的时候，记后半句，门多着呢，用不着都走。</p>
+
+<h3><span class="n">六</span>太阳很亮，椅子很高</h3>
+
+<div class="yuan">此《宗镜录》中，并是十方诸佛大威德不思议法门。犹赫赫日轮，岂婴孩之所视；高高法座，非矬陋之能升。唯文殊大人，普贤长子，上上根器，方堪能尔。</div>
+
+<p>说到这儿，他忽然把门槛抬高了。这部书里讲的，全是诸佛的大法门。好比火辣辣的大太阳，哪里是吃奶的娃娃能盯着看的；高高的法座，也不是小个子爬得上去的。得是文殊、普贤那样的人，上上的根器，才够得着。</p>
+
+<p>你听了，心里大概凉了半截。刚刚还说处处是门，这会儿又说娃娃看不得。那我还读不读了？</p>
+
+<p>别急，你想想那个娃娃。吃奶的孩子，确实不能睁着眼睛盯太阳看，盯一会儿，眼睛就坏了。可是哪个孩子不是<strong>晒着太阳长大的</strong>？天气好，奶奶把他抱到院子里，搁在小竹床上，他闭着眼睛，脸蛋晒得红扑扑的。太阳是什么，他一点也不知道，可他的骨头，就是这么一天一天硬起来的。</p>
+
+<p>那把高椅子呢，《维摩经》里正好有一段。维摩居士借来好些大狮子座，高得吓人。大菩萨们一抬腿就坐上去了，刚发心的菩萨和舍利弗他们，仰着脖子看，上不去。舍利弗老老实实说，这座位太高了，我上不去。维摩居士说，你先向借座位给我们的那位佛行个礼，就能坐了。<strong>他们拜下去，再起来，就坐上去了。</strong></p>
+
+<p>你说怪不怪，要往高处去，法子是先弯下腰。</p>
+
+<p>延寿把话说得这么高，是说给谁听的？是说给门口那位“一听就懂”的。你说你懂了，那好，这是太阳，你盯着看看。他要是肯说一声，这座位太高了，我上不去，那离坐上去，也就差一个弯腰了。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>第一种，听见“一门深入”，就为了挑门挑上三年。哪扇最适合我？要不要先测一测？二十五位里头，没有一位是挑好了才进去的，都是走着走着，就在里头了。先走一扇近的，走不通，那也是走过了，坑里总归湿了一点。</p>
+<p>第二种，听见“门开在毛病上”，很高兴，那我脾气大，我就多发发脾气。火头金刚可没有去放火，他是坐下来，从头到脚，看着那股热。有毛病，跟<strong>看着</strong>自己有毛病，一个是门槛，一个才是抬脚。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>今天你给自己找找门。拿张纸，写两行就够。</p>
+
+<p>第一行，写你最近老在哪儿绊跤。一开会就想抢话，一躺下就停不住脑子，一看见别人过得好就不舒服。第二行，写你天天都要干的一件事，洗碗，接送孩子，改稿子，扫地。</p>
+
+<p>两行里头，挑一样，只挑一样。定个日子，就这一个月，别的先不管。每天碰到它的时候，慢一拍，看清楚了再过去。是洗碗，就看着水从碗边上流下来；是抢话，就看着那句话从肚子里往上拱。</p>
+
+<p>收藏夹里那二十几条先留着吧，都是好门，就让它们好好地开在那儿。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>阿难认得每一扇门上有几颗钉子，就是没有进去过。</li>
+<li>二十几个三尺深的坑，不如一口井。先往下挖。</li>
+<li>门常常开在自己的毛病上，或者自己天天干的活儿上。老绊跤的地方，有门槛。</li>
+<li>脚只走一扇，嘴别说另外那些是墙。</li>
+<li>归元性无二，方便有多门。争的时候念前半句，挑花眼的时候念后半句。</li>
+<li>娃娃不能盯着太阳看，可他是晒着太阳长大的。座位太高，先弯腰。</li>
+</ul></div>
+<p class="q">停一下，想一想：你身上有没有一样毛病，是你躲了好多年，一直不肯低头看它一眼的？要是那底下真有一道门槛呢？</p></div>
+</section>
+<section class="lec" id="l17">
+<header>
+<p class="kicker brush">第十七讲</p>
+<h2>山泉草木都朝他弯腰</h2>
+<p class="dek">门说完了，延寿请出一位走进门里头去的人，给你看看进去以后是什么光景。这位是个国王，他坐在十字路口，闭上眼睛，满山的树忽然都转过身来。</p>
+</header>
+
+<h3><span class="n">一</span>坐在十字路口的国王</h3>
+
+<div class="yuan">如《华严论》云：大光王入菩萨大慈为首三昧，显所行慈心业用饶益自在，令后学者仿之。以明无依之智，入一切众生心，与之同体，无有别性，有情无情，皆悉同体。</div>
+
+<p>《华严经》里有个少年叫善财，一路走，一路找老师，见了五十多位。这位大光王是其中一位。论上说，大光王进到一种定里去，这种定以慈悲打头，显出慈心能做到什么地步，好让后来学的人照着样子走。他那份智慧，什么也不靠，走进每一个人的心里去，跟人家成了一个身子，没有两样，有情的无情的，都是一个身子。</p>
+
+<p>光看这几句，有点云里雾里。我把《华严经》里善财看见的，先讲给你听。</p>
+
+<p>善财走进那座城，城里到处是好东西，他一眼也没有多瞧，一心找人。找到了，国王坐在哪儿呢？不在深宫里，在<strong>十字路口</strong>。路两边堆着衣服，吃的，车子，药，谁要谁拿。国王跟来的人说：缺什么，到这儿来，自己拿，别客气，别多想，只一样，别去害人。</p>
+
+<p>他还说了一句，听着平平常常的，我觉得比满城的宝贝都贵重。他说，<strong>我这个国里，没有一个人见了我是害怕的。</strong></p>
+
+<p>你想想咱们见过的那些坐在高位子上的人。再想想自己，在家里，在公司里，有没有谁一听见你的脚步声，就把手里的东西放下，坐直了？</p>
+
+<p>善财问他，这个本事，您是怎么来的？国王没有讲。他说，你等一小会儿，自己看。说完，就入定了。</p>
+
+<h3><span class="n">二</span>树转过身来，水漫到脚边</h3>
+
+<div class="yuan">入此三昧所感业故，令一切众生，及以树林涌泉，悉皆归流，悉皆低枝，悉皆稽首。夜叉罗刹，悉皆息恶。以明智随一切众生，皆与同其业用，一性无二。</div>
+
+<p>他一进到这个定里，所有的人，连着树林子，连着地底下冒的泉水，都朝他来了。水往他那边流，树把枝子低下来，人都低下头。连夜叉、罗刹那些吃人的，也不作恶了。</p>
+
+<p>《华严经》写得更细。城里的宝墙宝柱，发出好听的声音，朝着国王弯下身子。附近的鸟啊兽啊，本来见面就咬的，你看看我，我看看你，忽然谁也不想咬谁了。满山的草木，一棵一棵，转过来，朝着他。池子里的水，井里的水，河里海里的水，都满出来，流到他跟前。</p>
+
+<p>你心里大概在嘀咕，这是神话吧。</p>
+
+<p>先不忙着断它是真是假。你先看一看，他<strong>做了什么</strong>。没有念咒，没有下令，没有朝哪棵树招手。他不过是坐着，一心都是慈悲。树是自己转过来的。</p>
+
+<h3><span class="n">三</span>脚上扎了一根刺</h3>
+
+<p>论上反反复复说两个字，<strong>同体</strong>，一个身子。树为什么会弯腰，关窍就在这两个字上。</p>
+
+<p>你在草地上光着脚走，脚底扎了一根刺。你看看自己这一身：头，最高的那个，立刻低下来了；背，弯下来了；眼睛凑过去了；两只手都赶来了，一只把脚搬起来，一只去拔；嘴里还吸着气，嘶。<strong>整个身子，都朝着那只脚弯腰。</strong></p>
+
+<p>谁给它们下的命令？没有谁。手有没有说，脚啊，我来帮帮你，你往后可得记着？没有。刺拔出来，手就回去了，该干什么干什么。为什么能这样？因为它们本来就是一个身子。</p>
+
+<p>咱们平常说慈悲，说的多半是“我对他好”。中间隔着一条沟，我站在这边，把好东西扔过去，扔准了，心里舒坦，扔过去人家没有接，心里就有气。大光王的慈悲，中间没有沟。所以经上说山水草木都来了，它们来，就跟手朝着脚伸过去一样，用不着请。</p>
+
+<h3><span class="n">四</span>海鸥为什么不落下来</h3>
+
+<div class="yuan">如世间帝王，有慈悲于人，龙神顺伏，凤集麟翔，何况人焉，而不归仰？况此大光王，智彻真原，行齐法界，慈心为首，神会含灵，与众物而同光，为万有之根末。</div>
+
+<p>论主怕你不信，退一步，说世间的事。一个普通帝王，真心对百姓好，古书上都说，龙神也服他，凤凰麒麟也来了，何况是人，怎么会不向着他呢？更不用说大光王了，他的智慧看到了底，他的行为跟整个世界一样宽。</p>
+
+<p>凤凰麒麟咱们没见过，有一样东西见过，海鸥。</p>
+
+<p>《列子》里说，海边有个人，特别喜欢海鸥，天天早上到海边去，跟它们玩，海鸥成百成百地飞下来，围着他。有一天，他父亲说，听说海鸥都跟着你，你<strong>捉几只回来，给我玩玩</strong>。第二天早上，他又去了，还是那片海，还是那身衣裳，还是那么站着。海鸥在他头顶上转着圈，一只也不落下来。</p>
+
+<p>他说什么了吗？没有。他做什么了吗？也没有。就是心里头，多了一样东西。</p>
+
+<p>你要是还觉得远，那就看看家里的猫。来了一屋子客人，它绕着走，偏偏挑了一位，跳到人家腿上去了。你问它凭什么挑的？还有抱在手里的娃娃，这个人一接，哇地哭了，那个人一接，不哭了，还打了个哈欠。它们不看名片，也不听你说你有多喜欢孩子。你心里带着什么进来的，草木知不知道，咱们先存着；猫和娃娃，肯定知道。</p>
+
+<h3><span class="n">五</span>一颗珠子，放在红布上</h3>
+
+<div class="yuan">如摩尼宝，与物同色，而本色不违；如圣智无心，以物心为心，而物无违也。明同体大慈悲心，与物同用，对现色身，而令发明。</div>
+
+<p>“同体”两个字，有个地方容易出岔子。跟谁都是一个身子，那我不就没有了？人家高兴我就高兴，人家要死要活，我也跟着要死要活，这哪里受得了。</p>
+
+<p>论上马上打了个比方来管这件事，摩尼珠。这珠子透亮，你把它放在红布上，它就是红的；放在青布上，它就是青的。它跟什么都合得来。可是你把布一抽，它还是透亮的，一丝颜色也没有染上。<strong>“与物同色，而本色不违。”</strong></p>
+
+<p>你心里难过，去找一个朋友。有一种人，听着听着，比你哭得还凶，到最后你得反过来拍他的背。还有一种人，像块石头，你说完了，他说，想开点。这两种都不成珠子。前一种只有红色，没有珠子；后一种，连放都放不到布上去。</p>
+
+<p>可你这辈子大概也遇见过那么一两个人，你说到伤心处，看见他眼圈也红了，你知道他是真的进来了，就在你旁边。可他身上有个地方，稳稳当当的，一直没有动。你就是靠着他那个没有动的地方，自己慢慢站起来的。</p>
+
+<p>“以物心为心”，拿别人的心当心。能这么做，先得他自己心里没有放着一个非要怎么样不可的“我”。</p>
+
+<h3><span class="n">六</span>同一座城，各看各的</h3>
+
+<div class="yuan">故山原及诸草树，无不回转向王礼敬；陂池泉井，及以河海，悉皆腾溢注王前者，以智境大慈，法合如此。若众生情识所变之境，即众生不能为之。如莲华藏世界中境界，尽作佛事，以是智境，非情所为。</div>
+
+<p>论主自己解释：草木山水都朝着他，这是智慧和大慈到了那个地步，道理上就该是这样。要是凡夫心里那些喜欢讨厌变出来的境界，那就做不到了。</p>
+
+<p>“情识所变之境”，这话值得嚼一嚼。你早上跟家里人吵了一架出门，这条街你走了十年，今天看着，卖煎饼的手脚真慢，红灯真长，树底下那两个老头，笑什么笑。过两天，你接到一个好消息，同一条街，煎饼真香，红灯停一停也好，那两个老头，真有福气。街没有动。</p>
+
+<p>《华严经》里，大光王也说他这座城，有人看见的是土墙烂泥，坑坑洼洼；有人看见的，满地都是珍宝，平得像手掌。<strong>一座城，来的人心里是什么，看见的就是什么。</strong></p>
+
+<div class="yuan">故圣者以智归情，令有情众生报得无情草木山泉河海，悉皆随智回转，以末为本。故如世间有志孝于心，冰池涌鱼，冬竹抽笋，尚自如斯，况真智从慈者欤？</div>
+
+<p>他又举了两件老百姓都晓得的事。王祥的后母大冬天想吃鱼，他到结了冰的河上去求，冰裂开了，跳出鲤鱼来。孟宗的母亲病了，想喝笋汤，寒冬腊月哪里来的笋，他抱着竹子哭，地裂了，冒出笋来。论上说，世间一个人的孝心真到了头，尚且能这样，何况是真智慧带着大慈悲呢？</p>
+
+<p>这些故事，你不用去考它有没有。它们说的是咱们都尝过的一件事：<strong>心要是真到了底，路会自己让开一点。</strong>你真心实意地要去做一件对别人好的事，做着做着，不知从哪儿就冒出来几个人，搭了把手，搭完了，连名字都没留。</p>
+
+<h3><span class="n">七</span>用不着挑挑拣拣</h3>
+
+<div class="yuan">故知得法界之妙用，用何有尽？从真性中缘起，起无不妙。则理无不事，佛法即世法，岂可拣是除非耶？事无不理，世法即佛法，宁须斥俗崇真耶？</div>
+
+<p>论引完了，延寿自己说话。认得了这个妙用，用起来哪里有个完？从真性里头生出来的事，没有一件不妙。这么说来，道理全在事情里，佛法就是世间法，哪里还用得着挑这个、扔那个？事情全在道理里，世间法就是佛法，又何必嫌弃俗的、供着真的呢？</p>
+
+<p>这话你在大光王身上看得最清楚。他是个国王，要管钱粮，管打官司，管修路。他没有把王冠扔了跑到山里去。他就坐在十字路口，衣服、吃的、车子、药，堆了一路，全是俗东西，每一件从他手里递出去，都成了佛事。</p>
+
+<p>咱们心里常常摆着两张桌子。一张上头是佛像，香炉，抄经的本子，走过去的时候脚步都轻。另一张上头是账单，药盒子，孩子没写完的卷子，走过去就叹气。延寿说，你把两张桌子拼到一块儿试试。</p>
+
+<div class="yuan">但是未入宗镜，境智未亡，兴梦念而异法现前，发焰想而殊途交应，致兹取舍，违背圆常。所以不能喧静同观、善恶俱化者，未闻宗镜故耳。</div>
+
+<p>只因为还没有走进这面镜子里来，心里一个我、外头一个境，还对着立在那儿，这就像做梦，念头一起，怪东西就来了；又像大热天，路面上老远看着有一汪水，渴极了的鹿拼命跑过去，什么也没有，水又在更前头。于是要这个，不要那个，跟本来圆满的样子拧着来了。闹的静的，没法一样看；善的恶的，没法都化开，就因为没有听到过宗镜。</p>
+
+<p>“善恶俱化”，你可别听成善恶都一样。大光王没有说夜叉吃人也挺好，经上写的是，夜叉罗刹到了他跟前，<strong>不吃人了</strong>。化，是化开了，像冰块掉进一锅热汤里。</p>
+
+<p>第三位客人这一问，就答到了这里。他说一听就懂，何必写。延寿带他看了花，听了镯子，认了自己的手，走了一圈门，最后站在十字路口，看满山的树弯下腰来。听懂了，跟树肯不肯朝你弯腰，中间隔着的那一段，就是他写书的缘故。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>有人听见树会弯腰，鱼会跳出来，心就动了：那我也发发慈悲，看看有什么感应。这就跟第二天早上去海边的那个人一样了，还是那身衣裳，可怀里揣着个口袋。海鸥在天上转圈呢。</p>
+<p>也有人拿“同体”勒索自己，谁的苦都往身上背，谁的话都不敢回绝，把自己掏空了，还怪自己慈悲不够。你记着那颗珠子，红布上它是红的，可它自己从来是透亮的。没有本色，光有红色，那叫一块染了的布。手去拔刺，也没有把自己剁下来安到脚上去。</p>
+</div>
+
+<h3><span class="n">八</span>带到日子里去</h3>
+
+<p>今天进一扇门的时候，家门也行，办公室的门也行，留意一下头一分钟。</p>
+
+<p>你别去看自己，看他们。猫是迎上来，还是跳下沙发走开了；孩子是接着说笑，还是忽然不响了；同事是抬起头，还是把头低下去。<strong>他们就是你的草木。</strong>他们朝哪边转，说的是你带着什么进来的。</p>
+
+<p>要是发现大家往后缩了缩，也别难过，更不用马上堆出个笑脸来。退回去一步，手在门上搭一会儿，把口袋里那样东西先掏出来，搁在门外。然后再进来一回。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>大光王坐在十字路口，国里没有一个人怕他。这比满城的宝贝都难得。</li>
+<li>脚上扎了刺，整个身子都朝脚弯腰，没有谁下命令。这就是同体。</li>
+<li>海鸥不听你说什么，它看你怀里有没有揣着口袋。</li>
+<li>珠子放在红布上是红的，抽开布，它还是透亮的。陪人难过，身上留一块不动的地方。</li>
+<li>街没有动，是心里的天气变了。同一座城，有人看见泥，有人看见宝。</li>
+<li>供佛的桌子和放账单的桌子，拼成一张。</li>
+</ul></div>
+<p class="q">停一下，想一想：这个世界上，有没有谁，见了你是一点也不怕的？在他面前的你，跟在别人面前的你，差在哪儿？</p></div>
+</section>
+<div class="hui" id="h10"><span class="brush">第十回</span><b>好听的话，长出病来</b></div>
+<section class="lec" id="l18">
+<header>
+<p class="kicker brush">第十八讲</p>
+<h2>“什么都不粘”，算不算心</h2>
+<p class="dek">最后一次敲门了。这位客人说的话漂亮极了，听着跟延寿自己讲过的也差不多。可延寿一听，脸色就沉了下来。同样几个字，到底差在哪儿？</p>
+</header>
+
+<h3><span class="n">一</span>最漂亮的一次敲门</h3>
+
+<div class="yuan"><b class="who">问：</b>何不依自禅宗，蹑玄学正路，但一切处无着，放旷任缘，无作无修，自然合道？何必拘怀局志，徇义迷文，可谓弃静求喧，厌同好异？</div>
+
+<p>客人说：您何不就照着自家禅宗的路走，踏踏实实走这条玄妙的正路呢？只要在一切地方都不粘着，敞开了，随着缘分去，不做作，不修炼，自自然然就合了道。何必把心胸关得那么紧，跟着字义跑，迷在文章里头？这可真是丢下清静去找吵闹，嫌弃大家一样的，偏爱标新立异。</p>
+
+<p>“一切处无着，放旷任缘，无作无修，自然合道。”你念一念，多舒服，像六月天有人给你扇扇子。写成一幅字，挂在茶室里，谁进来都得站着看一会儿。</p>
+
+<p>更要命的是，这几个字，延寿自己也说过呀。第十二讲里，六张请帖最后一张，写的就是“无所着处”。第十三讲说六样都齐了，奶奶把“给”字擦掉了，那不就是“无作无修”吗？客人这是拿着延寿的话，来问延寿：<strong>您自己都说到头是这样，那我直接到头，不就行了？</strong></p>
+
+<p>头三次来，他手里没有什么家伙。这一次，他是佩着剑来的，剑还是从主人墙上摘下来的。</p>
+
+<p>先别急着分谁对谁错，你想这么一幅画。有座大山，来了两个人，你问他们山上怎么样，两个人答得一字不差：<strong>“也没什么。”</strong>一位鞋底磨穿了，裤腿上全是草籽，眼睛亮亮的，他说完“也没什么”，自己先笑了。另一位，鞋上一点泥也没有，坐在山脚下的茶棚里，瓜子嗑了一地。</p>
+
+<p>话是同一句话，要看是从哪儿说出来的。延寿这一答，就是请你低头看看，说话的人脚上那双鞋。</p>
+
+<h3><span class="n">二</span>没有音叉的合唱队</h3>
+
+<div class="yuan"><b class="who">答：</b>近代相承，不看古教，唯专己见，不合圆诠。或称悟而意解情传，设得定而守愚暗证，所以后学讹谬，不禀师承。先圣教中，已一一推破。</div>
+
+<p>这回延寿没有绕弯子，开口就重。他说：近来这么一代传一代的，古人的教导也不看了，只认自己那点见解，跟圆满的道理对不上。有的说自己悟了，那不过是脑子里想通了，凭着感觉你传给我，我传给你。就算真坐出一点定来，守着的也是一片糊涂，在黑屋子里自己给自己盖章。后来的人就这么越学越走样，也没有真正的师父管着。这些毛病，早先的圣人在经里，一条一条全驳过了。</p>
+
+<p>你要晓得，延寿自己就是禅宗的传人。他这不是站在外头骂别人家的孩子，是关起门来说自己家的。话重，是因为疼。</p>
+
+<p>“意解情传”，好比一个没见过海的人，给另一个没见过海的人讲海，讲得两个人都热泪盈眶。眼泪是真的，海没有来。“守愚暗证”呢，好比关了灯照镜子，左看看，右看看，说，嗯，我这脸上干净得很，一点灰也没有。这一位最难劝，因为他确实坐得住，心里也确实静，他就是一直没有开灯。</p>
+
+<p>这样的人多了，凑到一处，就好比有个合唱队，十几个人，人人都有点跑调，跑得还挺齐。唱完了，你夸我，我夸你，今天真有感情。时间一长，大家的耳朵也跟着跑了，偶尔来个唱得准的，全队都扭过头去看他，这人怎么回事。</p>
+
+<p>缺的是什么？是<strong>音叉</strong>。那么小一个铁家伙，叮，敲一下，不讲情面，准就是准。延寿说的“古教”，就是这个音叉。有人说，经书是死的，我自己的感受才是活的。可你跑调的时候，自己的感受，正是跑了调的那个。</p>
+
+<h3><span class="n">三</span>替咱们举手的那个人</h3>
+
+<div class="yuan">如云一切处无着者，是以阿难悬知末法，皆堕此愚，于楞严会中，示疑起执，无上觉王，以亲诃破。</div>
+
+<p>就说“一切处无着”这句吧。延寿说，阿难早早就料到了，到了后来的年头，大家都会掉进这个坑里，所以在楞严会上，他故意装作不明白，抱着这个看法去问，好让佛亲口把它驳倒。</p>
+
+<p>你看延寿怎么看阿难。前几讲里，阿难不是叫佛说“你还差一截”，就是认得二十几扇门一扇也没进去，有点狼狈。这儿延寿替他说了一句话：他那是<strong>替咱们问的</strong>。</p>
+
+<p>念书的时候，班里大概都有过这么一个人。先生讲完了，问，都懂了吗？底下一片点头。只有他举起手来，说，先生，我没懂，您再讲一遍行吗。旁边有人笑。后来大家才知道，他早就懂了，他是看见后头一排，有人急得脸都红了，不敢举手。</p>
+
+<h3><span class="n">四</span>第七个地方</h3>
+
+<div class="yuan">《首楞严经》云：阿难白佛言：“世尊，我昔见佛，与大目连、须菩提、富楼那、舍利弗四大弟子，共转法轮，常言：‘觉知分别心性，既不在内，亦不在外，不在中间，俱无所在，一切无着，名之为心。’则我无着，名为心不？”</div>
+
+<p>阿难说：世尊，我从前听您跟几位大弟子讲法，常说这么一句，这个能知能觉、能分别的心，不在里头，也不在外头，也不在中间，哪儿都不在，一切都不粘着，这就叫心。那么，<strong>我这个“不粘着”，就叫做心，行不行？</strong></p>
+
+<p>要听出这句话的味道，得知道前头出了什么事。</p>
+
+<p>佛问阿难，你的心在哪儿？阿难想也没想，在身子里头呀。佛说，在里头，那你怎么看不见自己的心肝脾胃？阿难说，那就在身子外头。佛说，在外头，那外头那个知道了，你身子怎么也知道？阿难又说，躲在眼睛后头，像戴着一副琉璃镜。不对。闭上眼看见黑，那是里头，睁开眼看见亮，那是外头。不对。心碰到哪儿，就在哪儿。不对。在中间。还是不对。</p>
+
+<p>你别笑他答得慌。这会儿有人问你一声，你的心在哪儿，你怎么答？手多半也是往胸口一指。再追一句，那你想着老家院子里那棵树的时候，心也在胸口吗？你就要开始搬家了。</p>
+
+<p>阿难搬了六回家，六个地方，一个一个都给堵死了。你替他想想，像在一座房子里躲猫猫，躲进哪间屋子，人家都推门进来。躲到第七回，他站在过道里，说：我哪间屋子都不在。这下您可找不着我了吧？</p>
+
+<p>你看，这句“一切无着”，是在什么时候说出来的？<strong>是没有地方可去的时候。</strong>这可跟荷叶上滚着雨珠子，不是一回事了。它更像一个人吵架吵到没话说，两手一摊，行行行，我都无所谓，随便。</p>
+
+<h3><span class="n">五</span>“我早就放下他了”</h3>
+
+<div class="yuan">佛告阿难：“汝言‘觉知分别心性，俱无在’者，世间虚空、水陆飞行诸所物像，名为一切。汝不着者，为在为无？无则同于龟毛兔角，云何不着？有不着者，不可名无。无相则无，非无则相，相有则在，云何无着？是故应知，一切无着，名觉知心，无有是处。”</div>
+
+<p>佛的回答，头一眼看上去像绕口令，咱们拆开了，一句一句走。</p>
+
+<p>你说“一切都不粘着”。好，先说“一切”，天上空的，水里游的，地上走的，空中飞的，凡是有个样子的，都算在“一切”里头。</p>
+
+<p>那么我问你，<strong>你“不粘着”的那个东西，它是在那儿呢，还是没有呢？</strong></p>
+
+<p>要是根本没有，那就跟乌龟毛、兔子角一样。你这辈子有没有放下过乌龟毛？没有的东西，谈什么粘不粘？</p>
+
+<p>要是有个什么，让你去不粘它，那它就不能叫没有。没有样子，才算没有；只要不是没有，它就有个样子；有样子，它就在那儿；它好好地在那儿，你还说没有粘着？所以，拿“一切不粘着”当作心，没有这个道理。</p>
+
+<p>还绕吗？那我换个你见过的。</p>
+
+<p>有位姑娘，跟人分了手。头一天见到你，说，我早就放下他了。吃着饭，又说，我现在提起他，心里一点感觉也没有。送你到车站，说，真的，他现在跟谁好，都不关我的事。到了晚上十一点，发来一条，我今天路过那家面馆，心里特别平静，你看，我是真放下了。</p>
+
+<p>你捧着手机，心里明明白白：<strong>她一整天，嘴里就没有离开过他。</strong></p>
+
+<p>她没有骗你，她是真想放下。可是“放下他”这三个字，他就端端正正站在里头。</p>
+
+<p>佛驳阿难的，就是这个。“不粘着”，也得有个东西让你不粘。你每说一回，就伸手去摸它一回，摸一摸，看看粘着了没有。真放下的人是什么样子？你跟她提起那个名字，她得想一下，才说，哦，他呀。</p>
+
+<h3><span class="n">六</span>“放不下，就挑着走”</h3>
+
+<p>赵州和尚那儿，也来过这么一位客人。有位严阳尊者去参他，开口就问：<strong>一样东西也没有带来的时候，怎么样？</strong></p>
+
+<p>你听听这话，手里空空，肩上空空，多干净。赵州说，放下来。</p>
+
+<p>严阳糊涂了，我都说了一样也没有带，叫我放下什么？</p>
+
+<p>赵州说：<strong>放不下，那就挑着走吧。</strong></p>
+
+<p>据说严阳当下就明白了。他肩上还真有一副担子，两头什么也没装，就挑着一个“我什么也没有带”。这副担子比装满了石头的还难放，因为他一直以为自己是空着手的。</p>
+
+<p>回过头来看荷叶。都叫“不粘”，你比比这两样：</p>
+
+<div class="pair">
+<div><b>荷叶</b>雨来了，一颗一颗都接着，颗颗看得清。雨停了，叶子是干的。它没有听说过“不粘”这两个字。</div>
+<div><b>雨衣</b>把自己裹严实了，扣子扣到下巴。身上也是干的，可雨是凉是暖，它一点也不知道。它逢人就说，你看，我一点没湿。</div>
+</div>
+
+<p>延寿说的无所着处，是荷叶。第十二讲末了他引《金刚经》，不粘着，看见的是<strong>种种色</strong>，看得更多，更清楚，心更软。客人说的无着，是雨衣，看得少了，听得少了，跟谁都隔着一层，还挺得意。</p>
+
+<p>要分辨自己穿的是哪一样，不难。你说“我不执着”的时候，心里是暖的，还是凉的？身边的人离你近了，还是远了？</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>头一样，读完这一讲，拿去戳别人，人家刚说一句“我想开了”，你就说，说想开的都没想开。人家挑着那副空担子已经够累的，你又往上头搁了一块砖。</p>
+<p>第二样，心想，那“无着”既然不对，我就使劲用功吧，狠狠地修。别忙，下一讲头一种病，说的正是这个。</p>
+<p>还有一样要特别提醒你。前头咱们一直说镜子，说那个能照的，能回头看的。有人听着听着，就把它也揣进口袋里了：哦，原来我里头有这么个东西，它不动，它最清楚，我守着它就好。你瞧，佛问阿难心在哪儿，阿难去了七个地方，去一处，驳一处。<strong>凡是你指得出来、守得住的，都已经是一间屋子了。</strong>那面镜子，照的时候在用，回头去抓，抓到的是个影子。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>找一找，有没有一件事，或者一个人，是你跟别人说过“我早就不在乎了”的。</p>
+
+<p>今天找个没有人的时候，把这句话轻轻再说一遍，说的时候留意自己的喉咙和胸口。要是哪儿紧了一下，你就知道，担子还在肩上呢。</p>
+
+<p>这时候别去使劲放。换一句说，<strong>“我还在乎。”</strong>就这四个字，说给自己听。你会觉得有点丢脸，也有点想哭，可是奇怪，喉咙那儿倒松开了一点。</p>
+
+<p>老老实实挑着走的人，走着走着，到了哪个路口，歇脚的时候，担子就忘在那儿了。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>“一切无着，随缘自然”，话是好话，看是走到头说的，还是没处可去时说的。</li>
+<li>全队一齐跑调，唱得再有感情，也得有人敲一下音叉。</li>
+<li>阿难举手，是替后排脸红的人问的。</li>
+<li>一天说八遍“我早放下他了”，嘴里就没有离开过他。</li>
+<li>“我什么也没带”，也是一副担子。放不下，就挑着走。</li>
+<li>荷叶接雨，雨衣挡雨，身上都是干的，一个知道雨，一个不知道。</li>
+</ul></div>
+<p class="q">停一下，想一想：你身上那件雨衣，是哪一年穿上的？那天下的，是一场什么样的雨？</p></div>
+</section>
+<section class="lec" id="l19">
+<header>
+<p class="kicker brush">第十九讲</p>
+<h2>作、任、止、灭，四种病</h2>
+<p class="dek">“随它去”三个字，延寿说，经上早就把它列在病历本里了。那本病历一共四页，每一页上的病人，都是真心想好的人。</p>
+</header>
+
+<h3><span class="n">一</span>一本只有四页的病历</h3>
+
+<div class="yuan">又所言放旷任缘者，于《圆觉》中，犹是四病之数。《圆觉经》云：“善男子，彼善知识所证妙法，应离四病。云何四病？</div>
+
+<p>上一讲拆了客人的头半句，“一切处无着”。这一讲轮到后半句，“放旷任缘”。延寿说，你这个呀，在《圆觉经》里还排在四种病里头呢。经上说，一个好老师证到的妙法，离开了四种病。</p>
+
+<p>先把一件事放在前头。这四种病，得的人没有一个是懒汉，也没有一个是坏人。你往下看，四位病人开口，每一位都说了同样的四个字，<strong>“欲求圆觉”</strong>。他们是真想好。正因为真想好，这病才难看出来，它长得跟药一模一样。</p>
+
+<p>这四种病，光讲道理容易讲成一锅糊涂粥。咱们找一件人人都碰到过的事来陪着它，<strong>睡不着觉</strong>。</p>
+
+<div class="pair">
+<div><b>第一位，使劲睡</b>热牛奶喝了，脚泡了，羊数到三百二十只，枕头翻了四回面。心里喊，快睡，快睡，明天七点要起。</div>
+<div><b>第二位，爱睡不睡</b>我才不跟它较劲呢，随它去。灯开着，手机亮着，刷到三点，说，这叫顺其自然。</div>
+<div><b>第三位，不许想</b>两只手攥着被子，命令自己，什么都别想。冒出来一个，按下去一个，按得一头的汗。</div>
+<div><b>第四位，全关掉</b>窗缝堵死，耳朵塞上，钟的电池也抠了。一点声音没有了，他躺在那片死静里，听自己耳朵嗡嗡响。</div>
+</div>
+
+<p>四个人，四条路，路路都有道理，天亮了，四双红眼睛。你先记住这四位，咱们一页一页翻。</p>
+
+<h3><span class="n">二</span>第一页：作</h3>
+
+<div class="yuan">一者，作病。若复有人，作如是言：‘我于本心，作种种行，欲求圆觉。’彼圆觉性，非作得故，说名为病。</div>
+
+<p>头一位说，我要在自己这颗本心上，做出各种各样的功夫来，好求到圆觉。经上回他，圆觉这个本来的性子，<strong>不是做出来的</strong>。</p>
+
+<p>牛奶、泡脚、数羊，哪一样都不坏。可是觉这个东西，你见过谁把它做出来的？越做，人越精神。因为做的时候，得有一个人在那儿盯着：做得怎么样了？到了没有？还差多少？盯着的那位不睡，满屋子的人都别想睡。</p>
+
+<p>用功的人得这个病的最多。功课表排得满满当当，今天磕了多少，念了多少，坐了几支香，本子上画着正字。心里有一杆秤，天天称自己，今天比昨天开悟了二两。这么着做上十年，做出来的是什么呢？是一个很会用功的人。那个本来就在的，还在旁边等着，插不上嘴。</p>
+
+<p>做父母的，也有得这个病的。爱孩子，爱得每一步都是设计好的，几点吃什么，周末学什么，跟谁玩，笑的时候嘴角该翘到哪儿。样样都是为他好，孩子在他手底下，慢慢地没有声音了。他想要一个好孩子，忘了孩子生下来就是好的，要的是土，是水，是有个人在旁边。</p>
+
+<p>你小时候大概也干过这种傻事，种下一颗豆子，一天跑去看八回，嫌它长得慢，刨开土瞧瞧，再埋回去。</p>
+
+<h3><span class="n">三</span>第二页：任</h3>
+
+<div class="yuan">二者，任病。若复有人，作如是言：‘我等今者，不断生死，不求涅槃。涅槃生死，无起灭念，任彼一切，随诸法性，欲求圆觉。’彼圆觉性，非任有故，说名为病。</div>
+
+<p>第二位看见头一位那么累，笑了。他说，我呀，生死也不去断，涅槃也不去求，两样都不起念头，随它们去，顺着万事万物的性子，我就这么求圆觉。经上回他，圆觉也<strong>不是随出来的</strong>。</p>
+
+<p>门口那位客人，说的就是这一页上的话，差不多一字不差。</p>
+
+<p>“随缘”坏在哪里呢？你到河边去看。水面上漂着一根木头，它随不随缘？真随，水往哪儿它往哪儿，一点意见也没有，漂到回水湾里，就在那儿打转，跟烂树叶子塑料袋挤在一块儿，转上一年。再看一位好把式的艄公，也是顺着水走的，一点也不跟水顶着，可他手底下有一根篙，哪儿有礁石，哪儿该偏一偏，轻轻一点，过去了。<strong>两个都顺着水，一个是漂，一个是撑船。</strong></p>
+
+<p>咱们说“随缘”的时候，多半是木头那一种。孩子的事随缘吧，那是不想跟他谈。身体随缘吧，那是不想去医院。朋友之间的疙瘩随缘吧，那是抹不开脸去说一声对不起。你仔细看，这里头每一个“随缘”，底下都压着一件自己不想碰的事。</p>
+
+<p>真随缘的人，缘到了跟前，他是要起身的。渴了的人来了，他去倒水。</p>
+
+<h3><span class="n">四</span>第三页：止</h3>
+
+<div class="yuan">三者，止病。若复有人，作如是言：‘我今自心，永息诸念，得一切性，寂然平等，欲求圆觉。’彼圆觉性，非止合故，说名为病。</div>
+
+<p>第三位说，你们都不对，毛病全出在念头上。我把念头全停下来，永远停下来，一切都平平静静的，那就是圆觉了。经上回他，圆觉<strong>不是停下来就能对上的</strong>。</p>
+
+<p>你拿一个葫芦，按到水缸里去试试。这边按下去，那边冒上来，胳膊酸得发抖，水溅了一脸。最要紧的是，你这两只手，从此什么也干不成了，你就得一辈子站在水缸边上，按着它。</p>
+
+<p>家里也有按葫芦的。心里有气，不说，压着，脸上笑笑的，没事，没事。过了三个月，为了一只没洗的碗，忽然炸了，全家都傻了眼，一只碗，至于吗？他们没看见，那底下按了九十天的葫芦呢。</p>
+
+<p>念头是停不死的，也用不着停死。天上过云，天有没有说，都给我站住？你坐下来，看见念头来了，看见它走了，那个看见的，一点也没有被它带走，也没有出力气去推它。这就够了。它来，它走，缸里的水自己就平了，两只手空出来，还能去做饭。</p>
+
+<h3><span class="n">五</span>第四页：灭</h3>
+
+<div class="yuan">四者，灭病。若复有人，作如是言：‘我今永断一切烦恼，身心毕竟空无所有，何况根尘虚妄境界，一切永寂，欲求圆觉。’彼圆觉性，非寂相故，说名为病。</div>
+
+<p>第四位最彻底。他说，我把烦恼统统断干净，这个身，这个心，到头来是空的，什么也没有，更别说外头那些虚妄的东西了，全灭掉，永远一片死寂，这就是圆觉。经上回他，圆觉<strong>不是一副死寂的样子</strong>。</p>
+
+<p>这一页，禅门里有个有名的故事。有位老婆婆，盖了一间茅庵，供养一个和尚修行，一供就是二十年，天天叫个年轻姑娘给他送饭。有一天，老婆婆想看看他修得怎么样了，叫姑娘放下饭篮，一把抱住他，问，这会儿怎么样？</p>
+
+<p>和尚说：<strong>枯木倚寒岩，三冬无暖气。</strong>我就像一截枯木头，靠在冰冷的石壁上，三九天，一点热气也没有。</p>
+
+<p>姑娘回来一学，老婆婆气坏了：我这二十年，竟养了个俗汉！把和尚赶了出去，一把火，将那茅庵烧了。</p>
+
+<p>和尚错在哪儿？他没有动心呀，规规矩矩的。老婆婆要的当然也不是他动歪心。可是你看，一个活生生的姑娘站在跟前，送了多少年的饭，风里来雨里去，今天被人支使来做这么一件难堪的事，说不定手都在抖。他要是心里还有一口热气，轻轻把她的手拿开，说一声，孩子，天冷，回去吧，跟你婆婆说，别拿你来试我。老婆婆听了，大概要再供他二十年。</p>
+
+<p>他没有看见她。他只看见了自己有多冷，还挺满意。二十年的饭，喂出一块石头来，这庵不烧，留着做什么。</p>
+
+<h3><span class="n">六</span>四张药方，怎么都成了病</h3>
+
+<div class="yuan">离四病者，则知清净。作是观者，名为正观；若他观者，名为邪观。”</div>
+
+<p>离开这四种病，就晓得什么是清净了。这么去看，叫正观；换别的看法，就看偏了。</p>
+
+<p>你心里大概冒出一句话来：做也不行，随也不行，停也不行，灭也不行，那我到底怎么办？</p>
+
+<p>咱们把病历翻到背面看看。这四样，本来可都是<strong>药</strong>。</p>
+
+<div class="scroll"><table>
+<tr><th>四样</th><th>本来是给谁吃的</th><th>怎么吃成了病</th></tr>
+<tr><td>作</td><td>躺着不动，天天说明天再来的人</td><td>以为圆觉是攒出来的，差几两，再加把劲</td></tr>
+<tr><td>任</td><td>绷得太紧，跟自己过不去的人</td><td>拿“随它去”，盖住自己不想碰的事</td></tr>
+<tr><td>止</td><td>脑子里开着八台收音机的人</td><td>站在缸边按葫芦，两只手再也腾不出来</td></tr>
+<tr><td>灭</td><td>见什么都想要，烧得发烫的人</td><td>连热气一起灭了，成了石头</td></tr>
+</table></div>
+
+<p>退烧的药，烧退了，还一天三顿接着吃，人就要凉了。药没有错，毛病出在吃药的人把药当成了饭，当成了家，当成了那个要找的东西。</p>
+
+<p>你再听经上那四句回话，非<strong>作</strong>得，非<strong>任</strong>有，非<strong>止</strong>合，非<strong>寂</strong>相。它没有说你别做，也没有说你别停。它说的是，圆觉不是你这么一弄，弄出来的。它本来就在。做的时候它在，歇的时候它也在，念头来的时候它在，念头走了它还在。</p>
+
+<p>你要是不放心，就看看说这话的延寿自己。《佛祖统纪》里记着，他住在永明寺那些年，<strong>一天要做一百零八件功课</strong>，从早到晚不停手，天黑了还要一个人走到后山上去念佛，没有断过。照客人的意思，这位老人家该是天底下头一个害“作病”的了。</p>
+
+<p>可他哪里是在攒什么呢。太阳天天出来，它没有想着今天再加把劲，好早一天变成太阳。他一百零八件做下来，是因为屋里本来就有光，光总要从窗户里漏出去的。求着做，跟满着做，从外头看是一样的，都在磕头，都在扫地。里头差的，就是经上那四个字，前一种一边扫，一边<strong>“欲求圆觉”</strong>，扫两下，抬头看看，来了没有。后一种，就是扫地。</p>
+
+<p>说回那四位睡不着的人。后来他们怎么睡着的？你自己想想就知道。牛奶照喝，灯也关了，窗帘也拉上，该做的都做了，做完就做完了，翻个身，听见外头有一辆车慢慢开过去。想了一会儿明天，又想起小时候家门口那条路，那条路上……</p>
+
+<p>第二天早上你问他，你是几点睡着的？他说不上来。<strong>没有一个人，能看见自己睡着的那一下。</strong>能看见的时候，都还没有睡。</p>
+
+<h3><span class="n">七</span>还有一层更细的</h3>
+
+<div class="yuan">如上所说，不唯作无着任缘之解，堕于邪观，乃至起寂然冥合之心，皆存意地。</div>
+
+<p>延寿收了一句：照经上这么说，不光是抱着“无着任缘”这种见解，会看偏，就连你心里起了那么一点点“我这会儿安安静静的，跟道合到一块儿去了”，那也还在<strong>意地</strong>里头。</p>
+
+<p>意地，就是念头的地盘。你以为已经走出城门了，低头一看，脚底下踩的还是城里的石板，不过这一条街，修得特别安静，两边种着竹子。</p>
+
+<p>这话就有点叫人没处躲了。吵闹是在地盘里，安静也在地盘里？怎么安静也不行？下一讲，延寿请出一位国师来，他只用了八个字，就把这条种着竹子的街，也给拆了。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>一种是读完什么也不敢做了，香也不敢点，坐也不敢坐，怕得了作病。你看看自己是哪一位病人，再看吃哪一味药。本来就懒的人，听说“作”是病，高兴得把功课本子扔了，这叫没有病先忌口，忌的还是救命的那一味。</p>
+<p>一种是拿着这本病历出去给人看病，你这是作病，他那是灭病。别忘了，病历第一行写的是，善知识<strong>所证</strong>的妙法离了四病，是老师先拿来量自己的。</p>
+<p>还有人问，那我离开了四病，站在哪儿呢？要找个地方站，就又是第五种病了。</p>
+</div>
+
+<h3><span class="n">八</span>带到日子里去</h3>
+
+<p>今天只做一件事，认一认自己的老毛病是哪一页。</p>
+
+<p>法子很简单。等到哪一下心里不舒服了，看看自己头一个动作是什么。马上去找法子，买书，报课，列计划，这是作。耸耸肩，算了，随便，这是任。咬住牙，别想了，别想了，这是止。关上门，躺下，谁也别理我，我什么感觉也没有，这是灭。</p>
+
+<p>每个人都有一页翻得最烂。认出来了，心里轻轻念一声它的名字，<strong>“哦，作。”“哦，灭。”</strong>念完就行，别又去治它，一治，就又翻到第一页去了。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>四种病，得的都是真心想好的人，每一位都说“欲求圆觉”。</li>
+<li>作，刨开土看豆子；任，水面上的烂木头；止，缸边按葫芦；灭，冷石壁上的枯木。</li>
+<li>都顺着水，木头是漂，艄公是撑船。缘到了跟前，要起身的。</li>
+<li>老婆婆烧了庵，因为二十年的饭，喂出来一块没有热气的石头。</li>
+<li>四样本来都是药，烧退了还在吃，才成了病。</li>
+<li>没有一个人看得见自己睡着的那一下。</li>
+</ul></div>
+<p class="q">停一下，想一想：你最近说的那个“随缘”，底下压着的，是哪一件不想碰的事？</p></div>
+</section>
+<div class="hui" id="h11"><span class="brush">第十一回</span><b>静也是一块石头</b></div>
+<section class="lec" id="l20">
+<header>
+<p class="kicker brush">第二十讲</p>
+<h2>看见了寂静，就已经动了</h2>
+<p class="dek">吵闹不是家，这个好懂。安静也不是家，这个就有点叫人心疼了，好不容易才静下来的呀。今天这一讲，专讲给坐得住的人听。</p>
+</header>
+
+<h3><span class="n">一</span>四个和尚比不说话</h3>
+
+<p>先讲个笑话。四个和尚约好了，禁语七天，谁也不许出声。白天过得很好，到了晚上，油灯一晃一晃的，眼看要灭了。</p>
+
+<p>第一个说，哎呀，灯要灭了。</p>
+
+<p>第二个说，咱们不是说好了不说话吗？</p>
+
+<p>第三个说，你们两个，怎么都破戒了！</p>
+
+<p>第四个微微一笑：<strong>哈哈，就剩我一个没说话。</strong></p>
+
+<p>笑完了，你把这四个人搬到自己心里来看。你坐下来，想安静一会儿。头一个念头来了，外头有车。第二个念头赶过来，不是说好了不想吗？第三个，唉，又走神了，真没用。好不容易，都不响了。这时候慢悠悠地冒出最后一个来，<strong>嗯，这会儿可真静啊。</strong></p>
+
+<p>前头三个，咱们都抓得着。第四个，十年八年也未必有人告诉你，他也开口了。</p>
+
+<h3><span class="n">二</span>国师的八个字</h3>
+
+<div class="yuan">如有学人问忠国师云：“不作意时，得寂然不？”答：“若见寂然，即是作意。”</div>
+
+<p>忠国师，是南阳的慧忠禅师。他从六祖那儿出来，在山里一住四十多年，不下山门，后来皇帝派人请到京城，拜作国师。四十年住在山里的人，寂静是什么滋味，天底下没有几个比他更熟的。</p>
+
+<p>有人来问他，不起心动念的时候，是不是就得着寂静了？你听得出，这位也是下过功夫的，他多半真的尝到过一点。</p>
+
+<p>国师说，<strong>若见寂然，即是作意。</strong>你要是看见了寂静，那就是在起心动念了。</p>
+
+<p>下过大雪的夜里，你有没有推开过门？路上一个脚印也没有，什么声音都没有，你站在门口，整个人都化在里头了，也不知道站了多久。忽然心里出来一句：真静啊。</p>
+
+<p>就这三个字，雪地上踩出一个脚印来了。从这一刻起，有一个站着看的你，有一片让你看的静，刚才那个没有边的东西，成了一幅画。你赶紧想退回去，退到说“真静啊”以前，可是越退，脚印越多。掏出手机来想拍一张，雪地就彻底踩乱了。</p>
+
+<p>国师没有说寂静不好。他说的是“若<strong>见</strong>寂然”，坏就坏在这个“见”字，看见了，认下了，还想给它挂个牌子。</p>
+
+<h3><span class="n">三</span>安静，也是听见的</h3>
+
+<div class="yuan">所以意根难出，动静皆落法尘。</div>
+
+<p>延寿接着说：所以意根这个地盘，真不容易走出去。动也好，静也好，全都落在<strong>法尘</strong>里头。</p>
+
+<p>法尘，前头讲六根六尘的时候提过。眼睛对着颜色，耳朵对着声音，意根呢，它对着的就是心里头冒出来的那些东西，念头啊，影子啊，记忆啊，这些叫法尘。延寿说，你以为念头是灰尘，静就是没有灰尘。其实静，也是落在上头的一层，不过是白的灰，落得匀，看着像干净。</p>
+
+<p>这话要用耳朵来懂。你家里的冰箱，平时嗡嗡地响，你听不见它。忽然咔嗒一下，停了，屋里一下子静下来。你是不是<strong>听见</strong>了那个静？</p>
+
+<p>《楞严经》里，佛就做过这么一回试验。他叫罗睺罗敲一下钟，问大家，听见没有？大家说，听见了。等声音没了，又问，这会儿听见没有？大家说，听不见了。再敲，再问，听见了。佛说，你们怎么这么糊涂。<strong>声音没有了，是声音没有了，你们的听，什么时候没有过？</strong>要是听也跟着没了，那是谁知道没有声音了呢？</p>
+
+<p>镯子叮叮当当，是听见的。镯子摘到只剩一只，不响了，那片安静，也是听见的。声音是客人，安静也是客人，只不过这一位客人穿着白衣裳，进门轻手轻脚，坐在上座，不言不语，坐久了，咱们就把他当成主人了。</p>
+
+<p>那主人呢？你一回头去找，说，哦，那个听的就是主人，我抓住他了。你抓住的那一位，又是个客人。上回说过，凡是指得出来的，都已经是一间屋子。</p>
+
+<h3><span class="n">四</span>一锅热沙子</h3>
+
+<div class="yuan">故知并是执见修禅，说病为法。如蒸砂作饭，缘木求鱼，费力劳功，抂经尘劫。</div>
+
+<p>所以说，这些都是抱着自己的见解在修禅，把病说成了法门。好比蒸沙子当饭吃，爬到树上去抓鱼，白费力气，冤枉地过了无数劫。</p>
+
+<p>“蒸砂作饭”是《楞严经》的比方，经上说，拿沙石去蒸，指望它成饭，蒸上百千劫，揭开锅盖，<strong>也还是一锅热沙子。</strong></p>
+
+<p>这个比方好在，那位蒸沙子的人，样样都没有错。水是对的，火是对的，锅盖盖得严严实实，时辰也守着，别人都睡了他还在添柴。你去看他，满头大汗，叫人肃然起敬。就是当初下锅的时候，没有低头看一眼，下的是米，还是沙。</p>
+
+<p>拿“静”当成那个要找的东西，就是下错了锅。静是可以坐出来的，坐一个钟头有一个钟头的静，坐一天有一天的。可它是坐出来的，你一起身，电话一响，孩子一哭，它就散了。会散的东西，蒸多久，也蒸不成不散的。</p>
+
+<p>那米在哪儿呢？米就在你听见电话响的那一下，听见孩子哭的那一下。静来了知道是静，静散了知道是散，<strong>这个知道，没有跟着静一块儿来，也没有跟着静一块儿走。</strong>下锅，要下这个。</p>
+
+<h3><span class="n">五</span>妈妈发来三个字</h3>
+
+<div class="yuan">且经中佛语幽玄，则义语非文；不同众生情见粗浮，乃文语非义。</div>
+
+<p>客人说读经是“徇义迷文”，叫字给迷住了。延寿在这儿顺手回了他一句：佛的话说得深，那是有意思在里头的话，不光是几个字；不像众生，心粗气浮，嘴里全是字，没有意思。</p>
+
+<p>“义语”和“文语”，听着像个文绉绉的题目，你手机里就有。妈妈发来三个字：<strong>吃了没？</strong></p>
+
+<p>你回两个字，吃了。</p>
+
+<p>字全对，一问一答，严丝合缝。可是那三个字里头装的是什么，你收到了没有？她今天一个人在家，下雨，腿有点疼，想听听你的声音，又怕你在忙。她把这些统统叠起来，叠成三个字，发过来了。你回了“吃了”，这叫<strong>文语</strong>。哪天你忽然停下来，打个电话回去，说，妈，我吃了，你吃的什么呀？那三个字，才算读懂了。</p>
+
+<p>经书也是这样发过来的消息。有人嫌字多，不拆开就扔了；有人把字背得滚瓜烂熟，回一句，收到。客人说，别啃文字了。延寿说，毛病不在字上，在你拆没拆。</p>
+
+<h3><span class="n">六</span>一个叫他慢，一个叫他快</h3>
+
+<div class="yuan">又若执任缘无着之事，尽落邪观；得悉檀方便之门，皆成正教。是以药病难辩，取舍俱非。</div>
+
+<p>他又说：要是死抱着“任缘”“无着”，那统统是看偏了；可要是懂得<strong>悉檀</strong>这个方便的门道，这些话又全都成了正经的教导。所以是药是病，真难分，你一味去要，一味去扔，都不对。</p>
+
+<p>“悉檀”是音译过来的词，说的是佛讲话有四种讲法：有时候顺着世间的说法讲，有时候看着这个人的脾气讲，有时候专门冲着他那个毛病讲，有时候把最要紧的底交给他。</p>
+
+<p>这个本事，孔夫子也有。《论语》里，子路跑来问，听见一件该做的事，马上就去做吗？孔子说，你父亲哥哥都在，怎么能一听就去做呢。冉有也来问，听见一件该做的事，马上就去做吗？孔子说，对，听见了就去做。旁边的公西华听糊涂了，同一句话，您怎么两个答法？孔子说，<strong>冉有老往后缩，我推他一把；子路一个顶俩，我拉他一下。</strong></p>
+
+<p>公西华要是只记了一半，回去就能写出一本书来，《夫子教我们凡事先等等》。另一位也写一本，《夫子教我们马上就干》，两家的徒弟打上三百年。</p>
+
+<p>你看，“随它去”这句话，说给一个把自己绷得快断了的人，是救命的药；说给一个三个月没有出门的人，就是毒。话没有变，变的是听的人。所以别忙着问这句话对不对，先问一声，<strong>这会儿，是说给谁听的？</strong></p>
+
+<h3><span class="n">七</span>就在这张嘴，这双手里</h3>
+
+<div class="yuan">但且直悟自心，自然言思道断，境智齐泯，人法俱空。向众生三业之中，开佛知见；就生死五阴之内，显大菩提。</div>
+
+<p>拆了这么多，总得给条路。延寿说：只要直截了当，认得自己这颗心，那么说的话，动的脑筋，自然就歇了；看的和被看的，一块儿没了；人也空，法也空。</p>
+
+<p>要是话停在这儿，咱们又该把它听成一片死寂了。你看他后头这两句，一下子把人从半空里拉回地上来。<strong>“向众生三业之中，开佛知见；就生死五阴之内，显大菩提。”</strong></p>
+
+<p>三业，就是身、口、意，你这双手干的事，这张嘴说的话，这颗心转的念头。五阴，就是你这一身，会疼会老的这一身。佛的眼光，就在这双手、这张嘴里头打开；最大的觉悟，就在这个会生会死的身子里头露出来。没有让你换个地方，也没有让你换个身子。</p>
+
+<p>那么寂静到底在哪儿？你给妈妈打电话，她絮絮叨叨说隔壁家的事，说了二十分钟，你拿着听筒，没有看表，没有想怎么挂，就是听着。那二十分钟里，声音一直没有断，可你要是问那时候静不静？<strong>没有哪一回打坐，比那一回更静了。</strong>你当时没有觉得静，你只觉得，妈妈今天嗓子有点哑。</p>
+
+<div class="yuan">则了义金文，可为绳墨；实地知识，堪作真归。故得智炬增辉，照耀十方之际；心华发艳，荣敷法界之中。</div>
+
+<p>最后他把两样依靠交到咱们手上。一样是讲到了底的经文，拿它当<strong>绳墨</strong>。木匠干活，眼睛再准，也要弹一根墨线，啪，黑是黑，直是直。一样是脚踏实地走过来的老师，真可以去投奔。有了墨线，有了走过路的人，智慧的火把就越烧越亮，照到四面八方；心里那朵花就开了，香遍整个法界。</p>
+
+<p>“心华发艳”，心开花了。这一段从头到尾都在拆，拆吵闹，拆寂静，拆不粘着，拆随它去，拆到你都有点怕了，不知道最后剩下个什么。剩下的，是一朵花。前头那位老婆婆要烧的，是枯木；延寿要的，是<strong>会开花的那棵树</strong>。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>一种是，既然静也不对，那我就不坐了，出去热闹热闹。静没有得罪你。雪地还是雪地，坐着静，就让它静，那是很好的一位客人，给他倒茶，听他说话。别的都行，就是别把户口本给他。</p>
+<p>一种是，学会了国师这八个字，每回一静，就赶紧跳出来喝一声：这是作意！得，和尚变成五个了。</p>
+<p>国师这句话，是等你静了、得意了的时候用的。还没有静过的人，先去静一静，那片雪地，总得先见过一回。</p>
+</div>
+
+<h3><span class="n">八</span>带到日子里去</h3>
+
+<p>今天找一分钟，坐着，站着，等车，都行，只听。</p>
+
+<p>有声音来，知道它来了。声音走了，知道它走了。没有声音的时候，也听着那个没有声音。不去挑，哪个好，哪个不好。就一分钟。</p>
+
+<p>要是心里头那第四位和尚开了口，“嘿，我这会儿听得不错”，别恼，也别去捂他的嘴。你就像听见一辆车开过去一样，听他把这句话说完，<strong>他也是一个声音。</strong></p>
+
+<p>说完了，他就走了。你看，连他也留不住。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>四个和尚都开了口。最难抓的是第四位，“这会儿真静啊”。</li>
+<li>雪地好好的，一说“真静”，脚印就有了。</li>
+<li>声音是听见的，安静也是听见的。穿白衣裳的客人，也还是客人。</li>
+<li>下锅以前看一眼，是米，还是沙。会散的静，蒸不成不散的。</li>
+<li>“吃了没？”回一句吃了，是文语；打个电话回去，是义语。</li>
+<li>同一句话，说给绷紧的人是药，说给躺平的人是毒。拆到最后，剩下一朵花。</li>
+</ul></div>
+<p class="q">停一下，想一想：最近有没有一段时候，你一点也没有觉得自己在“安静”，事后想起来，却是那几天里最静的一会儿？那时候你在做什么？</p></div>
+</section>
+<div class="hui" id="h12"><span class="brush">第十二回</span><b>普贤在哪里</b></div>
+<section class="lec" id="l21">
+<header>
+<p class="kicker brush">第二十一讲</p>
+<h2>找遍三昧，找不着他</h2>
+<p class="dek">动也拆了，静也拆了，那到底要往哪儿去找？《华严经》里有一场最动人的寻人。满会场的大菩萨，打着灯笼找一个人，找了三遍，都没有找着，那个人一步也没有离开过。</p>
+</header>
+
+<h3><span class="n">一</span>不拢着，也不撒开</h3>
+
+<div class="yuan">又若深达此宗，不收不摄，即想念而成智，当语默而冥真。出入之定难亲，忻厌之怀莫及。故云：“忻寂不当，放逸还非。”</div>
+
+<p>延寿接着上一讲那朵花说：要是把这一宗看到底了，那就用不着把心收拢来，也用不着把它管起来，念头起来，当下就是智慧，说话不说话，都跟那个真的合在一处。靠着进定、出定，反倒亲近不了它；喜欢这个、讨厌那个的心，也够不着它。所以有人说，<strong>喜欢寂静，不对；放任散漫，也还是不对。</strong></p>
+
+<p>“忻寂不当，放逸还非”，八个字，把前头两讲收成了一根扁担，两头各挑一只筐。这头装着爱安静的，那头装着随它去的。</p>
+
+<p>“即想念而成智”，这一句你要是初听，会吓一跳。咱们修行，一上来就跟念头过不去，好像念头是老鼠，来一只打一只。延寿说，念头起来的地方，就是智慧起来的地方。你想起老家的妈妈，这是不是念头？跟着你就去打了个电话，这是不是智慧？要是把老鼠都打光了，那电话谁来打呢？</p>
+
+<p>不过这么说还是抽象。他就请出一场戏来，叫你亲眼看看，什么叫“出入之定难亲”。</p>
+
+<h3><span class="n">二</span>人就在这儿，可是没有人看见</h3>
+
+<div class="yuan">如《华严论》云：普眼等诸菩萨，以出入三昧，不得见普贤三业及座境界故。举幻术文字中种种幻相无所住处喻，明幻术文字之体，了无处所，如何所求？不可将出入三昧处所求之。</div>
+
+<p>论上说得简省，我把《华严经》里的原样讲给你听。</p>
+
+<p>那天法会上，坐满了大菩萨。有一位名字叫<strong>普眼</strong>，你听听这名字，眼睛哪儿都看得见。佛说起普贤菩萨来，说他的功德如何如何。大家一听这个名字，心里就热了，都想见见他，扭过头去，满会场找。</p>
+
+<p>没有。连他坐的那个座位也没有看见。</p>
+
+<p>普眼就站起来问，世尊，普贤菩萨现在在哪儿呀？佛说：<strong>普贤菩萨，现在就在这个道场里，就在我旁边，一步也没有动过。</strong></p>
+
+<p>大家赶紧再找，一个座位一个座位看过去。还是没有。普眼说，世尊，我们还是没有看见。</p>
+
+<p>这下普眼认真了。他使出看家本领来，进到定里去，一进就是上万种，多到数不过来的那么多种三昧，一种一种进去，一种一种出来，每一种里头都找了一遍。这些菩萨是什么人呀，定里头看三千大千世界，就像看手心里一颗果子。出来了，普眼老老实实说：世尊，我进了那么多三昧，去求见普贤，<strong>他的身子，没有看见；他说的话，没有听见；他在想什么，不知道；座位在哪儿，也不知道。</strong></p>
+
+<p>找了三遍，一遍比一遍下的功夫大，一遍比一遍找得远。人家可是一直坐在旁边。</p>
+
+<h3><span class="n">三</span>变戏法的人写的字</h3>
+
+<p>佛没有怪他，反过来问了他一句：变戏法的人，在半空里写出字来，那字，你说它住在哪儿？</p>
+
+<p>普眼说，说不上来。</p>
+
+<p>佛说，戏法里的东西，你都指不出它在哪儿，何况是普贤菩萨呢？</p>
+
+<p>你小时候看过变戏法没有？手帕一抖，飞出一只鸽子来。你跑上台去，翻他的袖子，翻他的帽子，桌子底下也钻进去看，就想找到，那鸽子原来<strong>放在哪儿</strong>。佛的意思是，你把普贤也当成鸽子去翻了。你翻的是三昧的袖子，三昧的帽子，袖子帽子倒是都很高级。</p>
+
+<p>说到找人，正好有个故事接在这儿，主角就是上一讲那位忠国师。从印度来了一位大耳三藏，说自己有他心通，别人心里想什么，他都看得见。皇帝请国师试试他。国师问，你说，老和尚我这会儿在哪儿？三藏说，您是一国的老师，怎么跑到四川去看赛龙船了？国师又问，这会儿呢？三藏说，您是一国的老师，怎么又跑到天津桥上，看人家耍猴了？</p>
+
+<p>都说中了。国师第三回问，<strong>那这会儿呢？</strong></p>
+
+<p>三藏半天没有言语。他找不着了。</p>
+
+<p>头两回找得着，是因为国师把心搁在了一样东西上，船上，猴子上。搁在哪儿，就在哪儿叫人逮住。第三回，他没有往哪儿搁。他没有躲，人还坐在那把椅子上，胡子都看得清。</p>
+
+<h3><span class="n">四</span>张开嘴，喊一声</h3>
+
+<div class="yuan">去彼沉寂生灭，却令想念，明想念动用，体自遍周，用而常寂，非更灭也。</div>
+
+<p>那怎么办呢？佛教了他们一个法子，你听了大概要愣一愣。论上说，把那些沉寂啊、生灭啊，都放下，<strong>回过头来，叫他们去想。</strong></p>
+
+<p>想？从头到尾都在说念头、念头，到了最要紧的地方，佛说，你们想他。经上的话是，你们再给普贤行个礼，诚诚恳恳地请他，心里想着他就在眼前，发个愿，要跟他走一样的路，做一样的事。</p>
+
+<p>普眼和大家就拜下去了，念了三遍：南无一切诸佛，南无普贤菩萨。</p>
+
+<p>抬起头来，<strong>普贤就坐在佛的旁边。</strong></p>
+
+<p>这一幕，叫人想起庙会上走丢的孩子。人山人海，他一开始不哭，很能干，仰着头，一张脸一张脸地找，这个不是，那个不是。越找越快，越找越远，眼睛瞪得溜圆，可满眼都是大人的腿。最后他站住了，不找了，嘴一张，喊出来一声：妈！</p>
+
+<p>一只手，从背后把他搂住了。妈妈一直跟在他后头三步远的地方，她叫了他好几声，他忙着找，没有听见。</p>
+
+<p>找，是拿眼睛去翻，翻的是外头。喊，是把自己整个打开了。普眼头三遍都在找，用的是本事，本事越大，隔得越远。第四回他把本事放下了，弯下腰，张开嘴。他这一念里头没有“我看看你在不在”，只有一个，<strong>我想你，我要跟你一样</strong>。这一念，跟普贤本来就是一回事，还有什么见不着的？</p>
+
+<h3><span class="n">五</span>神通原来是这个</h3>
+
+<div class="yuan">以是普贤，以金刚慧普入法界，于一切世界，无所行，无所住，知一切众生身皆非身，无去无来，得无断尽、无差别自在神通。此明任物自真，称之为神，不为不思，不定不乱，不来不去。任智遍周，利生自在，知根应现，名之为通。万法如是，无出入定乱，方称普贤所行三业作用及座。</div>
+
+<p>论上接着解释，普贤的本事是怎么回事。他拿着金刚一样的智慧，走进整个世界里去，可你说他走了，他没有走；你说他停下了，他没有停在哪一处。他没有个来，也没有个去。</p>
+
+<p>然后把“神通”两个字，拆开来讲，讲得真好。什么叫神？<strong>“任物自真，称之为神。”</strong>让每样东西照它自己本来的样子，真真切切地在那儿，这就叫神。什么叫通？<strong>“利生自在，知根应现，名之为通。”</strong>帮人帮得自自在在，知道他是什么样的人，缺的是哪一样，就给他现出哪一样来，这就叫通。</p>
+
+<p>你看，没有飞檐走壁，没有隔墙看物。</p>
+
+<p>这样的神通，你家里说不定就有一位。娃娃才三个月，哭了，满屋子的人慌成一团，是饿了？是冷了？妈妈在厨房里听了一耳朵，说，这是困了。过一会儿又哭，她说，这回是尿了。你问她怎么听出来的，她说不出来，她说，这不一样嘛。她没有进过什么定，她就是心里没有别的，只有他。</p>
+
+<h3><span class="n">六</span>衣裳洗干净了，还有皂沫</h3>
+
+<div class="yuan">如十地菩萨座体，但言满三千大千世界之量；此普贤座量，量等虚空，一切法界大莲华藏故。明知十地菩萨，智量犹隔，以此来升此位，如许乖宜。入出如许不可说三昧之门，犹有寂用有限障，未得十地果位后普贤菩萨大自在故。</div>
+
+<p>论主又比了比座位。走到第十地的菩萨，座位有三千大千世界那么大，够大了吧？普贤的座位，<strong>跟虚空一样大</strong>。三千大千世界再大，它有个边，坐在上头，就有个这边和那边，有进有出，静是一头，动是另一头，总还隔着那么一线。跟虚空一样大，那你说，他还能从哪儿出去呢？</p>
+
+<p>所以找不着他的座位。你坐在屋里，满屋子找“空”放在哪儿，怎么找得着，你就坐在它里头。</p>
+
+<div class="yuan">故三求普贤，三重升进，却生想念，方始现身，及说十三昧境界之事。意责彼十地，犹有求于出世间生死境界，未得等于十方任用自在。以此如来教令却生想念，去彼十地中染习出世净心故，此明十地缘真俗出世余习气惑故。</div>
+
+<p>三回去求普贤，一回比一回往上走，到最后回过头来动了想念，他才现身，才给大家讲那十种大三昧。论主说，这里头有点责备的意思，责备那些走到第十地的菩萨，心里头还有一个“我要出世间去”。佛叫他们动念头，就是要把他们<strong>染上的那点“干净”</strong>，也给去掉。</p>
+
+<p>“染习出世净心”，这几个字真是稀奇，染，本来是说脏东西的，这儿说的是，他们叫“干净”给染上了。</p>
+
+<p>你洗过衣裳就懂。衣裳脏了，打上肥皂，搓，搓得白白的一层沫子，脏的确是下来了。可你要是就这么拎起来晾，干了以后，硬邦邦一层，穿在身上发痒。脏东西要洗掉，<strong>洗脏东西的肥皂，也得漂干净。</strong>这些大菩萨，衣裳早就雪白了，身上就剩了这么一点皂沫，香喷喷的，自己闻着挺好。</p>
+
+<div class="yuan">已上意明，治十地菩萨缘真俗二习未亡，寂乱二习未尽，于诸三昧有出入习，故未得常入生死，犹如虚空，无作者而常普遍，非限量所收。一切众生及以境界，以之为体。普贤之智，犹如虚空，一切众生，以为生体。</div>
+
+<p>他总结说，这是治他们最后那一点毛病的：还分着真和俗，还分着静和乱，还在那儿进进出出。普贤的智慧像虚空，没有谁在那儿操作它，它自己就无处不在。一切众生，都拿它当自己的身体。</p>
+
+<p>末了这句话，你回头再看一眼。<strong>一切众生，以为生体。</strong>满会场找普贤，拿什么找的？拿眼睛看，拿心想，拿身子走来走去。这双眼睛，这颗心，这个身子，是用什么做的？论主说，就是他。</p>
+
+<p>庙会上的孩子，好歹还是在背后找着了妈妈。普眼找的这一位，连背后都不在，他就在找的那双眼睛里头。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>头一样，“却生想念”，有人一听，好啊，念头原来是好的，那我就由着它想。佛叫普眼想的是什么？是普贤，是要跟他走一样的路。想着谁欠我三百块钱，那也是想念，可你试试，那么想上一夜，普贤来不来。</p>
+<p>第二样，把这个故事听成了，拜一拜，求一求，菩萨就显灵了。普眼弯下腰的时候，求的可不是让我开开眼。经上写得清楚，他发的愿是<strong>“誓与普贤同一行愿”</strong>。普贤的名字，后头两个字就是行愿。你要是真起身去做他做的事，那会儿你不用回头看，他在。</p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>你心里大概也有一位“找不着”的。也许是一种心情，从前有过，如今没了；也许是一个人，还住在一个屋里，可你觉得找不着他了；也许就是你自己。</p>
+
+<p>你大概已经找过三遍，看书，想办法，分析了又分析，一回比一回用功。</p>
+
+<p>今天别找了，<strong>喊一声。</strong>要是个人，就走过去，说，我想你了，咱们好久没有好好说话了。要是个心情，就去做一件那时候你会做的事，那时候你会站在窗口哼歌，那你就去窗口，哼两句。要是找自己，去帮别人一个小忙，帮的时候，别回头看。</p>
+
+<div class="end"><div class="box take"><b>这一讲，你带走什么</b><ul>
+<li>爱安静，不对；随它去，也还不对。念头起来的地方，就是智慧起来的地方。</li>
+<li>普眼进了上万种三昧，没有找着的那一位，就坐在旁边，一步没动。</li>
+<li>心搁在哪儿，就在哪儿叫人逮住。第三回，国师没有往哪儿搁。</li>
+<li>找，是翻外头；喊，是把自己打开。走丢的孩子喊一声妈，手就从背后来了。</li>
+<li>神通是什么？听一耳朵哭声，知道他是困了。</li>
+<li>脏洗掉了，肥皂也得漂干净。“我很干净”，就是最后那点皂沫。</li>
+</ul></div>
+<p class="q">停一下，想一想：有没有谁，这些年一直跟在你背后三步远的地方，叫过你好几声，你忙着找别的，没有听见？</p></div>
+</section>
+<section class="lec" id="l22">
+<header>
+<p class="kicker brush">第二十二讲</p>
+<h2>山谷里的回声，合上书</h2>
+<p class="dek">最后一讲了。普贤找着了，他到底住在哪儿？延寿用了四个字来回答：犹如谷响。讲完这一段，咱们把书合上，送客人出门。</p>
+</header>
+
+<h3><span class="n">一</span>哪里着火，他就在哪里</h3>
+
+<div class="yuan">有诸众生，自迷智者，名为无明。普贤菩萨，随彼迷事，十方世界，对现色身。以智无体，犹如虚空，非造作性，无有去来，非生非灭。但以等虚空之智海，于一切众生处启迷，智无体相，能随等法界虚空界之大用故。</div>
+
+<p>论上说：有一些众生，自己迷了自己的智慧，这就叫无明。普贤菩萨呢，就跟着他们迷的那些事，在十方世界，到他们面前，现出身子来。智慧本来没有个样子，像虚空，不是做出来的，不来也不去，不生也不灭。它就在一切众生那儿，把迷的地方点开。</p>
+
+<p>你看“随彼迷事”这四个字。普贤住在哪儿？满会场的菩萨往高处找，往静处找，往三昧里头找。论主说，他跟着迷的地方走。<strong>哪里有人糊涂了，他就在哪里。</strong></p>
+
+<p>你要找一个救火的人，去哪儿找？到茶馆里，到戏园子里，都找不着，他名册上写的那间屋子，床铺叠得整整齐齐，没有人。你往冒烟的地方跑，他准在那儿，一脸的黑灰。</p>
+
+<p>这一卷，从头到尾说了多少迷的地方：暗屋子，大水，土岗，路灯底下，铺满热沙子的锅。你原先大概以为，那都是没有菩萨的地方，得先从那儿走出来，走到一个又干净又亮的地方，才见得着他。论主这一句，把地图整个倒过来了。你迷的那个地方，正是他要来的地方。</p>
+
+<p>你最糊涂、最丢脸的那几年，有没有那么一两回，不知道从哪儿伸出来一只手，也许是个不相干的人，说了一句不相干的话，你一下子就醒了一点？那会儿你没有认出他来。</p>
+
+<h3><span class="n">二</span>找的那颗心，也是戏法</h3>
+
+<div class="yuan">岂将十地之位诸菩萨，以出入三昧，有所推求，云何得见？是故如来为诸菩萨说：“幻术文字，求其体相，有可得不？”求幻之心尚不可得，如何有彼幻相可求？</div>
+
+<p>他回过头，把变戏法的比方，又往里推了一层。</p>
+
+<p>上一讲说，鸽子是戏法变的，你找不着它原来放在哪儿。这一层，咱们跟着孩子跑上了台，翻袖子，翻帽子，翻了一头汗。论主在旁边轻轻问了一声，<strong>那么翻帽子的你呢？你又是从哪儿变出来的？</strong></p>
+
+<p>“求幻之心尚不可得”，去找幻相的那颗心，你先拿出来看看。咱们翻了半天外头，都没有想起来，翻的人自己也站在戏台上。</p>
+
+<p>前头反复请你当心，别把那个能照的、能听的，当成个东西揣起来，说的就是这儿。被找的，找不着；去找的，也找不着。两头都没有抓手，听着心里有点慌，像楼梯走到底，脚伸出去，以为还有一级，踩了个空。可你马上就会觉出来，脚底下是平地，稳稳当当的。慌的那一下，是因为你还在找那一级楼梯。</p>
+
+<h3><span class="n">三</span>朝着山谷喊一声</h3>
+
+<div class="yuan">是故将出入三昧及以求心，而求普贤大用无依善巧智身，了无可得。是故教诸菩萨，却生想念，殷勤三礼，普贤菩萨方以神通力，如应现身。明智身不可以三昧处所求，为智体无所住、无所依故。若想念愿乐，即如应现化，无有处所依止。故犹如谷响，但有应物之音；若有求，即无有处所可得。</div>
+
+<p>所以啊，拿着进定出定的本事，拿着一颗非要找着不可的心，去找普贤，是怎么也找不着的。佛这才叫大家动想念，诚诚恳恳行三个礼，普贤就用他的神通，照着各人该见的样子，现出身来。他没有住在哪一处，也没有靠着哪一样，你真心想他，愿意跟他走，他就应着你现出来，可你要问他是从哪儿来的，没有那么一个地方。</p>
+
+<p><strong>“犹如谷响，但有应物之音；若有求，即无有处所可得。”</strong></p>
+
+<p>你到过山里没有？四面都是大山，中间一个空谷，站在崖边上，两只手拢着嘴，喊一声：喂！过了一小会儿，对面山里也有人喊：喂！你喊，你好吗？他也喊，你好吗？喊得比你还长，还远，一层一层地荡开去。</p>
+
+<p>小孩子头一回碰见，都要问，那边住着谁呀？要拉着大人过去找。你爬过山谷，走到对面去，拨开树丛，石头，草，一条小溪。没有人。再站在这边喊一声，他又在刚才你站的地方答应你了。</p>
+
+<p>回声是有还是没有？说没有，刚才喊得清清楚楚，两个人都听见了。说有，你把整个山谷筛一遍，也筛不出它来。它只有一样，<strong>你喊，它就应。</strong>山谷要是填满了石头，也就没有回声了，就因为它是空的，才什么声音都能应。你凶它，它也凶，你唱，它也唱。</p>
+
+<p>延寿讲了一整卷，讲空，讲无所着，讲手里没有东西，讲到这儿你才看见，他说的空是什么样的空。冷石壁上那截枯木头，也空，你喊它，它不应。山谷的空，是<strong>一喊就应</strong>的空。</p>
+
+<h3><span class="n">四</span>一步也没有动过</h3>
+
+<div class="yuan">佛言：“普贤菩萨，今现在此道场众会，亲近我住，初无动移”者，明以根本智，性自无依，名为现在此道场故，为能治有所得诸见蕴故。以无碍总别同异普光明智，与十方一切诸佛大用体同，名为众会故。无边差别智海，一时等用，不移根本智体，无依住智，名为亲近我住，初无移故。</div>
+
+<p>全卷最后一段，论主把佛说的那句话，一个词一个词解开来讲。佛说，普贤现在就在这个道场里，跟大家坐在一起，挨着我，从来没有动过。</p>
+
+<p>什么叫“在这个道场里”？那个最根本的智慧，它自己不靠着什么，这就叫在。你走到哪儿，道场在哪儿，它没有另外一个家。专门治的就是那种毛病，总觉得得在手里抓住一样什么，才算数。</p>
+
+<p>什么叫“跟大家坐在一起”？它的光照着一切，合起来是一个，分开来是万样，跟十方的佛，用的是同一个身子。</p>
+
+<p>什么叫“挨着我，没有动过”？千千万万种不同的智慧，<strong>一下子全都用出去了，那个根子，一步也没有挪。</strong></p>
+
+<p>一下子全用出去，根子不动，这怎么懂呢？你想想过年那天的厨房。你妈妈一只手翻着锅里的鱼，一只手接过弟弟递来的碗，嘴里答应着你爸爸找不着的剪刀在第二个抽屉，眼睛瞟了一眼窗外，说，要下雪了，快把被子收进来。好几样事，一样一样，都没有落下。你说她忙不忙？忙。可她有没有离开过，有没有哪一下，她不是你妈妈？</p>
+
+<p>翻锅的时候是，找剪刀的时候是，骂你的时候也是。<strong>没有动过的，是这个。</strong></p>
+
+<p>《华严经》那句话，如今你可以搬回自己家来听了。普贤菩萨，现在就在这个道场里，挨着你，一步也没有动过。你读到这儿，天可能黑了，茶也凉了，楼上还是有人在走路。那个听见楼上走路的，那个伸手去摸一摸茶杯凉不凉的，你去找它，满山谷找不着；你一用它，它就在。</p>
+
+<p>卷四十三，原文到这里就完了。</p>
+
+<h3><span class="n">五</span>送客人出门</h3>
+
+<p>合上书以前，咱们把这位客人送一送。他来了四回，每一回都站在门口，说一句漂亮话。</p>
+
+<ol class="knock">
+<li><b>祖师只传一颗心，你怎么说这么多话？</b>延寿说，话是给还没有走到的人指路的。说得到，和走得到，中间有一段路。</li>
+<li><b>佛祖看重的是真去做，抄道理有什么用？</b>这一回答得最长。他点了灯，治了眼睛，数了数命有多短，带他看了街上的人，最后把他的手指头一根一根掰开了。</li>
+<li><b>大意一听就懂，何必费神写它？</b>他说，处处都是门，你挑一扇，进来坐。山上的树朝不朝你弯腰，懂是懂不来的。</li>
+<li><b>什么都不执着，随它去，不就行了？</b>他翻开病历给客人看，四页都看了，连安静那一页也没有放过。拆到最后，他说，你喊一声试试。</li>
+</ol>
+
+<p>你有没有觉出来，这四句话，一句比一句通透，一句比一句难回。可是这位客人，四回都站在<strong>同一个地方</strong>，门槛外头。他的话往上走了四层，脚没有动过一寸。</p>
+
+<p>普贤也一步没有动过。两个没有动，你比一比。一个是话都飞上天了，人还钉在门口；一个是忙遍了十方世界，根子没有挪过。</p>
+
+<p>那天晚上，客人后来怎么样了？书里没有写。我替他添个尾巴，你当个闲话听。他听完最后这一段，没有点头，也没有说“我懂了”。他坐了一会儿，站起来，走到院子里，看见墙角有把扫帚，地上落了些松针，就拿起来扫了。扫到天蒙蒙亮，延寿推门出来，看见了，也没有说什么，进屋去，又给他<strong>烧了一壶水</strong>。</p>
+
+<h3><span class="n">六</span>这位客人，姓什么</h3>
+
+<p>还有一件事，走到这会儿，可以说破了。</p>
+
+<p>这四次敲门，你听着耳熟不耳熟？嫌话多的，嫌读书没有用的，一听就说懂了的，拿“不执着”来挡事的。有没有哪一句，你自己也说过？</p>
+
+<p>那位客人，就是咱们心里头那张最会说话的嘴。它聪明，它不坏，它问的都在点子上。你不用把他赶走，赶走了，他第二天换一身衣裳还来。你就学延寿，把门打开，说，来，坐，喝茶。他坐下了，话说完了，你再带着他，<strong>去把地扫了。</strong></p>
+
+<p>开场那天，我替你在桌上放过一句话：嘴上知道，和脚下走到，中间隔着一段路。如今这句话还在桌上，你再拿起来看看，好像有哪儿不一样了。那段路，你原先以为有多长？要走多少年？延寿走了整整一卷，最后指给你看，路那头坐着的那一位，跟你挨得很近，从来没有动过。</p>
+
+<p>那段路，长也好，短也好，都是从抬这一下脚开始的。</p>
+
+<div class="box truth"><b>这里最容易读歪</b>
+<p>读到“本来就在，一步没动”，最后这一哆嗦，客人又要冒头了：你看，绕了二十二讲，还是我说得对吧，既然本来就在，何必费这个劲？</p>
+<p>你笑一笑，请他看看普眼。普贤就在旁边，这是真的；普眼要是没有找过那三遍，没有弯下那个腰，没有喊出那一声，他就看不见，这也是真的。妈妈就在背后三步远，那孩子也得自己把嘴张开。<strong>本来就在，是山谷；喊那一声，得你来。</strong></p>
+</div>
+
+<h3><span class="n">七</span>带到日子里去</h3>
+
+<p>最后一件小事，比前头哪一件都小。</p>
+
+<p>今天要是有谁叫你，叫你的名字，或者叫爸爸、妈妈、师傅、哎，你就应一声。</p>
+
+<p>别忙着想他叫我干什么，也别想我正忙着。先应那一声，应得实实在在的，像山谷那样，整个地应。</p>
+
+<p>应完了，再去看他要什么。</p>
+
+<div class="end"><div class="box take"><b>这一卷，你带走什么</b><ul>
+<li>第一次敲门：菜谱看得再熟，菜得下锅。尝到的那一口，才是你的。</li>
+<li>第二次敲门：灯和眼睛都要有；命比箭快，一口气里头地方很大；看人先看他掉在哪儿；手松开了，样样都会。</li>
+<li>第三次敲门：门常开在自己老绊跤的地方；脚只走一扇，嘴别说另外那些是墙；海鸥看你怀里有没有揣口袋。</li>
+<li>第四次敲门：作、任、止、灭，都是药吃过了头；安静也是客人；找不着的时候，别翻了，喊一声。</li>
+<li>空，是山谷那样的空，一喊就应。</li>
+<li>他挨着你，一步也没有动过。你抬脚就是。</li>
+</ul></div>
+<p class="q">停一下，想一想：这会儿，要是有人在门外叫你一声，你应他的那一声，是从哪儿出来的？</p></div>
+</section>
+</main>
+<section class="band next"><div>
+<h2 class="brush">合上书　二十二件小事</h2>
+<p>整卷讲完了。原文从头到尾一句没有跳过。道理听过一遍，多半会忘，这很正常，忘了就忘了。下头是每一讲末了那件小事，一天挑一件做，做完二十二天，再回头来翻原文，你会觉得有些字是新添上去的。</p>
+<ol class="days">
+<li><a href="#l1">心里咯噔一下，倒着往回走一步</a></li>
+<li><a href="#l2">画三栏：看见的，推出来的，添上去的</a></li>
+<li><a href="#l3">挑一句好话揣在身上，今天花掉它</a></li>
+<li><a href="#l4">问自己：我是不知道，还是没去看</a></li>
+<li><a href="#l5">手搭上门把手，看看端着什么进门</a></li>
+<li><a href="#l6">生气的时候，扭头看看这边的“我”</a></li>
+<li><a href="#l7">把一样真会的，教给正用得着的人</a></li>
+<li><a href="#l8">找到那只纸箱，写上真名字</a></li>
+<li><a href="#l9">送人出门，心里说：只有这一回</a></li>
+<li><a href="#l10">三口气：动筷子前，开口前，关灯后</a></li>
+<li><a href="#l11">把“他怎么这样”换成“他掉在哪儿了”</a></li>
+<li><a href="#l12">想要的那样东西，这个礼拜来过没有</a></li>
+<li><a href="#l13">做一件没有名字的好事</a></li>
+<li><a href="#l14">听吵的声音，数数第几只镯子</a></li>
+<li><a href="#l15">听人说话，手心朝上，等他说完</a></li>
+<li><a href="#l16">从老绊跤的地方，挑一扇门</a></li>
+<li><a href="#l17">进门头一分钟，看看他们朝哪边转</a></li>
+<li><a href="#l18">把“早不在乎了”，换成“我还在乎”</a></li>
+<li><a href="#l19">不舒服了，念一声它的名字：作、任、止、灭</a></li>
+<li><a href="#l20">一分钟，只听，静了也听</a></li>
+<li><a href="#l21">别找了，喊一声</a></li>
+<li><a href="#l22">有人叫你，整个地应一声</a></li>
+</ol>
+<p>茶凉了再续。哪一讲读着不过瘾，或者哪一句还硌着，回来敲门就是。</p>
+</div></section>
+<section class="band words" id="words">
+<h2 class="brush">随手查</h2>
+<p class="sub">读到生词，来这里翻一眼就回去。</p>
+<h3>第一讲</h3>
+<dl class="gloss">
+<div><dt>初祖、二祖</dt><dd>达磨和慧可。慧可求安心的故事，是禅门里流传最广的一段。</dd></div>
+<div><dt>缘虑</dt><dd>攀着事情转来转去地想。缘是攀，虑是想。</dd></div>
+<div><dt>圆成周遍</dt><dd>本来圆满，没有一处不在。</dd></div>
+<div><dt>言思道断</dt><dd>说话和想念的路，到这里走不通了。</dd></div>
+<div><dt>印可</dt><dd>师父点头，认可弟子真明白了。</dd></div>
+<div><dt>义学三乘</dt><dd>义学，讲求经论道理的学问。三乘，声闻、缘觉、菩萨三条路。</dd></div>
+<div><dt>举一例诸</dt><dd>拿起一样，别的都照此类推。</dd></div>
+<div><dt>境</dt><dd>心所对着的东西，看见的、听见的、想到的都算。</dd></div>
+<div><dt>行相</dt><dd>活动的样子。心的行相，就是心怎么动、怎么认、怎么粘。</dd></div>
+<div><dt>披陈</dt><dd>铺开来陈说。</dd></div>
+</dl>
+<h3>第二讲</h3>
+<dl class="gloss">
+<div><dt>三量</dt><dd>现量，直接照见；比量，推出来的；非量，弄错了还当真。</dd></div>
+<div><dt>四分</dt><dd>相分、见分、自证分、证自证分，把一个“知道”拆成四面来看。</dd></div>
+<div><dt>十因四缘</dt><dd>唯识家分析事物怎么生起来的条目，本卷只提名字。</dd></div>
+<div><dt>三报五果</dt><dd>说业力和修行最后归到什么结果上的条目，本卷只提名字。</dd></div>
+<div><dt>刳情</dt><dd>刳，音哭，剖开挖空。把妄情从里面剜出来。</dd></div>
+<div><dt>护法</dt><dd>印度讲唯识的大论师，玄奘带回中国的学问，多半出自他这一脉。</dd></div>
+<div><dt>津济</dt><dd>渡口和渡船。</dd></div>
+<div><dt>般若</dt><dd>音波惹，照见真相的智慧。</dd></div>
+<div><dt>送神符</dt><dd>护送神识过关的凭证。</dd></div>
+<div><dt>𫜪</dt><dd>就是“咬”字。</dd></div>
+<div><dt>翳</dt><dd>眼睛上长的一层膜。长了翳，会看见空中有花。</dd></div>
+<div><dt>尘劳</dt><dd>烦恼的另一个名字。像尘土一样沾人，叫人劳累。</dd></div>
+<div><dt>匪</dt><dd>就是“非”。“匪慧舟而不渡”，没有智慧的船就渡不过去。</dd></div>
+</dl>
+<h3>第三讲</h3>
+<dl class="gloss">
+<div><dt>心行</dt><dd>在心里真去做，和只在嘴上说相对。</dd></div>
+<div><dt>徇文</dt><dd>跟着文字跑。徇，顺从、追随。</dd></div>
+<div><dt>戏论</dt><dd>没有用处的议论，像做游戏一样说说而已。</dd></div>
+<div><dt>佛佛</dt><dd>一尊一尊的佛。</dd></div>
+<div><dt>自闻闻</dt><dd>回过头来，听那个能听的。</dd></div>
+<div><dt>闻慧</dt><dd>从听闻得来的智慧。后面还有思慧、修慧。</dd></div>
+<div><dt>依通</dt><dd>靠着别的东西才通，这里指靠别人的话懂了。</dd></div>
+<div><dt>尘沙教门</dt><dd>多得像尘土沙子一样的教法。</dd></div>
+<div><dt>见谛</dt><dd>见到真实的道理。</dd></div>
+<div><dt>膏</dt><dd>灯油。</dd></div>
+<div><dt>洞然</dt><dd>大火烧得通红的样子。</dd></div>
+<div><dt>祛</dt><dd>音区，除去，往外赶。</dd></div>
+<div><dt>无行无生</dt><dd>没有一个造作的主使，也没有一样东西真的从头生出来。</dd></div>
+<div><dt>魔外</dt><dd>魔和外道。在自己心外头去求，就叫外道。</dd></div>
+</dl>
+<h3>第四讲</h3>
+<dl class="gloss">
+<div><dt>大智度论</dt><dd>龙树菩萨解释《大品般若经》的大书，鸠摩罗什译成汉文。</dd></div>
+<div><dt>实相</dt><dd>事情真正的样子。</dd></div>
+<div><dt>人身牛</dt><dd>长着人的身子，日子过得像牛一样。</dd></div>
+<div><dt>法界缘起</dt><dd>万事万物互相牵连着一起生起来。</dd></div>
+<div><dt>熏习</dt><dd>像香熏衣服，一回一回把习惯熏进心里去。</dd></div>
+<div><dt>自证</dt><dd>自己亲身证到，别人替不了。</dd></div>
+<div><dt>圆解</dt><dd>圆满的明白，没有缺一角。</dd></div>
+<div><dt>性相总别</dt><dd>根本和样子，整体和局部。</dd></div>
+<div><dt>诮、讥</dt><dd>都是笑话人的意思。诮，音俏。</dd></div>
+<div><dt>三省</dt><dd>反复照一照自己。省，音醒。</dd></div>
+</dl>
+<h3>第五讲</h3>
+<dl class="gloss">
+<div><dt>性觉</dt><dd>本性就是觉，不是后来才安上去的。</dd></div>
+<div><dt>贤劫定意经</dt><dd>西晋竺法护译的一部经，讲诸佛的种种功德和到彼岸的法门。</dd></div>
+<div><dt>宴坐</dt><dd>安静地坐着。</dd></div>
+<div><dt>三昧</dt><dd>心安住在一处不散，也叫定。</dd></div>
+<div><dt>诸度、六度</dt><dd>度是渡到对岸。六度是布施、持戒、忍辱、精进、禅定、智慧。</dd></div>
+<div><dt>三涂</dt><dd>地狱、饿鬼、畜生三条苦路。涂就是途。</dd></div>
+<div><dt>天意树</dt><dd>传说中天人那里的树，随天人的心意现出东西来。</dd></div>
+<div><dt>牖隙</dt><dd>窗户缝。牖，音有。</dd></div>
+<div><dt>砾</dt><dd>音力，碎石子。</dd></div>
+</dl>
+<h3>第六讲</h3>
+<dl class="gloss">
+<div><dt>密严经</dt><dd>讲如来藏和阿赖耶识的一部大乘经。</dd></div>
+<div><dt>冕旒</dt><dd>帝王的礼冠。旒，音流，冠前垂下来的玉串。</dd></div>
+<div><dt>赖耶识</dt><dd>阿赖耶识，也叫藏识，像一座仓库，存着过去种下的种子。</dd></div>
+<div><dt>杂染</dt><dd>搅进了不干净的东西。</dd></div>
+<div><dt>习气</dt><dd>一次一次养成的老习惯，留在心里的那股味道。</dd></div>
+<div><dt>二取</dt><dd>能取和所取。去抓的那个，和被抓的那个。</dd></div>
+<div><dt>我我所</dt><dd>“我”和“我的”。</dd></div>
+<div><dt>自在作世间</dt><dd>以为有一位大自在的主宰造了这个世界。</dd></div>
+<div><dt>转生</dt><dd>这里指心一动再动，一个接一个地生出来。</dd></div>
+<div><dt>无分别</dt><dd>照见得清清楚楚，不再往上添好恶、添故事。</dd></div>
+</dl>
+<h3>第七讲</h3>
+<dl class="gloss">
+<div><dt>结集</dt><dd>佛走后，弟子们聚在一起，把佛说过的话会诵、整理下来。</dd></div>
+<div><dt>大权菩萨</dt><dd>为了帮人，权且示现成种种身份的大菩萨。</dd></div>
+<div><dt>沉疴</dt><dd>重病。疴，音科。</dd></div>
+<div><dt>曷</dt><dd>音何，何必、为什么。</dd></div>
+<div><dt>意密</dt><dd>心里最隐秘、只有自己知道的地方。</dd></div>
+<div><dt>纂录</dt><dd>编集、抄录。</dd></div>
+<div><dt>壁罅</dt><dd>墙缝。罅，音下。</dd></div>
+<div><dt>焉裨</dt><dd>能有什么帮助呢。裨，音必，补益。</dd></div>
+<div><dt>三施</dt><dd>财施、法施、无畏施。</dd></div>
+<div><dt>八识心王</dt><dd>眼、耳、鼻、舌、身、意、末那、阿赖耶，八样能知道的心。</dd></div>
+<div><dt>真如</dt><dd>真实如此、不变样的本来面目。</dd></div>
+<div><dt>尽未来际</dt><dd>一直到没有尽头的将来。</dd></div>
+</dl>
+<h3>第八讲</h3>
+<dl class="gloss">
+<div><dt>心所</dt><dd>跟着心王一起活动的心理作用，像贪、嗔、信、惭愧。</dd></div>
+<div><dt>内尘、外尘</dt><dd>心里现出来的影子，和外面的事物。</dd></div>
+<div><dt>执常为断</dt><dd>本来常在的，当它断灭了。</dd></div>
+<div><dt>圆诠</dt><dd>圆满的讲说。诠，说明道理的话。</dd></div>
+<div><dt>一期</dt><dd>从生到死，这一辈子。</dd></div>
+<div><dt>余殃</dt><dd>留在后头的祸患。</dd></div>
+<div><dt>罔知罔觉</dt><dd>一点也不知道，一点也不觉察。罔，没有。</dd></div>
+<div><dt>无明</dt><dd>看不清真相的那股糊涂，一切烦恼的根。</dd></div>
+<div><dt>一观</dt><dd>回头一照。</dd></div>
+<div><dt>成现</dt><dd>现成。</dd></div>
+<div><dt>惛迷</dt><dd>昏沉糊涂。惛，同昏。</dd></div>
+<div><dt>大势佛</dt><dd>有大威势、大力量的佛。</dd></div>
+<div><dt>邪见</dt><dd>偏了、错了的见解。</dd></div>
+</dl>
+<h3>第九讲</h3>
+<dl class="gloss">
+<div><dt>东逝、西垂</dt><dd>往东流走的水，往西落下的太阳。</dd></div>
+<div><dt>骤隙之迅驹</dt><dd>快马从缝隙前一闪而过，说光阴快。</dd></div>
+<div><dt>烁目</dt><dd>晃了一下眼睛。</dd></div>
+<div><dt>虚生浪死</dt><dd>白活一场，糊里糊涂死去。浪，随便。</dd></div>
+<div><dt>死想</dt><dd>把死这件事认真想明白的一种功夫。</dd></div>
+<div><dt>怨雠</dt><dd>仇家，对头。雠，同仇。</dd></div>
+<div><dt>囚趣市</dt><dd>犯人被押往街市的刑场。趣，走向。</dd></div>
+<div><dt>诣于屠所</dt><dd>到屠宰的地方去。诣，去到。</dd></div>
+<div><dt>疾不</dt><dd>快不快。不，读作“否”。</dd></div>
+<div><dt>坚疾天</dt><dd>经里说的一种跑得极快的天神。</dd></div>
+<div><dt>一息一眴</dt><dd>一次呼吸，一次眨眼。眴，读“瞬”，眨眼。</dd></div>
+<div><dt>系属</dt><dd>归谁管着，拴在谁手里。</dd></div>
+<div><dt>死王</dt><dd>把死比成一位国王，谁都归他管。</dd></div>
+<div><dt>临峻</dt><dd>挨着陡岸。</dd></div>
+</dl>
+<h3>第十讲</h3>
+<dl class="gloss">
+<div><dt>设得</dt><dd>假如还有。</dd></div>
+<div><dt>一时</dt><dd>一个时辰。</dd></div>
+<div><dt>出息入息之顷</dt><dd>一口气出去、一口气进来那点工夫。</dd></div>
+<div><dt>大德</dt><dd>对有德行的出家人的敬称。</dd></div>
+<div><dt>甲兵</dt><dd>披着铠甲、拿着兵器的士兵。</dd></div>
+<div><dt>姟童</dt><dd>就是孩童，刚会笑的小娃娃。</dd></div>
+<div><dt>递相警策</dt><dd>一个接一个，互相提醒，互相推一把。</dd></div>
+<div><dt>倏尔因循</dt><dd>一晃一晃地拖下去。</dd></div>
+<div><dt>五欲</dt><dd>眼、耳、鼻、舌、身所贪的五样享受。</dd></div>
+<div><dt>轮王</dt><dd>转轮圣王，佛经里说的福气最大的人间帝王，有七样宝贝。</dd></div>
+<div><dt>业系</dt><dd>被自己做过的事拴着。</dd></div>
+<div><dt>鼎沸</dt><dd>像锅里的水开了翻滚。</dd></div>
+<div><dt>争如</dt><dd>哪里比得上。</dd></div>
+<div><dt>绍隆佛种</dt><dd>把佛的种子接过来，让它兴旺。</dd></div>
+<div><dt>利物</dt><dd>对别人、对一切生命有好处。</dd></div>
+</dl>
+<h3>第十一讲</h3>
+<dl class="gloss">
+<div><dt>菩萨摩诃萨</dt><dd>大菩萨。摩诃，大。</dd></div>
+<div><dt>怜愍</dt><dd>疼惜。愍，同悯。</dd></div>
+<div><dt>摄受</dt><dd>接纳过来，照应着。</dd></div>
+<div><dt>稠林</dt><dd>又密又暗的林子，比喻缠人的烦恼和错见。</dd></div>
+<div><dt>炽然</dt><dd>火烧得正旺的样子。</dd></div>
+<div><dt>邪命、正命</dt><dd>靠不正当的营生过活，和干干净净地谋生。</dd></div>
+<div><dt>出要</dt><dd>脱身出来的那条要紧路。</dd></div>
+<div><dt>四流</dt><dd>欲流、有流、见流、无明流，四股把人冲走的水。</dd></div>
+<div><dt>洄洑</dt><dd>水打着漩。</dd></div>
+<div><dt>欲觉、恚觉、害觉</dt><dd>想占的念头，恨人的念头，害人的念头。觉，这里是念头的意思。</dd></div>
+<div><dt>身见</dt><dd>把这一堆身心认作“我”。</dd></div>
+<div><dt>我慢原阜</dt><dd>“我比你高”这座土坡。</dd></div>
+<div><dt>六处聚落、六处空聚</dt><dd>把眼耳鼻舌身意比成六户人家的村子，其实里头没有主人。</dd></div>
+<div><dt>三有</dt><dd>欲界、色界、无色界里的生存，就是三界。</dd></div>
+<div><dt>五蕴</dt><dd>色、受、想、行、识，合起来就是咱们的身和心。</dd></div>
+<div><dt>四颠倒</dt><dd>把无常当常，把苦当乐，把无我当我，把不净当净。</dd></div>
+</dl>
+<h3>第十二讲</h3>
+<dl class="gloss">
+<div><dt>指归</dt><dd>指向最后落脚的地方。</dd></div>
+<div><dt>外道</dt><dd>在自心以外去求道的人。</dd></div>
+<div><dt>实相</dt><dd>事情本来的样子。</dd></div>
+<div><dt>余二即非真</dt><dd>说还有第二件，就不真了。</dd></div>
+<div><dt>一切智城</dt><dd>把佛的智慧比作一座谁也攻不破的城。</dd></div>
+<div><dt>阴界入</dt><dd>五阴、十八界、十二入，合起来就是咱们能看能听能想的这整个身心。</dd></div>
+<div><dt>菩提</dt><dd>觉悟。</dd></div>
+<div><dt>法财</dt><dd>用道理、智慧当作财宝。</dd></div>
+<div><dt>无所着处</dt><dd>哪儿也粘不住的地方。着，粘住，抓住。</dd></div>
+<div><dt>住相</dt><dd>停在一个样子上不肯走。</dd></div>
+<div><dt>心目</dt><dd>心里的那双眼睛。</dd></div>
+<div><dt>法界洞然</dt><dd>整个世界通通透透。</dd></div>
+<div><dt>障翳</dt><dd>挡住眼睛的东西。</dd></div>
+</dl>
+<h3>第十三讲</h3>
+<dl class="gloss">
+<div><dt>六波罗蜜</dt><dd>布施、持戒、忍辱、精进、禅定、般若，六样把人渡到对岸的功夫。</dd></div>
+<div><dt>悭</dt><dd>小气，舍不得。读“千”。</dd></div>
+<div><dt>同伦</dt><dd>同一类。</dd></div>
+<div><dt>裁</dt><dd>断定，分辨。</dd></div>
+<div><dt>一钵和尚</dt><dd>传下《一钵歌》的一位禅师，《景德传灯录》里收了这支歌。</dd></div>
+<div><dt>无可把</dt><dd>没有哪儿可以抓住。把，抓，握。</dd></div>
+<div><dt>壅塞</dt><dd>堵住。</dd></div>
+<div><dt>摩诃般若</dt><dd>大智慧。</dd></div>
+<div><dt>疮痍几时差</dt><dd>疮哪天才能好。差，同瘥，病好了。</dd></div>
+<div><dt>龟毛</dt><dd>乌龟本来没有毛，比喻根本没有的东西。</dd></div>
+<div><dt>对治</dt><dd>拿一样法子去对付一样毛病。</dd></div>
+<div><dt>定乱俱无寄</dt><dd>静也好，乱也好，都没有地方挂。</dd></div>
+<div><dt>无生忍</dt><dd>看清一切本来没有真的生灭，心里认可，站得稳。</dd></div>
+</dl>
+<h3>第十四讲</h3>
+<dl class="gloss">
+<div><dt>举意便知</dt><dd>念头一动就知道了。</dd></div>
+<div><dt>敷扬</dt><dd>铺开来讲说。</dd></div>
+<div><dt>尽堪</dt><dd>都能够。</dd></div>
+<div><dt>瞪目</dt><dd>睁大眼睛定定地看。</dd></div>
+<div><dt>南阎浮提</dt><dd>佛经里说的咱们住的这个世界。</dd></div>
+<div><dt>提宗</dt><dd>把最要紧的那一点提起来给你看。</dd></div>
+<div><dt>华飞钏动</dt><dd>花落了，镯子响了。华，同花；钏，读“串”，手镯。</dd></div>
+<div><dt>栖神</dt><dd>让心神安顿下来。</dd></div>
+<div><dt>辟支佛</dt><dd>没有佛出世的时候，自己观察世事因缘而觉悟的人。</dd></div>
+<div><dt>镮钏</dt><dd>手环、手镯一类的首饰。</dd></div>
+<div><dt>加趺</dt><dd>盘腿而坐。</dd></div>
+<div><dt>依法不依人</dt><dd>看话说得对不对，不看是谁说的。</dd></div>
+</dl>
+<h3>第十五讲</h3>
+<dl class="gloss">
+<div><dt>略虚</dt><dd>马虎，不落实。</dd></div>
+<div><dt>至道</dt><dd>最要紧、最根本的道理。</dd></div>
+<div><dt>聚</dt><dd>一大堆，一大蓬。</dd></div>
+<div><dt>六十二邪见</dt><dd>佛经里归总起来的六十二种错见解。</dd></div>
+<div><dt>毕竟空</dt><dd>空到底，连“空”也不留。</dd></div>
+<div><dt>阿耨多罗三藐三菩提</dt><dd>最高、最圆满的觉悟，就是成佛。</dd></div>
+<div><dt>留难</dt><dd>拦阻，为难。</dd></div>
+<div><dt>眼翳</dt><dd>眼睛里长的一层膜。翳，读“意”。</dd></div>
+<div><dt>空华</dt><dd>眼睛有毛病的人看见的空中的花，其实没有。</dd></div>
+<div><dt>谤</dt><dd>毁坏正理的话，连随着自己意思曲解也算在内。</dd></div>
+<div><dt>毘伽罗论</dt><dd>古印度讲文法的大书，经里拿来比喻最深的道理。</dd></div>
+<div><dt>舌不落地</dt><dd>“舌头怎么还没掉下来”，说人讲错了要紧的话。</dd></div>
+</dl>
+<h3>第十六讲</h3>
+<dl class="gloss">
+<div><dt>十八界</dt><dd>六根（眼耳鼻舌身意）、六尘（色声香味触法）、六识，合起来十八样。</dd></div>
+<div><dt>六知根</dt><dd>六个能知能觉的地方，眼、耳、鼻、舌、身、意。</dd></div>
+<div><dt>憍陈那</dt><dd>佛最早的五个弟子之一，头一个听懂的人。憍，读“娇”。</dd></div>
+<div><dt>蚊蜹</dt><dd>蚊子一类的小虫。蜹，同蚋，读“锐”。</dd></div>
+<div><dt>鹪鹩</dt><dd>一种很小的鸟，读“焦辽”。</dd></div>
+<div><dt>翻恃</dt><dd>反倒仗着。</dd></div>
+<div><dt>遮障</dt><dd>挡住、拦住人的毛病。</dd></div>
+<div><dt>归元</dt><dd>回到根源。</dd></div>
+<div><dt>不同伦</dt><dd>不是一类，不能一概而论。</dd></div>
+<div><dt>矬陋</dt><dd>个子矮小。</dd></div>
+<div><dt>长子</dt><dd>家里的大儿子，这里敬称普贤菩萨。</dd></div>
+</dl>
+<h3>第十七讲</h3>
+<dl class="gloss">
+<div><dt>大慈为首三昧</dt><dd>以大慈悲打头的一种定。</dd></div>
+<div><dt>饶益</dt><dd>给人好处，叫人得益。</dd></div>
+<div><dt>无依之智</dt><dd>什么也不靠着、不抓着的智慧。</dd></div>
+<div><dt>稽首</dt><dd>低头行礼。</dd></div>
+<div><dt>夜叉、罗刹</dt><dd>佛经里说的凶猛鬼类。</dd></div>
+<div><dt>含灵</dt><dd>一切有灵性的生命。</dd></div>
+<div><dt>根末</dt><dd>树根和树梢，从头到尾。</dd></div>
+<div><dt>摩尼宝</dt><dd>一种透亮的宝珠，放在什么颜色上就现什么颜色。</dd></div>
+<div><dt>陂池</dt><dd>池塘。陂，读“杯”。</dd></div>
+<div><dt>情识</dt><dd>凡夫带着喜欢讨厌的那种分别心。</dd></div>
+<div><dt>莲华藏世界</dt><dd>《华严经》里说的诸佛的清净世界，像藏在一朵大莲花里。</dd></div>
+<div><dt>焰想</dt><dd>把热天地面上晃动的热气当成水的那种错觉。</dd></div>
+<div><dt>圆常</dt><dd>圆满常在的本来面目。</dd></div>
+<div><dt>善恶俱化</dt><dd>善也好，恶也好，都能化开，都能转过来。</dd></div>
+</dl>
+<h3>第十八讲</h3>
+<dl class="gloss">
+<div><dt>蹑</dt><dd>踏着，沿着。</dd></div>
+<div><dt>放旷任缘</dt><dd>敞开了，由着缘分走。</dd></div>
+<div><dt>拘怀局志</dt><dd>把心胸和志向都关得紧紧的。</dd></div>
+<div><dt>徇义迷文</dt><dd>跟着字义跑，迷在文章里。</dd></div>
+<div><dt>圆诠</dt><dd>圆满的讲说。</dd></div>
+<div><dt>意解情传</dt><dd>靠脑子想通，凭感觉相传。</dd></div>
+<div><dt>守愚暗证</dt><dd>守着一片糊涂，自己给自己作证。</dd></div>
+<div><dt>悬知</dt><dd>早早料到。</dd></div>
+<div><dt>末法</dt><dd>佛法传到后来，渐渐走样的年头。</dd></div>
+<div><dt>诃破</dt><dd>呵斥驳倒。</dd></div>
+<div><dt>无上觉王</dt><dd>对佛的尊称。</dd></div>
+<div><dt>龟毛兔角</dt><dd>乌龟的毛，兔子的角，都是没有的东西。</dd></div>
+<div><dt>无有是处</dt><dd>没有这个道理。</dd></div>
+</dl>
+<h3>第十九讲</h3>
+<dl class="gloss">
+<div><dt>四病</dt><dd>《圆觉经》说的四种用功的毛病：作、任、止、灭。</dd></div>
+<div><dt>圆觉</dt><dd>圆满的觉性，人人本来就有。</dd></div>
+<div><dt>善知识</dt><dd>能带人走正路的好老师、好朋友。</dd></div>
+<div><dt>任</dt><dd>放任，随它去。</dd></div>
+<div><dt>止合</dt><dd>靠着停止念头去跟它相合。</dd></div>
+<div><dt>寂相</dt><dd>一副死寂的样子。</dd></div>
+<div><dt>根尘</dt><dd>眼耳鼻舌身意，和它们对着的颜色、声音等等。</dd></div>
+<div><dt>冥合</dt><dd>悄悄地融到一起。</dd></div>
+<div><dt>意地</dt><dd>念头活动的地盘。</dd></div>
+</dl>
+<h3>第二十讲</h3>
+<dl class="gloss">
+<div><dt>忠国师</dt><dd>南阳慧忠禅师，六祖的弟子，在山里住了四十多年，后来做了皇帝的老师。</dd></div>
+<div><dt>作意</dt><dd>起心动念，有意去做。</dd></div>
+<div><dt>意根</dt><dd>六根里管起念头的那一个。</dd></div>
+<div><dt>法尘</dt><dd>意根所对着的东西，念头、影子、记忆这些。</dd></div>
+<div><dt>抂</dt><dd>同枉，白白地。</dd></div>
+<div><dt>尘劫</dt><dd>多得像灰尘那么数不清的劫，极长的时间。</dd></div>
+<div><dt>义语、文语</dt><dd>有意思在里头的话，和只剩下字的话。</dd></div>
+<div><dt>悉檀</dt><dd>佛说法的四种讲法：随世间，随各人，对治毛病，直说根本。</dd></div>
+<div><dt>言思道断</dt><dd>说话和思量的路，到这里都断了。</dd></div>
+<div><dt>境智齐泯</dt><dd>被看的和能看的，一块儿消了。泯，消失。</dd></div>
+<div><dt>三业</dt><dd>身、口、意三方面的作为。</dd></div>
+<div><dt>了义金文</dt><dd>把道理说到底的经文。</dd></div>
+<div><dt>绳墨</dt><dd>木匠弹直线用的墨线。</dd></div>
+<div><dt>荣敷</dt><dd>花开得满满的。</dd></div>
+</dl>
+<h3>第二十一讲</h3>
+<dl class="gloss">
+<div><dt>不收不摄</dt><dd>不用把心收拢，也不用把它管住。</dd></div>
+<div><dt>冥真</dt><dd>悄悄合着那个真的。</dd></div>
+<div><dt>忻厌</dt><dd>喜欢和讨厌。忻，同欣。</dd></div>
+<div><dt>放逸</dt><dd>散漫，由着性子。</dd></div>
+<div><dt>普眼菩萨</dt><dd>《华严经·十定品》里寻找普贤的那位大菩萨。</dd></div>
+<div><dt>普贤菩萨</dt><dd>以行动和愿力著称的大菩萨，遍一切处做利益众生的事。</dd></div>
+<div><dt>三昧</dt><dd>定，心专注而不散乱。</dd></div>
+<div><dt>幻术文字</dt><dd>变戏法变出来的字，看得见，找不着它住在哪儿。</dd></div>
+<div><dt>知根应现</dt><dd>知道那是个什么样的人，就现出他需要的样子。</dd></div>
+<div><dt>十地</dt><dd>菩萨走到成佛前的十个阶位，也指其中最后一位。</dd></div>
+<div><dt>乖宜</dt><dd>不合适，对不上。</dd></div>
+<div><dt>染习</dt><dd>沾染上的老习惯。</dd></div>
+</dl>
+<h3>第二十二讲</h3>
+<dl class="gloss">
+<div><dt>自迷智者</dt><dd>自己把自己的智慧迷住了。</dd></div>
+<div><dt>对现色身</dt><dd>到人面前，现出看得见的样子来。</dd></div>
+<div><dt>启迷</dt><dd>把迷的地方点开。</dd></div>
+<div><dt>如应</dt><dd>照着应该有的样子。</dd></div>
+<div><dt>谷响</dt><dd>山谷里的回声。</dd></div>
+<div><dt>应物</dt><dd>有什么来，就应什么。</dd></div>
+<div><dt>根本智</dt><dd>最根本的智慧，不靠分别得来。</dd></div>
+<div><dt>差别智</dt><dd>看得清千差万别、用得到各处去的智慧。</dd></div>
+<div><dt>有所得</dt><dd>总觉得手里抓住了一样什么。</dd></div>
+<div><dt>普光明智</dt><dd>照遍一切的光明智慧。</dd></div>
+<div><dt>初无动移</dt><dd>从来没有动过。</dd></div>
+</dl>
+</section>
+<footer>宗镜录卷四十三 · 茶边细读　<a href="#top">回到山顶</a></footer>
+</body>
+</html>

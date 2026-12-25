@@ -156,7 +156,7 @@ WUSHI = [
 LUN = [
  dict(id="zhongguan", nm="中观", c="#a8692f", d="龙树与僧肇", items=[
    I("中论", "龙树 造，青目 释，后秦 鸠摩罗什 译", "27 品 · 讲义 4 卷", [XD, BH, JY], href="r/lun-zhonglun-01.html", lect="a/zhonglun.html"),
-   I("大智度论", "龙树 造，后秦 鸠摩罗什 译", "100 卷 · 导览 52 卷", [XD, BH, DL],  # 用户 12-16 定从般若时移到这里
+   I("大智度论", "龙树 造，后秦 鸠摩罗什 译", "100 卷 · 导览 52 卷 · 讲义 51 卷", [XD, BH, DL, JY], lect="a/dazhidu.html",  # 用户 12-16 定从般若时移到这里
      vols=[("序", "r/br-zhidu-xu.html")] + [(str(i), "r/br-zhidu-001.html" if i == 1 else None) for i in range(1, 101)]),
    I("肇论", "后秦 僧肇", "8 篇", [XD, JY], lect="a/zhaolun.html"),
    I("宝藏论", "题 僧肇", "1 卷", [XD, JY], lect="a/baozang.html")]),
@@ -168,7 +168,9 @@ LUN = [
    I("大乘五蕴论 · 大乘广五蕴论", "世亲 造，玄奘 译 · 安慧 造，地婆诃罗 译", "", [YW])]),
 ]
 ZONG = [  # 宗门总论，挂在禅宗谱系后面
-   I("宗镜录", "宋 永明延寿 集", "100 卷 · 导览 93 卷", [XD, BH, DL], href="r/zm-zongjing-001.html"),
+   I("宗镜录", "宋 永明延寿 集", "100 卷 · 导览 93 卷 · 讲义 100 卷", [XD, BH, DL, JY], href="r/zm-zongjing-001.html", lect="a/zongjing.html"),
+   # 12-25 上站的五册讲义；谱系重排（各位祖师名下直接挂到讲）之前，先从这里进
+   I("指月录", "明 瞿汝稷 集", "讲义 卷一至卷五", [JY, YW], href="a/zhiyue.html"),
    I("禅门锻炼说", "清 晦山戒显", "13 篇", [XD]),
    I("万法归心录", "清 超溟", "上中下卷", [XD]),
    I("憨山老人自序年谱实录 · 年谱疏注", "福善 日录，通炯 编 · 福征 述疏", "", [YW]),
