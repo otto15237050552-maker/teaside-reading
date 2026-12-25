@@ -92,7 +92,7 @@ NANYUE = N("南岳怀让", 1, Z("南岳怀让", True), ch=[
 QINGYUAN = N("青原行思", 1, Z("青原行思", True), ch=[
   N("石头希迁", 2, [J("南师讲石头希迁", "a/nanshi-shitou.html"), J("参同契（南师讲）", "a/nanshi-cantongqi.html"), *Z("石头希迁", True)], ch=[
     N("药山惟俨", 3, [G], ch=[
-      N("云岩昙晟", 4, ch=[N("洞山良价", 5, [J("洞山良价 · 茶边细读", "a/dongshan.html"), J("功勋五位", "a/gongxun.html"), Y("洞山语录")], "曹洞宗", ch=[
+      N("云岩昙晟", 4, ch=[N("洞山良价", 5, [J("洞山良价 · 茶边细读", "a/dongshan.html"), J("功勋五位", "a/gongxun.html"), Y("洞山语录"), G], "曹洞宗", ch=[
         N("曹山本寂", 6, [J("曹山本寂 · 茶边细读", "a/caoshan.html"), Y("曹山语录（上下）"), G]), N("云居道膺", 6, [G]), N("疏山匡仁", 6, [G])])]),
       N("船子德诚", 4, ch=[N("夹山善会", 5, [J("夹山目前无法（南师讲）", "a/nanshi-jiashan.html"), G])])]),
     N("天皇道悟", 3, [G], ch=[N("龙潭崇信", 4, ch=[N("德山宣鉴", 5, [G], ch=[N("雪峰义存", 6, [G], ch=[

@@ -24,7 +24,7 @@ def check(slug, works):
         if u in have or any(x.startswith(u[:-5] + "-") for x in have):
             n += 1
         else:
-            print(f"a/{slug}.html 漏了 {t}：{h}，加到 ruko.py 里")
+            print(f"a/{slug}.html 漏了 {t}：{h}，加到 ruko.py 里，简介也跟着改写")
     return n
 
 

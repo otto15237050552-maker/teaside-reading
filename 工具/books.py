@@ -155,6 +155,8 @@ ZHIYUE = {"临济义玄": "linji", "丹霞天然": "danxia", "云居道膺": "yu
 ZHIYUE_ALIAS = {"庞蕴居士": "庞蕴"}  # 谱系里的名字 → 文件名
 for k, v in ZHIYUE.items():
     BOOKS.append(B(f"zm-zy-{v}", f"指月录 · {k}", [f"禅宗祖师 现代格式/指月录公案/{k} 现代阅读.md"], "宗门", ZM, zy=k, lab=["公案"]))
+# 洞山良价：foss 里没有这一章。讲义读的就是它，所以从 CBETA（X1578 卷十六）取来，标点分段照讲义里引的原文，12-25
+BOOKS.append(B("zm-zy-dongshan", "指月录 · 洞山良价", ["../补充原文/指月录 现代阅读/洞山良价 现代阅读.md"], "宗门", ZM, zy="洞山良价", lab=["公案"]))
 
 # ---------- 编号与卷次 ----------
 CNUM = {c: i for i, c in enumerate("〇一二三四五六七八九", 0)}
