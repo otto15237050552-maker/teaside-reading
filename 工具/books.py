@@ -144,13 +144,14 @@ BOOKS += [
 ]
 
 # 指月录公案：一位祖师一篇，挂在谱系里这位祖师名下（gen_data.py 里的 G 标记）
+# 怀让、行思、马祖、石头四位不列：指月录讲义卷五带着同一段原文（a/zhiyue-juan5-yw），全站同一部原文只留一份（12-25）
 ZHIYUE = {"临济义玄": "linji", "丹霞天然": "danxia", "云居道膺": "yunju", "云门文偃": "yunmen", "仰山慧寂": "yangshan",
-          "南岳怀让": "nanyue", "南阳慧忠": "huizhong", "向居士": "xiangjushi", "大梅法常": "damei", "大珠慧海": "dazhu",
+          "南阳慧忠": "huizhong", "向居士": "xiangjushi", "大梅法常": "damei", "大珠慧海": "dazhu",
           "天王道悟": "tianwang", "天皇道悟": "tianhuang", "夹山善会": "jiashan", "庞蕴": "pangyun", "德山宣鉴": "deshan",
           "投子大同": "touzi", "曹山本寂": "caoshan", "杨岐方会": "yangqi", "永嘉玄觉": "yongjia", "沩山灵祐": "guishan",
-          "牛头法融": "niutou", "疏山匡仁": "shushan", "百丈怀海": "baizhang", "石头希迁": "shitou", "石巩慧藏": "shigong",
-          "药山惟俨": "yaoshan", "西堂智藏": "xitang", "雪峰义存": "xuefeng", "青原行思": "qingyuan", "香严智闲": "xiangyan",
-          "马祖道一": "mazu", "黄龙慧南": "huanglong"}
+          "牛头法融": "niutou", "疏山匡仁": "shushan", "百丈怀海": "baizhang", "石巩慧藏": "shigong",
+          "药山惟俨": "yaoshan", "西堂智藏": "xitang", "雪峰义存": "xuefeng", "香严智闲": "xiangyan",
+          "黄龙慧南": "huanglong"}
 ZHIYUE_ALIAS = {"庞蕴居士": "庞蕴"}  # 谱系里的名字 → 文件名
 for k, v in ZHIYUE.items():
     BOOKS.append(B(f"zm-zy-{v}", f"指月录 · {k}", [f"禅宗祖师 现代格式/指月录公案/{k} 现代阅读.md"], "宗门", ZM, zy=k, lab=["公案"]))

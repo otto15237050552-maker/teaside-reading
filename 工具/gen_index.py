@@ -16,7 +16,7 @@ MAP = ('<div class="doors">'
        '<p class="fine">归类按天台五时的大致做法。楞伽、楞严、圆觉几部，各家判法不一，这里放在方等；禅经按内容附在阿含时。</p></div>'
        + door("lun", "论", "中观 · 唯识", "中观读龙树与僧肇，唯识读瑜伽行派的论典。", "lun.html",
               [(l["nm"], f'lun.html#{l["id"]}') for l in LUN], stats(i for l in LUN for i in l["items"]), "#a8692f")
-       + door("zong", "宗门", "禅宗谱系 · 宗门总论", "按师承从释迦排到五宗，祖师名下挂讲义和原典；后附《宗镜录》等总论。", "zong.html",
+       + door("zong", "宗门", "禅宗谱系 · 宗门总论", "从七佛、西天祖师、东土六祖排到五家，点祖师的名字进去读；后附《宗镜录》等总论。", "zong.html",
               [("禅宗谱系", "zong.html#l-chan"), ("宗门总论", "zong.html#zg")], ZEN_ST, ZC)
        + door("pang", "旁通", "密乘 · 丹道", "汉地显密与藏传诸法；《参同契》《悟真篇》一系的丹经。", "pang.html",
               [(l["nm"], f'pang.html#{l["id"]}') for l in PANG], stats(i for l in PANG for i in l["items"]), "#8a6744")
@@ -154,34 +154,13 @@ footer.dk a{color:#FFFEF2;border-bottom-color:#555}
  .tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-right:calc(-1*max(5vw,20px));padding-right:max(5vw,20px)}
  .tile{flex:0 0 42%;scroll-snap-align:start}}
 
-/* 禅宗谱系：主干 */
+/* 禅宗谱系：主线的样式在 gen_sub.py（只有宗门页用），这里是树 */
 .zen .cap{display:block;font-style:normal;font-size:13px;color:#945C26;letter-spacing:.08em;line-height:1.5}
-.trunk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:30px}
-.trunk .cap{grid-row:1;padding:0 0 10px;margin-right:18px;border-bottom:1px solid var(--line)}
-.tn{grid-row:2;position:relative;padding:34px 14px 0 0}
-.tn::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:var(--c)}
-.tn::after{content:"";position:absolute;left:0;top:12px;width:12px;height:12px;border-radius:50%;background:var(--sand);border:2px solid var(--c)}
-.tn.sm::after{left:2px;top:15px;width:8px;height:8px}
-.tn.on::after{background:var(--c)}
-.tn.end{padding-left:24px}
-.tn.end::before{left:7px;right:auto;width:2px;height:auto;bottom:-44px}
-.tn .nn{display:block;font-family:var(--serif);font-weight:500;line-height:1.45}
-.tn.big .nn{font-size:19px;color:var(--head)}
-.tn.sm .nn{font-size:15px;color:#9a968b}
-.tn .sub{display:block;font-size:12.5px;color:var(--soft);line-height:1.5;margin-top:2px}
-/* 六祖门下分支 */
-.fork2{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.55fr);gap:0 36px;margin-top:44px}
-.fork2::before{content:"";position:absolute;top:0;left:7px;width:calc(87.5% + 2px);height:2px;background:var(--c)}
-.fork2 .fc{display:none}
-.fork2>.tree{margin-left:7px;padding-top:6px}
-.fork2>.tree>li::before{top:-6px}
-/* 树 */
 .tree,.tree ul{list-style:none;margin:0;padding:0}
 .tree li{position:relative;padding:0 0 4px 22px}
 .tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--c)}
 .tree li:last-child::before{bottom:auto;height:19px}
 .tree li::after{content:"";position:absolute;left:0;top:18px;width:15px;height:2px;background:var(--c)}
-.fork2>.tree>li:last-child::before{height:25px}
 .nd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;line-height:28px;padding-top:4px}
 .nd .nn{font-family:var(--serif);font-weight:500}
 .nd.big .nn{font-size:19px;color:var(--head)}
@@ -195,35 +174,13 @@ footer.dk a{color:#FFFEF2;border-bottom-color:#555}
 .nn .w{white-space:nowrap}
 .wk span{color:var(--ink)}
 .wk .now{margin:0 14px 0 -8px}
-.tn .wk{margin-top:6px}
-.note2{margin:2px 0 0;font-size:13px;color:var(--soft);line-height:1.6}
 .oth2{margin-top:48px;padding-top:24px;border-top:1px dashed var(--line)}
 .oth2 .tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;margin-top:12px}
 .oth2 .tree li{padding-left:0}
 .oth2 .tree li::before,.oth2 .tree li::after{display:none}
-@media(max-width:1000px){.fork2{gap:0 24px}.fork2>.tree{margin-left:7px}}
 @media(max-width:760px){
- .trunk{display:block;position:relative;margin-top:22px}
- .trunk::before{content:"";position:absolute;left:7px;top:6px;bottom:0;width:2px;background:var(--c)}
- .trunk .cap{margin:0;padding:14px 0 6px 30px;border:0}
- .trunk .cap:first-child{padding-top:0}
- .tn{padding:2px 0 12px 30px}
- .tn::before{display:none}
- .tn::after{top:8px}
- .tn.sm::after{left:2px;top:11px}
- .tn.end{padding-left:30px}
- .tn .nn{display:inline}
- .tn .sub{display:inline;margin-left:8px}
- .fork2{display:block;margin:0;padding-top:6px}
- .fork2::before{left:7px;top:0;width:2px;height:34px}
- .fork2 .fc{display:block;padding:8px 0 10px 30px}
- .fork2>.tree{margin:0 0 0 7px;padding-top:0}
- .fork2>.tree+.tree{margin-top:18px}
- .fork2>.tree>li::before{top:0}
- .fork2>.tree>li:last-child::before{height:19px}
- .fork2>.tree:not(.c3)>li:last-child::before{height:auto;bottom:-18px}
  .oth2 .tree{grid-template-columns:minmax(0,1fr)}
- .nd.big .nn,.tn.big .nn{font-size:18px}}
+ .nd.big .nn{font-size:18px}}
 
 /* 五时目录 */
 .mh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin:76px 0 28px;padding-top:30px;border-top:1px solid var(--line)}
