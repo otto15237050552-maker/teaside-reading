@@ -5,7 +5,6 @@
 #   单独看：python3 工具/zongjing.py 输出.html
 import base64
 import html
-import io
 import math
 import os
 import re
