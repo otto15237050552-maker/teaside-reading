@@ -98,63 +98,45 @@ def cn(n):
 
 
 # ---------- 页头：书名映在水里 ----------
-# 书名“宗镜录”三个字（思源宋体 600）按 24 格一字压成的深浅表，从最低一行往上排，正好是倒影从水面往下的次序；字和字隔 2 格。
-GLYPH = '''\
-0000000002861000000000000000000002530000000233321000000000000186100000000000
-0510000006998000000055000000018100048400004999999200000000000599800000000000
-0085000356799100000299100000089800002981005975578100004500035679900000028500
-0008810000299100000799000000059970000298005950016000029971000029900000599950
-0001991000299100004994000000039896000069505950004000038999400029900006999520
-0000499100299100029950000000039606403339905952000000000269971029900069950000
-0000079820299100298300000000039600307979957979910000000000489329900397100000
-0000029830299102730000000000039600007952222229920000000000023879900960000000
-0000002000299100000000000000039600007930000008920000000000495039905684000000
-0000000000399200000000000005579855517986666669920000000000995029917029820000
-0355555555555555556999300001149739607930000008920000000007980029952003996100
-0000000000000000000482000000039603007940000009940000000068400029950000682000
-0000000000000000000000000000039600007976666669950000000000000029920000000000
-0000000000000000000000000010039600003000000003200000066666666667766799799980
-0683046666666679993000000016678877366666666666666200000000000000000199229710
-0999100000000005930820000007300195000038201810596000000000000000000099202000
-0399400000000000100793000004800010000079400781030000000013333333333399300000
-0019622222222222222699600001950000000297000498300000000013333333333399300000
-0005644444458644444599200000995555511542111374211000000000000000000099400000
-0002100000049900000031000000696159424444597447993000000000000000000089400000
-0000000000089800000000000000499002000000398000820000000066666666666699800000
-0000000000498100000000000000299600000000795000000000000000000000000057000000
-0000000000310000000000000000031000000001520000000000000000000000000000000000'''.split('\n')
-WC, WR, WX, WF = 360, 38, 100, 6  # 水面宽、高多少格；书名从第几格起；几帧（一帧一帧换，水面微微动）
+# ---------- 页头：深青的水，一百条金线是一百卷，水里一面金箔圆镜，书名写在镜子上 ----------
+# 用户 12-26 定：开头不要像素风，不要普通宋体字。书名和引文用 Yuji Boku（毛笔楷书，SIL Open Font License 1.1，
+# 见 zongjing-zi.OFL.txt），只取用到的字放在 zongjing-zi.woff2，直接写进页面；这款字没有简体，所以写作“宗鏡錄”。
+def zi():
+    with open(os.path.join(HERE, 'zongjing-zi.woff2'), 'rb') as f:
+        return 'data:font/woff2;base64,' + base64.b64encode(f.read()).decode()
 
 
-def water():
-    """水面的马赛克图（一格一像素，页面上放大），几帧上下叠放 → data URI"""
+def leaf(S=1200, n=5):
+    """镜面的金箔：一张张贴上去，每张深浅略不同，叠边有一道亮线，磨掉的小点露出底色 → data URI"""
     import numpy as np
     from PIL import Image
-    rng = np.random.default_rng(961)
-    hx = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
-    cols = [hx(c) for c in ('#e9ebdc', '#bccdb9', '#7fa79a', '#3f7f7c', '#1f5b5d', '#143f42', '#0f3335')]
-    noise = np.asarray(Image.fromarray((rng.random((WR // 2 + 1, WC // 14 + 2)) * 255).astype('uint8')).resize((WC, WR), Image.BICUBIC), float) / 255 - .5
-    grain = rng.normal(0, .022, (WR, WC))
-    y, x = np.mgrid[0:WR, 0:WC]
-    g = np.array([[int(c) for c in r] for r in GLYPH], float) / 9
-    frames = []
-    for f in range(WF):
-        ph = 2 * math.pi * f / WF
-        d = (y / (WR - 1)) ** .78 + noise * .2 + grain + .028 * np.sin(y * 1.9 + x * .045 + ph)
-        d = np.clip(d, 0, 1) * (len(cols) - 1)
-        i = np.minimum(d.astype(int), len(cols) - 2)
-        pal = np.stack(cols)
-        im = pal[i] * (1 - (d - i))[..., None] + pal[i + 1] * (d - i)[..., None]
-        for r in range(len(g)):  # 倒影：越往下晃得越开，也越淡
-            sh = round((.2 + 1.7 * r / len(g)) * math.sin(r * .85 + ph))
-            row = np.zeros(WC)
-            row[WX + sh:WX + sh + g.shape[1]] = g[r]
-            k = (row * (.9 - .42 * r / len(g)))[:, None]
-            im[r + 1] = im[r + 1] * (1 - k) + hx('#0c2629') * k
-        frames.append(im)
+    rng = np.random.default_rng(7)
+
+    def noise(cell):
+        k = int(S / cell) + 3
+        return np.asarray(Image.fromarray((rng.random((k, k)) * 255).astype('uint8')).resize((S, S), Image.BICUBIC), float) / 255 - .5
+    v = sum(noise(c * S / 1100) * w for c, w in ((420, .26), (160, .2), (60, .15), (22, .12), (8, .08), (3, .07)))
+    st = S / n
+    y, x = np.mgrid[0:S, 0:S]
+    gx, gy = x + noise(130) * 16 + noise(22) * 5 + 40, y + noise(130) * 16 + noise(22) * 5 + 70
+    ix = (gx // st).astype(int)
+    gy = gy + (ix % 2) * 18
+    iy = (gy // st).astype(int)
+    v += (rng.random((n + 4, n + 4)) - .5)[iy, ix] * .15
+    fx, fy = gx % st, gy % st
+    v += (np.exp(-fx / 3) + np.exp(-fy / 3)) * .13 * np.clip(.55 + noise(98) * 1.6, 0, 1) + ((fx < 14) | (fy < 14)) * .05
+    v += ((S - x) * .35 + (S - y) * .65) / S * .32 - .13
+    v = np.clip(.5 + v * .8, 0, 1)
+    pal = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in ('ab8648', 'c9a662', 'dabb7c', 'e7ce97', 'f3e2b8')], float)
+    q = v * (len(pal) - 1)
+    k = np.minimum(q.astype(int), len(pal) - 2)
+    t = (q - k)[..., None]
+    im = pal[k] * (1 - t) + pal[k + 1] * t
+    m = np.clip((noise(5) + noise(15) * .8 + noise(76) * .9 - 1.0) * 9, 0, 1)[..., None] * .5
+    im = im * (1 - m) + np.array([92, 70, 44]) * m + rng.normal(0, 2, (S, S, 1))
     b = io.BytesIO()
-    Image.fromarray(np.concatenate(frames).clip(0, 255).astype('uint8')).quantize(160, method=Image.Quantize.MAXCOVERAGE, dither=0).save(b, 'PNG', optimize=True)
-    return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
+    Image.fromarray(im.clip(0, 255).astype('uint8')).save(b, 'WEBP', quality=74, method=4)
+    return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
 
 
 # ---------- 一百卷的水波 ----------
@@ -185,27 +167,25 @@ DOTS = ('<svg class="dots" viewBox="0 0 80 60" aria-hidden="true">'  # 20 × 15 
         '<rect width="80" height="60" fill="url(#zj)"/></svg>')
 
 CSS = r'''
-:root{--c:#b0562f;--y:#8f5f28;--yb:#faf0dc;--w0:#0f3335;--w1:#164a4d;--w2:#2a6d6f;--t:4px}
-@media(min-width:640px){:root{--t:6px}}
-@media(min-width:1000px){:root{--t:8px}}
-@media(min-width:1700px){:root{--t:9px}}
+:root{--c:#b0562f;--y:#8f5f28;--yb:#faf0dc;--w0:#0f3335;--w1:#164a4d;--w2:#2a6d6f}
 .g{padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
 .g>.in{max-width:1240px;margin:0 auto}
 .bar{padding-left:max(5vw,20px,calc(50% - 620px));padding-right:max(5vw,20px,calc(50% - 620px))}
 h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--head);margin:0}
 p{margin:0}
-.hero{overflow:hidden;overflow:clip}
-.sky{position:relative;padding-top:clamp(28px,5vw,64px)}
-.sky .kick{margin:0 0 clamp(26px,4vw,48px)}
-.sky h1{font-size:calc(24*var(--t));line-height:1;letter-spacing:calc(2*var(--t));font-weight:600;height:calc(25*var(--t));white-space:nowrap}
-.vq{position:absolute;right:0;bottom:calc(3*var(--t));writing-mode:vertical-rl;font-family:var(--serif);font-size:23px;line-height:2;letter-spacing:.26em;color:var(--head)}
-.water{position:relative;height:calc(38*var(--t))}
-.water i{position:absolute;left:calc(-100*var(--t));top:0;width:calc(360*var(--t));height:calc(38*var(--t));background:var(--w1) 0 0/calc(360*var(--t)) calc(228*var(--t)) no-repeat;image-rendering:pixelated;animation:w 5.4s steps(6) infinite}
-@keyframes w{to{background-position-y:calc(-228*var(--t))}}
-@media(prefers-reduced-motion:reduce){.water i{animation:none}}
-.water p{position:absolute;right:0;bottom:calc(4*var(--t));display:flex;flex-wrap:wrap;gap:12px}
-.water a{border:1px solid #e9ebdc;color:#FFFEF2;padding:9px 20px;font-size:15px;line-height:1.6;background:rgba(15,51,53,.55)}
-.water a:first-child,.water a:hover,.water a:focus-visible{background:#FFFEF2;color:var(--w0);border-color:#FFFEF2}
+.hero{--h:clamp(540px,100svh - 112px,800px);--r:min(var(--h)*.41,25vw);position:relative;overflow:hidden;background:#0b2427 radial-gradient(circle at 70% 50%,#184649 0,#10363a 38%,#081e21 100%);color:#e8cf9b}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;z-index:0;height:var(--h)}
+.hero .kick{position:absolute;left:0;top:clamp(28px,4.4vw,56px);margin:0;color:#d9c391}
+.hero .kick a{color:inherit;border-color:rgba(232,207,155,.5)}
+.mj{position:absolute;right:2%;top:50%;width:calc(2*var(--r));height:calc(2*var(--r));margin-top:calc(-1*var(--r));border-radius:50%;background-size:cover;box-shadow:inset 0 0 0 1px rgba(255,240,205,.35);display:grid;place-items:center}
+.mj::before{content:"";position:absolute;z-index:-1;inset:calc(var(--r)*-.55);border-radius:50%;background:radial-gradient(closest-side,rgba(236,204,132,.26) 62%,rgba(236,204,132,.08) 81%,rgba(236,204,132,0))}
+.mj h1{position:relative;font-family:"zj",var(--serif);font-weight:400;font-size:calc(var(--r)*.485);line-height:1;letter-spacing:0;writing-mode:vertical-rl;color:#0c2629;white-space:nowrap}
+.mj span{position:absolute;left:calc(50% - var(--r)*.47);bottom:calc(var(--r)*.34);writing-mode:vertical-rl;font:400 calc(var(--r)*.052)/1.08 "zj",var(--serif);letter-spacing:.02em;background:#a63f22;color:#f3deaf;padding:.34em .26em;border-radius:2px}
+.vq{position:absolute;left:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:"zj",var(--serif);font-size:clamp(28px,3.1vw,46px);line-height:1.62;letter-spacing:.14em;color:#ecd6a5;margin-left:-.3em}
+.go{position:absolute;left:0;bottom:clamp(28px,4.4vw,56px);display:flex;flex-wrap:wrap;gap:12px}
+.go a{border:1px solid #d9b777;color:#f0ddb2;padding:9px 20px;font-size:15px;line-height:1.6;background:#0e2f32}
+.go a:first-child,.go a:hover,.go a:focus-visible{background:#e2c78b;color:#0c2629;border-color:#e2c78b}
 .sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .sec .in{display:flex;gap:0 30px;overflow-x:auto;scrollbar-width:none}
 .sec a{flex:none;border:0;border-bottom:2px solid transparent;color:var(--soft);font-size:15px;padding:12px 0 10px}
@@ -296,21 +276,32 @@ html{scroll-padding-top:70px}
 .cb{margin:clamp(48px,6vw,84px) 0 0;background:var(--w0);color:#dfe9dc;padding:22px clamp(18px,2.4vw,32px);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
 .cb h3{color:#FFFEF2;font-size:clamp(24px,2.6vw,32px);letter-spacing:.1em}
 .dt>.in>h2+.cb{margin-top:32px}
-.pt{display:grid;grid-template-columns:64px minmax(0,7fr) minmax(0,5fr);gap:0 24px;padding-top:clamp(36px,4.4vw,60px);position:relative}
+.pt{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 24px;padding-top:clamp(36px,4.4vw,60px);position:relative}
 .pt::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:1px;background:#b9c9b8}
 .pt>i{font-style:normal;position:relative;z-index:1;align-self:start;width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:var(--w2);color:#FFFEF2;font-family:var(--serif);font-size:20px}
 .pt h4{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(23px,2.3vw,28px);line-height:1.5;letter-spacing:.06em;color:var(--head)}
 .pt h4 small{font:14px/1.6 var(--sans);letter-spacing:.03em;color:var(--soft);margin-left:14px;white-space:nowrap}
 .rw .q,.pt .q,.lv,.lb a{text-wrap:balance}
 .pt .q{font-family:var(--serif);font-size:19px;line-height:1.7;color:var(--c);margin:4px 0 18px}
-.pt .bd{max-width:640px}
-.pt .bd p:not(.q)+p{margin-top:1.1em}
-.pt details{align-self:start;border-top:3px solid var(--w2);background:var(--sand);padding:12px 20px 14px;margin-left:clamp(0px,2vw,24px)}
-.pt summary{cursor:pointer;font-size:14px;color:var(--soft);padding:2px 0 8px}
-.pt details ol{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.65}
-.pt details li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 10px;border-top:1px solid var(--line);padding:8px 0}
-.pt details li a{border:0;color:var(--c);white-space:nowrap}
-.pt details li a:hover{text-decoration:underline;text-underline-offset:4px}
+.pt .bd{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 clamp(28px,4vw,60px)}
+.pt .tx{max-width:660px;padding-top:6px}
+.pt .tx a{border-bottom:1px solid rgba(176,86,47,.45)}.pt .tx a:hover{color:var(--c)}
+.pt details{margin-top:clamp(26px,3vw,38px)}
+.pt summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:14px;font-family:var(--serif);font-size:18px;letter-spacing:.08em;color:var(--head);padding:0 0 12px;border-bottom:2px solid var(--w2)}
+.pt summary::-webkit-details-marker{display:none}
+.pt summary small{font:14px/1.6 var(--sans);letter-spacing:.02em;color:var(--soft)}
+.pt summary::after{content:"收起";margin-left:auto;font:14px/1.6 var(--sans);letter-spacing:.02em;color:var(--soft)}
+.pt details:not([open]) summary::after{content:"展开"}
+.pt summary:hover::after{color:var(--c)}
+.pv{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--n),auto);gap:0 clamp(24px,3.4vw,48px)}
+.pv li{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:0 10px;border-bottom:1px solid var(--line)}
+.pv a{border:0}
+.pv .l{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:0 16px;padding:11px 0;min-height:64px;color:var(--head);font-family:var(--serif);font-size:17px;line-height:1.55;letter-spacing:.03em}
+.pv .l b{width:42px;height:42px;display:grid;place-items:center;background:var(--c);color:#FFFEF2;font:400 16px/1 var(--sans);letter-spacing:0;font-variant-numeric:tabular-nums}
+.pv .l span{text-wrap:pretty}
+.pv .l:hover,.pv .l:focus-visible{color:var(--c)}.pv .l:hover b,.pv .l:focus-visible b{background:var(--head)}
+.pv .y{height:28px;display:grid;place-items:center;background:var(--yb);color:var(--y);font-size:13px;letter-spacing:.06em}
+.pv .y:hover,.pv .y:focus-visible{background:var(--y);color:#FFFEF2}
 .lv{grid-column:2/-1;margin-top:clamp(26px,3vw,40px);position:relative;font-family:var(--serif);font-size:clamp(19px,1.9vw,23px);line-height:1.75;color:var(--w1);max-width:34em}
 .lv::before{content:"";position:absolute;left:-73px;top:.7em;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--w2)}
 .lv small{display:block;font:14px/1.7 var(--sans);color:var(--soft)}
@@ -318,13 +309,15 @@ html{scroll-padding-top:70px}
 
 @media(max-width:1180px){
 .rw{grid-template-columns:48px minmax(0,1fr);gap:0 14px}.rw .rt{grid-column:2;margin-top:16px}.rw>b{font-size:32px}
-.pt{grid-template-columns:52px minmax(0,1fr);gap:0 14px}.pt details{grid-column:2;margin:22px 0 0}.lv{grid-column:2}.lv::before{left:-50px}
+.pt{grid-template-columns:52px minmax(0,1fr);gap:0 14px}.lv{grid-column:2}.lv::before{left:-50px}
 }
-@media(max-width:1000px){.lb a{font-size:0;padding:4px 0 0 6px}.lb a b{font-size:18px}}
+@media(max-width:1000px){.pt .bd{grid-template-columns:minmax(0,1fr)}.pt .tx{padding:0}.lb a{font-size:0;padding:4px 0 0 6px}.lb a b{font-size:18px}}
 @media(max-width:760px){
-.vq{font-size:17px;letter-spacing:.2em;top:clamp(24px,5vw,64px);bottom:auto;line-height:1.8}
-.sky{padding-top:30px}.sky .kick{margin-bottom:128px;white-space:nowrap}
-.water p{left:0;right:auto;bottom:22px}.water a{padding:8px 16px}
+.hero{--h:auto;--r:min(41vw,190px)}
+.hero .in{padding:22px 0 26px}.hero .kick,.vq,.go,.mj{position:relative;inset:auto;transform:none;margin:0}
+.mj{margin:26px auto 30px}
+.vq{writing-mode:horizontal-tb;font-size:25px;line-height:1.55;letter-spacing:.12em;text-align:center}
+.go{margin-top:20px;justify-content:center}.go a{padding:8px 16px}
 .yy section{grid-template-columns:minmax(0,1fr);gap:16px}
 .st ul,.nt{grid-template-columns:minmax(0,1fr)}
 .c3{height:auto;grid-template-columns:60.5fr 32.5fr 7fr}.c3 a{font-size:16px;padding:8px 9px;min-height:64px}
@@ -336,11 +329,30 @@ html{scroll-padding-top:70px}
 .rw{grid-template-columns:38px minmax(0,1fr);gap:0 8px}.rw .rt{grid-column:1/-1}.rw>b{font-size:28px}
 .bx{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
 .pt{grid-template-columns:34px minmax(0,1fr);gap:0 12px}.pt>i{width:34px;height:34px;font-size:16px}.pt::before{left:16px}.lv::before{left:-35px}
-.pt h4 small{display:block;margin:0}.pt details{padding:10px 14px}
+.pt h4 small{display:block;margin:0}.pt details{grid-column:1/-1;position:relative;background:var(--bg)}
+.pv{display:block}.pv .l{font-size:16px;gap:0 13px}
 }
 '''
 
 JS = r'''
+{const h=document.querySelector('.hero'),c=h.querySelector('canvas'),x=c.getContext('2d'),mj=h.querySelector('.mj'),N=100,S=26;
+let W,H,cx,cy,R,tx,on=true,last=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2),b=h.getBoundingClientRect(),m=mj.getBoundingClientRect();W=b.width;H=b.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+R=m.width/2;cx=m.left-b.left+R;cy=m.top-b.top+R;
+tx=['.kick','.vq'].map(q=>{const e=h.querySelector(q).getBoundingClientRect();return[(e.left+e.right)/2-b.left,(e.top+e.bottom)/2-b.top,e.width/2+46,e.height/2+26]})};
+const f=(X,y,s)=>Math.sin(X*.0105+y*.021+s*.5)*Math.sin(X*.0037-y*.013+s*.23)*1.15+Math.sin(X*.019-y*.031-s*.37)*.42+Math.sin(X*.0061+y*.047+s*.31)*.5;
+// 一百条线，一卷一条：迎光的一面亮，靠近镜子的也亮，字底下淡下去
+const draw=s=>{x.clearRect(0,0,W,H);x.lineWidth=1.05;const gap=H*1.06/N,A=gap*2.6;
+for(let i=0;i<N;i++){const y=(i+.5)*gap-H*.03,g=x.createLinearGradient(0,0,W,0);
+for(let k=0;k<=S;k++){const X=k/S*W;let a=.3+Math.max(0,f(X+14,y,s)-f(X-14,y,s))*.75+.1*Math.sin(X*.004+y*.01);
+a*=1+.9*Math.exp(-Math.max(0,Math.hypot(X-cx,y-cy)-R)/(R*.4));
+for(const[u,v,p,q]of tx)a*=1-.82*Math.exp(-(((X-u)/p)**4+((y-v)/q)**4));
+a=Math.max(.04,Math.min(.95,a));g.addColorStop(k/S,`rgba(${222+a*20|0},${184+a*30|0},${118+a*50|0},${a.toFixed(3)})`)}
+x.strokeStyle=g;x.beginPath();for(let X=-6;X<=W+6;X+=6)x.lineTo(X,y+A*f(X,y,s));x.stroke()}};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tick=t=>{if(on&&!document.hidden&&t-last>40){last=t;draw(3+t/3800)}requestAnimationFrame(tick)};
+size();draw(3);new ResizeObserver(()=>{size();draw(3+last/3800)}).observe(h);
+new IntersectionObserver(e=>on=e[0].isIntersecting).observe(h);if(!still)requestAnimationFrame(tick)}
 {const cap=e=>{const a=e.target.closest('.bx a');if(!a)return;const c=a.closest('.rt').querySelector('.cap');c.textContent=a.closest('li').dataset.s};
 const back=e=>{const r=e.target.closest('.rt');if(!r||r.contains(e.relatedTarget))return;r.querySelector('.cap').textContent=''};
 for(const t of['mouseover','focusin'])document.addEventListener(t,cap);for(const t of['mouseout','focusout'])document.addEventListener(t,back);
@@ -403,10 +415,10 @@ def page():
     for i, (c, say, rng, pp) in enumerate(chaps, 1):
         det += f'<div class="cb" id="z{i}"><h3>{E(c)}</h3><p>{E(say)}　{E(rng)}</p></div>'
         for p in pp:
-            vs = ''.join(f'<li><a href="{lect(v)}">卷{cn(v)}</a><span>{E(s)}</span></li>' for v, s in p['vols'].items())
-            det += (f'<section class="pt{"" if p["left"] else " end"}" id="p{p["k"]}"><i>{cn(p["k"])}</i><div class="bd"><h4>{E(p["nm"])}<small>{E(p["rng"])}</small></h4>'
-                    f'<p class="q">{E(p["q"])}</p>{blocks(p["body"])}</div>'
-                    f'<details open><summary>每卷一句话</summary><ol>{vs}</ol></details>'
+            vs = ''.join(f'<li><a class="l" href="{lect(v)}" aria-label="卷{cn(v)}讲义：{E(t)}"><b>{v}</b><span>{E(t)}</span></a><a class="y" href="{yuan(v)}" aria-label="卷{cn(v)}原文">原文</a></li>' for v, t in p['vols'].items())
+            det += (f'<section class="pt{"" if p["left"] else " end"}" id="p{p["k"]}"><i>{cn(p["k"])}</i><div class="mn"><div class="bd"><div><h4>{E(p["nm"])}<small>{E(p["rng"])}</small></h4>'
+                    f'<p class="q">{E(p["q"])}</p></div><div class="tx">{link(blocks(p["body"]))}</div></div>'
+                    f'<details open><summary>每卷一句话<small>点哪一行，就读那一卷</small></summary><ol class="pv" style="--n:{(len(p["vols"]) + 1) // 2}">{vs}</ol></details></div>'
                     + (f'<p class="lv"><small>留下的疑问</small>{E(p["left"])}</p>' if p['left'] else '') + '</section>')
     lb = ''.join(f'<a href="#p{p["k"]}" title="{E(p["nm"])}，{E(p["rng"])}"><b>{cn(p["k"])}</b>{E(p["nm"])}</a>' for p in ps)
     cp = ''.join(f'<span>{E(c[0]) if i < 2 else "引证"}</span>' for i, c in enumerate(chaps))
@@ -416,13 +428,15 @@ def page():
 <title>宗镜录 · 茶边读经</title>
 <meta name="claude:search" content="《宗镜录》一百卷的引言和全书地图：三章、十部，一个疑问接着一个疑问。每一卷有讲义和原文，排成小方块，点开就读。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONT}
-<style>{RCSS}{CSS}.water i{{background-image:url({water()})}}</style></head>
+<style>{RCSS}{CSS}@font-face{{font-family:zj;src:url({zi()}) format("woff2");font-display:block}}.mj{{background-image:url({leaf()})}}</style></head>
 <body>
 <nav class="bar"><a class="nm" href="../index.html">茶边读经</a><a href="../zong.html">宗门</a><a href="../index.html#map">目录地图</a></nav>
-<header class="hero">
-<div class="g"><div class="in sky"><p class="kick"><a href="../zong.html">宗门</a> · 永明延寿 集 · 一百卷</p><h1>宗镜录</h1><p class="vq">举一心为宗<br>照万法如镜</p></div></div>
-<div class="g"><div class="in water"><i></i><p><a href="#yin">从引言读起</a><a href="#map">直接选一卷</a></p></div></div>
-</header>
+<header class="hero g"><canvas aria-hidden="true"></canvas><div class="in">
+<p class="kick"><a href="../zong.html">宗门</a> · 永明延寿 集 · 一百卷</p>
+<div class="mj"><h1 aria-label="宗镜录">宗鏡錄</h1><span aria-hidden="true">永明<br>延壽</span></div>
+<p class="vq" aria-label="举一心为宗，照万法如镜">舉一心為宗<br>照萬法如鏡</p>
+<p class="go"><a href="#yin">从引言读起</a><a href="#map">直接选一卷</a></p>
+</div></header>
 <nav class="sec g" aria-label="本页"><div class="in"><a href="#yin">引言</a><a href="#map">全书地图</a><a href="#qi">从哪里读起</a><a href="#xi">十部细讲</a></div></nav>
 <main>
 <div class="g yy" id="yin"><div class="in"><h2>引言</h2>{intro(doc, chaps)}</div></div>
