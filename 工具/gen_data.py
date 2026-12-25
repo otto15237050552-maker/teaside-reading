@@ -19,12 +19,14 @@ def tags(it):
 
 def station(it):
     h = it["href"]
+    yw = h if it["lect"] and h else None  # 有讲义总页的（宗镜录），点名字进总页，原文另给一个链接
+    h = it["lect"] or h
     ext = bool(h) and h.startswith("http")
     cls = "st on" if h and not ext else ("st cp" if it["copy"] else "st")
     name = (f'<a href="{E(h)}" rel="noopener">{E(it["t"])}</a><i class="ext">CBETA ↗</i>' if ext else
             f'<a href="{E(h)}">{E(it["t"])}</a><i class="now">可读</i>' if h else f'<b>{E(it["t"])}</b>')
     meta = " · ".join(x for x in (it["by"], it["n"]) if x)
-    lect = f' <a class="lk" href="{E(it["lect"])}">讲义可读 →</a>' if it["lect"] else ""
+    lect = f' <a class="lk" href="{E(yw)}">原文可读 →</a>' if yw else ""
     note = f'<small class="nt">{E(it["note"])}</small>' if it["note"] else ""
     return f'<li class="{cls}">{name}<small>{E(meta)}</small><span class="tgs">{tags(it)}{lect}</span>{note}</li>'
 
