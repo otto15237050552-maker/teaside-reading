@@ -91,6 +91,8 @@ ZCSS = r'''/* 祖师目录地图（12-25 重排）：一条线从上往下，七
 .z-p b{display:block;font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.03em}
 .z-p.b b{font-size:21px;font-weight:600}
 .z-p.b i{background:var(--c);color:#FFFEF2}
+/* 用户 12-25：“宗镜录”跟达磨一样大 */
+.zg .st>a[href*="zongjing"]{font-size:21px;font-weight:600;letter-spacing:.03em}
 a.z-p:hover b{color:var(--c);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 span.z-p b{color:#8a867b}
 .z-turn{height:12px;border-right:2px solid var(--c);border-bottom:2px solid var(--c)}
@@ -124,7 +126,7 @@ span.z-p b{color:#8a867b}
 .z-gg .z-p b{font-size:16px}
 @media(max-width:1000px){
  .z-p b{font-size:15.5px;letter-spacing:0;white-space:nowrap}
- .z-p.b b{font-size:17px}
+ .z-p.b b,.zg .st>a[href*="zongjing"]{font-size:17px}
  .z-fork{grid-template-columns:repeat(2,minmax(0,1fr))}
  .z-fork>div:nth-child(3){grid-column:1/-1;margin-top:18px}
  .z-hx{columns:2}
@@ -134,7 +136,7 @@ span.z-p b{color:#8a867b}
  .z-gs,.z-fork{grid-template-columns:minmax(0,1fr)}
  .z-fork{border-top:0;margin-left:6px}
  .z-p b{font-size:17px}
- .z-p.b b{font-size:20px}
+ .z-p.b b,.zg .st>a[href*="zongjing"]{font-size:20px}
  .z-fork>div+div{margin-top:20px}
  .z-row{border-left:2px solid var(--c);margin-left:6px}
  .r7{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
