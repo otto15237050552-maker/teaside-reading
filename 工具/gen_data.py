@@ -59,9 +59,9 @@ def J(t, h=None): return (t, h, "j")      # 讲义
 def Y(t, h=None): return (t, h, "y")      # 原典现代阅读
 G = ("指月录", None, "g")                   # 指月录公案（卷六以后，foss 里一人一篇）
 def Z(n, yw=False):
-    """《指月录》卷一到卷五里的这一位：讲他的第一讲；yw=True 再带上原文（小导读页里用）。"""
-    a, i, _ = ZR.BY[n]
-    w = [("指月录", f"a/{ZR.lec(i)}.html", "z")]
+    """《指月录》卷一到卷五里的这一位：讲他的第一讲（六祖从黄梅夜半算起）；yw=True 再带上原文（小导读页里用）。"""
+    a = ZR.BY[n][0]
+    w = [("指月录", f"a/{ZR.lec(ZR.first(n))}.html", "z")]
     return w + [("指月录原文", f"a/{ZR.yuan(a)}", "v")] if yw else w
 def ZL(i): return ("指月录", f"a/{ZR.lec(i)}.html", "z")  # 六祖门下几位，见于六祖章的某一讲
 def ren(v, a=1, b=99): return [n for k, n, _, _ in ZR.REN if k.startswith(f"o{v}-") and a <= int(k.split("-")[1]) <= b]

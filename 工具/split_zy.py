@@ -43,6 +43,9 @@ CSS = '''<style id="x-zy">
 .map .x-more{display:flex;flex-wrap:wrap;gap:10px 12px;margin:26px 0 0}
 .map .x-more a{color:var(--ink);text-decoration:none;border:1px solid var(--gold);border-radius:99px;padding:5px 16px;font-size:14.5px;line-height:1.6;background:var(--bg)}
 .map .x-more a:hover,.map .x-more a:focus-visible{color:var(--zhu);border-color:var(--zhu)}
+.rdiv .x-ren,.leg li .x-ls a.x-ren{display:inline-block;align-self:center;margin:0;padding:3px 13px;border:1px solid var(--zhu);border-radius:99px;font-size:14px;line-height:1.6;color:var(--zhu);text-decoration:none;white-space:nowrap}
+.leg li .x-ls a.x-ren{display:block;width:fit-content;margin:6px 0 2px;padding:1px 11px;font-size:13px}
+.rdiv .x-ren:hover,.leg li .x-ls a.x-ren:hover,.x-ren:focus-visible{background:var(--zhu);color:var(--bg)}
 .orig .x-one{border-top:1px solid var(--rule);padding:14px 0 6px}
 .orig .x-one>h3{margin:.4em 0 .2em;font-size:20px;line-height:1.5}
 .orig .x-one>h3 .x-lk{margin-left:14px;font-weight:400;font-size:14px;letter-spacing:0;color:var(--qing);white-space:nowrap}
@@ -123,6 +126,12 @@ def _pager(prev, nxt):
 
 
 LEC = {a: i for a, _, i, _ in ZR.REN}
+TAG = {i: (n, h) for n, (i, h) in ZR.CHU.items()}  # 第几讲 → 从这里出场的人
+
+
+def _tag(i):
+    """人名标签：某位祖师从这一讲出场，点进去是他的入口页"""
+    return f'<!--nav--><a class="x-ren" href="{TAG[i][1]}.html">{E(TAG[i][0])} · 从这里出场</a><!--/nav-->' if i in TAG else ''
 
 
 def _yl(n):
@@ -169,7 +178,7 @@ def split(s, P, book):
     # 课程地图：每一回底下列出本回各讲；地图下面加原文、随手查、合卷的入口
     for rd, ls in rounds:
         pat = re.compile(rf'(<li\b[^>]*><a href="#{rd[1]}">.*?</a>)(</li>)', re.S)
-        links = ''.join(f'<a href="#{i}">{E(lab[i])}</a>' for _, i, _ in ls)
+        links = ''.join(f'<a href="#{i}">{E(lab[i])}</a>' for _, i, _ in ls) + ''.join(_tag(int(i[1:])) for _, i, _ in ls)
         band, n = pat.subn(lambda x: f'{x.group(1)}<!--nav--><p class="x-ls">{links}</p><!--/nav-->{x.group(2)}', band, count=1)
         if not n:
             print(f'  {P}: 课程地图里找不到 {rd[1]}')
@@ -210,6 +219,7 @@ def split(s, P, book):
         elif u:
             rd, lec, first = u
             top = _relink(_mark(rd[2], {lec[1]}), m, pg).replace('class="rdiv"', 'class="rdiv x-top"', 1)
+            top = top.replace('</b>', '</b>' + _tag(int(lec[1][1:])), 1)
             top = top if first else f'<!--nav-->{top}<!--/nav-->'  # 本回第二讲起，页顶重复的回目不计字数
             body = side + f'<main>\n{top}\n{_relink(lec[2], m, pg)}\n<div class="x-pgw">{_yl(int(lec[1][1:]))}{pager}</div>\n</main>\n'
         else:
