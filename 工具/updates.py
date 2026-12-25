@@ -10,7 +10,21 @@ XD, BH, JY, DZ = "现代阅读", "AI 白话译文", "讲义", "现代阅读 + AI
 WD = "问题解答"
 CH = "AI 初稿"
 
+
+
+def cn(n):  # 1–100 → 一…一百
+    d = "零一二三四五六七八九"
+    t, u = divmod(n, 10)
+    return "一百" if n == 100 else d[n] if n < 10 else (d[t] if t > 1 else "") + "十" + (d[u] if u else "")
+
+
 UPDATES = [
+ dict(no=2, date="2026-12-25", title="《宗镜录》《大智度论》《指月录》讲义",
+      note="《宗镜录》一百卷，每卷一份；《大智度论》卷一到卷五十，另有卷一百；《指月录》卷一到卷五，七佛到马祖、石头，一百五十二讲。",
+      items=[(f"a/zongjing-{n:03d}.html", "宗镜录", f"卷{cn(n)}", "宗门", JY, CH, "a/zongjing.html") for n in range(1, 101)]
+      + [(f"a/zhiyue-juan{n}.html", "指月录", f"卷{cn(n)} · {t}", "宗门", JY, CH, "a/zhiyue.html")
+         for n, t in enumerate(("七佛 · 世尊", "应化圣贤", "西天祖师", "东土祖师", "南岳青原 · 马祖石头"), 1)]
+      + [(f"a/dazhidu-{n:03d}.html", "大智度论", f"卷{cn(n)}", "论 · 中观", JY, CH, "a/dazhidu.html") for n in [*range(1, 51), 100]]),
  dict(no=1, date="2026-12-14", title="首批讲义上线",
       note="按五时排进目录地图，点书名进去读。",
       items=[

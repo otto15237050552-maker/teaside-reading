@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宗镜录卷五十一细读</title>
+<meta name="claude:search" content="永明延寿《宗镜录》卷五十一的逐段带读，每段原文先说成白话，再一句一句讲：真妄和合才叫阿赖耶，《密严经》的长偈，十种阿赖耶识，没有第八识会怎样，玄奘在曲女城立的真唯识量，因明的宗、因、喻和各种过失，陈那写因明，末了讲回一心。附路线图、玄奘那条比量的牌子、十八界的格子和词语随手查。页面是晓月、绕月的星、云海和孤山。也可叫作宗镜录茶边细读、宗镜录卷第五十一讲义。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+<style>
+/* 黛绿的山，藕粉的天，天快亮了，大月亮还没有落。夜里是同一座山，月亮地。 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#101716);
+--ink:light-dark(#1f2a28,#e6ebe6);
+--ink2:light-dark(#55625f,#a3b1ac);
+--qing:light-dark(#2d5a55,#9fd0c4);
+--qing2:light-dark(#e9efe9,#182321);
+--jade:light-dark(#f4efe6,#1e211c);
+--line:light-dark(#cbd6cf,#2f3d3a);
+--zhu:light-dark(#a53a28,#f09a86);
+--gold:light-dark(#80591a,#e0b76f);
+--sky1:light-dark(#e9c9bf,#0b1216);
+--sky2:light-dark(#f6ebe2,#1b2f33);
+--m1:light-dark(#a9bfb9,#2b4645);
+--m2:light-dark(#7c9f98,#24403f);
+--m3:light-dark(#4a7069,#19302f);
+--m4:light-dark(#23413d,#0e1f20);
+--moon:light-dark(#fffaf0,#f7efd8);
+--star:light-dark(#fffdf6,#f3e6bd);
+--ringc:light-dark(rgba(255,252,244,.75),rgba(243,230,189,.28));
+--mist:light-dark(rgba(255,253,249,.96),rgba(158,190,186,.2))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "Noto Serif SC","Songti SC","STSong","SimSun",serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--qing);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--zhu)}
+:focus-visible{outline:2px solid var(--zhu);outline-offset:2px}
+.brush{font-family:"Zhi Mang Xing","Ma Shan Zheng","STKaiti","KaiTi",cursive;font-weight:400}
+.band{padding-block:clamp(30px,4vw,60px);padding-inline:max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2) 58%,var(--bg));min-height:clamp(620px,58vw,860px)}
+.hero svg{overflow:visible;position:absolute;inset:auto 0 0 0;width:100%;height:clamp(460px,52vw,830px)}
+.hero .txt{position:relative;padding:clamp(28px,4.4vw,64px) max(5vw,16px,calc((100vw - 1240px)/2)) 0}
+.hero h1{margin:0;font-size:clamp(80px,11.5vw,156px);line-height:.95;letter-spacing:.03em}
+.hero h1 small{display:block;font:600 clamp(18px,2vw,23px)/1.5 "Noto Serif SC",serif;letter-spacing:.2em;color:var(--qing);margin-top:.7em}
+.hero p{margin:.7em 0 0;max-width:25em}
+.cr path{fill:none;stroke:var(--m1);stroke-width:2;opacity:.35;stroke-linecap:round}
+.moon{fill:var(--moon)}
+.ring circle{fill:none;stroke:var(--ringc);stroke-width:1}
+.star circle,.far circle{fill:var(--star)}
+.far{opacity:.65}
+.orb{transform-origin:1010px 300px;animation:orb 420s linear infinite}
+.orb.o150{animation-duration:240s}.orb.o290{animation-duration:560s}.orb.o380{animation-duration:760s}
+@keyframes orb{to{transform:rotate(360deg)}}
+.tr{fill:none;stroke:var(--m4);stroke-width:5;stroke-linecap:round}
+.nd{fill:var(--m4)}
+.hut{fill:var(--m4)}
+.hut .ln{fill:none;stroke:var(--m4);stroke-width:3}
+.drift{animation:drift 56s ease-in-out infinite alternate}
+.drift.b{animation-duration:74s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-46px)}to{transform:translateX(46px)}}
+@media (prefers-reduced-motion:reduce){.drift,.orb{animation:none}}
+
+.map{background:var(--qing2)}
+h2.brush{margin:0 0 .25em;font-size:clamp(32px,3.6vw,44px);line-height:1.1}
+.map .sub{margin-top:0;margin-bottom:22px;color:var(--ink2);font-size:15.5px;line-height:1.85}
+.legs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 30px}
+.leg h3 .brush{margin-right:.45em;font-size:27px;line-height:1;color:var(--zhu);vertical-align:-.08em}
+.leg h3{margin:0;font-size:19px;line-height:1.4;color:var(--qing)}
+.leg>p{margin:.2em 0 .7em;font-size:15px;line-height:1.75;color:var(--ink2)}
+.leg ol{list-style:none;margin:0;padding:0}
+.leg li{border-top:1px solid var(--line)}
+.leg li>*{display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:.3em;padding:9px 0;font-size:15.5px;line-height:1.6;color:var(--ink);text-decoration:none}
+.leg li i{font-style:normal;color:var(--ink2);font-size:14px;line-height:1.8}
+.leg li a:hover{color:var(--zhu)}
+
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.nav .scroll{display:flex;gap:2px;padding:6px max(5vw,16px);scrollbar-width:thin}
+.nav a{flex:none;min-width:42px;min-height:44px;display:grid;place-items:center;padding:0 .7em;border-radius:22px;text-decoration:none;font-size:15px;color:var(--ink2);white-space:nowrap}
+.nav a:hover{background:var(--jade);color:var(--zhu)}
+
+main{padding:0 max(5vw,16px) 40px}
+.rdiv{max-width:46em;margin:76px auto 0;padding-top:26px;border-top:1px solid var(--line)}
+.rdiv p{margin:.7em 0 0;color:var(--ink2);line-height:1.9}
+.rdiv .brush{display:block;font-size:clamp(38px,5vw,56px);line-height:1.1;color:var(--qing)}
+.lec{max-width:46em;margin:0 auto;padding-top:46px}
+.lec>header{margin-bottom:26px}
+.kicker{margin:0;font-size:30px;color:var(--zhu);line-height:1.2}
+.lec h2,.lec h3,.leg h3,.leg span,.bai p,.lec>p{text-spacing-trim:trim-start}
+.lec h2{margin:.15em 0 .45em;font-size:clamp(31px,4.2vw,44px);line-height:1.15;font-weight:700;text-wrap:balance}
+.dek{margin:0;color:var(--ink2);font-size:16.5px;line-height:1.9}
+.lec h3{margin:2.3em 0 .7em;font-size:22px;line-height:1.45;font-weight:700}
+.lec h3 .n{color:var(--gold);margin-right:.65em}
+.lec p{margin:0 0 1.05em}
+strong{color:var(--qing);font-weight:700}
+.yuan{position:relative;margin:1.5em 0 1.6em;padding:26px 24px 14px;background:var(--qing2);border-radius:4px;border-block:1px solid var(--line);font-size:18px;line-height:2.05;letter-spacing:.03em}
+.yuan::before{content:"原文";position:absolute;top:-13px;left:20px;background:var(--zhu);color:#fff;font-size:13px;letter-spacing:.2em;padding:0 .5em 0 .7em;border-radius:3px;line-height:26px}
+:root[data-theme=dark] .yuan::before{color:#1b0f0b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .yuan::before{color:#1b0f0b}}
+.yuan.bi{background:transparent}
+.yuan.bi::before{content:"参看";background:var(--qing)}
+.yuan:has(+.bai){margin-bottom:0;border-bottom:0;border-radius:4px 4px 0 0}
+.bai{margin:0 0 1.6em;padding:12px 24px 14px;border:1px solid var(--qing2);border-top:0;border-radius:0 0 4px 4px;font-size:16.5px;line-height:1.9}
+.bai p{margin:0!important}
+.bai p::before{content:"白话";color:var(--zhu);font-weight:600;font-size:14px;letter-spacing:.12em;margin-right:.7em}
+.yuan p{margin:0 0 .55em}
+.yuan .v{margin-left:1.2em}
+.yuan .src{display:block;font-size:14px;color:var(--ink2);letter-spacing:0;margin:.1em 0 .5em}
+.box{margin:1.7em 0;padding:16px 20px;border-radius:10px;background:var(--jade);font-size:16px;line-height:1.9}
+.box>b:first-child{display:block;margin-bottom:.3em;font-size:15.5px;color:var(--qing)}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box ul{margin:.3em 0 0;padding-left:1.2em}
+.box.wai{margin-top:2.6em}
+.box.wai>b:first-child{color:var(--zhu)}
+.box.take{background:transparent;border:1px solid var(--line)}
+.q{font-size:19px;line-height:1.85;color:var(--qing);margin:1.4em 0 0!important}
+.yuan .d1{margin-left:1.4em}
+.yuan .d2{margin-left:2.8em}
+.yuan .v{margin:0 0 .1em 1.4em}
+.yuan .v.d2{margin-left:2.8em}
+.yuan.bi .v{margin-left:1.2em}
+.wen,.da{display:inline-grid;place-items:center;width:1.62em;height:1.62em;margin-right:.55em;border-radius:3px;font-size:.84em;line-height:1;letter-spacing:0;font-weight:600;vertical-align:.08em}
+.wen{border:1px solid var(--zhu);color:var(--zhu)}
+.wen{width:auto;min-width:1.62em;padding-inline:.26em;white-space:nowrap}
+.da{background:var(--qing);color:var(--bg)}
+.ct{color:var(--gold)}
+.pai{margin:1.8em 0 2em;padding:6px;border:1px solid var(--gold);border-radius:6px;background:var(--jade)}
+.pai>div{display:grid;grid-template-columns:2.6em minmax(0,1fr);align-items:center;padding:9px 16px 9px 8px;border-inline:1px solid var(--gold)}
+.pai>div:first-child{border-top:1px solid var(--gold);padding-top:14px}
+.pai>div:nth-child(3){border-bottom:1px solid var(--gold);padding-bottom:14px}
+.pai i{font-style:normal;font-size:15px;color:var(--ink2);text-align:center}
+.pai p{margin:0;font-size:clamp(20px,3.2vw,27px);line-height:1.5;letter-spacing:.06em}
+.pai b{font-weight:400;color:var(--ink2)}
+.pai.all b{color:var(--ink);font-weight:600}
+.pai b.on{font-weight:700;color:var(--zhu)}
+.pai figcaption,.jie figcaption{font-size:14.5px;line-height:1.75;color:var(--ink2)}
+.pai figcaption{padding:8px 10px 4px}
+.jie{margin:1.8em 0 2em}
+.jie .g{display:grid;grid-template-columns:2em repeat(6,minmax(0,1fr));gap:5px;align-items:stretch}
+.jie .g i{font-style:normal;color:var(--ink2);font-size:14.5px;display:grid;place-items:center}
+.jie .g span{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:4px;font-size:15.5px;line-height:1.2;color:var(--ink2);transition:background-color .25s,color .25s}
+.jie .g .in{background:var(--qing);border-color:var(--qing);color:var(--bg);font-weight:600}
+.jie figcaption{margin-top:10px;font-size:15.5px}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bt button{min-height:44px;padding:0 1em;font:inherit;font-size:15.5px;color:var(--qing);background:transparent;border:1px solid var(--qing);border-radius:22px;cursor:pointer}
+.bt button:hover{background:var(--qing2)}
+.bt button[aria-pressed=true]{background:var(--zhu);border-color:var(--zhu);color:var(--bg)}
+.lec ul,.lec ol{padding-left:1.3em;margin:0 0 1.05em}
+.lec li{margin-bottom:.45em}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.75;margin:1.4em 0}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--qing)}
+
+.words{background:var(--qing2)}
+.words h3{margin:1.5em auto .4em;font-size:17px;color:var(--gold)}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-block:0}
+.gloss div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.75}
+.gloss dt{font-weight:700;color:var(--qing)}
+.gloss dd{margin:0}
+footer{padding:24px max(5vw,16px) 40px;color:var(--ink2);font-size:14px;text-align:center;background:var(--sky1)}
+@media (max-width:1080px){.legs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.nav{position:static}html{scroll-padding-top:12px}}
+@media (max-width:640px){body{font-size:16.5px}.yuan{font-size:17px;padding:24px 16px 10px}.bai{padding-inline:16px;font-size:16px}.legs,.gloss{grid-template-columns:minmax(0,1fr)}.hero{min-height:690px}.hero svg{height:420px}}
+
+.stack th{white-space:nowrap}
+@media (max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7em}.stack td::before{content:attr(data-l);float:left;width:6.4em;margin-left:-7em;color:var(--ink2);font-size:14px}}
+@media (max-width:640px){.stack td[data-l=""]{padding-left:0;font-weight:600}.stack td[data-l=""]::before{display:none}}
+@media (max-width:640px){.yuan .d1{margin-left:.7em}.yuan .d2{margin-left:1.5em}.jie .g{grid-template-columns:1.5em repeat(6,minmax(0,1fr));gap:3px}.jie .g span{font-size:14px;min-height:44px}.pai>div{padding-inline:2px 10px}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<svg viewBox="0 0 1600 800" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m1);stop-opacity:0.9"/><stop offset="1" style="stop-color:var(--m1);stop-opacity:0"/></linearGradient><linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m2);stop-opacity:0.95"/><stop offset="1" style="stop-color:var(--m1);stop-opacity:0.1"/></linearGradient><linearGradient id="a3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m3);stop-opacity:1"/><stop offset="1" style="stop-color:var(--m2);stop-opacity:0.25"/></linearGradient><linearGradient id="a4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m4);stop-opacity:1"/><stop offset="1" style="stop-color:var(--m3);stop-opacity:0.7"/></linearGradient>
+<radialGradient id="mo"><stop offset="0" style="stop-color:var(--moon);stop-opacity:.85"/><stop offset=".45" style="stop-color:var(--moon);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--moon);stop-opacity:0"/></radialGradient>
+<radialGradient id="ms"><stop offset="0" style="stop-color:var(--mist)"/><stop offset=".55" style="stop-color:var(--mist);stop-opacity:.62"/><stop offset="1" style="stop-color:var(--mist);stop-opacity:0"/></radialGradient>
+<g id="cl"><ellipse rx="280" ry="26"/><ellipse cx="170" cy="-14" rx="180" ry="24"/><ellipse cx="-190" cy="8" rx="200" ry="20"/></g></defs>
+<g class="far"><circle cx="909" cy="232" r="0.9"/><circle cx="777" cy="77" r="1.2"/><circle cx="1145" cy="111" r="1.6"/><circle cx="753" cy="250" r="1.2"/><circle cx="260" cy="285" r="1.2"/><circle cx="1354" cy="25" r="1.2"/><circle cx="1125" cy="40" r="1.2"/><circle cx="1069" cy="296" r="0.9"/><circle cx="1092" cy="177" r="1.6"/><circle cx="962" cy="34" r="1.2"/><circle cx="881" cy="290" r="0.9"/><circle cx="1218" cy="317" r="1.2"/><circle cx="1168" cy="162" r="0.9"/><circle cx="1512" cy="260" r="1.6"/><circle cx="1011" cy="129" r="1.6"/><circle cx="129" cy="185" r="1.2"/><circle cx="650" cy="294" r="1.6"/><circle cx="1239" cy="246" r="0.9"/><circle cx="1149" cy="200" r="1.6"/><circle cx="623" cy="149" r="1.2"/><circle cx="320" cy="301" r="1.6"/><circle cx="884" cy="111" r="0.9"/><circle cx="630" cy="257" r="1.6"/><circle cx="43" cy="100" r="1.6"/><circle cx="882" cy="59" r="1.6"/><circle cx="1058" cy="276" r="1.2"/><circle cx="1205" cy="323" r="1.6"/><circle cx="916" cy="248" r="1.2"/><circle cx="801" cy="28" r="1.6"/><circle cx="1428" cy="162" r="0.9"/><circle cx="1425" cy="225" r="1.2"/><circle cx="1330" cy="217" r="1.2"/><circle cx="675" cy="225" r="1.6"/><circle cx="1358" cy="188" r="1.6"/><circle cx="957" cy="229" r="1.6"/><circle cx="1540" cy="323" r="1.2"/><circle cx="999" cy="330" r="0.9"/><circle cx="31" cy="87" r="1.2"/><circle cx="461" cy="231" r="1.2"/><circle cx="129" cy="220" r="1.6"/><circle cx="692" cy="45" r="1.6"/><circle cx="580" cy="36" r="1.2"/><circle cx="1567" cy="21" r="1.2"/><circle cx="945" cy="57" r="1.6"/><circle cx="1011" cy="293" r="1.6"/><circle cx="309" cy="198" r="1.2"/></g>
+<circle cx="1010" cy="300" r="330" fill="url(#mo)"/><g class="ring"><circle cx="1010" cy="300" r="150"/><circle cx="1010" cy="300" r="214"/><circle cx="1010" cy="300" r="290"/><circle cx="1010" cy="300" r="380"/></g><g class="star"><g class="orb o150"><circle cx="1016" cy="450" r="2.2"/><circle cx="869" cy="250" r="2.2"/><circle cx="1149" cy="245" r="2.8"/></g><g class="orb o214"><circle cx="1195" cy="193" r="2.8"/><circle cx="1140" cy="470" r="3.6"/><circle cx="909" cy="489" r="2.8"/><circle cx="801" cy="255" r="2.8"/><circle cx="964" cy="91" r="2.8"/></g><g class="orb o290"><circle cx="736" cy="395" r="2.2"/><circle cx="725" cy="249" r="2.8"/><circle cx="912" cy="27" r="3.6"/><circle cx="1274" cy="179" r="2.2"/><circle cx="1282" cy="401" r="2.8"/><circle cx="1055" cy="586" r="3.6"/></g><g class="orb o380"><circle cx="1090" cy="672" r="2.8"/><circle cx="770" cy="595" r="2.2"/><circle cx="656" cy="439" r="2.2"/><circle cx="720" cy="55" r="3.6"/><circle cx="943" cy="-74" r="3.6"/><circle cx="1089" cy="-72" r="3.6"/><circle cx="1389" cy="268" r="2.8"/><circle cx="1308" cy="536" r="3.6"/></g></g>
+<circle class="moon" cx="1010" cy="300" r="92"/>
+<path fill="url(#a1)" d="M-60 690L-60 458C26 458 26 531 111 531C206 531 206 464 300 464C394 464 394 501 488 501C561 501 561 473 634 473C716 473 716 536 797 536C854 536 854 451 912 451C976 451 976 521 1039 521C1117 521 1117 430 1195 430C1257 430 1257 511 1319 511C1412 511 1412 465 1506 465C1566 465 1566 531 1625 531L1625 690Z"/>
+<g class="drift" fill="url(#ms)"><use href="#cl" x="300" y="560"/><use href="#cl" x="1010" y="548"/></g>
+<path fill="url(#a2)" d="M-80 740L-80 525C-13 525 -13 601 54 601C118 601 118 528 181 528C249 528 249 572 317 572C382 572 382 533 447 533C523 533 523 568 599 568C656 568 656 509 713 509C790 509 790 592 867 592C914 592 914 550 961 550C1044 550 1044 591 1127 591C1196 591 1196 512 1266 512C1312 512 1312 586 1358 586C1406 586 1406 513 1453 513C1508 513 1508 566 1562 566C1626 566 1626 525 1689 525L1689 740Z"/>
+<path fill="url(#a4)" d="M1150 800C1180 700 1204 640 1236 590C1256 556 1262 510 1284 470C1300 440 1306 402 1326 372C1338 352 1352 346 1368 346H1436C1456 348 1466 362 1476 386C1490 424 1512 444 1528 482C1548 530 1580 560 1610 600L1660 660V820H1150Z"/>
+<g class="cr"><path d="M1330 384q-10 70-34 120M1372 352q-4 80-30 150q-20 60-30 120M1442 356q20 70 18 140q2 60 26 110M1412 350q12 90 0 170M1500 450q18 60 46 110"/></g>
+<g class="hut" transform="translate(1398 306)"><path d="M-50 4C-28 -8 -12 -22 0 -40C12 -22 28 -8 50 4C34 2 20 1 0 1C-20 1 -34 2 -50 4Z"/><path d="M-3 -40L0 -50L3 -40Z"/><path class="ln" d="M-30 2V40M30 2V40M-12 2V40M12 2V40M-40 41H40M-30 30H-12M12 30H30"/><path class="sit" d="M0 38C-9 38 -10 32 -5 28C-4 24 -3 21 0 21C3 21 4 24 5 28C10 32 9 38 0 38ZM0 20A3.6 3.6 0 1 1 .1 20Z"/></g><g transform="translate(1322 372) scale(0.78 0.78)"><path class="tr" d="M0 0C-4 -34 8 -58 2 -92C-2 -112 6 -126 12 -140"/><path class="tr" d="M3 -62C16 -70 26 -72 38 -84M4 -92C-8 -100 -18 -100 -28 -110"/><path class="nd" d="M-22 -142C-8 -157 29 -160 46 -144C26 -138 -5 -137 -22 -142Z"/><path class="nd" d="M8 -86C21 -98 56 -100 72 -88C53 -82 24 -81 8 -86Z"/><path class="nd" d="M-60 -110C-48 -122 -15 -124 0 -112C-18 -106 -45 -105 -60 -110Z"/><path class="nd" d="M-34 -120C-18 -132 26 -134 46 -122C22 -116 -14 -115 -34 -120Z"/><path class="nd" d="M-2 -104C8 -114 37 -116 50 -106C34 -100 11 -99 -2 -104Z"/></g><g transform="translate(1470 382) scale(-0.62 0.62)"><path class="tr" d="M0 0C-4 -34 8 -58 2 -92C-2 -112 6 -126 12 -140"/><path class="tr" d="M3 -62C16 -70 26 -72 38 -84M4 -92C-8 -100 -18 -100 -28 -110"/><path class="nd" d="M-22 -142C-8 -157 29 -160 46 -144C26 -138 -5 -137 -22 -142Z"/><path class="nd" d="M8 -86C21 -98 56 -100 72 -88C53 -82 24 -81 8 -86Z"/><path class="nd" d="M-60 -110C-48 -122 -15 -124 0 -112C-18 -106 -45 -105 -60 -110Z"/><path class="nd" d="M-34 -120C-18 -132 26 -134 46 -122C22 -116 -14 -115 -34 -120Z"/><path class="nd" d="M-2 -104C8 -114 37 -116 50 -106C34 -100 11 -99 -2 -104Z"/></g><g transform="translate(1258 560) scale(0.9 0.9)"><path class="tr" d="M0 0C-4 -34 8 -58 2 -92C-2 -112 6 -126 12 -140"/><path class="tr" d="M3 -62C16 -70 26 -72 38 -84M4 -92C-8 -100 -18 -100 -28 -110"/><path class="nd" d="M-22 -142C-8 -157 29 -160 46 -144C26 -138 -5 -137 -22 -142Z"/><path class="nd" d="M8 -86C21 -98 56 -100 72 -88C53 -82 24 -81 8 -86Z"/><path class="nd" d="M-60 -110C-48 -122 -15 -124 0 -112C-18 -106 -45 -105 -60 -110Z"/><path class="nd" d="M-34 -120C-18 -132 26 -134 46 -122C22 -116 -14 -115 -34 -120Z"/><path class="nd" d="M-2 -104C8 -114 37 -116 50 -106C34 -100 11 -99 -2 -104Z"/></g>
+<g class="drift b" fill="url(#ms)"><use href="#cl" x="1420" y="640"/><use href="#cl" x="640" y="650"/></g>
+<path fill="url(#a3)" d="M-80 820L-80 682C28 682 28 715 135 715C198 715 198 667 262 667C343 667 343 701 424 701C490 701 490 648 556 648C638 648 638 688 720 688C802 688 802 641 885 641C948 641 948 708 1012 708C1092 708 1092 663 1173 663C1270 663 1270 694 1366 694C1428 694 1428 676 1490 676C1580 676 1580 706 1669 706L1669 820Z"/>
+<g class="drift" fill="url(#ms)"><use href="#cl" x="180" y="724"/><use href="#cl" x="820" y="742"/><use href="#cl" x="1360" y="770"/></g>
+</svg>
+<div class="txt">
+<h1 class="brush">宗镜录<small>卷五十一 · 茶边细读</small></h1>
+<p>永明延寿的《宗镜录》，第五十一卷。原文一段一段往下走，先换成今天的话，再一句一句讲。前半卷问那个叫阿赖耶的识从哪里来，后半卷拆玄奘法师挂在曲女城的那块牌子。</p>
+</div>
+</header>
+<section class="band map" id="map">
+<h2 class="brush">路线图</h2>
+<p class="sub">照原文的次序分成八段，三十一讲。点哪一讲，就到哪一讲。</p>
+<div class="legs"><div class="leg"><h3><span class="brush">一</span>识是怎么来的</h3><p>延寿先从名字和样子说起，然后请《起信论》来讲，真的和妄的合在一处，才得了“阿赖耶”这个名字。末了换唯识家的《显扬论》，问它的因和果。</p><ol><li><a href="#l1"><i>一</i><span>名字和样子，从哪里起</span></a></li><li><a href="#l2"><i>二</i><span>真和妄合在一起，才叫阿赖耶</span></a></li><li><a href="#l3"><i>三</i><span>迷路的人，没有离开过方向</span></a></li><li><a href="#l4"><i>四</i><span>说一个不行，说两个也不行</span></a></li><li><a href="#l5"><i>五</i><span>它是果，也是因</span></a></li></ol></div><div class="leg"><h3><span class="brush">二</span>哪一个识不动</h3><p>有人问，这么多心识里头，哪一个靠得住。延寿抄了《密严经》一大段偈来答，又用《摄论》里一只喝奶的鹅，解开“灭的是谁”这个结。</p><ol><li><a href="#l6"><i>六</i><span>万法都在变，哪一个坚牢</span></a></li><li><a href="#l7"><i>七</i><span>佛和菩萨，都是它的名字</span></a></li><li><a href="#l8"><i>八</i><span>变戏法的砖瓦</span></a></li><li><a href="#l9"><i>九</i><span>流转，是看的人说的</span></a></li><li><a href="#l10"><i>十</i><span>水和奶，鹅分得开</span></a></li></ol></div><div class="leg"><h3><span class="brush">三</span>十个名字，缺它不成</h3><p>《释摩诃衍论》把阿赖耶分成十种，一种一种归到《起信论》的句子底下。然后《成唯识论》反过来问，要是没有这个识，会怎么样。</p><ol><li><a href="#l11"><i>十一</i><span>最黑的一面，最亮的一面</span></a></li><li><a href="#l12"><i>十二</i><span>楞伽王，和他的鬼神</span></a></li><li><a href="#l13"><i>十三</i><span>动一下，看一眼，世界就在那里</span></a></li><li><a href="#l14"><i>十四</i><span>珠子，和摸到珠子的手</span></a></li><li><a href="#l15"><i>十五</i><span>毛病也是圆满的，可是掉得了</span></a></li><li><a href="#l16"><i>十六</i><span>没有它，路就断了</span></a></li></ol></div><div class="leg"><h3><span class="brush">四</span>金牌上的一句话</h3><p>玄奘在曲女城立了一条论式，十八天没有人来驳。先学三支的规矩，再看主张里“真故”“极成”四个字，各挡住什么。</p><ol><li><a href="#l17"><i>十七</i><span>曲女城的那块牌子</span></a></li><li><a href="#l18"><i>十八</i><span>先说明白，站在哪里说话</span></a></li><li><a href="#l19"><i>十九</i><span>只拿两边都点头的来说</span></a></li><li><a href="#l20"><i>二十</i><span>零件要共认，结论要相争</span></a></li></ol></div><div class="leg"><h3><span class="brush">五</span>理由为什么是两截</h3><p>“初三摄，眼所不摄故”。把两截分开，各走一趟，看看单走哪一截，会掉进哪个坑里。</p><ol><li><a href="#l21"><i>二十一</i><span>少了“初三摄”，门外进来十五个</span></a></li><li><a href="#l22"><i>二十二</i><span>少了“眼所不摄”，门里还坐着一个</span></a></li><li><a href="#l23"><i>二十三</i><span>驳人的话，也要拿尺子量</span></a></li></ol></div><div class="leg"><h3><span class="brush">六</span>“自许”两个字，防什么</h3><p>牌子上有一处破绽，玄奘自己知道。对手会从字底下钻进来，他早早写好了两个字等着。</p><ol><li><a href="#l24"><i>二十四</i><span>字面上一层，字底下一层</span></a></li><li><a href="#l25"><i>二十五</i><span>对手把理由原样还了回来</span></a></li><li><a href="#l26"><i>二十六</i><span>请他方佛来作证</span></a></li><li><a href="#l27"><i>二十七</i><span>散场以后的五个问题</span></a></li></ol></div><div class="leg"><h3><span class="brush">七</span>谈心性的人，为什么讲因明</h3><p>延寿替读的人把这一问问了出来。回答里有陈那的事，有一个最小的例子，也有沩山和尚的两句话。</p><ol><li><a href="#l28"><i>二十八</i><span>木头要弹墨线</span></a></li><li><a href="#l29"><i>二十九</i><span>那一声弹指</span></a></li><li><a href="#l30"><i>三十</i><span>一句难听的话，常不常</span></a></li></ol></div><div class="leg"><h3><span class="brush">八</span>合上书</h3><p>最后一段没有问答，延寿自己开口，把整卷收成几句话。</p><ol><li><a href="#l31"><i>三十一</i><span>狂歇了，头本来就在</span></a></li></ol></div></div>
+</section>
+<nav class="nav" aria-label="各讲"><div class="scroll"><a href="#map">路线图</a><a href="#l1" aria-label="第一讲">一</a><a href="#l2" aria-label="第二讲">二</a><a href="#l3" aria-label="第三讲">三</a><a href="#l4" aria-label="第四讲">四</a><a href="#l5" aria-label="第五讲">五</a><a href="#l6" aria-label="第六讲">六</a><a href="#l7" aria-label="第七讲">七</a><a href="#l8" aria-label="第八讲">八</a><a href="#l9" aria-label="第九讲">九</a><a href="#l10" aria-label="第十讲">十</a><a href="#l11" aria-label="第十一讲">十一</a><a href="#l12" aria-label="第十二讲">十二</a><a href="#l13" aria-label="第十三讲">十三</a><a href="#l14" aria-label="第十四讲">十四</a><a href="#l15" aria-label="第十五讲">十五</a><a href="#l16" aria-label="第十六讲">十六</a><a href="#l17" aria-label="第十七讲">十七</a><a href="#l18" aria-label="第十八讲">十八</a><a href="#l19" aria-label="第十九讲">十九</a><a href="#l20" aria-label="第二十讲">二十</a><a href="#l21" aria-label="第二十一讲">二十一</a><a href="#l22" aria-label="第二十二讲">二十二</a><a href="#l23" aria-label="第二十三讲">二十三</a><a href="#l24" aria-label="第二十四讲">二十四</a><a href="#l25" aria-label="第二十五讲">二十五</a><a href="#l26" aria-label="第二十六讲">二十六</a><a href="#l27" aria-label="第二十七讲">二十七</a><a href="#l28" aria-label="第二十八讲">二十八</a><a href="#l29" aria-label="第二十九讲">二十九</a><a href="#l30" aria-label="第三十讲">三十</a><a href="#l31" aria-label="第三十一讲">三十一</a><a href="#close">合书</a><a href="#words">随手查</a></div></nav>
+<main>
+<section class="lec" id="open">
+<header><p class="kicker brush">开场</p><h2>读之前，先认认路</h2></header>
+<p>这一卷原文，八千二百来个字。前半卷讲心，后半卷讲理。前半卷问，那个叫阿赖耶的识，是怎么来的，有几个名字，少了它行不行；后半卷，玄奘法师在印度挂出一块牌子，十几个字，延寿引着旧注，把它一个字一个字拆开。</p>
+<p>写这部书的人是永明延寿，五代末、宋初的禅师，法眼宗的人，在杭州永明寺，就是后来的净慈寺。《宗镜录》一百卷，把各家经论请到一处，给“一心”两个字作证。所以读的时候，先要看清楚，<strong>这会儿是谁在说话</strong>：</p>
+<table class="stack"><thead><tr><th>在哪几讲</th><th>说话的是</th><th>他是谁</th></tr></thead><tbody><tr><td data-l="在哪几讲">一</td><td data-l="说话的是">延寿自己</td><td data-l="他是谁">开头一段，讲名字和样子</td></tr><tr><td data-l="在哪几讲">二到四</td><td data-l="说话的是">《起信论》，古德</td><td data-l="他是谁">讲真和妄合在一起的那部论。古德多半是新罗的元晓</td></tr><tr><td data-l="在哪几讲">五</td><td data-l="说话的是">《显扬圣教论》</td><td data-l="他是谁">无著菩萨造，唯识家的话</td></tr><tr><td data-l="在哪几讲">六到十</td><td data-l="说话的是">《密严经》《摄大乘论》</td><td data-l="他是谁">一首长偈，和一只会喝奶的鹅</td></tr><tr><td data-l="在哪几讲">十一到十五</td><td data-l="说话的是">《释摩诃衍论》</td><td data-l="他是谁">解释《起信论》的书，把阿赖耶分成十种</td></tr><tr><td data-l="在哪几讲">十六</td><td data-l="说话的是">《成唯识论》</td><td data-l="他是谁">讲没有这个识会怎么样</td></tr><tr><td data-l="在哪几讲">十七到二十七</td><td data-l="说话的是">《因明疏》，《百法钞》等旧钞</td><td data-l="他是谁">窥基和后来注家的话，拆那块金牌</td></tr><tr><td data-l="在哪几讲">二十八到三十</td><td data-l="说话的是">延寿，慈恩大师窥基，《瑜伽论》</td><td data-l="他是谁">为什么讲因明，陈那的事</td></tr><tr><td data-l="在哪几讲">三十一</td><td data-l="说话的是">延寿自己</td><td data-l="他是谁">合上书的一段</td></tr></tbody></table>
+<p>这几家口气不一样。《起信论》说阿赖耶是真妄合成的，《密严经》说它的体清净，唯识家说它是业感来的，不善不恶。看到前后对不上，先别着急，看看是谁在说，说的是哪一面。</p>
+<p>讲法很简单。<strong>原文一段一段往下走，一句不漏。</strong>盖着“原文”红印的，是原文，原样照抄；紧跟在下面写着“白话”的，是把它换成今天的话；再下面，一句一句细讲。原文里问的人、答的人，各盖了一方小印。经论里引来的话，往里头缩了一格。</p>
+<p>第十七讲到第二十七讲，讲因明，是印度人辩论用的规矩，名目多，绕弯也多。读之前记住两样就够了，<strong>他要护着的那句话是，你看见的颜色，没有离开你这个看；他用的办法是，先把两边都认的找出来</strong>。绕晕了，就回到这两句。要是实在不想绕，也可以从第十六讲，跳到第二十八讲，以后再回来，一点也不耽误。</p>
+<p>每一讲末了，有一处最容易读歪的地方，有几句带得走的话，还有一个问题，留给你喝茶的时候想。词语忘了，拉到页尾“随手查”。</p>
+<p>水开了，就从延寿的头一句讲起。</p>
+</section>
+<div class="rdiv" id="r1"><span class="brush">第一段　识是怎么来的</span><p>延寿先从名字和样子说起，然后请《起信论》来讲，真的和妄的合在一处，才得了“阿赖耶”这个名字。末了换唯识家的《显扬论》，问它的因和果。</p></div><section class="lec" id="l1"><header><p class="kicker brush">第一讲</p><h2>名字和样子，从哪里起</h2><p class="dek">开卷第一段。先有样子，后有名字，两样都从心来，离了心，两样都没有。</p></header>
+<div class="yuan"><p>夫因相立名，因名显相。名已广辩，识相如何？</p><p><b class="da">答</b>诠表呼召，目之为名；行状可观，号之曰相。</p></div>
+<div class="bai"><p>名字，是照着样子起的；样子，又靠着名字才说得清楚。各个识的名字，前面已经讲了许多，那么它们的样子呢？答：拿来表达、拿来叫唤的，叫作“名”；它怎么活动，有个情形可以看见的，叫作“相”。</p></div>
+<p>前面几卷，延寿讲的多是第八识叫什么，有多少个名字。到了这一卷开头，他换了一问，名字够多了，样子呢？</p>
+<p>“诠表呼召”，诠表是说明白，呼召是叫唤。名字就管这两件事，一叫，你知道我说的是哪一个。“行状可观”，行状是活动的情形。识没有长短方圆，你看不见它，可是它做起事来有个情形，这情形可以观察。所以这里说的“相”，问的是<strong>它平时怎么活动</strong>。</p>
+<p>名和相是互相扶着的。没有样子，名字安不上去；没有名字，样子说不出来。有个人天天从你门口过，你说不出他是谁，等人告诉你他叫什么，你再看见他，才把前后几回连成一个人。</p>
+<div class="yuan"><p>第六分别事识是名，取境染心是相。</p><p>第七现识是名，无明熏妄心是相。</p><p>第八藏识是名，心清净是相。</p><p>第九真识是名，体性不改是相。</p></div>
+<div class="bai"><p>第六识，名字叫“分别事识”，样子是取着境界、把心染了。第七识，名字叫“现识”，样子是无明熏着那个妄心。第八识，名字叫“藏识”，样子是心本来清净。第九识，名字叫“真识”，样子是体性始终不改。</p></div>
+<p>一口气说了四个。先列出来看：</p>
+<table class="stack"><thead><tr><th>识</th><th>名</th><th>相</th></tr></thead><tbody><tr><td data-l="识">第六</td><td data-l="名">分别事识，事事都要分辨</td><td data-l="相">取境染心，抓住境界，心就沾上了</td></tr><tr><td data-l="识">第七</td><td data-l="名">现识</td><td data-l="相">无明熏妄心，糊里糊涂地被熏着</td></tr><tr><td data-l="识">第八</td><td data-l="名">藏识，什么都存在这里</td><td data-l="相">心清净</td></tr><tr><td data-l="识">第九</td><td data-l="名">真识</td><td data-l="相">体性不改</td></tr></tbody></table>
+<p><strong>第六识</strong>离咱们最近。你在街上看见一双鞋，好看，多少钱，去年那双还没有穿坏，这一串都是它。“取境染心”四个字，前两个字是动作，后两个字是后果。它伸手去取，取到了，手上就有了颜色。</p>
+<p><strong>第七识</strong>这一行，说法跟平常不大一样。唯识宗讲第七识，叫末那，专门认第八识当“我”。这里叫它“现识”，说它是无明在熏，心在妄动。这几个名字，是从《楞伽经》来的：</p>
+<div class="yuan bi"><p>略说有三种识，广说有八相。何等为三？谓真识、现识，及分别事识。</p><span class="src">四卷本《楞伽经》</span></div>
+<p>《楞伽经》说三种，延寿把它们配到第六、第七、第九上，再加一个藏识，凑成四个。</p>
+<p><strong>第八识</strong>的相，写的是“心清净”。照唯识宗，第八识存着染的净的一切种子，本身不算善也不算恶。延寿这里跟着《密严经》《起信论》一路，看的是它的底子，底子是干净的。第六讲往后，《密严经》会反复说这一句，“藏识体清净”。</p>
+<p><strong>第九识</strong>，唯识宗不立，他们数到八就够了。有另一家，把第八识清净的那一面单独提出来，叫第九。它的相只有四个字，<strong>体性不改</strong>。前面三个都在动，都在被熏，这一个从来没有变过样子。</p>
+<p>你把这四行从上往下看，手越伸越短。最上头那个，整天往外抓；最底下那个，什么也没有抓。说的都是你这一颗心，没有四个人。</p>
+<div class="yuan"><p>斯皆是无名之名、无相之相。何者？以名相不出心境故。</p></div>
+<div class="bai"><p>这些，都是“没有名字的名字”，“没有样子的样子”。为什么呢？因为名和相，跑不出心和境。</p></div>
+<p>刚把四行排得整整齐齐，延寿自己来了一句，都是无名之名，无相之相。这不是把前面的话收回去吗？</p>
+<p>他是怕你把名字当成了东西。听见“第八识”三个字，心里马上摆出一个仓库来，第九识呢，大概是仓库下面的一间密室。名字一安，人就照着名字去找，找着找着，就找出四样东西来了。</p>
+<p>僧肇有两句话，说得最清楚：</p>
+<div class="yuan bi"><p>物无当名之实，名无得物之功。</p><span class="src">僧肇《不真空论》</span></div>
+<p>东西身上，没有一处跟这个名字正好对得上；名字也没有本事，把那个东西叫到手里来。你念一百遍“水”，嘴还是干的。</p>
+<p>“名相不出心境”，这一句是理由。叫的人是心，被叫的是境，名字和样子就在这两头中间来来去去。离开了心和境，单拿出一个“名”来，你找不着它。所以他接下来就不谈名相了，去谈心和境。</p>
+<div class="yuan"><p>是以心无自性，因境而生；境无自性，因心而有。则张心无心外之境，张境无境外之心。</p></div>
+<div class="bai"><p>所以，心没有自己的本性，它靠着境才生起来；境也没有自己的本性，它靠着心才有。这样，你把心张开来看，心外头没有境；把境张开来看，境外头也没有心。</p></div>
+<p>“自性”，是不靠别人、自己就站得住的那么一个本性。心有没有？你试一试，不对着什么，光起一个心，能不能起？想，总得想着个什么；听，总得听着个什么。没有那个“什么”，这个心就起不来。<strong>心是靠着境站起来的。</strong></p>
+<p>那么境呢？同一碗汤，头一口你在想事情，咽下去了，咸淡说不出来；第二口回过神，才知道是咸的。汤没有换，那个“咸”，要心到了才有。<strong>境是靠着心站起来的。</strong></p>
+<p>后面两个“张”字用得好，张是撑开。把心这一边撑到最大，天下所有的境都在里头，外头再没有剩下一点。把境这一边撑到最大，所有的心也都在里头，外头也没有剩下一点。所以你要说一切是心，行；要说一切是境，也行。只有一样不行，说这边是心，那边是境，中间隔着一道墙。</p>
+<p>三祖《信心铭》里有四句，跟这一段几乎是一个模子：</p>
+<div class="yuan bi"><p class="v">境由能境，能由境能。</p><p class="v">欲知两段，元是一空。</p><span class="src">僧璨《信心铭》</span></div>
+<p>“能”是能看能想的心。境因为有心才成了境，心因为有境才成了心。你要问这两截的底细，本来是一个空。</p>
+<div class="yuan"><p>若互夺两亡，心境俱泯；若相资并立，心境宛然。此乃无性而空，空而不空；</p><p>无性而有，有而不有。不有之有，有显一如；不空之空，空成万德。可谓摧万有于性空，荡一无于毕竟矣。</p></div>
+<div class="bai"><p>要是让它们互相夺，两头就都没有了，心和境一齐不见。要是让它们互相帮，两头又都立起来，心和境清清楚楚。所以，因为没有自性，说它是空，可是空而不空；也因为没有自性，说它有，可是有而不有。不有的那个“有”，它现出来，显的是一如；不空的那个“空”，它空着，成就了万种功德。这真可以说，在本性空这里，把“万有”推倒了；在究竟的地方，又把那个“一无”也扫掉了。</p></div>
+<p>两样靠着的东西，有两种看法。</p>
+<p>一种叫<strong>互夺</strong>。心靠境，那心自己就没有；境靠心，那境自己也没有。两边都说“我没有本钱，我靠他”，一查账，两边都是空的。心境俱泯，泯是不见了。</p>
+<p>一种叫<strong>相资</strong>，资是帮。还是这两边，你扶着我，我扶着你，就都站住了。心境宛然，宛然是清清楚楚的样子。两根竹竿，单立哪一根都倒，斜着靠在一起，就搭成一个架子，能晾衣裳。你说这个架子有没有？衣裳晾着呢。你说架子在哪一根竹竿上？哪一根上都没有。</p>
+<p>要紧的是，夺和帮，是<strong>同一件事的两面</strong>，不用换一个时候，也不用换一个地方。所以他说“无性而空，空而不空；无性而有，有而不有”，两句开头都是“无性”。没有自性，所以是空；也正因为没有自性，才靠得上别人，才现得出来。</p>
+<p>“不有之有，有显一如”，它的有，既然没有各自的底子，你的有跟我的有就隔不开，现出来的千样万样，显的是同一个。“不空之空，空成万德”，它的空，既然没有空成一片死地，就生得出东西，慈悲、忍耐、布施，样样都从这里成就。一个死空，是做不出一件好事来的。</p>
+<p>末了两句，是给两种人的。有一种人，把眼前的一切看得实实在在，丢了一样，像割一块肉。对他说“摧万有于性空”。还有一种人，听懂了空，什么都不在乎了，说反正都是假的。对他说“荡一无于毕竟”，<strong>连你抱着的那个“没有”，也一齐扫掉</strong>。</p>
+<div class="yuan"><p><span class="ct">又《唯识枢要》云：</span></p><p class="d1">“起自心相”之言有二解：</p><p class="d1">一云，即影像相。</p><p class="d1">二云，即所执相。虽无实体，当情现故。</p><p class="d1">诸说心相，皆准应知。</p><p><span class="ct">释曰：</span>影像相者，万法是心之影像；所执相者，诸境无体，随执而生。因自心生，还与心为相。</p></div>
+<div class="bai"><p>《唯识枢要》又说：“起自心相”这句话，有两种解释。一种说，是影像相。一种说，是所执相，它虽然没有实体，当下在心里却现得出来。凡是讲到“心相”的地方，都照这样去理解。解释一下：影像相，是说万法是心的影像。所执相，是说种种境界没有自体，是跟着执着生出来的。它们既是从自己心里生的，又回过头来，做了这颗心的“相”。</p></div>
+<p>《唯识枢要》是窥基写的，全名《成唯识论掌中枢要》。他在解一句话，“起自心相”，心生起来，对着的是自己心里的相。这个相是什么相？</p>
+<p>一种叫<strong>影像相</strong>。你看见一张脸，眼里心里映出一个像来，这个像是心现的。它有因有缘，像是镜子里的影子，算是有。</p>
+<p>一种叫<strong>所执相</strong>。你看见那张脸板着，心里认定，“他瞧不起我”。脸是映出来的，“瞧不起我”这四个字，脸上没有写，是你自己加的。它没有实体，可是“当情现故”，当下在你心里，它就是现得出来，而且比那张脸还清楚。</p>
+<p>延寿的话，要看最后一句，“因自心生，还与心为相”。生它的是这颗心，被它挡在面前的，也是这颗心。<strong>自己画了一个，又站在它对面，跟它过不去。</strong> 你昨天夜里为一件事睡不着，翻过来翻过去对着的那个样子，有多少是那件事，有多少是后来画上去的？</p>
+<div class="box wai"><b>这里最容易读歪</b><p>看到“心外无境”，有人就说，那我不想它，它就不在了。原文说的是互相靠着，心没有境也起不来。把境抹掉，单留一个心，这颗心也留不住。</p><p>也有人看到四个识，就去找最底下那个“真识”，要把上面三个丢掉。四行说的是一颗心，延寿紧跟着就说，这都是无名之名。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>名是拿来叫的，相是它怎么活动。四个识，手一个比一个伸得短，说的是同一颗心。</li><li>心靠着境起，境靠着心有。互相夺，两边都空；互相帮，两边都在。</li><li>心里现的相有两种：映出来的影像，和自己加上去的执着。</li></ul></div>
+<p class="q">停一下，想一想：今天有没有一张脸，你在上头多写了几个字？</p>
+</section><section class="lec" id="l2"><header><p class="kicker brush">第二讲</p><h2>真和妄合在一起，才叫阿赖耶</h2><p class="dek">《起信论》给它下的定义，还有觉、本觉、始觉这几个词。</p></header>
+<div class="yuan"><p><b class="wen">问</b>阿赖耶识，因何得名？为复自体而生？为复和合而有？</p><p><b class="da">答</b>若言自生，是自生痴；若言他生，是他性痴；若言和合而生，是共性痴；若言离自他生，是无因痴。</p></div>
+<div class="bai"><p>问：阿赖耶识，这个名字是怎么来的？是它自己生出来的，还是几样东西合起来才有的？答：你要是说自己生自己，那是“自生痴”；说是别的东西生的，是“他性痴”；说是自己和别的合起来生的，是“共性痴”；说既不靠自己也不靠别的，就这么生出来，是“无因痴”。</p></div>
+<p>问的人给了两个选项，自体而生，和合而有。延寿一个也没有选，倒把路一条一条堵上了，四条，后头都挂着一个“痴”字。</p>
+<p>这四条，是龙树《中论》里的老办法：</p>
+<div class="yuan bi"><p class="v">诸法不自生，亦不从他生，</p><p class="v">不共不无因，是故知无生。</p><span class="src">龙树《中论》</span></div>
+<p>一条一条看。<strong>自己生自己</strong>，它要是已经有了，还生什么？要是还没有，拿什么来生？<strong>别的来生</strong>，别的跟它既然是两回事，凭什么生出来的是它，不是另外一样？<strong>两个合起来生</strong>，自己不能生，别的也不能生，两个“不能”加在一起，怎么就能了？<strong>什么也不靠</strong>，那就该随时随地冒出来，用不着等。</p>
+<p>为什么叫痴？你问一样东西从哪里来，心里先认定了有这么“一个东西”。认定在先，后面怎么答都是错的。这四个“痴”，<strong>堵的是那一份认定</strong>。</p>
+<div class="yuan"><p>今依世谛悉檀方便而说。如法性与无明合而生一切法，似眠心与梦合，见一切境界之事。此根本识，从生灭门建立，因真妄和合得名。</p></div>
+<div class="bai"><p>现在照世间的道理，方便来说一说。譬如法性和无明合在一起，生出一切法来，就像睡着的心跟梦合在一起，看见种种境界和事情。这个根本识，是从“生灭门”里建立的，因为真和妄合在一起，才得了这个名字。</p></div>
+<p>四条路都堵上了，那还说不说？说。“世谛悉檀”，悉檀是梵语，意思是成就，讲法的一种方式，能叫人成就的。世谛悉檀，就是顺着世间人听得懂的话来讲。先把话说在前头，下面是方便，你别又拿它当成“真有一个东西生出来”。</p>
+<p>比方打得很贴，<strong>睡着的心，和梦</strong>。你昨夜做梦，梦见迟到了，满街找鞋。这一条街是谁生的？说是心生的，心醒着的时候，怎么没有这条街？说是梦生的，离开你这个睡着的人，梦在哪里？说是心和梦合起来生的，可梦本来就是心在做，哪有两个东西来合？可是你确实在街上跑，跑得一身汗。</p>
+<p>所以他说的“合”，要这样听，<strong>没有两样东西走到一处，只是一颗心，睡着了</strong>。法性是心，无明是睡。阿赖耶识，就是给“睡着的心”起的名字。</p>
+<p>“从生灭门建立”，这句话要往下看《起信论》才明白。《起信论》说，一颗心开两扇门，一扇叫真如门，讲它不变的那一面；一扇叫生灭门，讲它有生有灭、迷了又悟的这一面。阿赖耶识，是第二扇门里的名字。</p>
+<div class="yuan"><p><span class="ct">《起信论》云：</span></p><p class="d1">心生灭门者，谓依如来藏有生灭心转，不生灭与生灭和合，非一非异，名阿赖耶识。</p></div>
+<div class="bai"><p>《起信论》说：心生灭这一门，是说依着如来藏，有了生灭的心在转；不生灭的，跟生灭的，合在一起，不是一个，也不是两个，这就叫阿赖耶识。</p></div>
+<p>这里引的《起信论》，是唐朝实叉难陀重译的本子，跟平常读的真谛译本，字句有些出入，意思一样。</p>
+<p>“如来藏”，藏是藏在里头。人人心里都藏着一个跟佛一样的本心，只是盖住了。“依如来藏有生灭心转”，水要有底，浪才翻得起来。<strong>这些起起落落的念头，底下靠着的，就是那个不起不落的。</strong></p>
+<p>“不生灭与生灭和合，非一非异”，这是阿赖耶识的定义，整个儿就是这一句。一头是从来没有生灭过的，一头是一刻不停在生灭的，两头合起来的那一个，叫阿赖耶。怎么叫不是一个，又不是两个？这句话后面有古人专门来解，第三讲、第四讲就讲它。先放着。</p>
+<div class="yuan"><p class="d1">此识有二种义，谓能摄一切法，能生一切法。复有二种义：一者觉义，二者不觉义。</p></div>
+<div class="bai"><p>这个识有两种意思，就是它能装下一切法，能生出一切法。它又有两种意思，一是“觉”，二是“不觉”。</p></div>
+<p>“能摄”，是装得下；“能生”，是拿得出。你一辈子见过的、想过的、怕过的，都在里头，这是摄；忽然一个念头冒上来，一场梦做起来，一个世界摆在眼前，是从里头出来的，这是生。</p>
+<p>凭什么它什么都能摄、什么都能生？因为它里头两样都有，有觉，也有不觉。只有觉，生不出烦恼来；只有不觉，生不出成佛来。<strong>它一头连着凡夫，一头连着佛，就是这么一个识。</strong></p>
+<div class="yuan"><p class="d1">言觉义者，谓心第一义性，离一切妄念相。离一切妄念相故，等虚空界，无所不遍，法界一相，即是一切如来平等法身。依此法身，说一切如来为本觉。以待始觉，立为本觉；然始觉时，即是本觉，无别觉起。</p></div>
+<div class="bai"><p>说“觉”，是说心的第一义的本性，离开了一切妄念的样子。因为离开了妄念的样子，它就跟虚空一样，没有不到的地方，整个法界只是一个相，这就是一切如来平等的法身。依着这个法身，说一切如来都是“本觉”。这个本觉，是对着“始觉”立的名；可是始觉的时候，就是本觉，并没有另外一个觉生出来。</p></div>
+<p>一句一句看。</p>
+<p>“离一切妄念相”，离字最容易听错。听着像是有个干净地方，要把妄念赶走，才到得了。原文说的是<strong>它的本性</strong>，本性向来就是离的。天上起了云，天有没有被云染上？云来云去，天从来没有跟云粘在一块儿过。</p>
+<p>“等虚空界，无所不遍”，等是一样。念头有大小，有远近，想着家里，就不在这里。那个知道自己在想的，没有大小，也没有哪里它不到。“法界一相”，到了这里，你的我的，好的坏的，分不出两个相来。佛在这里，众生也在这里，所以叫“平等法身”。</p>
+<p>接着出来两个词，是《起信论》的一双筷子。<strong>本觉</strong>，本来就有的觉。<strong>始觉</strong>，今天才开始的觉。</p>
+<p>为什么本来就有，还要一个“始”？因为你睡着了。睡着的人醒过来，说我醒了，这是始。可是醒过来用的那双眼睛，是昨天那双，不是今天早上新长的。“始觉时，即是本觉，无别觉起”，<strong>你费了多少力气找回来的，是你从来没有丢过的那一个</strong>。</p>
+<p>六祖当年听五祖讲《金刚经》，一下子明白了，说出来的头一句话，是“何期自性，本自清净”。何期，是哪里想得到。哪里想得到它本来就在，用不着我来做一个。</p>
+<div class="yuan"><p class="d1">立始觉者，谓依本觉有不觉，依不觉说有始觉。又以觉心原故，名究竟觉；不觉心原故，非究竟觉。</p></div>
+<div class="bai"><p>为什么又立一个“始觉”呢？因为依着本觉，有了不觉；依着不觉，才说有始觉。又因为觉到了心的源头，叫究竟觉；没有觉到心的源头，就不是究竟觉。</p></div>
+<p>这几个名字，像绕圈子，画出来就很简单：</p>
+<table class="stack"><thead><tr><th>走到哪里</th><th>名字</th><th>拿睡觉来说</th></tr></thead><tbody><tr><td data-l="走到哪里">本来有的</td><td data-l="名字">本觉</td><td data-l="拿睡觉来说">你本来是醒着的那个人</td></tr><tr><td data-l="走到哪里">迷了</td><td data-l="名字">不觉</td><td data-l="拿睡觉来说">睡着了，做起梦来</td></tr><tr><td data-l="走到哪里">开始醒</td><td data-l="名字">始觉</td><td data-l="拿睡觉来说">梦里动了一下，觉得不对</td></tr><tr><td data-l="走到哪里">醒到底</td><td data-l="名字">究竟觉</td><td data-l="拿睡觉来说">全醒了，还是原来那个人</td></tr></tbody></table>
+<p>三个名字，一个靠着一个。没有本觉，说不上不觉，石头不会睡着；没有不觉，说不上始觉，没有睡过的人，不用醒。</p>
+<p>“觉心原”，原就是源，水的源头。觉也有深浅。骂了人，过了半天后悔，知道刚才不对，也是觉，《起信论》里头说，这叫凡夫的觉，后一个念头把前一个止住了，其实还算不觉。骂人的话到了嘴边，看见它，咽下去了，深一层。火气刚刚要动，一点苗头，看见了，又深一层。一直看到那个最初动的地方，看见它本来就没有个开头，才叫觉到了源头。</p>
+<p>所以这一段，是给你量自己用的。你坐着，或者走着路，忽然发现自己在想别的，<strong>发现的那一下，就是始觉</strong>。它很小，也很快，可是用的是本觉那双眼睛。不用懊恼刚才走了神，懊恼又是一个梦。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“本来是觉”，有人听了就说，那我不用修了。你本来是醒着的那个人，这话没有错，可是你现在打着呼噜。</p><p>又有人听见“和合”，想成把清水和泥汤倒在一起。心和梦，没有两样东西可倒。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>自生、他生、共生、无因生，四条路都走不通，错在先认定了有一个东西。</li><li>阿赖耶识，是给“睡着的心”起的名字，心是真的，睡是妄的，合在一起说。</li><li>本觉、不觉、始觉，说的是同一个人，本来醒着，睡着了，又醒过来。</li><li>醒过来的那一下，没有另外生出一个觉。</li></ul></div>
+<p class="q">停一下，想一想：今天有哪一下，你忽然发现自己走了神？那一下，是谁发现的？</p>
+</section><section class="lec" id="l3"><header><p class="kicker brush">第三讲</p><h2>迷路的人，没有离开过方向</h2><p class="dek">讲不觉。错的南，就叠在真的北上头。</p></header>
+<div class="yuan"><p class="d1">乃至不觉义者，谓从无始来，不如实知真法一故，不觉心起而有妄念，自无实相，不离本觉。犹如迷人，依方故迷，迷无自相，不离于方。众生亦尔，依于觉故，而有不觉，妄念迷生。</p></div>
+<div class="bai"><p>……说到“不觉”，是说从没有开头的时候起，没有照着实在的样子，知道真实的法只是一个，于是不觉的心起来了，有了妄念。这个妄念自己没有实在的样子，也没有离开过本觉。好比迷路的人，是依着方向才迷的，迷没有自己的样子，也没有离开过方向。众生也是这样，依着觉，才有了不觉，妄念就这么迷迷糊糊地生出来。</p></div>
+<p>上一讲讲觉，这一讲讲不觉。原文头一句，就把不觉的毛病说在根子上，“不如实知真法一故”。它没有多做什么，只是少知道了一件事，<strong>那真实的，只有一个</strong>。</p>
+<p>少知道这一件，后面全跟着来了。本来是一个，看成两个，这边是我，那边是他；有了两个，就要比，要抢，要躲。“不觉心起，而有妄念”，一个“而”字，中间没有歇过。</p>
+<p>那这个妄念，到底是个什么东西？“自无实相，不离本觉”，它自己没有一个实在的样子，它也没有跑到本觉外头去。这话不好懂，所以《起信论》打了一个比方，这个比方很有名：</p>
+<p>“犹如迷人，依方故迷，迷无自相，不离于方。”</p>
+<p>你在一个没去过的城里，从地铁口出来，把北当成了南。这时候问三句话。第一句，北边改了没有？没有，北还是北。第二句，你那个“错的南”，在哪里？你指给人看，手指头指着的，正是真的北。<strong>错的就叠在真的上头，一分一寸也没有离开。</strong> 第三句，这个“迷”长什么样子，拿出来看看？拿不出来，它只是你心里的一个转向，没有一块东西叫作迷。</p>
+<p>真谛的译本在这里还有一句，说得更直，“若离于方，则无有迷”。大海中间，四面都是水，也没有要去的地方，你就迷不了路。有方向，才有迷方向。有觉，才有不觉。一块石头从来不糊涂，因为它没有觉。所以你要是知道自己糊涂，先别急着难过，<strong>糊涂正是有觉的凭据</strong>。</p>
+<p>《楞严经》里，富楼那问佛，清净本心里头，怎么会忽然生出山河大地来？佛也是拿迷路来答他：</p>
+<div class="yuan bi"><p>譬如迷人，于一聚落，惑南为北，此迷为复因迷而有？因悟所出？</p><span class="src">《楞严经》卷四</span></div>
+<p>有个人在村子里，把南当成了北。他这个迷，是从迷来的，还是从悟来的？富楼那说，都不是，迷本来没有根，怎么说从迷来；悟又不会生出迷，怎么说从悟来。佛接着问，等有人告诉了他，他还会再迷吗？不会了。</p>
+<p>常有人问，既然本来是佛，当初怎么会迷的？答就在这里。<strong>迷没有一个当初</strong>，你去找它是哪一天开始的，等于在城里到处打听，我那个“错的南”是几点钟搬来的。</p>
+<div class="yuan"><p class="d1">然彼不觉，自无实相，不离本觉。复待不觉，以说真觉；不觉既无，真觉亦遣。</p></div>
+<div class="bai"><p>可是那个不觉，自己没有实在的样子，也不离开本觉。再说，要等有了不觉，才说有一个“真觉”；不觉既然没有，“真觉”这个名字，也就一齐打发掉。</p></div>
+<p>前半句是重说一遍，后半句又往前走了一步，走得很彻底。</p>
+<p>“复待不觉，以说真觉”，待是对待，等着。为什么要说“真觉”两个字？因为有个不觉在那里，要跟它分开。村子里的人从来没有转过向，他们天天从东头走到西头，没有一个人会说“我今天的方向感是真的”。说这话的，一定是刚刚迷过路的人。</p>
+<p>所以迷醒了以后，手里那块“真觉”的牌子，也得放下。“不觉既无，真觉亦遣”，遣是打发走。病好了，药方不用天天揣在怀里给人看。</p>
+<p>永嘉大师《证道歌》开头那两句，正好接在这里：</p>
+<div class="yuan bi"><p>不除妄想不求真，无明实性即佛性。</p><span class="src">永嘉玄觉《证道歌》</span></div>
+<p>不除，因为妄想自己没有实相，你去除一个“错的南”，往哪里下手？不求，因为真的一步也没有离开过。前一句，对着“自无实相”；后一句，对着“不离本觉”。</p>
+<p>落到平常，这一段很管用。你发觉自己又在生气，又在比较，往往会加上一层，“我怎么修了这么久，还是这样”。这一层，是拿着“真觉”的牌子在骂“不觉”。<strong>知道转向了，转回来就是，不用站在街上骂自己。</strong></p>
+<div class="yuan"><p><span class="ct">古德释云：</span></p><p class="d1">“不生灭心与生灭和合，非一非异”者，以七识染法为生灭，以如来藏净法为不生灭。不生灭心举体动故，心不离生灭相；生灭之相莫非神解故，生灭不离心相。如是不相离故，名和合为阿赖耶识。</p><p class="d1">以和合故，非一非异。若一，即无和合；若异，亦无和合。非一非异故，得和合也。</p></div>
+<div class="bai"><p>古人解释说：“不生灭心与生灭和合，非一非异”，是把前七识染的法，当作“生灭”；把如来藏清净的法，当作“不生灭”。不生灭的心，整个身子都动起来了，所以心离不开生灭的样子；生灭的那些样子，没有一个不是心在灵灵明明地知道，所以生灭也离不开心的样子。像这样谁也离不开谁，就叫和合，叫作阿赖耶识。因为是和合，所以不是一个，也不是两个。要是一个，就没有和合可说；要是两个，也合不起来。不是一个，不是两个，才说得上和合。</p></div>
+<div class="box"><b>这位古德是谁</b><p>这一段和下一讲开头的几句，跟新罗元晓的《起信论疏》大半一样，“莫非神解”这几个字是他的话。唐朝法藏写注的时候，也用了他不少。</p></div>
+<p>现在来解第二讲搁下的那句话，不生灭跟生灭，怎么个合法。</p>
+<p>先认人。<strong>生灭的一方</strong>，是前七识，看、听、想、认着一个我，一刻一个样。<strong>不生灭的一方</strong>，是如来藏，那个本来清净的心。</p>
+<p>“不生灭心举体动故”，举体，是整个儿，全身。这四个字要紧。平常人想，心的深处有一块静的地方，表面在动，底下不动，像海面有浪，海底是静的。原文没有这么说，它说<strong>整个都动起来了，一点也没有留在后头</strong>。所以你要找那个不动的，不能往动的外头去找，动的全是它。</p>
+<p>“生灭之相，莫非神解”，这半句从另一头说。神解，是灵明的、会知道的那一点。生气的时候，你知道自己在气；难过的时候，你知道自己在难过；发呆，过一会儿你也知道刚才在发呆。哪一个念头里头，没有这个“知道”？一个也没有。所以每一个生灭的样子，扒开来都是心。</p>
+<p>两头一合，心离不开生灭，生灭离不开心，这叫<strong>和合</strong>。</p>
+<p>再看最后三句，像算账：</p>
+<table class="stack"><thead><tr><th>要是</th><th>就会</th></tr></thead><tbody><tr><td data-l="要是">是一个</td><td data-l="就会">一个东西自己跟自己，说什么合</td></tr><tr><td data-l="要是">是两个</td><td data-l="就会">两样各是各的，油和水，搅得再匀，放一放又分开了</td></tr><tr><td data-l="要是">不是一个，也不是两个</td><td data-l="就会">这才叫合</td></tr></tbody></table>
+<p>迷路那个比方，也正是这样。错的南和真的北，要是一个，你就没有迷；要是两个，你就该在真北之外，另外找得到一个错南。它们叠在一处，又不是一回事，<strong>所以你才迷得进去，也才转得回来</strong>。</p>
+<p>转得回来，这一句才是和合两个字的用处。要是心和妄念是死死的一个，妄念就是你的本性，去不掉；要是截然两个，它跟你没有关系，用不着你去管。正因为不是一个，也不是两个，修行才有一条路可走。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人听了“妄念不离本觉”，就说生气也是觉，贪也是觉，放开去做。北没有动，可是你照着错的南走，走一天也到不了家。</p><p>又有人非要找出“最初那一念是怎么迷的”。那是迷里头又问的一句迷话，先转回来，转回来就不问了。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>不觉，只是少知道了一件事，真实的只有一个。</li><li>迷路的人，手指着的“错南”，就是真的北。妄念没有离开过本觉，也没有自己的样子。</li><li>不觉没有了，“真觉”这块牌子也要放下。</li><li>心整个儿动成了念头，念头里个个都是心在知道，这叫和合。</li></ul></div>
+<p class="q">停一下，想一想：上一回你跟自己过不去，是在转方向，还是站在街上骂自己？</p>
+</section><section class="lec" id="l4"><header><p class="kicker brush">第四讲</p><h2>说一个不行，说两个也不行</h2><p class="dek">水和浪的比方。认定是一个，落在断边；认定是两个，落在常边。</p></header>
+<div class="yuan"><p>又如来藏清净心，动作生灭，不相离，故云和合。非谓别有生灭来与真合，谓生灭之心、心之生灭无相故。心之生灭，因无明成；生灭之心，从本觉起。而无二体，不相舍离，故云和合。</p></div>
+<div class="bai"><p>再说，如来藏清净的心，动起来成了生灭，两头分不开，所以叫和合。这不是说另外有一个“生灭”，跑来跟真的合在一起。说“生灭之心”，说“心之生灭”，都没有另外的样子。心有生灭，是因为无明才成的；生灭的这个心，是从本觉起来的。没有两个体，谁也不丢下谁，所以叫和合。</p></div>
+<p>上一讲讲完了定义，延寿怕人还是会听岔，又补了一层。他防的是哪一种听岔？“非谓别有生灭，来与真合”。</p>
+<p>一听见“和合”，人脑子里就有两个东西，一个从左边来，一个从右边来，碰到一处。生灭是客人，如来藏是主人，客人进了门。照这么想，修行就是把客人赶出去。原文说，没有这个客人。</p>
+<p>他用了两句倒过来倒过去的话，“生灭之心”，“心之生灭”。前一句，说的是心，它在生灭；后一句，说的是生灭，它是心的。你把手握起来，叫它“握着的手”也行，叫它“手的握”也行，<strong>说来说去，只有一只手</strong>。拳头一松开，你问，拳头到哪里去了？它没有走，它本来也没有来过。</p>
+<p>那这只手，怎么就握起来了？两句话分工很细。“心之生灭，因无明成”，为什么会动，是因为无明。“生灭之心，从本觉起”，动的是什么，是本觉。一个讲缘故，一个讲材料。起了一个坏念头，坏在哪里？坏在无明。那念头是拿什么做的？还是拿本觉做的。所以一个人再糊涂，<strong>他糊涂用的那点力气，也是好材料</strong>。</p>
+<div class="yuan"><p>如大海水，因风波动，水相、风相，不相舍离。</p></div>
+<div class="bai"><p>就像大海里的水，风一吹，动起来，水的样子和风的样子，谁也离不开谁。</p></div>
+<p>这是《起信论》里最有名的一个比方。海是心，风是无明，浪是念头。原论在后面还跟着几句，延寿没有抄，值得补上：</p>
+<div class="yuan bi"><p>而水非动性，若风止灭，动相则灭，湿性不坏故。</p><span class="src">《起信论》</span></div>
+<p>水会动，可是动不是水的本性，它的本性是湿。风停了，浪就没有了，湿一点也没有少。</p>
+<p>你站在海边上，指给人看，哪里是水，哪里是风？你指着一个浪头，那鼓起来的样子，是风；那鼓起来的东西，是水。手指头只指了一处，两样都指到了。<strong>“水相”“风相”，是一个浪头上的两种看法。</strong></p>
+<p>这就把“和合”讲到底了。生气的时候，那股往上冲的劲头，是风；冲上来的那个东西，明明白白、热热乎乎的，是水。风停下来，水还在。</p>
+<div class="yuan"><p>生与无生，若是一者，生灭识相灭尽之时，心神之体亦应随灭，堕于断边；若是异者，依无明风熏动之时，静心之体不应随缘，即堕常边。离此二边，非一非异。</p></div>
+<div class="bai"><p>生灭的和不生灭的，要是一个，那么生灭的识相灭尽的时候，心的灵明本体也该跟着灭掉，这就掉到“断”那一边去了；要是两个，那么依着无明的风熏动起来的时候，安静的心体就不该跟着因缘动，这就掉到“常”那一边去了。离开这两边，所以说不是一个，也不是两个。</p></div>
+<p>上一讲用“合不合得起来”，说明为什么不能是一个、不能是两个。这里换一个说法，看看要是认定了一边，会出什么事。</p>
+<p><strong>认定是一个</strong>，浪就是水，水就是浪，没有分别。那好，风停了，浪没有了，海也该干了。烦恼断尽的那一天，心也跟着没有了，修行修到头，修成一片空白。这叫断边。好多人不敢静下来，心里怕的就是这个，念头都没有了，那我还在不在？</p>
+<p><strong>认定是两个</strong>，浪是浪，水是水，水在底下，从来没有动过。那好，风随它吹，水既然不动，浪从哪里来的？众生的种种苦，跟这个清净的心一点关系都没有，那么谁来修，修了又跟它有什么相干？这叫常边。</p>
+<table class="stack"><thead><tr><th>说法</th><th>毛病出在哪里</th><th>叫什么</th></tr></thead><tbody><tr><td data-l="说法">心和念头是一个</td><td data-l="毛病出在哪里">念头灭了，心也灭了</td><td data-l="叫什么">断边</td></tr><tr><td data-l="说法">心和念头是两个</td><td data-l="毛病出在哪里">念头起的时候，心一点也不动，谁也没有迷过</td><td data-l="叫什么">常边</td></tr></tbody></table>
+<p>断边的人，怕没有了；常边的人，抱着一个永远不动的东西。两种人，日子里都见得到。前一种，舍不得自己的烦恼，跟你说，我要是不急了，就不是我了。后一种，出了事，说我里头那个真的我从来没有受影响，于是欠人家的一句道歉，也不去说。</p>
+<p>元晓在这底下，引了四卷《楞伽》里的一个比方，泥团和微尘。一团泥，是细细的尘土捏成的。说泥团和尘土是两样，可它就是那些尘土做的；说是一样，那么泥团和散土，应该没有分别了，可是散土你拿不起来。<strong>做成的东西跟它的料，总是这个样子。</strong></p>
+<div class="yuan"><p>又上所说觉与不觉，二法互熏，成其染净。既无自体，全是一觉。何者？由无明故成不觉，以不觉义熏本觉故，生诸染法；又由本觉熏不觉故，生诸净法。</p><p>依此二义，遍生一切，故言“识有二义，生一切法”。</p></div>
+<div class="bai"><p>再说，前面讲的觉和不觉，两样互相熏，熏成了染的和净的。它们既然都没有自己的体，全是一个觉。为什么呢？因为无明，成了不觉，拿不觉来熏本觉，生出种种染的法；又拿本觉来熏不觉，生出种种净的法。靠着这两层意思，什么都生得出来，所以说，“识有二种义，生一切法”。</p></div>
+<p>这一段，把第二讲那句“能生一切法”还上了。凭什么能生一切？凭着觉和不觉两样，在里头<strong>你熏我，我熏你</strong>。</p>
+<p>熏，是熏香的熏。衣裳搁在香炉旁边，过一夜，衣裳就有了味道。两样东西挨着，时间长了，一个就染上了另一个。</p>
+<p>往一头熏，<strong>不觉熏本觉</strong>，“生诸染法”。本来明明白白的，挨着糊涂久了，也跟着糊涂。你原先不觉得谁对不起你，身边有个人天天抱怨，三个月下来，你看什么都不顺眼。</p>
+<p>往另一头熏，<strong>本觉熏不觉</strong>，“生诸净法”。糊里糊涂的一个人，有一天忽然觉得这样过不对。这个“不对”，谁告诉他的？有时候并没有人告诉他。《起信论》说，是里头那个真如，一直在熏着，所以他自己会厌倦这么苦下去，会想找一条出路。<strong>你想变好的那一点心，就是本觉的味道，透出来了。</strong></p>
+<p>中间有一句，“既无自体，全是一觉”，别滑过去。说互相熏，听着又像有两样东西了，他赶紧点一句，两边都没有自己的体，从头到尾只是一个觉。熏的是它，被熏的也是它。像人做梦，梦里头有人追你，你在前头跑，追的和跑的，都是你一个。</p>
+<p>所以“识有二义，生一切法”，这一个识，往这边熏，就生出六道轮回来；往那边熏，就生出诸佛的净土来。料是一样的料，<strong>要看这会儿是哪一边在熏</strong>。</p>
+<p>不用往大处想。今天早上睁开眼，头一件事，手伸到了哪里，看了些什么，听了些什么，这就是在熏了。你熏了它一个早晨，它中午还给你的，多半就是那个味道。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“风停了，湿性不坏”，有人就天天等着风停，以为要一个念头没有，才算见到水。水在浪里头，不用等。</p><p>又有人把“全是一觉”拿来抹平是非，好人坏人反正一样。料是一样的，熏出来的，是染是净，原文分得清清楚楚。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>没有一个叫“生灭”的客人来敲门。心动起来，就叫生灭。</li><li>一个浪头上，鼓起来的样子是风，鼓起来的东西是水。</li><li>说是一个，念头灭了心也灭，落在断边；说是两个，心永远不动，落在常边。</li><li>觉和不觉互相熏，往一边熏生出染，往另一边熏生出净，底子全是一个觉。</li></ul></div>
+<p class="q">停一下，想一想：这三天里，是什么在熏你？</p>
+</section><section class="lec" id="l5"><header><p class="kicker brush">第五讲</p><h2>它是果，也是因</h2><p class="dek">《显扬论》讲它的因、缘、体，再用六因五果量一遍。</p></header>
+<div class="yuan"><p><b class="wen">问</b>阿赖耶识，以何为因？以何为缘？以何为体？</p><p><b class="da">答</b><span class="ct">《显扬论》云：</span></p><p class="d1">阿赖耶识者，谓先世所作增长业烦恼为缘，无始时来戏论熏习为因，所生一切种子异熟为体。</p></div>
+<div class="bai"><p>问：阿赖耶识，拿什么做因，拿什么做缘，拿什么做体？答：《显扬论》说，阿赖耶识，是拿前世所造、又增长起来的业和烦恼做缘，拿无始以来种种戏论的熏习做因，由它们生出来的、带着一切种子的那个异熟果，就是它的体。</p></div>
+<p>前四讲用的是《起信论》的话，真的妄的合在一处。从这里起，换了一家来说。《显扬论》，全名《显扬圣教论》，无著菩萨造，玄奘译的，是唯识家的书。同一个阿赖耶识，两家问法不同，《起信论》问它是真是妄，唯识家问它<strong>怎么来的，管什么用</strong>。</p>
+<p>因、缘、体，三样分清楚。拿一棵树来说，种子是因，水土阳光是缘，长出来的那棵树是体。</p>
+<p><strong>缘</strong>，“先世所作增长业、烦恼”。前世做过的事，叫业。做过还不算，还要“增长”，做了以后心里又一遍一遍地过，越来越厚。烦恼给它浇水。这是助力。</p>
+<p><strong>因</strong>，“无始时来戏论熏习”。戏论，是没有用处的空话，空想。这个是你的，那个是我的，他好，我坏，心里头一天到晚说个不停，说过的话，都熏进去了，成了种子。这才是真正长出它来的那一样。</p>
+<p><strong>体</strong>，“所生一切种子异熟”。异熟，是隔了一段时间才熟，熟的时候跟原来不一样。种的是善是恶，结的果本身，说不上善恶。你这辈子生成这个身子，这个脾气，这个底子，就是异熟。</p>
+<p>三样合起来看，有点惊人。<strong>你现在这条命的底子，是拿从前那些心里头的闲话做出来的。</strong></p>
+<div class="yuan"><p class="d1">此识能执受了别色根、根所依处及戏论熏习，于一切时，一类生死不可了知。又能执持了别外器世界，与不苦不乐受等相应，一向无覆无记，与转识等作所依因。</p></div>
+<div class="bai"><p>这个识，能执持、领受、了别眼耳这些色根，还有根所依托的身体，和戏论熏成的种子，时时刻刻是同一类相续下去，它的生灭，你没法知道。又能执持、了别外头的世界，跟不苦不乐的感受在一起，始终是“无覆无记”的，给眼识耳识这些转识，做依靠的因。</p></div>
+<div class="box"><b>一个字</b><p>底本“一类生死不可了知”，《显扬论》原书作“一类生灭不可了知”。说的是它微细的生灭，照原书读，意思就通了。</p></div>
+<p>讲它的作用，分四件。</p>
+<p><strong>往里管</strong>，叫“执受”。执是抓住，受是领受，当成自己的。你的眼睛耳朵，你的身子，还有存着的种子，都由它托着。人睡死过去，前头几个识都歇了，身子还是热的，心还在跳，没有散架，就是它没有松手。</p>
+<p><strong>往外管</strong>，叫“了别外器世界”，器世界就是山河房屋，装着众生的这个大盘子。照唯识家说，这个也是它变出来，又由它对着的。</p>
+<p>“一类”，是一直一个样子，不会忽然善、忽然恶。“不可了知”，太细了，你觉察不到。你现在坐着，身子由它托着，你有一点感觉吗？没有。</p>
+<p><strong>它的脾气</strong>，“与不苦不乐受等相应，一向无覆无记”。苦来了它不叫苦，乐来了它不叫乐。无记，是说不上善恶；无覆，是它自己不盖住什么。好的坏的都往里放，自己不作评判。</p>
+<p><strong>它的用场</strong>，“与转识等作所依因”。转识，就是前七识，忽起忽灭，转来转去。它们都站在它上头。</p>
+<div class="yuan"><p><span class="ct">经云：</span></p><p class="d1">无明所覆，爱结所系，愚夫感得有识之身。</p><p>此言显有异熟阿赖耶识。</p></div>
+<div class="bai"><p>经上说，无明盖着的，爱结捆着的，愚痴的凡夫，感得了一个有识的身子。这话显出来，有一个异熟的阿赖耶识。</p></div>
+<p>《显扬论》引了一句早期的经文作证。“无明所覆，爱结所系”，覆是盖着，系是捆着。眼睛上盖了一层，脚底下又捆了一根绳子。看不清，又舍不得，这样就“感得有识之身”。</p>
+<p>“感得”两个字，是论主要的证据。有一个识，跟着这个身子一起来，是从前的无明和爱<strong>感召</strong>来的。眼识耳识要等碰到东西才起，算不得“感得”。生下来就带着的那一个，才是阿赖耶。</p>
+<p>爱结，结是疙瘩。你看，这十二个字，把人怎么来的说完了，<strong>一层看不清，加上一根舍不得</strong>。</p>
+<div class="yuan"><p><b class="wen">问</b>阿赖耶识，当体是自相，酬善恶因故是果相，受熏持种故是因相。第八既是因果相，于六因中属何因？向五果中是何果？</p><p><b class="da">答</b>六因中有四：</p><p>能持种子义边，是持种因。</p><p>若因种子俱时而有，即俱有因。</p><p>若望自类种子前后相引，即是同类因。</p><p>若望同时心所等，即相应因。</p><p>无余二因者，异熟因是善恶性，此识是无记；若遍行因是染，谓见、疑、无明等，此识非染。</p></div>
+<div class="bai"><p>问：阿赖耶识，它自己的样子，叫自相；它是报答善恶业因来的，这一面叫果相；它受熏、存种子，这一面叫因相。它既是因，又是果，那么在六种因里头，算哪几种？在五种果里头，算哪几种？答：六种因里，它有四种。能存种子这一面，是“持种因”。种子跟它同时在，是“俱有因”。同一类的种子前一个引出后一个，是“同类因”。跟它同时起的心所互相配合，是“相应因”。少了两种，因为“异熟因”要么善要么恶，这个识是无记的；“遍行因”是染的，说的是邪见、疑、无明这些，这个识不是染的。</p></div>
+<p>先记住三个相，<strong>自相</strong>是它本人，<strong>果相</strong>看它从哪里来，<strong>因相</strong>看它往后生出什么。同一个人，对父母说是儿女，对儿女说是父母，就这么个意思。</p>
+<p>再看六因。这是印度论师的老功课，把世上“谁生了谁”的种种情形，分成六类。一类一类对过去：</p>
+<table class="stack"><thead><tr><th>因</th><th>意思</th><th>第八识有没有</th></tr></thead><tbody><tr><td data-l="因">持种因</td><td data-l="意思">替万法存着种子</td><td data-l="第八识有没有">有，没有它，种子没有地方放</td></tr><tr><td data-l="因">俱有因</td><td data-l="意思">同时在，互相撑着</td><td data-l="第八识有没有">有，种子和它一起在</td></tr><tr><td data-l="因">同类因</td><td data-l="意思">前一个引出后一个，同类相续</td><td data-l="第八识有没有">有，昨天的种子引出今天的种子</td></tr><tr><td data-l="因">相应因</td><td data-l="意思">心和心所，一起办一件事</td><td data-l="第八识有没有">有，触、作意、受、想、思跟着它</td></tr><tr><td data-l="因">异熟因</td><td data-l="意思">善业恶业，将来招果报</td><td data-l="第八识有没有">没有，它不善不恶，自己不造业</td></tr><tr><td data-l="因">遍行因</td><td data-l="意思">邪见、疑、无明，到处传染</td><td data-l="第八识有没有">没有，它不是染的</td></tr></tbody></table>
+<div class="box"><b>六因的头一个</b><p>《俱舍论》等书里讲六因，头一个是“能作因”，凡是不妨碍它生起的，都算。延寿这里没有提能作因，写的是“持种因”，专讲存种子这件事。</p></div>
+<p>有的四种，说的都是<strong>存着、撑着、传下去、配合着</strong>。没有的两种，一种是造业，一种是传染烦恼。所以你要怪，别怪到第八识头上去，它只管收和发，<strong>主意是前头那几个识拿的</strong>。</p>
+<div class="yuan"><p>于五果中具四，唯除离系：</p><p>望自种子，是等流果。</p><p>望作意等心所，是士用果。</p><p>望第七识，为增上果。</p><p>望善恶因，即异熟果。</p></div>
+<div class="bai"><p>在五种果里头，它有四种，只缺“离系果”。对着自己的种子说，它是等流果；对着作意这些心所说，它是士用果；对着第七识说，它是增上果；对着善业恶业的因说，它就是异熟果。</p></div>
+<p>因说完了，说果。它是谁的果？换一个人来看，就换一个名字：</p>
+<table class="stack"><thead><tr><th>对着谁说</th><th>叫什么果</th><th>意思</th></tr></thead><tbody><tr><td data-l="对着谁说">自己的种子</td><td data-l="叫什么果">等流果</td><td data-l="意思">等是一样，流是流出来，什么种子出什么识</td></tr><tr><td data-l="对着谁说">作意、触这些心所</td><td data-l="叫什么果">士用果</td><td data-l="意思">士是人，大家一齐出力做成的</td></tr><tr><td data-l="对着谁说">第七识</td><td data-l="叫什么果">增上果</td><td data-l="意思">有人在旁边帮了一把，第七识总抱着它，它也靠着第七识</td></tr><tr><td data-l="对着谁说">善业恶业</td><td data-l="叫什么果">异熟果</td><td data-l="意思">从前造了业，隔世才熟</td></tr><tr><td data-l="对着谁说">断了烦恼</td><td data-l="叫什么果">离系果</td><td data-l="意思">它没有这一种</td></tr></tbody></table>
+<p><strong>离系果</strong>，系是绑着的绳子，离系，是绳子解开了，也就是涅槃。第八识没有这个果，因为它还在绳子里头。它是一个活着的人的底子，还不是解脱。</p>
+<p>这句“唯除离系”，淡淡的，分量不轻。前面讲的那个异熟识，就算你在打坐里，静到只剩下一点细细的、平平的、不苦不乐的东西，像是什么都没有了，那也还不是到家。到第九讲，《密严经》会说到“转依”，把底下这个依靠整个翻过来，绳子才算解开。</p>
+<p>这一讲名目多，记不住没有关系。记住两张表合起来的一句话就行，<strong>它对从前说，是果；对往后说，是因</strong>。果已经这样了，不用跟它生气。因还在手里，往里头放什么，就看今天。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人学了这些名目，遇事就说“这是我的异熟果，没办法”。果是从前的，可是同一个识，这会儿正在受熏，正在做往后的因。</p><p>也有人把打坐里那一片平平静静，当成涅槃。那是不苦不乐受，第八识天天都是这样的。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>种子是因，业和烦恼是缘，长出来的这条命的底子，是体。</li><li>它往里托着身子和种子，往外对着世界，细得你觉不出来，不苦不乐，不善不恶。</li><li>六因里它有四种，都是存着、撑着的事，造业和传染没有它的份。</li><li>五果里它有四种，独独缺一个解脱。</li></ul></div>
+<p class="q">停一下，想一想：你身上哪一样脾气，像是从前的闲话一句一句攒出来的？</p>
+</section><div class="rdiv" id="r2"><span class="brush">第二段　哪一个识不动</span><p>有人问，这么多心识里头，哪一个靠得住。延寿抄了《密严经》一大段偈来答，又用《摄论》里一只喝奶的鹅，解开“灭的是谁”这个结。</p></div><section class="lec" id="l6"><header><p class="kicker brush">第六讲</p><h2>万法都在变，哪一个坚牢</h2><p class="dek">条件凑成的都靠不住，只有根本心，像水的湿。</p></header>
+<div class="yuan"><p><b class="wen">问</b>诸心识中，何识坚牢，不为诸缘之所飘动？</p><p><b class="da">答</b>世间无有一法不从缘生，缘生之法，悉皆无常。唯有根本心，不从前际生，不从中际住，不于后际灭，实为万有之根基、诸佛之住处。是以喻之如镜，可以精鉴妍丑，深洞玄微；仰之为宗，犹乎巨浸纳川，太虚含像。</p></div>
+<div class="bai"><p>问：这么多心识里头，哪一个识是坚牢的，不被种种因缘吹得飘来飘去？答：世间没有一样东西不从因缘生，因缘生的东西，全都无常。只有根本心，不从过去生起来，不在现在停下来，不到将来灭掉，它实在是万有的根基，诸佛住的地方。所以拿镜子来比它，照得清好看难看，照得透幽深细微；敬它做个根本，就像大海收下百川，虚空装着万象。</p></div>
+<p>前面五讲，把第八识的来历说完了。这里换了一种问法。问的人不再打听它是什么，他想知道哪里靠得住，“何识坚牢，不为诸缘之所飘动”。这是一句真话。人到了某个岁数，总要问一回，这一切都在变，有没有一样是不变的？</p>
+<p>延寿先把别的路都封死，“世间无有一法不从缘生，缘生之法，悉皆无常”。缘，就是凑成它的那些条件。茶凉了，花谢了，孩子长大搬走了，都是条件变了。你把“坚牢”两个字押在哪一样上，哪一样就要叫你失望一回。钱是这样，身体是这样，人家对你的好，也是这样。</p>
+<p>“唯有根本心”，只剩它了。为什么它不变？他用了三句，“不从前际生，不从中际住，不于后际灭”。前际是过去，中际是现在，后际是将来。平常说一样东西不变，意思是它放在那里很久，从昨天放到今天。根本心可不是这样，连“住”都没有，<strong>它没有在哪一刻开始过，所以也用不着在哪一刻保住它</strong>。</p>
+<p>这里你要问了。第四讲才说，要是认定心永远不动，就落在常边，这里怎么又说它坚牢？把海水那句话拿来一对，就通了。水整个都动了，没有哪一滴躲在下面不动，可是<strong>湿一点也没有变</strong>。坚牢的，是这个湿。常边的毛病，在于另外立了一个不动的东西，跟浪没有关系。这里说的坚牢，就在浪里头。</p>
+<p>后面是两组比方。镜子“精鉴妍丑”，妍是好看，丑是难看，来什么照什么，它不挑，所以美的丑的都清清楚楚。<strong>清楚，跟挑拣，是两件事。</strong>我们常常把这两件事搅在一起，看见丑就躲，躲着躲着，也就看不清了。大海“纳川”，太虚“含像”，说的是它装得下。水再浊，流进来，海不嫌；鸟飞过去，天上不留一道印子。</p>
+<div class="yuan"><p><span class="ct">《密严经》云：</span></p><p class="d1">心有八种，或复有九，与无明俱，为世间因。世间悉是心、心法现。是心、心法及以诸根，生灭流转，为无明等之所变异，其根本心坚固不动。</p></div>
+<div class="bai"><p>《密严经》说，心有八种，或者说有九种，它跟无明在一起，做了世间的因。世间全是心和心所法现出来的。这些心、心所，还有眼耳这些根，生生灭灭地流转，被无明这些东西弄得变来变去，它的根本心，却坚固不动。</p></div>
+<p>从这里起，到第九讲，延寿一口气抄了《密严经》一大段。密严，是一处净土的名字，佛在那里给菩萨们讲藏识。</p>
+<p>“心有八种，或复有九”，八种，是眼、耳、鼻、舌、身、意，加上第七末那，第八阿赖耶。怎么又说九呢？第八识有染的一面，有净的一面，有人把净的这一面单提出来，算作第九，叫阿摩罗识，意思是没有垢。算八算九，是数法不同，<strong>屋子还是那一间，有人把朝阳的一面另外起了个名字</strong>。</p>
+<p>“与无明俱，为世间因”，心加上无明，世间就出来了。原文没有说世间是心造好了以后摆在外头的，它说“世间悉是心、心法现”，心法就是心所，喜欢、讨厌、记住、盘算，这些跟着心走的。你今天早上出门，心里高兴，满街的人都顺眼；吵了一架再走同一条街，人人挡你的路。街没有换，跟着心来的那一班心所换了。</p>
+<p>后半句是要紧的，“为无明等之所变异，其根本心坚固不动”。变异，是被弄得走了样。被弄走样的，是心、心所、诸根；根本心没有走样。生了一天的气，晚上静下来，你能把白天的事一件一件说清楚，气了几回，说错了哪一句。<strong>气是变的，把气看得明明白白的那个，没有跟着气坏掉。</strong></p>
+<div class="yuan"><p class="d1">世间因缘，有十二分，若根若境，能生所生，刹那坏灭。从于梵世，至非非想，皆因缘起，唯有如来离诸因缘。内外世间，动不动法，皆如瓶等，坏灭为性。</p></div>
+<div class="bai"><p>世间的因缘，有十二分。不管是根还是境，能生的还是所生的，一刹那一刹那都在坏灭。从梵天的世界，一直到非想非非想处，都是因缘起的，只有如来离开了这些因缘。里头的，外头的，动的，不动的，都像瓶子这一类的东西，本性就是要坏的。</p></div>
+<p>十二分，就是十二因缘，无明、行、识、名色、六入、触、受、爱、取、有、生、老死，一环扣着一环。第五讲引过一句经，“无明所覆，爱结所系”，就是从这十二环里挑了两环来说。</p>
+<p>“从于梵世，至非非想”，这是往高处说。梵世，是离开了欲望、心里清净的天；非想非非想处，是三界的最高一层，禅定深到想也说不上，不想也说不上，听说寿命长到八万劫。经上说，这么高，<strong>也还是条件凑起来的</strong>。条件没了，照样往下掉。这句话对打坐的人很要紧。静得很舒服，舒服了一个下午，是条件凑成的；第二天坐不进去，也是条件凑成的。别把功夫当成了家。</p>
+<p>“皆如瓶等，坏灭为性”，这个瓶子是泥做的水瓶，印度人每天用它去井边打水，磕着碰着就碎。注意“为性”两个字，坏，是它的本性。<strong>瓶子没有遇见什么倒霉事，它打做成的那天起，就是会碎的。</strong></p>
+<p>说到这里，心里会凉一下。可你回头看这一段是怎么排的，“根本心坚固不动”摆在前头，“坏灭为性”放在后头。先告诉你家在哪里，再告诉你旅店住不长。次序一倒过来，人听了只剩下害怕。《金刚经》末了那首偈也是同一个用意：</p>
+<div class="yuan bi"><p class="v">一切有为法，如梦幻泡影，</p><p class="v">如露亦如电，应作如是观。</p><span class="src">《金刚经》</span></div>
+<p>有为，就是条件凑成的。观，是看清楚它。看清楚了，瓶子该用还是用，打水的时候手脚轻一点。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>听见“坚固不动”，有人就在心里头去找一个又硬又稳的东西，找到了一种定得住的感觉，说这就是。那种感觉昨天没有，明天也未必有，它是瓶子。</p><p>听见“坏灭为性”，有人就什么也不肯珍惜了。会碎，正是要轻拿轻放的道理。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>问的是哪里靠得住。条件凑成的，样样靠不住。</li><li>根本心没有起头，也就谈不上保住它。它坚牢，像水的湿，就在起伏的浪里头。</li><li>八识九识，数法不同，净的一面有人另起了名字。</li><li>天再高，定再深，也是条件凑的。</li></ul></div>
+<p class="q">停一下，想一想：这几年你把“坚牢”两个字，押在了哪一样东西上？</p>
+</section><section class="lec" id="l7"><header><p class="kicker brush">第七讲</p><h2>佛和菩萨，都是它的名字</h2><p class="dek">月亮在群星当中，日天子照遍天下，说的是藏识在我们身上和在佛那里的样子。</p></header>
+<div class="yuan"><p><span class="ct">又颂云：</span></p><p class="d1 v">汝等诸佛子，云何不见闻？</p><p class="d1 v">藏识体清净，众身所依止。</p><p class="d1 v">或具三十二，佛相及轮王，</p><p class="d1 v">或为种种形，世间皆悉见。</p></div>
+<div class="bai"><p>经里又有偈颂说：你们这些佛子，怎么看不见、听不到呢？藏识的体是清净的，大众的身子都靠着它。有的具足三十二相，是佛，是转轮王；有的现成种种别的形貌，世间的人都看得见。</p></div>
+<p>一开口就是责怪的口气，“云何不见闻”，怎么会不见，怎么会不闻？意思是它一点也没有藏着。</p>
+<p>“藏识体清净，众身所依止”，这两句是整段偈的头。它的体干干净净，一切身子都靠着它。“众身”，下面马上分了两样，一样是佛和轮王。轮王是转轮圣王，印度人心里最好的国王，跟佛一样有三十二种好相貌。另一样，“种种形”，高的矮的，胖的瘦的，你我，猫狗，都在里头。</p>
+<p>它没有说好相貌靠清净的那个，丑相貌靠另一个。<strong>底下是同一个。</strong>“世间皆悉见”，末了又说一遍，都看得见。看是看见了，看见的是“种种形”，那个清净的体，被你看漏了。像看戏的人，生旦净丑记得一清二楚，问他戏台是什么颜色，他愣住了。</p>
+<div class="yuan"><p class="d1 v">譬如净空月，众星所环绕，</p><p class="d1 v">诸识阿赖耶，如是身中住。</p></div>
+<div class="bai"><p>好比干净的天空里有一轮月亮，众星围着它转。各个识和阿赖耶，也是这样，住在身子里头。</p></div>
+<p>月亮是阿赖耶，众星是眼耳鼻舌那些识。古人看天，觉得星星都绕着月亮走，像一群人陪着一个主人。</p>
+<p>这个比方的地方在哪里？在“身中住”三个字。抬头是天上，低头就是你身上。看的时候，眼识这颗星亮一下；听的时候，耳识那颗星亮一下，<strong>星星一明一灭，月亮一直在当中</strong>。这会儿你在读这一行字，读，是一颗星；窗外有车过去，你也听见了，又一颗星；肩膀有点酸，又一颗。三颗星隔得那么远，怎么没有散成三个人？当中有个月亮。</p>
+<p>寒山有一首诗，也拿月亮说心，写到第三句就不肯比了：</p>
+<div class="yuan bi"><p class="v">吾心似秋月，碧潭清皎洁。</p><p class="v">无物堪比伦，教我如何说。</p><span class="src">寒山诗</span></div>
+<div class="yuan"><p class="d1 v">譬如欲天主，侍卫游宝宫，</p><p class="d1 v">江海等诸神，水中而自在。</p><p class="d1 v">藏识处于世，当知亦复然。</p><p class="d1 v">如地生众物，是心多所现。</p></div>
+<div class="bai"><p>好比欲界的天主，侍从护卫着，在宝宫里游玩；江海里的那些神，在水里自由自在。藏识在世间，要知道也是这样。又好比大地生出种种东西，种种东西多半都是这个心现出来的。</p></div>
+<p>连着三个比方，各说一面。</p>
+<p><strong>天主游宝宫</strong>，说它当家。前后左右都是侍卫，天主自己逛着，用不着动手。</p>
+<p><strong>水神在水里</strong>，说它自在。鱼在水里不觉得有水，水神在水里，来去更没有一点挡头。藏识就在世间里头，世间一点也绊不住它。</p>
+<p><strong>大地生物</strong>，说它生得出东西。一块地，种瓜得瓜，种豆得豆，长出来的毒草和药草，用的是同一片泥。</p>
+<p>这里要当心一个字，“主”。第一个比方说到天主，人就容易想成，我身子里坐着一个小主人，在那里发号施令。《密严经》自己也防着这一层，在别处说得清楚，外道讲的什么胜性、微尘、自在天，这些被当成造物主的，其实都是这个清净的藏识，被人看走了眼，认成了一个主宰。<strong>地没有想过要长什么，它就长了。</strong></p>
+<div class="yuan"><p class="d1 v">譬如日天子，赫奕乘宝宫，</p><p class="d1 v">旋绕须弥山，周流照天下。</p><p class="d1 v">诸天世人等，见之而礼敬，</p><p class="d1 v">藏识佛地中，其相亦如是。</p></div>
+<div class="bai"><p>好比日天子，光明灿烂，坐着宝宫，绕着须弥山转，照遍天下。天上人间的人见了，都来礼敬。藏识到了佛的地位，样子也是这样。</p></div>
+<p>刚才是月亮，这里换成太阳了。换得有道理。月亮在“身中住”，说的是我们。太阳是说“佛地中”，成了佛以后。</p>
+<p>须弥山是印度人想象里世界当中的一座大山，太阳绕着它走，走到哪边，哪边天亮。日天子，是管太阳的天人。</p>
+<p>月亮跟太阳有什么不同？月光照得见，照不暖；晚上有，白天就淡了。太阳出来，草木都要长。<strong>同一个藏识，在我们身上，亮是亮的，照着自己这一小圈；到了佛那里，照天下。</strong>原文没有说换了一个识，“其相亦如是”，样子不同了，还是它。</p>
+<div class="yuan"><p class="d1 v">十地行众行，显发大乘法，</p><p class="d1 v">普与众生乐，常赞于如来。</p><p class="d1 v">在于菩萨身，是即名菩萨，</p></div>
+<div class="bai"><p>在十地上修种种的行，把大乘的法讲明白，普遍给众生快乐，常常赞叹如来。它在菩萨身上，这就叫作菩萨。</p></div>
+<p>十地，是菩萨从初地到十地，一层一层上去的十个台阶。这四句，像给菩萨画了一张像，忙这个忙那个，讲法，给人快乐，心里还老惦记着佛的好处。</p>
+<p>看末两句，“在于菩萨身，是即名菩萨”。谁在菩萨身上？藏识。它在那里，做着这些事，人家就叫它菩萨。</p>
+<div class="yuan"><p class="d1 v">佛与诸菩萨，皆是赖耶名。</p><p class="d1 v">佛及诸佛子，已受当受记，</p><p class="d1 v">广大阿赖耶，而成于正觉。</p></div>
+<div class="bai"><p>佛跟众菩萨，都是阿赖耶的名字。佛和佛的弟子们，已经受过记的，将来要受记的，都是这广大的阿赖耶，成就了正觉。</p></div>
+<p>这两句，整部《密严经》里数一数二的大胆。<strong>佛和菩萨，是阿赖耶的名字。</strong></p>
+<p>还记得头一讲那句“夫因相立名”吗？先有了个样子，才给它安一个名字。现在用上了。这个识，做着贪心的事，样子叫凡夫，名字就叫凡夫；做着给人快乐的事，叫菩萨；全照亮了，叫佛。名字换了三回，底下是它一个。</p>
+<p>受记，是佛当面告诉一个人，你将来在什么时候成佛，叫什么名号。得了记的人，心就定了。经上说，已经得的，将来得的，<strong>成正觉的都是这个阿赖耶</strong>。那么这会儿你身上的这一个呢？</p>
+<div class="box"><b>两家说法不一样</b><p>唯识家通常只把凡夫和修行中的人这个识叫阿赖耶，到了佛的地位，这个名字就不用了，改叫无垢识。《密严经》一路叫到底，把它跟如来藏合着讲。延寿是跟着《密严经》走的。</p></div>
+<p>经里还有一首偈，正好当它的注解，说如来的清净藏，跟世间的阿赖耶，“如金与指环，展转无差别”。打成戒指的金，跟没打的金，成色一分不差。</p>
+<div class="yuan"><p class="d1 v">密严诸定者，与妙定相应，</p><p class="d1 v">能于阿赖耶，明了而观见。</p><p class="d1 v">佛及辟支佛，声闻诸异道，</p><p class="d1 v">见理无怯人，所观皆此识。</p></div>
+<div class="bai"><p>密严国里那些修定的人，跟微妙的定相应了，就能把阿赖耶明明白白地看见。佛、辟支佛、声闻、各种别的修行人，凡是见到了道理、心里不怯的人，看到的都是这个识。</p></div>
+<p>前面责怪人不见不闻，这里告诉你谁见得到，“与妙定相应”的人。定，心不乱跑了。星星乱闪的时候，人只顾着数星星；星星静一静，当中那轮月亮才看得出来。</p>
+<p>辟支佛，是自己观因缘悟出来的；声闻，是听佛讲了悟的；连“诸异道”，别的教门里的修行人，也算在内。原文的胸怀很宽，只要你真见到一点理，见到的总归是它，见得全不全，另说。</p>
+<p>“见理无怯人”，这个“无怯”很有味道。见到这个理，为什么要不怯？因为要认下来，不容易。你跟一个人说，你的体跟佛是同一个，他头一个反应就是往后退，哪里哪里，不敢当。听着像谦虚，其实是怯。临济和尚骂的就是这个：</p>
+<div class="yuan bi"><p>病在甚处？病在不自信处。</p><span class="src">《临济录》</span></div>
+<div class="box wai"><b>这里最容易读歪</b><p>听见月亮住在身子里，就闭着眼到胸口去找。看见了、听见了，那就是星星在绕，月亮不在别处。</p><p>听见“佛是赖耶名”，就说那我已经是佛了。名字是照着样子安的，样子还是贪，名字就还叫凡夫。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>藏识的体是清净的，佛的身子，我们的身子，靠的是同一个。</li><li>月在身中，日照天下，是它在我们这里和在佛那里的两种样子。</li><li>菩萨和佛，是阿赖耶做着不同的事得来的名字。</li><li>见它要定，认它要不怯。</li></ul></div>
+<p class="q">停一下，想一想：今天这一天，它在你身上做的事，该叫什么名字？</p>
+</section><section class="lec" id="l8"><header><p class="kicker brush">第八讲</p><h2>变戏法的砖瓦</h2><p class="dek">东西没有自己，抓的和被抓的一起转出来，幕后也别立一个变戏法的人。</p></header>
+<div class="yuan"><p class="d1 v">种种诸识境，皆从心所变，</p><p class="d1 v">瓶衣等众物，如是性皆无。</p><p class="d1 v">悉依阿赖耶，众生迷惑见，</p><p class="d1 v">以诸习气故，所取能取转。</p></div>
+<div class="bai"><p>种种识所对着的境，都是从心变出来的。瓶子、衣服这些东西，这样的本性都没有，全靠着阿赖耶。众生看得迷迷糊糊，因为有那些习气，就转出了“被抓的”和“去抓的”。</p></div>
+<p>上一讲说藏识是谁，这一讲说它变出来的东西。这一段偈，是《密严经》里最绕的一段，慢一点走。</p>
+<p>“瓶衣等众物，如是性皆无。”瓶子和衣服，是印度论师顶爱举的两样东西，天天见，天天用。“如是性”，像你以为的那种本性，里头藏着一个硬邦邦的瓶子自己。把这个性找一找，没有。瓶子没有说没有，你照样打得了水，没有的是那个“自己”。</p>
+<p>众生怎么看迷了？“以诸习气故，所取能取转。”取，是抓。一念起来，分成两头，一头是<strong>所取</strong>，被抓的；一头是<strong>能取</strong>，去抓的。橱窗里一件大衣，你看见了，立刻有两样东西同时亮起来，那边“一件好看的大衣”，这边“一个想要它的我”。走过去，两样一齐不见。你会觉得，大衣本来就在那里，我本来就在这里，刚好碰上了。经上说，这两头是习气一转，<strong>一起转出来的</strong>。</p>
+<div class="yuan"><p class="d1 v">此性非如幻，阳焰及毛轮，</p><p class="d1 v">非生非不生，非空亦非有。</p></div>
+<div class="bai"><p>这个本性，不像幻术变出来的，不像热天路面上的水光，也不像眼花看见的毛圈。它不是生出来的，也不是不生，不是空，也不是有。</p></div>
+<div class="box"><b>三样虚的东西</b><p>幻，是变戏法变出来的。阳焰，是太阳晒热了地面，远远看去像一汪水。毛轮，是眼睛有病，看灯看月亮，边上多出一圈毛茸茸的影子。</p></div>
+<p>变出来的东西是虚的，那变出它们的藏识呢，是不是也虚？这里答了，“此性非如幻”。</p>
+<p>三样虚的东西，都是走近了就没有了。藏识的本性，经得起你走近看。可你要是说，那它就是个实在的东西了？经上又不许，“非生非不生，非空亦非有”。四个非，把四条路都堵上。说它生出来的，没有那一天；说它不生，它又什么都现得出。说空，它不是没有；说有，你拿不出来给人看。</p>
+<p>这不是绕圈子。平常我们说话，只会两种，有，或者没有。<strong>“有”和“没有”，都是拿来说瓶子衣服的话</strong>，用在它身上，尺子就不够了。</p>
+<div class="yuan"><p class="d1 v">譬如长短等，离一即皆无，</p><p class="d1 v">智者观幻事，此皆唯幻术。</p></div>
+<div class="bai"><p>好比长和短，拿掉一个，另一个也就没有了。有智慧的人看幻术，知道这些不过是幻术罢了。</p></div>
+<p>长和短，是最容易懂的一个。一根筷子，长还是短？单拿出来，答不了。旁边放一根牙签，它长了；放一根竹竿，它短了。筷子从头到尾没有动过。</p>
+<p><strong>“长”不长在筷子身上，是一比才比出来的。</strong>所以“离一即皆无”，牙签和竹竿都拿走，长也没有，短也没有。</p>
+<p>这句话你拿回日子里用一用。我混得好，我混得差，我聪明，我笨，我命苦，哪一个离得开比？同学会还没有去的时候，你好好的，去了一趟回来，就成了一个失败的人。一晚上工夫，<strong>你没有短一寸，是旁边换了一根竹竿</strong>。《老子》也说过，“长短相较，高下相倾”，古人在这一点上看得很一致。</p>
+<div class="yuan"><p class="d1 v">未曾有一物，与幻而同起，</p><p class="d1 v">幻焰及毛轮，和合而可见。</p><p class="d1 v">离一无和合，过未亦非有，</p></div>
+<div class="bai"><p>从来没有过哪一样东西，跟着幻术一齐真的生起来。幻、热光、毛圈，都是凑到一处才看得见。拿掉一个，就凑不成了。过去和将来，也没有它。</p></div>
+<p>变戏法的变出一头象，满场的人叫好。这时候，世界上多了一头象没有？没有。“未曾有一物，与幻而同起”，这十个字说得很干脆，<strong>戏法是真变了，象是一根毛也没有多</strong>。</p>
+<p>那象怎么看得见呢？“和合而可见”，凑起来的。变戏法的手法，一点道具，那天的光，看的人一双会上当的眼睛。“离一无和合”，抽掉一样，象就没有了。看水光也这样，太阳、热地、远近，加上你口渴。</p>
+<p>“过未亦非有”，过未是过去、未来。戏还没有开场，象在哪里？散了场，象牵到哪里去了？都没有。可是我们待自己的烦恼，偏偏很客气，总要替它安排一个住处，说这个火气是我从小带来的，以后也好不了。它是凑起来的，前头没有存着，后头也没有等着。</p>
+<div class="yuan"><p class="d1 v">幻事毛轮等，在在诸物相。</p><p class="d1 v">此皆心变异，无体亦无名。</p></div>
+<div class="bai"><p>幻术、毛圈这一类，处处见到的种种物的样子，都是心变出来的，没有体，也没有名。</p></div>
+<p>“在在诸物相”，在在，是处处。刚才说戏法和眼花，你听着觉得跟自己不相干，这里一把收进来，<strong>处处的东西都是</strong>。</p>
+<p>“无体亦无名”，两样都没有。没有体，前面讲过了，没有一个硬邦邦的自己。没有名，要补一句。第一讲僧肇说过，“名无得物之功”，名字贴上去，并没有抓着那个东西。一个孩子，老师说他笨，这个字贴了十年，贴得他自己也信了。其实那里只有一个孩子，和一回没有考好的算术。</p>
+<div class="yuan"><p class="d1 v">世中迷惑人，其心不自在，</p><p class="d1 v">妄说有能幻，幻成种种物。</p><p class="d1 v">幻师砖瓦等，所作众物类，</p><p class="d1 v">种种若去来，此见皆非实。</p></div>
+<div class="bai"><p>世上迷惑的人，心做不了主，乱说真有一个会变的，变出了种种的东西。变戏法的人拿砖头瓦片这些，做出各样东西来，看着有来有去，这样看见的，都不是实在的。</p></div>
+<p>“妄说有能幻，幻成种种物”，能幻，是会变戏法的那一个。这一刀下得深。听了前面，人多半会说，懂了，东西是假的，变出它来的那个心是真的，有一位大魔术师在后头。经上说，这也是<strong>妄说</strong>。你把台上的象看破了，又在幕后立了一个真的人，还是上了当。</p>
+<p>这跟上一讲防“主人”是一回事。心现出一切，可是没有一个“心先生”坐在后头变。大地长草，后头没有站着一个种草的。</p>
+<p>“幻师砖瓦等，所作众物类”，印度变戏法的，常拿一点砖头、瓦片、草叶子铺在地上，念个咒，看的人就看见象兵马兵走过去。这个比方好就好在有砖瓦。<strong>砖瓦在那里，象不在那里。</strong>看的人眼睛没有瞎，他确实看见地上有东西，毛病只在把它看成了象。所以经上不叫你把眼睛闭起来，叫你把砖瓦认出是砖瓦。</p>
+<p>早上收到一条消息，三个字，“知道了”。这是砖瓦。从这三个字里走出来一头象，他是不是对我有意见，上回那件事他还记着，这个人就是这样。象走来走去，“种种若去来”，走了你一上午。中午碰见了，人家在等电梯，手里抱着东西，腾不出手多打字。</p>
+<p>《密严经》到这里，把“万法唯心”四个字拆给你看了，东西没有自己，抓的人和被抓的一起转出来，连后头那个变的，也别立。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>听见“皆从心所变”，就想，那我心里变一个好的出来。变好变坏，都是戏法，经上教的是看出它是戏法。</p><p>听见“无体”，就说瓶子没有。瓶子能打水，衣裳能挡风，没有的是你以为里头藏着的那个“自己”。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>要的人和想要的东西，是习气一转，一起出来的。</li><li>长短离一即无，好坏高低都是比出来的。</li><li>戏法演完，世上并没有多一头象，幕后也别立一个真的变戏法的人。</li><li>砖瓦是有的，象是你看成的。</li></ul></div>
+<p class="q">停一下，想一想：今天你心里走来走去的那头象，底下铺的是几块什么样的砖瓦？</p>
+</section><section class="lec" id="l9"><header><p class="kicker brush">第九讲</p><h2>流转，是看的人说的</h2><p class="dek">铁跟着磁石，云驶月运，生死像梦。看出是梦，底子就换了。</p></header>
+<div class="yuan"><p class="d1 v">如铁因磁石，所向而转移，</p><p class="d1 v">藏识亦如是，随于分别转。</p></div>
+<div class="bai"><p>好比铁遇着磁石，磁石朝哪边，铁就往哪边动。藏识也是这样，跟着分别转。</p></div>
+<p>磁石一动，铁就跟着跑，跑得很起劲，看着像铁自己想去。<strong>铁没有想去。</strong></p>
+<p>藏识是铁，分别是磁石。分别，是第六识、第七识做的事，这个好，那个坏，这个是我，那个不是我。它们一分别，藏识就跟着转。你注意原文没有派它一点不是，没有说藏识贪，藏识笨，它只是跟着走。前面第五讲算过那笔账，第八识不造业，主意都是前头几个识拿的，跟这里是一句话。</p>
+<p>知道这一层，用功的地方就有了。铁跑得太快，你去按铁，按不住，手一松它又过去了。<strong>该看的是那块磁石这会儿在谁手里。</strong>烦的时候，先别急着叫心不烦，看一眼自己刚才分别了什么，往往是一句话，一个脸色，一个数目。</p>
+<div class="yuan"><p class="d1 v">一切诸世间，无处不周遍，</p><p class="d1 v">如日摩尼宝，无思及分别。</p></div>
+<div class="bai"><p>一切世间，没有一处它不周遍的，像太阳，像摩尼宝珠，它不想，也不分别。</p></div>
+<p>铁的比方，说它会被牵着走，听着有点窝囊。这四句赶紧把另一面补上，它周遍，处处都是，像太阳。</p>
+<p>太阳照东家，也照西家，它没有盘算过今天先照哪一家。摩尼宝，是印度传说里的如意珠，珠子本身没有颜色，搁在青布上现青，搁在红布上现红，求什么现什么，它也没有打过主意。</p>
+<p><strong>两个比方合起来看，才是藏识。</strong>没有思虑，所以磁石拉得动它；也因为没有思虑，它才照得遍。同一个“无思”，从凡夫这边看，像是任人摆布；从佛那边看，是没有一点偏心。</p>
+<div class="yuan"><p class="d1 v">此识遍诸处，见之谓流转，</p><p class="d1 v">不死亦不生，本非流转法。</p></div>
+<div class="bai"><p>这个识处处都遍，人看见了，说它在流转。它不死，也不生，本来就不是流转的东西。</p></div>
+<p>这一段《密严经》，要背就背这四句。</p>
+<p>“见之谓流转”，<strong>流转，是看的人说的</strong>。谓，是说，叫作。它自己没有流过，没有转过，是你看着它，说它在流转。</p>
+<p>月亮从云里走过，云往东跑，你抬头看，觉得月亮往西跑，跑得还挺快。《圆觉经》里把这件事说成了八个字，“云驶月运，舟行岸移”。云在赶路，看着像月亮在走；船在走，看着像两岸往后退。你指着月亮说它在走，不算说谎，你是真看见了。可是月亮没有走。</p>
+<p>生死也是这样看出来的。小时候的照片，毕业的照片，结婚的照片，一张一张排着，看的人说，时间过得真快。那么翻照片的这一个，刚才也跟着老了几十年吗？<strong>看得见流转的，自己不在那一串照片里头。</strong>《楞严经》里波斯匿王也问过这件事，他说自己老了，脸也皱了。佛问他，你三岁的时候看见恒河，今天看见的恒河，那个看，跟那时候有没有两样？国王说，没有两样。佛就告诉他：</p>
+<div class="yuan bi"><p>变者受灭，彼不变者，元无生灭。</p><span class="src">《楞严经》卷二</span></div>
+<p>“不死亦不生，本非流转法”，这个“本”字要读重一点。没有说修到后来就不流转了，它本来就不是流转的。</p>
+<div class="yuan"><p class="d1 v">定者勤观察，生死犹如梦，</p><p class="d1 v">是时即转依，说名为解脱。</p></div>
+<div class="bai"><p>修定的人用心去看，看出生死像一场梦，这个时候就转依了，这就叫作解脱。</p></div>
+<p>第五讲答应过，在这里讲<strong>转依</strong>。</p>
+<p>依，是依靠，脚底下踩着的。平常人踩着什么过日子？踩着“这是真的”。被人说了一句，是真的；丢了一笔钱，是真的；我老了，是真的。做梦的人，不管跑还是哭，也都踩着一样东西，就是<strong>没有疑心过它是梦</strong>。一旦疑心了，梦里的老虎还在扑过来，你的脚底下已经换过了。转依，就是脚底下换了。</p>
+<p>原文说得很省事，“生死犹如梦，是时即转依”。“是时”，就在这个时候，没有说看出是梦以后，再另外做一番功夫去换。《圆觉经》也这么说：</p>
+<div class="yuan bi"><p>知幻即离，不作方便；离幻即觉，亦无渐次。</p><span class="src">《圆觉经》</span></div>
+<p>可是前头还有三个字，“勤观察”。看出来只要一下，肯去看，要一直看。一个人知道自己爱做噩梦，也还是要一回一回地醒。勤，不是使劲，是<strong>常常想起来去看一眼</strong>。</p>
+<div class="yuan"><p class="d1 v">此即是诸佛，最上之教理，</p><p class="d1 v">审量一切法，如秤如明镜。</p><p class="d1 v">又如大明灯，亦如试金石，</p><p class="d1 v">远离于断灭，正道之标相。</p></div>
+<div class="bai"><p>这就是诸佛顶高的教理，拿它来审量一切法，像秤，像明镜，又像大明灯，像试金石。它远离断灭，是正道的路标。</p></div>
+<p>上面说的，是一句可以拿来用的话。怎么用？给了四件东西。</p>
+<table class="stack"><thead><tr><th>东西</th><th>用处</th><th>拿到日子里</th></tr></thead><tbody><tr><td data-l="东西">秤</td><td data-l="用处">称出轻重</td><td data-l="拿到日子里">这件事真有我以为的那么重吗</td></tr><tr><td data-l="东西">明镜</td><td data-l="用处">照出样子</td><td data-l="拿到日子里">刚才说那句话的时候，我是什么脸</td></tr><tr><td data-l="东西">大明灯</td><td data-l="用处">照亮暗处</td><td data-l="拿到日子里">我在怕的，看清楚了没有</td></tr><tr><td data-l="东西">试金石</td><td data-l="用处">验出真假</td><td data-l="拿到日子里">这一点清净，碰一碰事，还在不在</td></tr></tbody></table>
+<p>四样里头，末一样最要紧。试金石，是一块黑石头，金子在上头划一道，真假就出来了。自己觉得修得不错，回一趟老家，跟兄弟姐妹坐在一张桌子上吃顿饭，划上那么一道，成色就见了。</p>
+<p>“远离于断灭”，说生死像梦，最容易滑到断灭那边，都是梦，那还忙什么，吃什么饭，做什么人。原文先把这一头拦住。梦是假的，<strong>做梦的这个，并没有断灭</strong>。“标相”是路口立着的牌子，看见牌子，知道走的是正路；要是走着走着，人越来越冷，越来越懒，那是走岔了。</p>
+<div class="yuan"><p class="d1 v">修行妙定者，至解脱之因，</p><p class="d1 v">永离诸杂染，转依而显现。</p></div>
+<div class="bai"><p>修微妙的定，到了解脱的因，永远离开种种的杂染，脚底下一转，它就显现出来了。</p></div>
+<p>末一句落在“显现”上。显现，是本来在的，露出来了。没有说得到，没有说造成。</p>
+<p>把这一讲连起来走一遍。藏识像铁，被分别牵着跑；它又像太阳，照遍了，没有一点心思；人看着，说它在流转，它本来不流转；看出生死像梦，脚底下就换了；换了以后，<strong>原来就在的，显出来</strong>。</p>
+<p>你看这条路上，一样东西也没有添。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“生死犹如梦”，拿去劝别人，是最不该的。人家刚刚没了亲人，你跟他说都是梦。这句话是给自己看的，对别人，先陪着坐一会儿。</p><p>“本非流转法”，也不能当成不用修。本来不流转，你现在正说着它流转呢，所以要“勤观察”。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>铁跟着磁石跑，心跟着分别跑。去看磁石。</li><li>流转，是看的人说的，云走，看成了月走。</li><li>转依，是脚底下踩的那一样换了。看出是梦，就是换的时候。</li><li>这个道理是秤、镜、灯、试金石，是拿来用的。</li></ul></div>
+<p class="q">停一下，想一想：你最近一次“疑心这是梦”，是在什么时候？</p>
+</section><section class="lec" id="l10"><header><p class="kicker brush">第十讲</p><h2>水和奶，鹅分得开</h2><p class="dek">烦恼灭了，本识还在。万法跟这个心，说贴着、说隔着，都不对。</p></header>
+<div class="yuan"><p><b class="wen">问</b>本识与诸识和合，同起同灭，至转依位，诸烦恼识灭，唯本识在，如何分别灭不灭之异？</p><p><b class="da">答</b><span class="ct">《摄大乘论》云：</span></p><p class="d1">若本识与非本识共起共灭，犹如水乳和合，云何本识不灭、非本识灭？譬如于水，鹅所饮乳。</p></div>
+<div class="bai"><p>问：本识跟其他那些识合在一起，一同起，一同灭。到了转依的时候，带烦恼的那些识都灭了，只剩本识还在。这里头谁灭、谁不灭，怎么分得开呢？答：《摄大乘论》说，要是本识和不是本识的，一同起，一同灭，像水和奶掺在一起，凭什么说本识不灭，不是本识的灭了？好比在水里头，鹅喝得到奶。</p></div>
+<p>上一讲说转依，脚底下的底子换过来。问的人细心，马上抓住了一处不好说的地方。你前面讲和合，讲得那么紧，谁也离不开谁，连“没有两个体”都说了。既然这么紧，灭就该一齐灭，留就该一齐留。现在烦恼的那一半没有了，本识倒还在，<strong>这一刀是从哪里切进去的？</strong></p>
+<p>这个问题，用功的人迟早要碰到。脾气和我，早就长成一块了，你叫我把脾气去掉，去掉以后，还有没有我？</p>
+<p>先把两个名目认清。<strong>本识</strong>，就是第八识；<strong>非本识</strong>，就是前面那七个，看的，听的，想的，还有死死认着一个“我”的。“同起同灭”，是说它们不分先后，一念起来，八个一齐起，一念过去，八个一齐过，中间插不进一张纸。问的人犯难的地方就在这里，一同进门、一同出门的，怎么到了“转依位”，出去的时候，只出去了一半？</p>
+<p>无著菩萨的回答，拿的是印度人都知道的一个说法。鹅，有的书上叫鹅王，据说它有个本事，奶掺在水里，它一口下去，喝到的是奶，水留在那里。</p>
+<div class="yuan"><p><span class="ct">释云：</span></p><p class="d1">譬如水乳虽和合，鹅饮之时，唯饮乳，不饮水，故乳虽尽，而水不竭。本识与非本识亦尔，虽复和合，而一灭一在。</p></div>
+<div class="bai"><p>解释说：水和奶虽然合在一起，鹅喝的时候，只喝奶，不喝水，所以奶喝完了，水不会干。本识和不是本识的，也是这样，合是合在一起，一个灭了，一个还在。</p></div>
+<p>合在一起，跟分不开，是两件事。人看着是一碗白白的东西，分不出来；鹅分得出来。<strong>分不开，说的是我们的眼睛，没有说那碗里真的长成了一样东西。</strong>第四讲说，要是心和念头死死是一个，念头灭了心也灭，这里就是用一只鹅，把那句话演了一遍。</p>
+<p>有一个地方别看反了。中国人说起“鹅王择乳”，奶是好东西，挑出来留着；这里倒过来，奶是要喝干净的那一份，比方带烦恼的识，水才是留下来的，比方本识。沩山和尚跟仰山在田里，仰山随手拈起一根稻穗来答话，沩山赞他说：</p>
+<div class="yuan bi"><p>此是鹅王择乳。</p><span class="src">《景德传灯录》</span></div>
+<p>那是夸他眼睛尖。这里说的是修行到了那一步，自然有这个分寸。那么鹅是什么？原文没有点名，照前后文看，就是上一讲“勤观察”的那个智慧。它一口一口喝下去，用不着先把碗打翻，也用不着等水和奶自己分层。</p>
+<p>落到平常就是，<strong>你不必先把自己和脾气分开，才开始用功</strong>。脾气正发的时候，看它一眼，就是一口。</p>
+<div class="yuan"><p><b class="wen">问</b>此根本识心，既称为一切法体，又云常住不动。只如万法，即此心有？离此心有？若即此心，万法迁变，此心云何称为常住？若离此心，复云何得为一切法体？</p></div>
+<div class="bai"><p>问：这个根本识心，又说它是一切法的体，又说它常住不动。那么这万法，是就在这个心里有的，还是离开这个心另外有的？要是就是这个心，万法一直在变，这个心怎么能叫常住？要是离开这个心，它又怎么能是一切法的体？</p></div>
+<p>问的人把前面学来的两句话放在一起，撞出了火星。第六讲说，它是万有的根基；同一讲又说，它坚固不动。可是万法天天在变。</p>
+<table class="stack"><thead><tr><th>要是说</th><th>就问你</th></tr></thead><tbody><tr><td data-l="要是说">万法就是这个心</td><td data-l="就问你">万法在变，心怎么常住</td></tr><tr><td data-l="要是说">万法离开这个心</td><td data-l="就问你">离开了，它怎么还算万法的体</td></tr></tbody></table>
+<p>两头都堵上了，这叫两难。你要是急着挑一头站，就上当了。</p>
+<p>这不是存心刁难，拿手边的东西就试得出来。这只茶杯，是不是这个心？要说是，茶杯明天打碎了，心也跟着碎一块吗？要说不是，茶杯在这个心的外头，那么“一切法体”这句话，只好收回去。拿自己来试也一样，去年的你和今年的你，脸上多了几条纹，<strong>心要就是这个，心也在老；心要不是这个，那老的又是谁？</strong></p>
+<div class="yuan"><p><b class="da">答</b>开合随缘，非即非离。以缘会故合，以缘散故开。开合但缘，卷舒无体；缘但开合，缘亦本空。彼此无知，能所俱寂。</p></div>
+<div class="bai"><p>答：张开，合拢，都是跟着因缘，不就是它，也不离开它。因缘聚了，所以合；因缘散了，所以开。开合只是因缘，舒展卷起都没有自己的体；因缘也只是这些开合，因缘本来也是空的。彼此谁也不知道谁，能的一边和所的一边，都是静的。</p></div>
+<p>答的人没有挑。他先立一句“开合随缘，非即非离”，然后往下拆，一层比一层深。</p>
+<p>头一层，<strong>“以缘会故合，以缘散故开”</strong>。一屋子人来开会，坐满了，叫一场会；散了，各回各家。“会”这个东西，来的时候没有从门口走进来，散的时候也没有从门口走出去。</p>
+<p>第二层，<strong>“开合但缘，卷舒无体”</strong>，开合全是条件，开合自己没有一个体。这是说会没有自己。</p>
+<p>第三层，<strong>“缘但开合，缘亦本空”</strong>，回过头来，条件也是在这些开合里头才叫条件。没有会，那些人就不叫“来开会的人”。这一层常常被漏掉。我们把事情看空了，总还剩下条件在手里，说这都是条件造成的，说得好像条件是个实在的东西。原文连这个也放下。</p>
+<p>末了一层，<strong>“彼此无知，能所俱寂”</strong>。浪不知道水，水不知道浪。热闹是热闹，底下没有谁在张罗。僧肇写过两句，跟这里是一样的意思：</p>
+<div class="yuan bi"><p>旋岚偃岳而常静，江河竞注而不流。</p><span class="src">僧肇《物不迁论》</span></div>
+<p>大风把山都刮倒了，还是静的；江河抢着往下灌，并没有流。他也没有说风停了才静。</p>
+<p>回头看那两难。“即”和“离”，都先把心和万法摆成了两样东西，再来问它们是贴着还是隔着。贴着隔着的话，对着水和浪，根本问不出口。</p>
+<div class="yuan"><p><span class="ct">《密严经》偈云：</span></p><p class="d1 v">譬如金石等，本来无水相，</p><p class="d1 v">与火共和合，若水而流动。</p><p class="d1 v">藏识亦如是，体非流转法，</p><p class="d1 v">诸识共相应，与法同流转。</p></div>
+<div class="bai"><p>《密严经》的偈说：好比金子和矿石，本来没有水的样子，跟火合在一处，就像水一样流动。藏识也是这样，它的体不是流转的东西，跟各个识应和在一起，就跟着万法一同流转了。</p></div>
+<p>金子硬邦邦一块，你看不出它会流。火一到，它化了，沿着沟淌下来，跟水一样。“若水而流动”，若，是好像。它流得跟水一样，可它没有变成水，火一撤，又是一块金子，<strong>一钱也没有少</strong>。</p>
+<p>前三回说的是水，浪在动，湿没有坏。这回换成金子，更结实。金子化开了以后，流的是它，没有一点金子躲在后头不流，这就是“举体动”；流了半天，金性没有动过，这就是“体非流转法”。</p>
+<p>火是什么？“诸识共相应”，眼睛一看，耳朵一听，意识一分别，火就烧起来了。</p>
+<p>“与法同流转”，末一句的“法”字也别滑过去。金水顺着沟走，沟是弯的，它就弯，沟是直的，它就直。藏识跟着的是万法，碰上高兴的事，流成一个高兴的样子，碰上丢脸的事，流成一个丢脸的样子。样子全是沟给的，<strong>金子自己没有挑过一条沟</strong>。</p>
+<div class="yuan"><p class="d1 v">如铁因磁石，周回而转移，</p><p class="d1 v">二俱无有思，状若有思觉。</p><p class="d1 v">赖耶与七识，当知亦复然，</p><p class="d1 v">习绳之所系，无人而若有。</p><p class="d1 v">普遍众生身，周行诸阴趣，</p><p class="d1 v">如铁与磁石，展转不相知。</p></div>
+<div class="bai"><p>好比铁因为磁石，转过来转过去，两样都没有心思，看样子却像有心思有知觉。阿赖耶和前七识，要知道也是这样，被习气的绳子牵着，里头没有人，看着像有人。它普遍在众生的身上，周游在五阴和各道里，就像铁和磁石，转来转去，谁也不知道谁。</p></div>
+<p>铁和磁石又来了一回。上一讲说的是铁跟着磁石跑，这一回要你看的是，<strong>跑得这么像样，里头没有人</strong>。</p>
+<p>“习绳之所系，无人而若有”，习，是习气。这两句可以当作一幅画来看，一根绳子牵着，一个木偶在走路，点头，招手，还会叹气。台下的孩子问，它是不是活的？大人说，后面有绳子。这里的绳子是习气。手机一响，手就过去了，你问一声，刚才是谁要去拿的？好像有个人决定了要拿，仔细看，<strong>声音一响，绳子一紧，手已经在路上了</strong>。</p>
+<p>“无人而若有”，五个字，把“我”说尽了。没有说你不存在，走路、吃饭、说话，样样都有；只是那个坐在里头发号施令的，找不着。</p>
+<div class="box"><b>一个字</b><p>底本“周行诸阴趣”，经本多作“险趣”，说的是凶险的去处，也就是苦的那几道。两种写法都读得通。</p></div>
+<p>知道没有人，绳子的事就好办了。绳子不认得你，它没有恨你，也不是要害你，它是一回一回搓出来的。少跟它走一回，就少搓一股。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人拿“鹅王择乳”当本事，天天在心里挑，这个念头好，那个念头坏，挑得自己筋疲力尽。鹅低头喝就是了，它不坐在碗边上批评。</p><p>有人听了“无人而若有”就慌，那我是谁？你本来就是这么过来的，知道了，也没有少一块。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>合在一起，不等于长成一样东西。烦恼灭得掉，本识还在。</li><li>“就是它”和“离开它”，都先把心和万法当成了两样。</li><li>金子化了，像水一样流，还是金子。</li><li>习气是绳子，牵着走，看着像有个人在走。</li></ul></div>
+<p class="q">停一下，想一想：今天哪一件事，是绳子先紧了，你才跟上去的？</p>
+</section><div class="rdiv" id="r3"><span class="brush">第三段　十个名字，缺它不成</span><p>《释摩诃衍论》把阿赖耶分成十种，一种一种归到《起信论》的句子底下。然后《成唯识论》反过来问，要是没有这个识，会怎么样。</p></div><section class="lec" id="l11"><header><p class="kicker brush">第十一讲</p><h2>最黑的一面，最亮的一面</h2><p class="dek">十种里的前三种，总名、根本无明、清净本觉。</p></header>
+<div class="yuan"><p><b class="wen">问</b>第八藏识，当有几种？</p><p><b class="da">答</b><span class="ct">《释摩诃衍论》云：</span></p><p class="d1">阿赖耶识，总有十种。所以者何？于契经中别别说故。</p><p class="d1">一者，名为大摄主阿赖耶识。所谓即是总相大识，义如前说。</p></div>
+<div class="bai"><p>问：第八藏识，有几种？答：《释摩诃衍论》说，阿赖耶识总共有十种。为什么呢？因为各部经里，说法各各不同。第一种，叫大摄主阿赖耶识，就是那个总括一切的大识，意思前面说过了。</p></div>
+<p>前面说真的妄的合在一起，叫阿赖耶；《密严经》又说它清净，连佛都是它的名字；唯识家说它是业感来的，不善不恶。读到这里，人难免要问，你们说的，到底是不是同一个？所以有了这一问，“当有几种”。</p>
+<p>这一问问得老实，答也答得老实，有十种，“于契经中别别说故”，契经就是佛经，各部经各说各的一面。这十种，<strong>没有十个识，是一个识，十种叫法</strong>。同一个人，在家叫爸爸，在厂里叫师傅，回到村里叫小名。</p>
+<div class="box"><b>《释摩诃衍论》</b><p>这是一部解释《起信论》的书，题作龙树造。历来很多人疑心它是托名，它引的那些“契经”，别处也都查不到。延寿用它，用的是它把道理分得细。讲的时候照它的话讲，不去替它找来历。</p></div>
+<p>先教一个看法，后面十条都省力。每一条都是三步，<strong>给一个名字，引一部经来说明，末了问一句“当何决择摄”</strong>，意思是，这一种该归到《起信论》的哪一句底下？它说的“本论”，就是《起信论》。所以这十种，等于拿一个“阿赖耶”，把《起信论》从头到尾又走了一遍。</p>
+<p>第一种“大摄主”，摄是收，主是当家的，全都收在它名下。真的妄的，觉的不觉的，都算在里头。这是总的那一个，后面九种，是从它身上一面一面分出来看的。“义如前说”，前面第二讲说的“能摄一切法，生一切法”，就是它。</p>
+<div class="yuan"><p class="d1">二者，名为根本无明。别立以为阿赖耶识。故《十种妄想契经》中作如是说：</p><p class="d2">刹阇只多提王识，直是妄法，不能了达一法界体。一切染法，阿赖耶识以为根本，出生增长，无断绝时。若无提王识，黑品眷属永无所依，不能生长故。</p></div>
+<div class="bai"><p>第二种，叫作根本无明，单独把它立出来，也算阿赖耶识。所以《十种妄想契经》里说：刹阇只多提王识，纯粹是妄法，通达不了那个一法界的体。一切染的法，拿这个阿赖耶识做根本，生出来，长起来，没有断的时候。要是没有这个提王识，黑的那一帮眷属，永远没有依靠，就生不出、长不大。</p></div>
+<p>先看最黑的一面。同一个识，把它糊涂的那一面单提出来，就叫根本无明。</p>
+<p>“刹阇只多提王识”，这几个字是照着音译的，意思历来说不准，看上下文，就是给无明起的一个名号。末后那个“王”字，跟“眷属”是一对，<strong>它是王，底下有一帮跟班的</strong>。“黑品”，品是类，黑的一类，贪、瞋、嫉妒、骗人，都算它手下。</p>
+<p>“不能了达一法界体”，这一句是它的罪名。它坏在哪里？没有杀人放火，就是<strong>看不见那真实的是一个整的</strong>。</p>
+<p>“出生增长，无断绝时”，出生，是头一回冒出来；增长，是冒出来以后，越滚越大。一句气话，开头只有一点，不去管它，晚上就长成了一整套道理，为什么是他不对，为什么一向都是他不对。经上说的“无断绝时”，听着像吓唬人，你留心看一天，就知道它说得很平实。</p>
+<p>“若无提王识，黑品眷属永无所依，不能生长”，这是叫你擒贼擒王。今天压住一个贪，明天压住一个瞋，手下的抓不完，王还坐在那里。这个王，就是把一个看成两个的那点糊涂。</p>
+<div class="yuan"><p class="d1">此阿赖耶识，当何决择摄？于本论中作如是说：</p><p class="d2">所言不觉义者，谓不如实知真如法一故，不觉心起而有其念。</p><p class="d1">乃至广说故。</p></div>
+<div class="bai"><p>这一种阿赖耶识，该归到哪里？在本论里是这么说的：“说到不觉的意思，是说不能照实知道真如的法只是一个，不觉的心就起来了，有了那个念头。”一直到后面说的那一大段。</p></div>
+<p>你看，归到这里来了。这句话我们见过，第三讲开头，“不如实知真法一故，不觉心起而有妄念”。那边引的是《起信论》的另一种译本，字有一点出入，意思是同一句。所以第二种，<strong>就是把迷路那一段，另外挂了一块牌子</strong>。</p>
+<p>“乃至广说”，是引书的人省事，说后面还长，你自己去翻。</p>
+<div class="yuan"><p class="d1">三者，名为清净本觉阿赖耶识。所谓自然本智，别立以为阿赖耶。故《本觉契经》中作如是说：</p><p class="d2">自体净佛阿赖耶识，具足无漏圆满功德，常恒决定，无受熏相，无变异相，智体不动，具足白品，是故名为独一净识。</p></div>
+<div class="bai"><p>第三种，叫作清净本觉阿赖耶识，就是那个本来自然有的智，单独立出来，也算阿赖耶。所以《本觉契经》里说：自体清净的佛阿赖耶识，具足了没有漏洞的圆满功德，一直是那样，决定是那样，没有受熏的样子，没有改变的样子，智的体不动，白的一类样样具足，所以叫它独一净识。</p></div>
+<p>刚才最黑，这一下最亮。两种紧挨着放，有意思在里头，<strong>一个识的两头，一头叫根本无明，一头叫佛</strong>。</p>
+<p>“自然本智”，自然，是没有人造它。“无漏”，漏是漏水，烦恼叫漏，心里有事，一天到晚往外漏。它不漏。</p>
+<p>“无受熏相，无变异相”，这里要停一下。第四讲说觉和不觉互相熏，现在又说它不受熏，是不是打架？没有。这一条单说它<strong>自己的体</strong>，好比说水的湿，浪再大，湿没有变；要说它跟风在一起的样子，那是下一条的事。所以十种要分开，就是怕人把这一面的话，搬到那一面去用。</p>
+<p>经里连着用了几个“无”和“常”，“常恒决定”，“智体不动”。常恒，是说没有哪一天多一点，哪一天少一点；决定，是说没有例外，不会到了你这里就缺了。你今天心情坏，功夫退了，<strong>那是你走开了，它没有减</strong>。</p>
+<p>“白品”，正好对着上一条的“黑品”。“独一净识”，独一，再没有第二个来跟它作伴。</p>
+<div class="yuan"><p class="d1">故此阿赖耶识，当何决择摄？于本论中作如是说：</p><p class="d2">复次，觉体相者，有四种大义，与虚空等，犹如净镜。</p><p class="d1">乃至广说故。</p></div>
+<div class="bai"><p>这一种阿赖耶识，该归到哪里？本论里这么说：“再说，觉的体相，有四种大的意思，跟虚空一样大，好比干净的镜子。”一直到后面说的那一大段。</p></div>
+<p>《起信论》讲本觉，讲到四面镜子。延寿只引了开头一句，后头四面，不讲可惜。镜子只有一面，四种看法：</p>
+<table class="stack"><thead><tr><th>镜子</th><th>看它的哪里</th><th>比方心的哪里</th></tr></thead><tbody><tr><td data-l="镜子">如实空镜</td><td data-l="看它的哪里">镜子里头本来什么也没有</td><td data-l="比方心的哪里">离开一切心里现的境，没有一样东西是它本来就有的</td></tr><tr><td data-l="镜子">因熏习镜</td><td data-l="看它的哪里">东西来了，照得出来，照完不留</td><td data-l="比方心的哪里">世间一切都现在里头，不出不进，不失不坏，它倒熏着你，叫你想回去</td></tr><tr><td data-l="镜子">法出离镜</td><td data-l="看它的哪里">灰擦掉了，露出光来</td><td data-l="比方心的哪里">离开烦恼的遮盖，干干净净</td></tr><tr><td data-l="镜子">缘熏习镜</td><td data-l="看它的哪里">光照到人身上，人看见了自己</td><td data-l="比方心的哪里">照遍众生，叫他们修善</td></tr></tbody></table>
+<p>前两面，说它本来的样子，擦不擦都在；后两面，说擦过以后，自己亮了，也照着别人。</p>
+<p>第六讲延寿说根本心像镜子，“精鉴妍丑”，那是第二面。许多人说起心如明镜，只想到擦，想到第三面就停了。头一面更要紧，<strong>镜子里头本来没有东西</strong>，灰没有长在镜子里。六祖大师那首偈，说的是这头一面：</p>
+<div class="yuan bi"><p class="v">菩提本无树，明镜亦非台。</p><p class="v">本来无一物，何处惹尘埃。</p><span class="src">《坛经》</span></div>
+<p>把这一讲的三种并起来看，第一种是总的，第二种是它糊涂的一面，第三种是它明白的一面。同一个阿赖耶，黑到底叫王，白到底叫佛。<strong>下一讲那一种，白的走进黑的里头去了。</strong></p>
+<div class="box wai"><b>这里最容易读歪</b><p>听见根本无明是个“王”，就在心里设一个敌人，天天跟它作战。它是看不见“只有一个”的那点糊涂，你跟它对打，又成了两个。</p><p>听见“独一净识”，就嫌现在这个心脏，要去找干净的那一个。十种叫法，是一个识。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>十种阿赖耶，是一个识，十种叫法。每一条都是名字、经文、归到《起信论》哪一句。</li><li>第一种是总名，真妄都收。</li><li>第二种是根本无明，黑的一帮都靠着它，它的毛病只是不知道真实的是一个。</li><li>第三种是清净本觉，像镜子，里头本来没有东西。</li></ul></div>
+<p class="q">停一下，想一想：你心里那些黑的跟班，是哪一位在当王？</p>
+</section><section class="lec" id="l12"><header><p class="kicker brush">第十二讲</p><h2>楞伽王，和他的鬼神</h2><p class="dek">第四种。清净的本觉肯走进染里头去，烦恼的力气，全从它那里借。</p></header>
+<div class="yuan"><p class="d1">四者，名染净本觉阿赖耶识。所谓不守自性陀罗尼智，别立以为阿赖耶识。故《本因缘起契经》中作如是说：</p><p class="d2">尔时光严童子即白佛言：“尊者，以何因故，难入未曾有会中，作如是说：‘随他缘起陀罗尼智，名为楞伽王识。’云何名为楞伽王，以之为喻，示彼缘起陀罗尼智？”</p></div>
+<div class="bai"><p>第四种，叫染净本觉阿赖耶识，就是那个不死守着自己本性的总持智，单独立出来，也算阿赖耶识。所以《本因缘起契经》里说，那时候光严童子对佛说：“尊者，您为什么在难入未曾有的法会上，这样说：‘跟着别的缘起来的陀罗尼智，叫作楞伽王识。’什么叫楞伽王？为什么拿他作比方，来说明那个缘起的陀罗尼智呢？”</p></div>
+<p>第三种清净本觉，不受熏，不变。这一种多了“染”字，叫<strong>染净本觉</strong>。还是那个本觉，可是它走进染的地方去了。</p>
+<p>“不守自性陀罗尼智”，拆开来。陀罗尼，意思是总持，抓得住，丢不了，样样都在里头。“不守自性”，守是死守。它的本性是清净，可它不抱着这个清净不放，不说我是干净的，你们别挨着我。别人叫它去哪里，它就去了。</p>
+<p><strong>干净到了能不守着干净。</strong>这一点，比上一种更难得。</p>
+<p>“难入未曾有会”，是佛从前说法的一场法会，光严记着那时候的一句话，拿来再问。“随他缘起”，他，是别的，外头的缘。水自己不起浪，要等风；这个智自己也不出头，<strong>别的缘怎么起，它就跟着怎么起</strong>，所以叫随他。一个样样都抓得住的总持智，偏偏自己没有主张，这两样凑在一起，难怪光严要问。</p>
+<p>光严童子问的，是一句名号，“楞伽王识”。他问得很在点子上，为什么要拿一个王来比？</p>
+<div class="yuan"><p class="d2">于是尊者告光严言：“童子，此楞伽王，常在大海摩罗山中，率十万六千鬼神之众以为眷属。如是诸眷属，乘华宫殿，游于诸刹，皆悉承赖彼楞伽王，方得游行。</p></div>
+<div class="bai"><p>尊者告诉光严说：“童子，这位楞伽王，一直住在大海当中的摩罗山上，带着十万六千鬼神，做他的眷属。这些眷属坐着花的宫殿，到各处国土去游玩，都是靠着那位楞伽王，才走得动。”</p></div>
+<p>楞伽，是海里的一座城，在摩罗山上，据说人走不到。《楞伽经》就是佛到那里去讲的，请佛的就是这位夜叉王。所以光严一听“楞伽王”，脑子里就有这么一幅画，大海，孤山，山顶一座城，一群模样吓人的鬼神，簇拥着一个王。</p>
+<p>上一讲也有一个王，提王识，带着一帮黑的眷属。这里又是一个王，也带着一群鬼神。乍一看差不多，其实反过来了。那个王，是手下做坏事的靠山；这个王，是把力气借给手下的人。往下看。</p>
+<p>“皆悉承赖彼楞伽王，方得游行”，承赖，是靠着。鬼神坐着漂亮的宫殿飞来飞去，好不威风，<strong>可那股子能飞的劲，不是他们自己的</strong>。</p>
+<div class="yuan"><p class="d2">所谓诸鬼神众作如是言：‘我等神众，无有威德，无有气力，于诸所作，无有其能。如宜大王，我等众中，与堪能力。’彼楞伽王即随其时，与殊胜力，不相舍离而共转。谓楞伽王，虽非分身，而能遍满诸神众中，各各令得全身之量，于一切时，于一切处，共转不离。</p></div>
+<div class="bai"><p>“那些鬼神都这样说：‘我们这些神众，没有威德，没有气力，要做的事，一样也做不来。请大王在我们当中，给我们能做事的力量。’那位楞伽王，就随着他们要的时候，给他们很强的力量，不离开他们，跟他们一块儿转。要说这位楞伽王，他并没有分身，却能遍满在众神里头，叫他们各各得到他整个的身子，一切时候，一切地方，跟着一块儿转，不离开。”</p></div>
+<p>鬼神说的是真话，“无有威德，无有气力”，我们自己什么也做不来。</p>
+<p>现在把比方翻开。鬼神是烦恼，楞伽王是本觉。你生气的时候，气得手抖，嗓门大，脑子转得飞快，三年前的旧账一条一条全想起来，说出口的话又狠又准。你说这一股力气，是谁的？是“气”自己的吗？“气”没有手，没有嗓子，也没有记性。<strong>烦恼自己是没有力气的，它的力气，全是从觉那里借的。</strong></p>
+<p>这么一看，人对自己的看法就要变一变。你能那么恨一个人，恨得那么清楚，那么持久，说明你有的是力气，有的是清楚。借给了恨，恨就厉害；哪一天借给了别的，别的也一样厉害。《维摩经》里说过一句很险的话，“尘劳之畴，为如来种”，烦恼这一帮，是如来的种子，也要从这里看。</p>
+<p>下面三句，说他是怎么借法。</p>
+<p>“不相舍离而共转”，<strong>他没有躲开</strong>。鬼神去哪里，他跟到哪里。</p>
+<p>“虽非分身，而能遍满诸神众中”，他没有把自己切成十万六千份。</p>
+<p>“各各令得全身之量”，这句最妙，<strong>每一个鬼神，得到的都是他整个的身子</strong>。没有谁分到一条胳膊，谁分到一条腿。你起一个小小的贪念，想多拿一颗糖，那一念里头，用的也是整个的觉；你起一念好心，用的还是整个的觉。永嘉大师用月亮来说这件事：</p>
+<div class="yuan bi"><p>一月普现一切水，一切水月一月摄。</p><span class="src">永嘉玄觉《证道歌》</span></div>
+<p>一千个水盆里一千个月亮，没有哪一盆是月亮的一小块。</p>
+<div class="yuan"><p class="d2">不守自性智亦复如是，能受一切无量无边烦恼染法鬼神众熏，不相舍离而俱转故。以此因缘故，我难入中作如是说：‘随转觉智，名为楞伽王识。’”</p></div>
+<div class="bai"><p>“不守自性的智，也是这样，能受一切没有数、没有边的烦恼染法那些鬼神众来熏，不离开它们，跟它们一块儿转。因为这个缘故，我在难入会里这样说：‘随着转的觉智，叫作楞伽王识。’”</p></div>
+<p>佛把比方收回来了。“能受一切无量无边烦恼染法鬼神众熏”，这里的“熏”字，跟第四讲的熏是同一个。上一种不受熏，是说它自己的体；这一种能受熏，是说它肯跟着走。</p>
+<p>名号也跟着落定，<strong>随转觉智</strong>。随转两个字，听着像吃亏，跟着人家转来转去。可是没有忘了后面是“觉智”。它跟着转，它还是觉。</p>
+<p>拿到人身上看。有的人干净，干净得谁也挨不得，家里乱一点就发火，别人说一句粗话他就走开。这种干净，还守着。有的人，跟什么人都坐得下来，一屋子抱怨的人，他坐在里头听，端茶倒水，屋子里的气慢慢就平了。他没有离开过那些抱怨，也没有染上。<strong>守着的干净，要靠远离来保住；不守的干净，走到哪里都带着。</strong></p>
+<div class="yuan"><p class="d1">故此阿赖耶识，当何决择摄？于本论中作如是说：</p><p class="d2">自性清净心，因无明风动，心与无明俱无形相，不相舍离。</p><p class="d1">乃至广说故。</p></div>
+<div class="bai"><p>这一种阿赖耶识，该归到哪里？本论里这么说：“自性清净的心，因为无明的风，动起来了，心和无明都没有形相，谁也离不开谁。”一直到后面说的那一大段。</p></div>
+<p>归到大海水那一段。第四讲延寿引过，“如大海水，因风波动，水相、风相，不相舍离”，这里说的就是同一处。海水肯起浪，这就叫不守自性。它要是守住了平，风吹也不动，那是一块冰。</p>
+<p>“心与无明俱无形相”，这半句多出来一层。心没有样子，无明也没有样子，两个都没有样子的东西，你要在哪里划一条线，说这边是心，那边是无明？划不出来。<strong>所以别跟自己说，我这里有一块是干净的，那里有一块是脏的。</strong></p>
+<p>这一条讲完，四种已经过去。前四种看下来，像给一个人照了四张相，头一张是全身，第二张在黑屋子里，第三张在太阳底下，第四张，太阳走进黑屋子里去了。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>听见烦恼的力气是觉给的，就去养烦恼，想着烦恼越大，觉越大。力气借出去做坏事，债还是要还的。</p><p>听见“不守自性”，就把没有主见当成了修行。随转后面还有“觉智”两个字，跟着走，心里是亮的。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>第四种，是肯走进染里头去的那个本觉。</li><li>鬼神飞得起来，靠的是楞伽王。烦恼厉害，用的是觉的力气。</li><li>王没有分身，每一个鬼神得到的都是他全身。</li><li>它归到海水起浪那一段，心和无明都没有形相，中间划不出线。</li></ul></div>
+<p class="q">停一下，想一想：你上一回发火用掉的那股力气，要是借给别的事，能做成什么？</p>
+</section><section class="lec" id="l13"><header><p class="kicker brush">第十三讲</p><h2>动一下，看一眼，世界就在那里</h2><p class="dek">第五、六、七种，业相、转相、现相，一步推着一步。</p></header>
+<div class="yuan"><p class="d1">五者，名为业相业识阿赖耶识。所谓根本业相及与业识，别立以为阿赖耶。故《本性智契经》中作如是说：</p><p class="d2">阿赖耶识，无能了作，无所了作，不可分析，不可隔别，唯由精动隐流义故，名为键摩。</p></div>
+<div class="bai"><p>第五种，叫业相业识阿赖耶识，就是根本的那个业相，和业识，单独立出来，也算阿赖耶。所以《本性智契经》里说：阿赖耶识，还没有能了知的作用，也没有所了知的作用，分不开，隔不断，只因为有一点极细的、暗暗的流动，所以叫它键摩。</p></div>
+<p>这一讲一连三种，五、六、七，要连着看。《起信论》说，从不觉生出一个热热闹闹的世界，头三步细得觉不出来，叫<strong>三细</strong>。这三种，一步一种。</p>
+<p>第一步，动。“根本业相”，这里的业，就是动的意思。心本来是平的，不觉一起来，微微地动了一下。</p>
+<p>细到什么地步？“无能了作，无所了作，不可分析，不可隔别”，还没有“谁在看”，也没有“看什么”，两边还没有分开，是浑的一片，只有一点动静。<strong>“精动隐流”</strong>，精是细，隐是暗，像河面冻着冰，底下有一线水在走。</p>
+<p>“键摩”也是音译，照注解说，指的就是这个业识，动的意思。</p>
+<p>什么时候碰得着一点？早上刚要醒，还不知道自己是谁，在哪张床上，也没有睁眼，只是有了那么一点“动”。这已经算粗的了，姑且借来比一比。</p>
+<div class="yuan"><p class="d1">故此阿赖耶识，当何决择摄？于本论中作如是说：</p><p class="d2">复次，依不觉故，生三种相，与彼不觉相应不离。云何为三？一者，无明业相，以依不觉故心动，说名为业。觉则不动，动则有苦，果不离因故。</p></div>
+<div class="bai"><p>这一种该归到哪里？本论里这么说：“再说，依着不觉，生出三种相，跟那个不觉应和着，不离开。哪三种？第一种，叫无明业相，因为依着不觉，心就动了，这个就叫业。觉了就不动，动了就有苦，因为果离不开因。”</p></div>
+<p>这几句要紧，《起信论》把苦的头，一直追到了这里。</p>
+<p>“觉则不动，动则有苦。”八个字，前半句给你路，后半句告诉你价钱。苦什么时候开始的？平常我们说，他骂我那一句，我苦了。论上说，早得很，<strong>在还没有“他”和“我”的时候，心一动，苦就跟着来了</strong>，后面只是一步一步把它做大。</p>
+<p>“果不离因故”，果就在因里头，中间没有空档，不是今天动，十年以后才苦。你留心看看，心里忽然一紧，那一紧，已经是难受了，还没有等到你想出为什么难受。</p>
+<p>“觉则不动”，也别听成要把心按住。按，又是一动。看见它动了，这个看见，就是觉。</p>
+<div class="yuan"><p class="d1">六者，名为转相转识阿赖耶识。所谓能见境界之相及与转识，别立以为阿赖耶。故《大无量契经》中作如是说：</p><p class="d2">阿赖耶识，有见见转，无见见起。</p></div>
+<div class="bai"><p>第六种，叫转相转识阿赖耶识，就是能够见境界的那个相，和转识，单独立出来，也算阿赖耶。所以《大无量契经》里说：阿赖耶识，有能见的一转，在本来没有见的地方，见起来了。</p></div>
+<p>第二步，见。一片浑的动，忽然转出一个方向来，有了“去看”的那一头。</p>
+<p>“有见见转，无见见起”，八个字，像绕口令。旧注的意思大概是，本来的觉体，无所谓见不见，不动，叫“无见”；被不觉一熏，在这没有见的地方，<strong>生生起了一个见</strong>。</p>
+<p>这时候还没有东西给它看，它先伸着头要看。夜里躺在床上，忽然竖起了耳朵。外头没有声音，可是耳朵已经竖着了。有了这一双竖着的耳朵，什么都会变成声音。</p>
+<p>《楞严经》说世界是怎么起来的，说的也是这一步，“性觉必明，妄为明觉”。本来就是明的，偏要再去明它一下，这一下，能明的和所明的就分家了。</p>
+<div class="yuan"><p class="d1">故此阿赖耶识，当何决择摄？于本论中作如是说：</p><p class="d2">二者，能见相，以依动故能见，不动则无见故。</p></div>
+<div class="bai"><p>这一种该归到哪里？本论里这么说：“第二种，能见相，因为依着动，所以能见；不动，就没有见。”</p></div>
+<p>“以依动故能见”，前一步递给后一步。没有头一动，就没有这个伸着头去看的。</p>
+<p>“不动则无见”，会不会是说，成了佛，就什么都看不见了？这里的“见”，专说那个从浑的一片里分出来，<strong>站到对面去看的见</strong>。《楞严经》里，瞎子眼前一片黑，佛说他也在见，那个见没有断过。要歇的，是把自己放在这边、把世界推到那边去的那一伸头。</p>
+<div class="yuan"><p class="d1">七者，名为现相识阿赖耶识。所谓境界之相及与现识，别立以为阿赖耶。故《实际契经》中作如是说：</p><p class="d2">别异别异，现前地转；相异相，具足行转，是故名为阿赖耶识。</p></div>
+<div class="bai"><p>第七种，叫现相识阿赖耶识，就是境界的相，和现识，单独立出来，也算阿赖耶。所以《实际契经》里说：能见的一边，各种各样的分别，在面前展开；所见的一边，各种各样的境，也齐齐全全地转起来，所以叫作阿赖耶识。</p></div>
+<p>第三步，现。你一伸头，对面就有了。</p>
+<p>“别异别异”，“相异相”，都是说很多很多，各不相同。旧注把前一句派给能看的心，后一句派给被看的境。<strong>心有多少样，境就有多少样</strong>，两边一齐铺开，“具足”，一样也不少。</p>
+<p>“现前地转”，“具足行转”，两个“转”字，都是说它活着，正在那里动，没有一刻是贴在墙上的画。三个人走同一条街，肚子饿的看见满街是饭馆，找房子的看见满街是出租的条子，等人的什么也没有看见，只看见钟。回到家，三个人说的是三条街。</p>
+<p>《楞伽经》里也有一段，佛拿明镜来比现识，好比明镜，拿着各种形象。大千世界，山，河，你的房间，你的手，都是这面镜子里现的。</p>
+<div class="yuan"><p class="d2">复次，此阿赖耶识，真是异熟无记之法，白净相故，或名成就。</p></div>
+<div class="bai"><p>再说，这个阿赖耶识，是真的异熟无记的法，因为它是白净的样子，有时候又叫它“成就”。</p></div>
+<p>这里点了一下，跟唯识家的话接上了。<strong>异熟、无记</strong>，第五讲讲过，从前的业隔了时候熟成的果，自己说不上善恶。现出世界来的这一步，它也没有好恶，来什么现什么，所以说“白净”，没有染上颜色。</p>
+<p>山没有好坏，雨没有好坏。把雨叫成“讨厌的雨”，那是再往后的事。</p>
+<div class="yuan"><p class="d1">故此阿赖耶识，当何决择摄？于本论中作如是说：</p><p class="d2">三者，境界相，以依能见故，境界妄现，离见则无境界故。</p></div>
+<div class="bai"><p>这一种该归到哪里？本论里这么说：“第三种，境界相，因为依着能见，境界就虚妄地现出来；离开了见，就没有境界。”</p></div>
+<p>三步走完，排起来是这样：</p>
+<table class="stack"><thead><tr><th>第几种</th><th>叫什么</th><th>发生了什么</th><th>停在哪里就没有后面</th></tr></thead><tbody><tr><td data-l="第几种">第五</td><td data-l="叫什么">业相</td><td data-l="发生了什么">心微微一动</td><td data-l="停在哪里就没有后面">不动，就没有见</td></tr><tr><td data-l="第几种">第六</td><td data-l="叫什么">转相</td><td data-l="发生了什么">伸出一个要看的</td><td data-l="停在哪里就没有后面">不见，就没有境</td></tr><tr><td data-l="第几种">第七</td><td data-l="叫什么">现相</td><td data-l="发生了什么">对面现出世界来</td><td data-l="停在哪里就没有后面">没有境，往后的分别就起不来</td></tr></tbody></table>
+<p>三步，一步踩着一步，可别想成早上动一下，中午见，晚上才现。<strong>它们一眨眼全有了</strong>。</p>
+<p>再往后，还有六步粗的，论里叫六粗，开始分好坏，舍不得，抓住，起名字，动手做，最后被做过的事捆住。那六步，我们天天在里头打滚。有人在单位里被扣了钱，从好坏争起，往回推，争的是名字，名字后头是抓住，抓住后头是喜欢不喜欢，再往后，是“有一件事在对面”，再往后，是一伸头，再往后，是一动。<strong>一件大事，推到根上，是那么轻的一下。</strong></p>
+<p>六祖大师在广州碰见两个和尚争，一个说风在动，一个说幡在动。六祖说：</p>
+<div class="yuan bi"><p>不是风动，不是幡动，仁者心动。</p><span class="src">《坛经》</span></div>
+<p>风和幡，是第七种的事，两个人在境上争；六祖一句话，把他们从第三步，直接带回第一步。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人想在打坐里去抓那“微微一动”，一抓，又动了。三细是论师往回推出来的，是告诉你事情的来路，没有叫你拿镊子去夹。</p><p>听见“离见则无境界”，就说我闭上眼世界就没有了。没有的，是“对面那个跟我隔着的世界”。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>第五动，第六见，第七现，三步叫三细。</li><li>觉则不动，动则有苦。苦开始得比我们想的早得多。</li><li>见先伸出头来，境才在对面站住。</li><li>现出来的世界本身没有好坏，好坏是后来加的。</li></ul></div>
+<p class="q">停一下，想一想：哪一件让你翻来覆去的事，往回推，能推到很轻的一下？</p>
+</section><section class="lec" id="l14"><header><p class="kicker brush">第十四讲</p><h2>珠子，和摸到珠子的手</h2><p class="dek">第八、九种。一个是被证到的真如，一个是今天才醒的始觉。</p></header>
+<div class="yuan"><p class="d1">第八者，名为性真如理阿赖耶识。所谓正智所证清净真如，别立以为阿赖耶故。故《诸法同体契经》中作如是说：</p><p class="d2">有识，是识，非识识摄，所谓如如阿赖耶识。</p></div>
+<div class="bai"><p>第八种，叫性真如理阿赖耶识，就是正智所证到的清净真如，单独立出来，也算阿赖耶。所以《诸法同体契经》里说：有一种识，它是识，可它不归在“识”的那一类里，这就是如如阿赖耶识。</p></div>
+<p>前面那几种，不管染的净的，都还有个“知”在里头动。到了第八种，换了边，说的是<strong>被证到的那个道理</strong>，真如。</p>
+<p>“正智所证”，正智，是没有歪的智慧。歪在哪里？前一讲说过，一伸头，就分成这边看的、那边被看的。正智不伸头，跟真如贴着，中间没有缝。</p>
+<p>经文九个字，“有识，是识，非识识摄”，读三遍才读得顺。有这么一种识，说它是识，也对；可是你不能把它归进平常说的“识”里面。平常的识，是了别，分得出红的绿的，张三李四。真如不分红绿，可红的绿的，张三李四，全都以它为性。水不是哪一个浪，哪一个浪都是水。</p>
+<p>那何必还要叫它识呢？它要是不叫识，人就会想，真如是一条冷冰冰的道理，写在书上，跟我这个活着的心没有关系。<strong>叫它识，是说你要找真如，就在这个会知道的心上找；说它不归在识里，是说别把一个一个的念头当成它。</strong></p>
+<p>赵州和尚年轻的时候问南泉，什么是道，南泉说平常心是道。赵州又问，那要不要朝着它去呢？南泉说，一朝着它去，就岔了。赵州说，不朝着它去，怎么知道那是道？南泉答他：</p>
+<div class="yuan bi"><p>道不属知不知，知是妄觉，不知是无记。</p><span class="src">《景德传灯录》赵州章</span></div>
+<p>说知道，落在伸出去的那个知里；说不知道，又成了一块木头。这两句话，正好拿来给“是识，非识识摄”作注。</p>
+<div class="yuan"><p class="d1">故此阿赖耶识，当何决择摄？所谓清净般若质境真如摄故。</p></div>
+<div class="bai"><p>这一种阿赖耶识，该归到哪里？归到清净的般若所对着的那个真实的境，真如里头。</p></div>
+<p>别的几条，都从《起信论》里抄一句来认领，这一条没有抄，只说归到真如。为什么？《起信论》的头一扇门，叫心真如门，论上说它“离言说相，离名字相，离心缘相”，话说不着，名字叫不着，心也攀不着。<strong>抄哪一句都不合适</strong>，不抄倒是最老实的。</p>
+<p>“清净般若质境真如”，质境，是实实在在的那个境。般若照着它，好像有个能照的、有个被照的，说话不得不这么说。真到了那里，照的和被照的，分不开了。</p>
+<div class="yuan"><p class="d1">九者，名为清净始觉阿赖耶识。所谓本有清白始觉般若，别立以为阿赖耶。故《果圆满契经》中作如是说：</p><p class="d2">佛告菩提树王言：“自然始觉阿赖耶识，常当不离清净本觉；清净本觉，常当不离始觉净识。随是彼有，随彼是有，或非同种，或非异种故。”</p></div>
+<div class="bai"><p>第九种，叫清净始觉阿赖耶识，就是本来就有的清白的始觉般若，单独立出来，也算阿赖耶。所以《果圆满契经》里说：佛告诉菩提树王说：“自然始觉阿赖耶识，永远不离开清净的本觉；清净的本觉，也永远不离开始觉净识。随着这个有，就有那个；随着那个有，就有这个。有时说它们不是同一种，有时说它们不是两种。”</p></div>
+<p>道理讲完，讲人。第八种是被证到的真如，这一种，是去证它的那个觉，<strong>始觉</strong>。</p>
+<p>第二讲说过，始觉就是今天才开始醒。奇怪的是，这里又说它“本有”，又说它“自然”。既然今天才醒，怎么又是本来就有的？</p>
+<p>《法华经》里有一个人，到朋友家喝酒，喝醉了，睡着了。朋友有急事要出门，把一颗无价的珠子，缝在他衣裳里头，就走了。他醒来一点也不知道，到别的地方去打零工，挣一口饭吃，有一点就觉得够了。过了很多年，又碰见那个朋友，朋友说，你这个人，怎么弄成这样，珠子就在你衣裳里头。</p>
+<p>珠子在衣裳里，这是<strong>本觉</strong>。手摸到珠子，这是<strong>始觉</strong>。摸到的那一刻是新的，珠子不是新的。</p>
+<p>“随是彼有，随彼是有”，是，就是“这个”。有了这个，才有那个，有了那个，才有这个。你说先有本觉还是先有始觉？要是论珠子，珠子早就在；可是要论“我有一颗珠子”这件事，<strong>摸到了才有</strong>。没有摸到以前，他就是一个打零工的，本觉两个字，跟他说不上。</p>
+<p>“或非同种，或非异种”，说它们一样，不行，一个早就在，一个今天才有；说它们两样，也不行，摸到的就是那一颗。</p>
+<div class="yuan"><p class="d1">此阿赖耶识，当何决择摄？于本论中作如是说：</p><p class="d2">本觉义者，对始觉者，即同本觉故。</p></div>
+<div class="bai"><p>这一种阿赖耶识，该归到哪里？本论里这么说：“说本觉，是对着始觉说的，始觉就是同着本觉的。”</p></div>
+<p>第二讲那句又回来了，始觉“即同本觉”。醒来的这个，跟本来醒着的那个，是一个。</p>
+<p>那么修行，到底添了一点什么没有？从珠子上说，一点没有添。从人上说，天差地别，<strong>一个还在打零工，一个已经坐下来吃饭了</strong>。马祖座下的大珠和尚，头一回去见马祖，说是来求佛法。马祖说，我这里一样东西也没有，求什么佛法？</p>
+<div class="yuan bi"><p>自家宝藏不顾，抛家散走作什么？</p><span class="src">《景德传灯录》大珠章</span></div>
+<p>大珠问，哪个是我的宝藏？马祖说，现在问我的，就是你的宝藏。珠子没有掏出来给他看，就在他张嘴问的那一下，指给他了。</p>
+<p>第八、第九两种，一个是理，一个是智。理是被见到的，智是去见的。可是前面已经说了，正智不伸头，见的和被见的，没有缝。<strong>那颗珠子，自己摸到了自己。</strong></p>
+<p>拿到平常来，这一条治一种灰心。学了好些年，有人觉得自己一无所得，心里很不是滋味。照这里讲，始觉常常不离本觉，你每发觉一次自己走了神，每后悔一次话说重了，手就在衣裳上碰了一下。碰是碰到了，没有当回事罢了。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>听说真如“非识识摄”，就把心弄成一块石头，什么也不去知道。南泉说了，不知是无记。</p><p>听说珠子本来就在，就不去摸了。那个人也是衣裳里有珠子，照样挨了那么多年的饿。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>第八种是理，正智所证的真如。它就在会知道的这个心上，又不是哪一个念头。</li><li>第九种是智，今天才醒的始觉，醒来的跟本来就醒着的，是一个。</li><li>有了这个才有那个。珠子早在，摸到了才算有。</li></ul></div>
+<p class="q">停一下，想一想：今天你的手，在衣裳上碰到过珠子几回？</p>
+</section><section class="lec" id="l15"><header><p class="kicker brush">第十五讲</p><h2>毛病也是圆满的，可是掉得了</h2><p class="dek">第十种，说的就是我们。然后把十种合起来，功德和过患，两样圆满。</p></header>
+<div class="yuan"><p class="d1">十者，名为染净始觉阿赖耶识。所谓随缘始觉般若，别立以为阿赖耶。故《果圆满契经》中作如是说：</p><p class="d2">复次，树王，如始觉净识及自本觉，说染净始觉阿赖耶识，不守自性缘起本觉，亦复如是。</p></div>
+<div class="bai"><p>第十种，叫染净始觉阿赖耶识，就是随着缘的始觉般若，单独立出来，也算阿赖耶。所以《果圆满契经》里说：“再说，树王，像前面说的始觉净识跟它自己的本觉那样，我说染净始觉阿赖耶识，跟不守自性、随缘而起的本觉，也是这样。”</p></div>
+<p>第九种是干干净净的始觉，这一种多了一个“染”字。跟前面第三、第四种的关系一模一样，本觉有净的一面，有走进染里头去的一面；始觉也有净的一面，有<strong>在染里头一点一点醒过来</strong>的一面。</p>
+<p>经文说得很省，“亦复如是”，也是这样。哪样？前一条说了，始觉和本觉，“常当不离”，有这个才有那个，不是同一种，也不是两种。这里只是把两边都换成走进染里的那一个，楞伽王那样的本觉，配上在烦恼里头慢慢醒的始觉。</p>
+<p><strong>我们一个一个，就是第十种。</strong>谁也没有一下子醒透，都是醒一会儿，又睡过去一会儿。早上发愿今天不发火，十点钟发了，十点一刻知道自己发了。那一刻钟，就是这个识在走路。</p>
+<div class="yuan"><p class="d1">故此阿赖耶识，当何决择摄？于本论中作如是说：</p><p class="d2">始觉义者，依本觉故而有不觉，依不觉故而有始觉。又以觉心原故，名究竟觉；不觉心原故，非究竟觉。</p></div>
+<div class="bai"><p>这一种阿赖耶识，该归到哪里？本论里这么说：“始觉的意思，是依着本觉，有了不觉，依着不觉，有了始觉。又因为觉到了心的源头，叫究竟觉；没有觉到心的源头，就不是究竟觉。”</p></div>
+<p>这几句，第二讲已经一字一字讲过，现在用它来认领第十种。本来醒着，睡着了，又醒。醒也有深浅，醒到源头，算到家；没有到源头，还在路上。</p>
+<p>有一点要在这里说。“非究竟觉”听着像不及格，《起信论》把它放在这里，用意是要你安心，<strong>没有醒到底的觉，也叫觉，也有一个名分</strong>。你那十点一刻的后悔，算数的。</p>
+<p>十种讲完了，排成一张表：</p>
+<table class="stack"><thead><tr><th>第几种</th><th>叫什么</th><th>说的是哪一面</th><th>归到《起信论》哪里</th></tr></thead><tbody><tr><td data-l="第几种">一</td><td data-l="叫什么">大摄主</td><td data-l="说的是哪一面">总的，全都收</td><td data-l="归到《起信论》哪里">总说识有觉、不觉两义</td></tr><tr><td data-l="第几种">二</td><td data-l="叫什么">根本无明</td><td data-l="说的是哪一面">糊涂的根</td><td data-l="归到《起信论》哪里">不如实知真如法一</td></tr><tr><td data-l="第几种">三</td><td data-l="叫什么">清净本觉</td><td data-l="说的是哪一面">本来明白，不受染</td><td data-l="归到《起信论》哪里">觉的体相像虚空、像净镜</td></tr><tr><td data-l="第几种">四</td><td data-l="叫什么">染净本觉</td><td data-l="说的是哪一面">本来明白，肯走进染里</td><td data-l="归到《起信论》哪里">大海水因风起浪</td></tr><tr><td data-l="第几种">五</td><td data-l="叫什么">业相业识</td><td data-l="说的是哪一面">微微一动</td><td data-l="归到《起信论》哪里">三细第一</td></tr><tr><td data-l="第几种">六</td><td data-l="叫什么">转相转识</td><td data-l="说的是哪一面">伸出一个见</td><td data-l="归到《起信论》哪里">三细第二</td></tr><tr><td data-l="第几种">七</td><td data-l="叫什么">现相识</td><td data-l="说的是哪一面">现出世界</td><td data-l="归到《起信论》哪里">三细第三</td></tr><tr><td data-l="第几种">八</td><td data-l="叫什么">性真如理</td><td data-l="说的是哪一面">被证到的理</td><td data-l="归到《起信论》哪里">真如</td></tr><tr><td data-l="第几种">九</td><td data-l="叫什么">清净始觉</td><td data-l="说的是哪一面">醒，跟本觉是一个</td><td data-l="归到《起信论》哪里">本觉对始觉说</td></tr><tr><td data-l="第几种">十</td><td data-l="叫什么">染净始觉</td><td data-l="说的是哪一面">在染里慢慢醒</td><td data-l="归到《起信论》哪里">始觉，究竟不究竟</td></tr></tbody></table>
+<p>你把它从二到十顺着看一遍，是不是一条路？睡着了，可是本来是醒的，那个醒肯陪着你一起睡；动了，见了，世界出来了；有一个真的在那里等着，你开始醒，一点一点醒。<strong>十个名字，是一个人的一辈子。</strong></p>
+<div class="yuan"><p class="d1">乃至已说藏识剖字别相门，次说总识摄生圆满门。“此识有二种义，能摄一切法，生一切法，一者觉义，二者不觉义”者，而总显示大识殊胜圆满相故。</p></div>
+<div class="bai"><p>说到这里，把藏识拆开来分别说的那一门，讲完了；接下来说总的这个识，怎么收、怎么生，圆圆满满的一门。论上说“这个识有两种意思，能收一切法，能生一切法，一是觉的意思，二是不觉的意思”，这是总起来，显出这个大识特别圆满的样子。</p></div>
+<p>拆完了，要装回去。“剖字别相门”，剖是剖开；“总识摄生圆满门”，总，是合起来。《释摩诃衍论》做事很整齐，拆开十份，再合成一个。</p>
+<p>“能摄”和“能生”，两个字再分一分。摄，是都收在它里头，一样不在外面；生，是都从它里头出来，一样没有另外的来处。像海，百川都到它那里去，这叫摄；云和雨又都从它那里起，这叫生。光说摄，它像一个死仓库；光说生，它像一个生完就不管的娘。<strong>收和放，是同一片水。</strong></p>
+<p>合起来还是第二讲那一句，“能摄一切法，生一切法”。那时候我们问的是，凭什么能摄能生。现在他给了一个新的词，<strong>圆满</strong>。圆满是一点也不缺。这个识，不缺什么呢？</p>
+<div class="yuan"><p class="d1">此义云何？所谓具足二种圆满故：</p><p class="d1">一者，功德圆满。</p><p class="d1">二者，过患圆满。</p></div>
+<div class="bai"><p>这是什么意思呢？是说它具足两种圆满，第一，功德圆满；第二，过患圆满。</p></div>
+<p>功德圆满，好懂，大家都爱听。过患圆满，头一次听见，要愣一下。<strong>毛病，也是圆满的，一样都不缺。</strong></p>
+<p>贪心，你有；嫉妒，你有；看见别人倒霉，心里那一点点快意，你也有。书上写的那些毛病，仔细一对，没有哪一样你可以拍着胸口说，这个我没有。说自己没有的，多半是还没有碰到时候。</p>
+<p>看上去是坏话，听进去是松快话。你不用再去装。发现自己心里冒出一个见不得人的念头，也不用吓一跳，怎么会这样，我这个人完了。<strong>它本来就在单子上。</strong></p>
+<div class="yuan"><p class="d1">功德圆满者，觉义字句，能摄一切无量无边、过于恒沙不离不断诸功德故，</p><p class="d1">能生一切无量无边、过于恒沙不离不断诸功德故。</p></div>
+<div class="bai"><p>功德圆满，是说“觉”这个意思，能收尽一切没有数、没有边，比恒河的沙还多，不离开、也断不了的种种功德；也能生出一切没有数、没有边，比恒河的沙还多，不离开、也断不了的种种功德。</p></div>
+<div class="yuan"><p class="d1">过患圆满者，不觉义字句，能摄一切无量无边、过于恒沙若离若脱诸过患故，能生一切无量无边、过于恒沙若离若脱诸过患故。</p></div>
+<div class="bai"><p>过患圆满，是说“不觉”这个意思，能收尽一切没有数、没有边，比恒河的沙还多，离得开、脱得掉的种种毛病；也能生出一切没有数、没有边，比恒河的沙还多，离得开、脱得掉的种种毛病。</p></div>
+<p>这两段，乍一看是同一段话抄了两遍，把“觉”换成“不觉”，“功德”换成“过患”。数目一样大，都是“无量无边、过于恒沙”，能收，能生，也一样。可是当中有四个字，换得意味深长：</p>
+<table class="stack"><thead><tr><th>功德</th><th>过患</th></tr></thead><tbody><tr><td data-l="功德"><strong>不离不断</strong></td><td data-l="过患"><strong>若离若脱</strong></td></tr></tbody></table>
+<p>功德，是不离开、断不了的。过患，是离得开、脱得掉的。</p>
+<p>一个人的好处和毛病，看着一样多，<strong>却不是一样牢</strong>。好处跟你的本性连着，拿刀也割不下来，你最坏的那一天，它也没有走。毛病跟你的本性不连着，它多得像沙子，可它是沾在身上的沙子，抖一抖，是会掉的。</p>
+<p>我们平常正好想反了。想到自己的好处，觉得是一时的，装出来的，保不住；想到自己的毛病，觉得那才是真的我，一辈子改不掉。这四个字，是给这种人看的。</p>
+<p>《起信论》说大海水，风停浪止，“湿性不坏”，跟这里是一个道理。浪是若离若脱，湿是不离不断。《楞严经》里佛对富楼那也说，发了狂的人，狂歇下来，头本来就在，“纵未歇狂，亦何遗失”，就算狂还没有歇，头又哪里丢过？<strong>那个不离不断的，在你最不像样的时候，也没有丢过。</strong></p>
+<p>第三段到这里，十个名字说完了。底下延寿要问一句很实在的话，要是干脆不立这个识，会怎么样？</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“过患圆满”，不能拿来做挡箭牌，说我就是这样，圆满嘛。它后头跟着“若离若脱”，说的是掉得了。</p><p>“功德不离不断”，也不能躺在上头。珠子断不了，可是还得你去摸。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>第十种，是在烦恼里一点一点醒过来的那个觉，说的就是我们。</li><li>没有醒到底，也叫觉，也算数。</li><li>这个识两样圆满，好处一样不缺，毛病也一样不缺。</li><li>功德不离不断，过患若离若脱。毛病再多，是沾上去的。</li></ul></div>
+<p class="q">停一下，想一想：你一直以为“这才是真的我”的那个毛病，会不会是沾上去的？</p>
+</section><section class="lec" id="l16"><header><p class="kicker brush">第十六讲</p><h2>没有它，路就断了</h2><p class="dek">烦恼隔了很久又起来，清净隔了一天又接上，当中总有一个拿着种子的。</p></header>
+<div class="yuan"><p><b class="wen">问</b>若不立此第八识，有何等过？</p><p><b class="da">答</b>有大过失，一切染净法不成，俱无因故。</p></div>
+<div class="bai"><p>问：要是不立这个第八识，会有什么毛病？答：大有毛病，一切染的法、净的法，都立不起来，因为都没有了因。</p></div>
+<p>前面把第八识说得这么热闹，有人就会说，这个识我看不见，摸不着，是你们说出来的，不立它，日子照过。延寿老老实实地接这一问。</p>
+<p>他的法子，是先照你说的办，<strong>好，没有第八识，我们往下走走看</strong>。走着走着，路断了，你就知道它不能没有。</p>
+<p>毛病一句话，“染净法不成，俱无因故”。烦恼起来，要有个来处；清净的心起来，也要有个来处。这个来处叫种子，种子要有地方放。没有放的地方，<strong>坏事好事，全成了凭空冒出来的</strong>。</p>
+<div class="yuan"><p><span class="ct">《识论》云：</span></p><p class="d1">若无此识持烦恼种，界地往还，无染心后，诸烦恼起皆应无因，余法不能持彼种故。若诸烦恼无因而生，则无三乘学无学果，诸已断者皆应起故。</p></div>
+<div class="bai"><p>《成唯识论》说：要是没有这个识拿着烦恼的种子，那么从这一界到那一界、从这一地到那一地去了又回来，或者一段没有染污的心过去了以后，那些烦恼再起来，就都应该是没有因的，因为别的法拿不住那些种子。要是烦恼可以没有因就生出来，那么三乘的有学、无学的果位都没有了，已经断掉的烦恼，也都应该再起来。</p></div>
+<p>《识论》就是《成唯识论》，玄奘法师编译的。它说了两种情形。</p>
+<p>一种，“界地往还”。三界里头有九个地，低的是我们这个有欲望的地，高的是禅定的天。有人功夫深，生到很高的天上去，在那里几万年，欲界的那些贪，一点影子也没有。寿命尽了，又掉回来，贪心马上又有了。<strong>那几万年里头，它在哪里？</strong></p>
+<p>另一种，“无染心后”。刚刚起过一念清净的心，那一念里没有烦恼，下一念，烦恼又来了。它是从哪里接上的？</p>
+<p>第二种天天碰得到。你有个多年的老毛病，记恨一个人。这半年顺顺当当，想都没有想起来过，自己也以为过去了。今天在超市门口看见他的背影，胸口“腾”的一下，跟半年前一分不差。这半年它没有在你心里活动，可它也不是真没了，它总得待在一个地方。</p>
+<p>有人说，在前六个识里头吧？前六识这半年里，看过花，听过歌，还睡过觉，断断续续，自己都接不上自己，替你存不了东西。所以“余法不能持彼种故”，持，是拿住。</p>
+<p>那我偏说，它就是没有因，凭空来的，行不行？论里马上告诉你后果，<strong>“诸已断者皆应起故”</strong>。没有因也能起，那么罗汉断干净了的烦恼，明天早上也可以凭空又起来。那还修什么呢？有学，是还在学的圣人；无学，是学完了的圣人。这两样名位，全都不算数了。</p>
+<div class="yuan"><p class="d1">又若无此识持世出世清净道种，异类心后，起彼净法皆应无因。又出世道初不应生，无法持彼法尔种故；初不生故，后亦不生，是则应无三乘道果。</p></div>
+<div class="bai"><p>再说，要是没有这个识拿着世间的、出世间的清净道的种子，在别的一类心过去了以后，起了那些净法，也都应该没有因。而且出世间的道，头一回就不该生得起来，因为没有什么来拿着它那本来就有的种子。头一回不生，往后也就不生，这么一来，三乘的道和果，就都没有了。</p></div>
+<p>刚才说坏的接不上，这里说好的也接不上。</p>
+<p>一个人打坐，心很清净，下了座，去买菜，讨价还价，这是“异类心”，另一类的心。第二天坐下来，清净又有了。中间那一天，<strong>那点清净收在哪里</strong>？</p>
+<p>后半段问得更深，“又出世道初不应生”。出世道，是真见到了的那一下，凡夫变圣人的那一下，这叫头一回，从前一次也没有过。从前没有过的东西，拿什么生出来？论里说，靠“法尔种”，法尔，是本来就这样，没有谁种下去的种子，<strong>本来就在那里等着</strong>。可是种子得有个地方存着，没有第八识，这个本来有的种子就没有着落，头一回永远等不到，三乘的路，第一步就踩空了。</p>
+<p>要说有，那就是从没有开头的时候起，每一个人身上都存着这么一颗。</p>
+<div class="yuan"><p class="d1">若无此识持烦恼种，转依断果亦不得成。谓道起时，现行烦恼及彼种子俱非有故，染净二心不俱起故，道相应心不持彼种，自性相违，如涅槃故，余法持种理不成故。既无所断，能断亦无，依谁、由谁而立断果？</p></div>
+<div class="bai"><p>要是没有这个识拿着烦恼的种子，翻转底子、断掉烦恼得来的那个果，也立不起来。为什么呢？道起来的时候，正在活动的烦恼和它的种子，两样都没有了。因为染的心、净的心，不会一同起来；跟道相应的那个心，也不拿着烦恼的种子，两样性质相反，就像涅槃一样；别的法来拿种子，道理又说不通。既然没有被断的，能断的也就没有了，靠着谁、由着谁，来立这个断果呢？</p></div>
+<p>这一段是全篇最难走的，我们一步一步走。</p>
+<p>第一步，道起来的那一刻，心是清净的。清净的心和染的心，不会同一刻起来，所以这时候，<strong>没有正在发作的烦恼</strong>。</p>
+<p>第二步，那么烦恼的种子呢？清净的心，不会替烦恼存着种子，水里不存火。别的法，又存不住。所以这时候，<strong>烦恼的种子也没有</strong>。</p>
+<p>第三步，发作的没有，种子也没有。那这一刻，道在断什么？</p>
+<p>好比你说你抓到了一个贼。人家问，贼在屋里？不在。贼藏在柜子里？也没有。那你抓到的是谁？</p>
+<p>“既无所断，能断亦无”，没有被断的，也就说不上断，断了烦恼得来的那个果，成了一句空话。</p>
+<p>有了第八识，就顺了。道起来的时候，发作的烦恼没有，可是<strong>种子还存在第八识里</strong>，道就在这一刻，把那些种子断掉。贼在柜子里，这才叫抓到。</p>
+<p>所以修行到了平静的时候，别急着说我没有烦恼了。没有发作，跟没有种子，是两回事。</p>
+<div class="yuan"><p class="d1">若由道力，后惑不生，立断果者，则初道起，应成无学，后诸烦恼皆已无因，永不生故。许有此识，一切皆成，唯此能持染净种故。</p></div>
+<div class="bai"><p>要是说，靠着道的力量，往后的烦恼不再生了，就拿这个来立断果，那么头一回道起来，就该成了无学了，因为往后的烦恼都已经没有了因，永远不会生了。承认有这个识，样样都说得通，因为只有它，才拿得住染的净的种子。</p></div>
+<p>对方还有一条退路，我不说断了什么种子，我只说，道起来了，往后烦恼就不来了，这就叫断。</p>
+<p>论里顺着他走一步，好，头一回见道，往后就不来了，那么这个人见道的当天，就是无学，就是罗汉了。<strong>可是不对啊，谁都知道，见道以后，还有长长的一段路要走。</strong>种子有深有浅，见道断的是一层，后面修道，还要一层一层地断。</p>
+<p>这条路也断了。四面走过一圈，只剩下一句，“许有此识，一切皆成”。</p>
+<p>禅门里有句老话说得很近，道理一下子就明白，习气要慢慢来除。《楞严经》说的是：</p>
+<div class="yuan bi"><p>理则顿悟，乘悟并销；事非顿除，因次第尽。</p><span class="src">《楞严经》卷十</span></div>
+<p>懂得的那一下是一下子的，存着的那些，得一层一层来。这样看，悟了以后还有脾气，用不着吃惊，也用不着替自己遮掩。</p>
+<div class="yuan"><p class="d1">证此识有，理趣无边，恐厌繁文，略述纲要。则有此识，教理显然，诸有智人，应深信受。</p></div>
+<div class="bai"><p>证明有这个识的道理，说也说不完，怕文字太多，叫人厌烦，简单说个大纲。这么看来，有这个识，经上说得明白，道理也明白，有智慧的人，应该深深相信，接受下来。</p></div>
+<p>收尾很客气，怕你烦。“教理显然”，教，是经上有话；理，是道理走得通，两样都齐了。</p>
+<p>这一段的用处，还不止是赢了一场辩论。它告诉你三件事，<strong>做过的事不会没有，清净的那一颗种子本来就在，断是断得掉的</strong>。少了哪一件，人都会没有心思往下走。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人把第八识想成一个仓库，一间实在的屋子，货架上一格一格码着种子。它自己也是一刹那一刹那流着的，好比河，货是跟着水走的。</p><p>有人平静了一阵子，就说自己断干净了。没有发作，先别下结论。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>没有第八识，烦恼和清净都成了没有来处的东西。</li><li>烦恼隔了很久又起来，清净隔了一天又接上，当中总有一个拿着种子的。</li><li>道起来的那一刻，断的是存着的种子，所以断果才立得起来。</li><li>懂是一下子，除是一层一层。</li></ul></div>
+<p class="q">停一下，想一想：有哪一样你以为早就没有了的，最近又看见它了？</p>
+</section><div class="rdiv" id="r4"><span class="brush">第四段　金牌上的一句话</span><p>玄奘在曲女城立了一条论式，十八天没有人来驳。先学三支的规矩，再看主张里“真故”“极成”四个字，各挡住什么。</p></div><section class="lec" id="l17"><header><p class="kicker brush">第十七讲</p><h2>曲女城的那块牌子</h2><p class="dek">宗、因、喻三段话是怎么回事，金牌上写的到底是什么。</p></header>
+<div class="yuan"><p>又此真唯识旨，千圣同遵，此土西天，无有破者。<span class="ct">如《百法钞》云：</span></p><p class="d1">真唯识量者，此量即大唐三藏于中印土曲女城，戒日王与设十八日无遮大会，广召五天竺国解法义沙门、婆罗门等，并及小乘外道，而为对敌。立一比量，书在金牌，经十八日，无有一人敢破斥者。</p></div>
+<div class="bai"><p>再说这个真唯识的宗旨，千圣一同遵从，这边东土，那边西天，没有人破得了。像《百法钞》里说，所谓真唯识量，就是大唐三藏在中印度曲女城立的。戒日王给他办了十八天的无遮大会，广请五天竺懂得法义的沙门、婆罗门这些人，连同小乘和外道，来做对手。他立了一条论式，写在金牌上，过了十八天，没有一个人敢来驳。</p></div>
+<p>到这里，换了一种书。前面讲的是心，这里讲的是<strong>怎么把话说得别人驳不倒</strong>。</p>
+<p>“千圣同遵”，这是延寿自己的话，开口先把分量放在这里。他的意思是，下面这一条虽然是玄奘一个人写的，说的却不是玄奘一家的意思，从前的圣人都走这条路，不过到了这里，才拿最严的规矩写了下来。</p>
+<p>先认几个词。大唐三藏，就是玄奘法师。曲女城，在印度中部，恒河边上。无遮大会，无遮是不拦着，什么人都可以来。沙门是出家人，婆罗门是印度祭司那一家的学者，外道是佛门以外的各家。</p>
+<p>“量”，是量东西的尺。印度人辩论，不许随口说，要把话排成一个固定的样子，排好了，大家照着规矩来验，像拿尺子量木头，这就叫立量。玄奘排好的这一条，写在牌子上挂出来，等着人来驳。</p>
+<div class="yuan"><p><span class="ct">故《因明疏》云：</span></p><p class="d1">且如大师周游西域，学满将还。时戒日王王五印土，为设十八日无遮大会，令大师立义。遍诸天竺，拣选贤良，皆集会所，遣外道、小乘，竞生难诘。大师立量，无敢对扬者。</p></div>
+<div class="bai"><p>所以《因明疏》说：像大师周游西域，学业满了，准备回来。那时候戒日王统治五印度，给他办了十八天的无遮大会，请大师立义；又走遍各地，挑选有学问的人，都聚到会上来，叫外道和小乘争着提难题。大师立了量，没有人敢当面来对。</p></div>
+<p>《因明疏》，是玄奘的弟子窥基写的。同一件事，两部书各记了一遍，延寿都抄下来，可见他看重。</p>
+<p>“遣外道、小乘，竞生难诘”，遣，是派他们来；竞，是抢着；难诘，是拿难题来逼问。你看这个会是怎么开的，<strong>专门请不同意的人来</strong>。请一屋子点头的人，开一百天也没有用。“对扬”，是面对面把道理讲出来，后来禅门里管师徒问答也叫对扬。</p>
+<p>《慈恩传》里记得更细，十八位国王到场，大小乘的僧人三千多，婆罗门和尼乾外道两千多，那烂陀寺又来了一千多。玄奘的论写出来挂在会场门外，后头跟着一句话，说里头要是有一个字没有道理，驳得倒的，就斩首相谢。过了几天，有人要害他，戒日王下了令保护。十八天过完，没有一个人发言。</p>
+<p>读到这里，热闹是热闹，延寿抄它，可不是为了热闹。他要的是下面那一条，不长，总共才十几个字。</p>
+<div class="yuan"><p>大师<span class="ct">立唯识比量云：</span></p><p>真故极成色，是有法。</p><p>定不离眼识，宗。</p><p><span class="ct">因云：</span>自许初三摄，眼所不摄故。</p><p>同喻：如眼识。</p><p><span class="ct">合云：</span>诸初三摄、眼所不摄故者，皆不离眼识。</p><p>同喻：如眼识。</p><p>异喻：如眼根。</p></div>
+<div class="bai"><p>大师立的唯识比量是这样的：从最真实的道理上讲，我们两家都承认的那种颜色，这是要讨论的对象；一定不离开眼识，这是我的主张。理由是，照我所承认的，它归在头三界里，又不归眼根。同类的例子，像眼识。合起来说，凡是归在头三界里、又不归眼根的，都不离开眼识。同类的例子像眼识，不同类的例子像眼根。</p></div>
+<figure class="pai all"><div><i>宗</i><p><b>真故</b><b>极成</b><b>色</b>，<b>定不离眼识</b></p></div><div><i>因</i><p><b>自许</b><b>初三摄</b>，<b>眼所不摄故</b></p></div><div><i>喻</i><p><b>如眼识</b></p></div><figcaption>整块牌子，三句话</figcaption></figure>
+<p>先学一点规矩，往后十讲都用得着。印度的论式有三支，三支就是三段话，<strong>宗，因，喻</strong>。</p>
+<p>拿他们课堂上天天念的一条来看，先不管唯识：</p>
+<table class="stack"><thead><tr><th>哪一支</th><th>怎么说</th><th>意思</th></tr></thead><tbody><tr><td data-l="哪一支">宗</td><td data-l="怎么说">声音是无常的</td><td data-l="意思">我的主张</td></tr><tr><td data-l="哪一支">因</td><td data-l="怎么说">因为它是做出来的</td><td data-l="意思">我的理由</td></tr><tr><td data-l="哪一支">同喻</td><td data-l="怎么说">好像瓶子</td><td data-l="意思">有理由、也有主张里那个性质的例子。瓶子是做的，瓶子会坏</td></tr><tr><td data-l="哪一支">异喻</td><td data-l="怎么说">不像虚空</td><td data-l="意思">两样都没有的例子。虚空没有人做，虚空也不坏</td></tr></tbody></table>
+<p>宗里头又分两半，前半截“声音”，叫<strong>有法</strong>，也叫前陈，是要讨论的那个东西；后半截“无常”，叫<strong>法</strong>，也叫后陈、能别，是要说它怎么样。</p>
+<p>再看理由好不好，有三道关，叫因的三相。头一关，这个理由，在“声音”身上真的有，声音确实是做出来的。第二关，同类的例子里头有它，瓶子也是做出来的。第三关，<strong>不同类的例子里头，一个也不许有它</strong>，虚空和一切不坏的东西，没有一样是做出来的。三关都过了，对方只好点头。</p>
+<p>现在回到金牌。颜色，是要讨论的；不离开眼识，是主张。理由呢，要懂“初三”。佛经里把一切分成十八界，六根，六境，六识，排成六列三行，每一列的头一个，眼根、色、眼识，就是初三：</p>
+<figure class="jie"><div class="g"><i>根</i><span class="gen" data-k="100">眼根</span><span class="" data-k="010">耳根</span><span class="" data-k="010">鼻根</span><span class="" data-k="010">舌根</span><span class="" data-k="010">身根</span><span class="" data-k="010">意根</span><i>境</i><span class="in se" data-k="111">色</span><span class="" data-k="010">声</span><span class="" data-k="010">香</span><span class="" data-k="010">味</span><span class="" data-k="010">触</span><span class="" data-k="010">法</span><i>识</i><span class="in shi" data-k="111">眼识</span><span class="" data-k="010">耳识</span><span class="" data-k="010">鼻识</span><span class="" data-k="010">舌识</span><span class="" data-k="010">身识</span><span class="" data-k="010">意识</span></div><figcaption>两截合起来，只剩色和眼识两格。</figcaption></figure>
+<p>头三界里只有三个，眼根，色，眼识。“眼所不摄”，摄是归在里头，眼根不算。三个去掉一个，剩下<strong>色和眼识</strong>。眼识自己，当然不会离开眼识。那么跟它同在一处、一样归类的色呢？玄奘说，也不离开。</p>
+<p>你也许心里咕哝，这么绕一圈，就把“颜色不离开心”证出来了？先别急着服，也别急着不服。往后十讲，延寿领着你把这十几个字一个一个拆下来，看每一个字，挡的是哪一支箭。</p>
+<div class="yuan"><p><b class="wen">问</b>何不合“自许”之言？</p><p><b class="da">答</b>非是正因，但是因初寄言简过，亦非小乘不许、大乘自许，因于有法上转，三支皆是共故。</p></div>
+<div class="bai"><p>问：合起来说的时候，为什么不把“自许”两个字也放进去？答：它不是正式的理由，只是在理由前头带一句话，用来挡住过失。也不是说，这个理由小乘不承认，只有大乘自己承认。因为理由落在要讨论的那个东西上，三支都是两家共同承认的。</p></div>
+<p>头一个追问，问得很细。你看，因那里明明写着“自许初三摄，眼所不摄故”，到了合起来说，“诸初三摄、眼所不摄故者，皆不离眼识”，“自许”两个字不见了。是漏了吗？</p>
+<p>不是漏。<strong>正因</strong>，是真正拿来证明的理由，只有后面那两截。“自许”是寄放在前头的一句话，挡箭用的，第二十四讲专门讲它。</p>
+<p>还有一层误会要先消掉。自许，照字面是“我自己承认”，人家听了就会说，哦，原来你这个理由，只有你自己家承认。那可不行，论辩的规矩，理由要两边都认。所以答的人赶紧说明，色归在头三界，色不是眼根，这两样小乘也认的，“三支皆是共故”，<strong>共，是两家共同的</strong>。</p>
+<p>一块牌子十几个字，拿得住十八天，靠的就是这个。它的每一块砖，都是从对方家里借来的。</p>
+<div class="box"><b>自己人怎么看</b><p>这一条量，后来在唐朝和新罗也有人仔细推敲。新罗的顺憬就写信来，照着样子立了一条相反的，请窥基解答。所以别把“没有人敢破”读成“从此没有人再想”，这块牌子，本来就是拿来想的。</p></div>
+<div class="box wai"><b>这里最容易读歪</b><p>有人一看见“斩首相谢”“金牌”，就当成一场打擂台的故事来读。延寿抄它，是因为“境不离识”这句话，在这里被人用最严的规矩，当众说了一遍。</p><p>又有人觉得，悟道的人何必学这个。第二十八讲，延寿自己会问，自己会答。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>立量是照着规矩说话，让别人能来验。</li><li>宗是主张，因是理由，喻是例子。理由要过三关，末一关是反面的例子里一个也不许有。</li><li>金牌说的是，两家都认的颜色，一定不离眼识。</li><li>“自许”两个字不算理由，是用来挡过失的。</li></ul></div>
+<p class="q">停一下，想一想：你坚信不疑的一件事，要是写成一句主张，一条理由，一个例子，你写得出来吗？</p>
+</section><section class="lec" id="l18"><header><p class="kicker brush">第十八讲</p><h2>先说明白，站在哪里说话</h2><p class="dek">“真故”两个字，挡住常识来的箭，和经教来的箭。</p></header>
+<div class="yuan"><p>初明宗因，后申问答。初文有二：初辩宗，次解因。且初宗，前陈言“真故极成色”五个字，“色”之一字，正是有法；余之四字，但是防过。</p><p>且初“真故”二字防过者，简其世间相违过及违教等过。</p></div>
+<div class="bai"><p>先说明宗和因，然后再来问答。前一部分又分两块，先辨宗，后解因。先说宗，前半截“真故极成色”五个字，只有一个“色”字，正是要讨论的东西；其余四个字，都是用来防过失的。先看头上“真故”两个字防什么，它挡住的，是跟世间常识相违的过失，还有跟经教相违这些过失。</p></div>
+<figure class="pai"><div><i>宗</i><p><b class=on>真故</b><b>极成</b><b>色</b>，<b>定不离眼识</b></p></div><div><i>因</i><p><b>自许</b><b>初三摄</b>，<b>眼所不摄故</b></p></div><div><i>喻</i><p><b>如眼识</b></p></div><figcaption>这一讲讲亮着的这几个字</figcaption></figure>
+<p>注家先画了一张小地图，“初明宗因，后申问答”。照着它，往后十讲是这样走的：先看主张，也就是宗，第十八到第二十讲；再看理由，也就是因，第二十一到第二十三讲；再看“自许”那句寄放的话，第二十四到第二十六讲；末了一问一答，第二十七讲。走到哪里迷了，回来看这一眼。</p>
+<p>从这里起，延寿照着旧注，一块一块拆给我们看。拆开来头一件事，就叫人吃一惊，“真故极成色”五个字，<strong>正经要说的只有一个字，色</strong>。前头那四个字，两个两个，都是盾牌。</p>
+<p>话说得少，护着它的话倒比它多。你给人写一张要紧的字条，也是这样，“我说的是上回那件事”，“我没有怪你的意思”，这些都是护着的话，正经要说的，一句就完了。</p>
+<p>先看头一块盾牌，“真故”。真，在这里是指胜义，最真实的那个道理；故，是“从这里来说”。它要挡两支箭，一支叫<strong>世间相违</strong>，一支叫<strong>违教</strong>。</p>
+<div class="yuan"><p><span class="ct">外人问云：</span></p><p class="d1">世间浅近，生而知之，色离识有。今者大乘立色不离眼识，以不共世间共所知故，此量何不犯世间相违过？</p></div>
+<div class="bai"><p>外人问：世间最浅近的，人一生下来就知道，颜色是离开心识，自己在那里的。现在你们大乘主张颜色不离开眼识，这跟世间人共同知道的不一样，这个论式，怎么不犯“世间相违”的过失？</p></div>
+<p>头一支箭射来了。箭头很简单，<strong>三岁小孩都知道你说错了</strong>。桌子在那边，我闭上眼，桌子还在；我出门去，桌子也没有跟着我出门。你说颜色不离开眼识，你问问街上卖菜的，谁信你？</p>
+<p>因明里真有这么一条规矩，立一个主张，不能跟大家都知道的事顶着来。书上举的例子是，有人立“怀兔非月”，说月亮不是有兔子的那个。印度人都说月亮里有一只兔子，你偏说不是，还没有开始论，就先输了。</p>
+<p>所以这一箭，不能装没看见。</p>
+<div class="yuan"><p><b class="da">答</b>夫立比量，有自、他、共，随其所应，各有标简：</p><p>若自比量，“自许”言简。</p><p>若他比量，“汝执”言简。</p><p>若共比量，“胜义”言简。</p><p>今此共比量，有所简别。“真故”之言，表依胜义，即依四种胜义谛中体用显现谛立。</p></div>
+<div class="bai"><p>答：立比量，有自比量、他比量、共比量三种，各照情形，都有个标记来说明。要是自比量，就用“自许”来标明；要是他比量，就用“汝执”来标明；要是共比量，就用“胜义”来标明。现在这一条是共比量，有所标明。“真故”两个字，表示是依胜义来说的，就是依四种胜义谛里的体用显现谛来立。</p></div>
+<p>答得很有章法，先教你一件工具。同样一句话，<strong>你是站在哪里说的，要先交代</strong>：</p>
+<table class="stack"><thead><tr><th>站在哪里说</th><th>挂什么牌子</th><th>平常话</th></tr></thead><tbody><tr><td data-l="站在哪里说">只用我自己这边承认的</td><td data-l="挂什么牌子">自许</td><td data-l="平常话">照我说</td></tr><tr><td data-l="站在哪里说">只用对方那边承认的</td><td data-l="挂什么牌子">汝执</td><td data-l="平常话">照你说</td></tr><tr><td data-l="站在哪里说">用两家都承认的</td><td data-l="挂什么牌子">胜义</td><td data-l="平常话">照道理说</td></tr></tbody></table>
+<p>这三句“照我说，照你说，照道理说”，真该写下来贴在饭桌边。两口子为钱吵架，一个说你这个月花多了，一个说我哪里花多了。其实一个是“照我说”，心里有个数没有讲出来；另一个是“照道理说”，拿的是账单。各站各的地方，吵到半夜也碰不到一起。</p>
+<p>金牌是共比量，挂的牌子是“真故”，意思就是，<strong>我现在不在街上说话</strong>。桌子在不在那边，过日子的时候，你说在，我也说在，我也要绕着它走，免得碰了腿。我说的“不离眼识”，是进到道理里头，细细地问，你见到的那个颜色，究竟是什么。</p>
+<p>天天有人说，太阳出来了，太阳下山了，天文台的人也这么说。可他坐下来讲课，说太阳没有绕着我们转。你不能拿“大家都看见太阳出来了”去驳他，因为他开头就说了，照天文来讲。</p>
+<div class="box"><b>四种胜义谛</b><p>唯识家把真实的道理分成四层。头一层叫体用显现，说的是五蕴、十二处、十八界，有它们的体，有它们的用，比外道执着的“我”要真实。再往上，是苦集灭道的因果，是我法两空显出来的真如，最后是话说不着的一真法界。这一条量，用的是十八界里的话，所以站在头一层。</p></div>
+<p>体用显现谛是最低的一层胜义，玄奘没有一开口就搬最高的那层。这是客气，也是本事。搬最高的一层，话都没有了，还立什么量？对面坐着的人懂十八界，那就在十八界里说。</p>
+<div class="yuan"><p><b class="wen">问</b>不违世间非学，即可尔。又如世尊于小乘《阿含经》，亦许色离识有，学者小乘，共计心外有其实境，岂不违于阿含等教、学者小乘？</p></div>
+<div class="bai"><p>问：说你不违背世间那些没有学过佛法的人，这可以。可是世尊在小乘的《阿含经》里，也承认颜色离开识而有；学小乘的人，也一同认为心外面有实在的境。你这不就违背了《阿含》这些经教，也违背了学小乘的人吗？</p></div>
+<p>第二支箭，比头一支重。</p>
+<p>“世间”，有两种人。一种叫“非学”，没有学过的，街上的人。他们凭眼睛说话，你可以跟他们讲，道理不在眼睛上。另一种叫“学者”，学过的，<strong>人家手里有经</strong>，而且是佛亲口说的经。《阿含》里佛教人观身观心，说眼、说色、说眼识，三样分着说，听起来，色是在识外头的。</p>
+<p>“共计心外有其实境”，计，是心里这么盘算，这么认定。小乘的论师们，在这一点上意见很齐，色是真有的，在识外头，微尘一粒一粒，堆成了桌子椅子。他们可不是没有读过书，恰好是书读得细，才说得这么有把握。</p>
+<p>说得好听一点，这就是，你大乘佛弟子，打了佛的嘴。</p>
+<div class="yuan"><p><b class="da">答</b>但依大乘殊胜义立，不违小乘之教、学者世间之失。</p></div>
+<div class="bai"><p>答：我只是依着大乘殊胜的道理来立的，所以不犯违背小乘的教、违背学者世间的过失。</p></div>
+<p>答得很短，其实还是“真故”那两个字在顶着。我开口就说了，依胜义。佛对不同的人，说不同的话，《阿含》里那样说，有那样说的用处。我没有说《阿含》错了，我只是说，<strong>在这一层上，还可以这样说</strong>。</p>
+<p>《成唯识论》和《二十唯识论》里，都有人拿这一条来问，既然只有识，佛为什么说有色有声？论师的回答是，佛那样说，是为了叫人先看破“我”，在十二处十八界里一格一格找，找不到一个我，这就是用处了。等人看破了我，再告诉他，连这些格子，也是识现出来的。</p>
+<p>一桌饭，有人刚学会拿筷子，有人已经在品味道了。跟头一个说话，和跟后一个说话，用的不是同一句。</p>
+<p>这一讲，两支箭，都是“真故”两个字接下来的。细看它接箭的法子，<strong>没有去说射箭的人错，它说的是，我站在这里</strong>。平时我们辩解，张口就是“你不懂”，“你那个不对”，一来一回，火就起来了。玄奘的办法，是在开口之前，先把脚下的地方讲明白。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>听见“依胜义”，就拿它当免死牌，什么荒唐话前头都加一句“从究竟来说”。加了这一句，后头还得经得起宗、因、喻的三道关。</p><p>又有人因此看轻常识，走路真去撞桌子。胜义没有说桌子不碰腿。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>“真故”是一块盾牌，挡的是常识来的箭，和经教来的箭。</li><li>立论之前先交代站在哪里，照我说，照你说，还是照道理说。</li><li>金牌站在胜义的头一层，十八界里头，因为对面的人听得懂。</li></ul></div>
+<p class="q">停一下，想一想：上一回跟家里人争起来，你们两个，各站在哪一层说话？</p>
+</section><section class="lec" id="l19"><header><p class="kicker brush">第十九讲</p><h2>只拿两边都点头的来说</h2><p class="dek">“极成”两个字，把一家认、一家不认的颜色先请出去。</p></header>
+<div class="yuan"><p><b class="wen">问</b>“真故”之言，简世间及违教等过；“极成”二字，简何过耶？</p><p><b class="da">答</b>置“极成”言，简两般不极成色。</p></div>
+<div class="bai"><p>问：“真故”两个字，挡住了违背世间、违背经教这些过失；“极成”两个字，又挡什么过失呢？答：放上“极成”这句话，是要把两种不是两家都承认的颜色，挑出去。</p></div>
+<figure class="pai"><div><i>宗</i><p><b>真故</b><b class=on>极成</b><b>色</b>，<b>定不离眼识</b></p></div><div><i>因</i><p><b>自许</b><b>初三摄</b>，<b>眼所不摄故</b></p></div><div><i>喻</i><p><b>如眼识</b></p></div><figcaption>这一讲讲亮着的这几个字</figcaption></figure>
+<p>第二块盾牌。极成，极是到了头，成是成立，<strong>两家都彻底承认的，叫极成</strong>。反过来，有一家不认，就叫不极成。</p>
+<p>辩论跟下棋一样，棋子要两边都认。你拿一颗棋出来，说这是我家的车，我家的车可以斜着走，人家就不跟你下了。</p>
+<p>那么颜色，还有不认的颜色吗？红就是红，绿就是绿，有什么不认的？往下看，还真有两种。</p>
+<div class="yuan"><p>小乘二十部中，除一说部、说假部、说出世部、鸡胤部等四，余十六部皆许最后身菩萨染污色及佛有漏色，大乘不许，是一般不极成色。</p></div>
+<div class="bai"><p>小乘二十部里头，除了一说部、说假部、说出世部、鸡胤部这四部，其余十六部，都承认最后身的菩萨有染污的色，也承认佛有有漏的色。大乘不承认，这是一种不极成的颜色。</p></div>
+<p>佛灭度以后，佛门里渐渐分出许多部派，数起来有二十部。它们在很多小地方看法不同，这里是一个。</p>
+<p>“最后身菩萨”，是说这一辈子就要成佛的那一位，指的是还在王宫里的悉达多太子。他娶了妻，生了罗睺罗。十六部说，<strong>那时候他还有烦恼，那个身子，就是染污的</strong>；成了佛以后，那个丈六的身子，还是从前的业感来的，要吃饭，会背疼，会老，所以是<strong>有漏</strong>的。</p>
+<p>大乘不这么看，佛的身子，从里到外都是清净的，王宫里那一段，是示现给人看的。</p>
+<p>这两种看法谁对，这里不去判。要紧的是，<strong>这个身子的颜色，小乘认，大乘不认</strong>。拿它来做讨论的材料，自己家先不答应。</p>
+<div class="yuan"><p>大乘说他方佛色及佛无漏色，经部虽许他方佛色，而不许是无漏；余十九部皆不许有，并前两师不极成色。</p></div>
+<div class="bai"><p>大乘说，有他方世界的佛的色身，又说佛的色身是无漏的。经部虽然承认他方佛的色身，却不承认它是无漏的；其余十九部，一概不承认有。这样，连同前面那一种，就是两家各自不极成的颜色。</p></div>
+<p>第二种，掉过头来，大乘认，小乘不认。</p>
+<p>大乘经里，东方有药师佛，西方有阿弥陀佛，十方世界佛多得数不清，个个有庄严的身相。小乘二十部里，十九部都说，我们经里没有听佛说过。经部松一点，说他方有佛，也行，可他的身子，照样是业感来的，说不上无漏。</p>
+<p>记住“他方佛色”这四个字。它在这里是要挑出去的，过几讲，到第二十六讲，玄奘会把它请回来，派上一个想不到的用场。</p>
+<div class="yuan"><p>若不言“极成”，但言“真故色”是有法，“定不离眼识”是宗，且言色时，许之、不许，尽包有法之中。在前小乘许者，大乘不许，今若立为唯识，便犯一分自所别不极成，亦犯一分违宗之失。又大乘许者，小乘不许，今立为有法，即犯他一分所别不极成。及至举“初三摄、眼所不摄”因，便犯自他随一一分所依不成，前陈无极成色为所依故。今具简此四般，故置“极成”言。</p></div>
+<div class="bai"><p>要是不说“极成”，只说“真故色”是要讨论的东西，“定不离眼识”是主张，那么说到“色”的时候，两家认的不认的，全都包在里头了。前面小乘认的那种，大乘不认，现在要是也立成唯识，就犯了“一分自所别不极成”，也犯了“一分违宗”。又有大乘认的那种，小乘不认，现在拿来做讨论的东西，就犯了“他一分所别不极成”。等到举出“初三摄、眼所不摄”的理由来，又犯了“自他随一一分所依不成”，因为前头没有一个两家都认的颜色，给理由来靠。现在要把这四种一齐挑出去，所以放上“极成”两个字。</p></div>
+<p>这一口气列了四条罪名，名字长得吓人，拆开来都是平常道理。先学两个零件。<strong>所别</strong>，就是要讨论的那个东西；<strong>一分</strong>，是其中有一部分。</p>
+<table class="stack"><thead><tr><th>罪名</th><th>拆开来看</th><th>出在哪一种颜色上</th></tr></thead><tbody><tr><td data-l="罪名">一分自所别不极成</td><td data-l="拆开来看">讨论的东西里，有一部分我自己都不认</td><td data-l="出在哪一种颜色上">太子的染污身，佛的有漏身</td></tr><tr><td data-l="罪名">一分违宗</td><td data-l="拆开来看">说它也是唯识，就跟我自家的说法打架</td><td data-l="出在哪一种颜色上">还是这一种</td></tr><tr><td data-l="罪名">他一分所别不极成</td><td data-l="拆开来看">讨论的东西里，有一部分他不认</td><td data-l="出在哪一种颜色上">他方佛，佛的无漏身</td></tr><tr><td data-l="罪名">自他随一一分所依不成</td><td data-l="拆开来看">理由要靠在讨论的东西上，那个东西有一家不认，理由就悬空了</td><td data-l="出在哪一种颜色上">两种都算</td></tr></tbody></table>
+<p>末一条，“随一”，是两家里头随便哪一家。好比你说，隔壁王家的那只猫，是因为饿了才叫。人家说，王家没有养猫。你后头的“饿了”再有道理，也没有地方放了。</p>
+<p>一个“色”字，光着身子出来，要挨四下。加上“极成”两个字，四下全躲开了。因为它等于先说明白，<strong>凡是有一家不点头的颜色，都不在我说的里头</strong>。</p>
+<p>你看这个法子有多省事。他没有停下来，先跟十六部争太子的身子是不是染污，再跟十九部争有没有阿弥陀佛。那两桩官司，争一百年也争不完。他说，这两样先放在一边，我们只拿两家都看得见的红的绿的来说。</p>
+<p>这倒是可以带回家的。一件事谈不拢，多半是因为桌上同时摆着好几样东西，有的你不认，有的他不认，吵着吵着，已经不知道在吵哪一样了。<strong>先把两个人都点头的那一小块找出来</strong>，往往不大，可是站得住人。</p>
+<p>因明是硬邦邦的学问，里头却有这么一点软的地方，它承认，对面那个人的“我不认”，是算数的。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人觉得“极成”是迁就对方，把阿弥陀佛都让出去了。他没有说没有，他说这会儿先不拿它来当材料。</p><p>也有人学了“两家都认的才说”，从此只说场面话。极成的是材料，主张还是要说出来的，下一讲就讲这个。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>极成，是两家都点头。</li><li>有两种颜色不极成，太子和佛身的染污色、有漏色，小乘认大乘不认；他方佛的色身和佛的无漏色，大乘认小乘不认。</li><li>不加这两个字，一个“色”就要犯四条过失。</li><li>先找两边都点头的那一小块来谈。</li></ul></div>
+<p class="q">停一下，想一想：你跟那个谈不拢的人之间，两个人都点头的，是哪一小块？</p>
+</section><section class="lec" id="l20"><header><p class="kicker brush">第二十讲</p><h2>零件要共认，结论要相争</h2><p class="dek">宗依和宗体。对方不承认“颜色不离眼识”，为什么还能拿来立。</p></header>
+<div class="yuan"><p><b class="wen">问</b>“极成”二字，简其两宗不极成色，未审三藏立何色为唯识？</p><p><b class="da">答</b>除二宗不极成色外，取立敌共许余一切色，总为唯识。<span class="ct">故《因明疏》云：</span></p><p class="d1">立二所余共许诸色为唯识故。</p></div>
+<div class="bai"><p>问：“极成”两个字，挑掉了两家不共同承认的颜色，那么三藏到底立了哪一种颜色是唯识的呢？答：除了两家不极成的颜色，其余凡是立论的、对论的一同承认的一切颜色，总起来，都立为唯识。所以《因明疏》说，两边挑剩下的、共同承认的各种颜色，立为唯识。</p></div>
+<p>上一讲挑出去两种，问的人有点不放心，挑来挑去，还剩多少？</p>
+<p>剩下的多得很。天上的云，手里的碗，叶子的绿，灯的黄，你的手背，人家的脸，“立敌共许余一切色”，立是立论的，敌是对面坐着的，两家都看见的，<strong>一样不少，全在这里头</strong>。挑出去的，反倒是平常人一辈子碰不上几回的那两种。</p>
+<p>《因明疏》那一句，“立二所余共许诸色”，二，就是刚才请出去的两种；所余，剩下的。话说得像算账，一笔总数，减去两笔有争议的，剩下的，全数入账，一笔不漏，都立为唯识。</p>
+<p>所以“极成”一点也没有把话说小。他把最不好争的先放下，剩下的，恰好是我们天天看着的整个世界。</p>
+<div class="yuan"><p>宗后陈言“定不离眼识”，是极成能别。</p><p><b class="wen">问</b>何不犯能别不极成过？且小乘谁许色不离于眼识？</p><p><b class="da">答</b>今此是宗依，但他宗中有不离义，便得。以小乘许眼识缘色，亲取其体，有不离义；兼许眼识，当体亦不离眼识，故无能别不极成过。</p></div>
+<div class="bai"><p>主张的后半截，说“定不离眼识”，是两家都承认的“能别”。问：为什么不犯“能别不极成”的过失？而且小乘里头，谁承认颜色不离开眼识？答：现在说的是宗依，只要对方的教义里头有“不离”这个意思，就可以了。因为小乘承认，眼识看颜色的时候，是亲自取到了那个颜色的体，这里头有“不离”的意思；又承认眼识自己，也不离开眼识。所以没有“能别不极成”的过失。</p></div>
+<figure class="pai"><div><i>宗</i><p><b>真故</b><b>极成</b><b>色</b>，<b class=on>定不离眼识</b></p></div><div><i>因</i><p><b>自许</b><b>初三摄</b>，<b>眼所不摄故</b></p></div><div><i>喻</i><p><b>如眼识</b></p></div><figcaption>这一讲讲亮着的这几个字</figcaption></figure>
+<p>前半截验过了，来验后半截。问的人觉得抓到了一个大漏洞，你说材料要两家都认，可是“不离眼识”，<strong>小乘哪里认了</strong>？他要是认，还来跟你辩什么？</p>
+<p>答的人把一句主张，分成两样东西来看：</p>
+<table class="stack"><thead><tr><th>叫什么</th><th>是什么</th><th>要不要两家都认</th></tr></thead><tbody><tr><td data-l="叫什么">宗依</td><td data-l="是什么">拼成这句话的零件，“颜色”，“不离眼识”</td><td data-l="要不要两家都认">要认</td></tr><tr><td data-l="叫什么">宗体</td><td data-l="是什么">零件拼成的整句话，“颜色不离眼识”</td><td data-l="要不要两家都认">不能认，认了就不用争了</td></tr></tbody></table>
+<p>依，是靠着的意思，一句话靠着它的零件立起来。</p>
+<p>那小乘认不认“不离眼识”这个零件呢？认的。他有两处用得着它。一处，眼识看见颜色，照他们的说法，是直接碰到了那个颜色，中间没有隔着什么，这就有点“不离”的意思。还有一处，更没有话说，<strong>眼识自己，总不会离开眼识吧</strong>？只要他家的话里头，找得出“不离”这个词，懂得它是什么意思，这个零件就算借到手了。</p>
+<p>你说“这孩子有出息”，人家不同意，你们可以争。要是人家问，什么叫出息，那就没有办法争了。零件要先认。</p>
+<div class="yuan"><p><b class="wen">问</b>既许眼识取所缘色，有不相离义，后合成宗体，应有相扶过耶？</p></div>
+<div class="bai"><p>问：小乘既然承认眼识取它所看的颜色，有不相离的意思，后面合成了宗体，那不就有“相扶”的过失了吗？</p></div>
+<div class="box"><b>一个字</b><p>“相扶”，别的本子写作“相符”，因明书里叫“相符极成”，意思是你说的，对方本来就同意。</p></div>
+<p>这个问的人真难对付。你刚才说他不认，要犯过；现在说他认，也要犯过。<strong>他要是本来就同意，你还立它做什么？</strong>好比在大街上搬个凳子站上去，大声说，水是湿的。没有人反对你，可是也没有人理你。</p>
+<p>因明把这个也列成一种过失，看着严得过分，想想很有道理。说一句人人点头的话，不叫立论。</p>
+<div class="yuan"><p><b class="da">答</b>无相扶失。今大乘但取境不离心，外无实境。若前陈、后陈和合为宗了，立者即许，敌者不许。立敌共诤，名为宗体。此中但诤言陈，未推意许。</p></div>
+<div class="bai"><p>答：没有相扶的过失。现在大乘取的意思是，境不离开心，外头没有实在的境。要是前半截、后半截合起来成了一句主张，立论的这边就认，对面的那边就不认。立论的和对面的一同来争，这就叫宗体。这里头争的，只是说出口的话，还没有去追究心里头的意思。</p></div>
+<p>这里把那个“不离”说开了。两家嘴里都有这两个字，合成了一句话，分量就不同。小乘说的不离，是眼识<strong>碰着了</strong>外头的颜色；大乘说的不离，是<strong>外头没有颜色</strong>，你看见的那个，就是识上头现出来的。</p>
+<p>零件借的是你家的，盖出来的房子，你不认得了。</p>
+<p>所以一句好主张，要同时做到两样，<strong>零件上，你我都点头；整句话，你点头，我摇头</strong>。零件不点头，叫各说各话；整句都点头，叫说废话。玄奘站在当中那条窄窄的道上。</p>
+<p>末了八个字，是个伏着的话头，“但诤言陈，未推意许”。言陈，说出口的话；意许，心里的意思。到这一步，大家争的，还只是牌子上写着的字，没有人去问，<strong>你嘴上说颜色，心里想的到底是哪一种颜色</strong>？这一问，后头总有人会问的，到第二十四讲就来了。</p>
+<p>说说眼前。听经的人也有这样两种“不离”。有人说，对对对，境不离心，心情好看什么都好。这是小乘的那个不离，外头还是外头，心情只是给它上了一层颜色。佛经要你摇头的那句是，<strong>你认得死死的那个“外头”，是识里现出来的一头</strong>。前面第八讲那几句，“以诸习气故，所取能取转”，说的就是它。点头点得太快，多半是还没有听见他说的是哪一句。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人看玄奘挑字眼，觉得是在耍嘴皮子。他做的是老实事，把哪些是你我都认的，哪些是我要你改主意的，分得一清二楚。</p><p>听见“境不离心”就说早就知道了。早就知道的那句，可能是“相符”的那句。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>挑掉两种以后，剩下的是我们天天看见的整个世界。</li><li>零件叫宗依，要两家都认；整句话叫宗体，要一家认、一家不认。</li><li>两边都同意的话，用不着立。</li><li>这时候争的，还只是说出口的字，心里的意思没有人问。</li></ul></div>
+<p class="q">停一下，想一想：“万法唯心”这句话，你点头的时候，点的是哪一个“不离”？</p>
+</section><div class="rdiv" id="r5"><span class="brush">第五段　理由为什么是两截</span><p>“初三摄，眼所不摄故”。把两截分开，各走一趟，看看单走哪一截，会掉进哪个坑里。</p></div><section class="lec" id="l21"><header><p class="kicker brush">第二十一讲</p><h2>少了“初三摄”，门外进来十五个</h2><p class="dek">理由太宽，替你说话，也替别人说话。</p></header>
+<div class="yuan"><p>辩宗竟，次辩因者有二：初明正因，次辩寄言简过。且初正因，言“初三摄”者，十八界中三六界，皆取初之一界也。即眼根界、眼识界、色境界，是十八界中初三界也。</p></div>
+<div class="bai"><p>宗讲完了，接着讲因，分两块，先说明真正的理由，再说明前头带的那句挡过失的话。先说真正的理由。说“初三摄”，是说十八界里头，三组六个，每一组都取头一个，就是眼根界、眼识界、色境界，这是十八界里的头三界。</p></div>
+<figure class="pai"><div><i>宗</i><p><b>真故</b><b>极成</b><b>色</b>，<b>定不离眼识</b></p></div><div><i>因</i><p><b>自许</b><b class=on>初三摄</b>，<b class=on>眼所不摄故</b></p></div><div><i>喻</i><p><b>如眼识</b></p></div><figcaption>这一讲讲亮着的这几个字</figcaption></figure>
+<p>主张验过了，来验理由。理由是两截，“初三摄”，“眼所不摄”。为什么要两截？一截说不清楚吗？这一讲和下两讲，就是把两截分开，各走一趟，看看单走哪一截，会掉到哪个坑里。</p>
+<p>“摄”这个字，后面要用很多回，先把它摸熟。摄，是收在里头。说“初三摄”，等于拿笔在那三格外头画一个圈，说，我要讲的东西在这个圈里。说“眼所不摄”，也是画一个圈，圈的是眼根以外的所有地方。所以往后听见“摄”字，<strong>就去看那个圈画到了哪里</strong>。</p>
+<p>先认清十八界。六根，眼耳鼻舌身意；六境，色声香味触法；六识，眼识耳识一直到意识。根和境一碰，识就起来。“三六界”，就是三个六，每个六取头一个，得三个，眼根，色，眼识。它们三个是一家，看这件事，就靠它们。</p>
+<div class="yuan"><p><b class="wen">问</b>设不言“初三摄”，但言“眼所不摄”，复有何过？</p><p><b class="da">答</b>有二过：一、不定过；二、违自教过。</p></div>
+<div class="bai"><p>问：假使不说“初三摄”，只说“眼所不摄”，又有什么过失？答：有两种过失，一是不定过，二是违自教过。</p></div>
+<p>先拿掉前半截，只留后半截，“因为它不归眼根”。</p>
+<p>注家先把两种过失的名字报出来，好叫你有个准备。<strong>不定过</strong>，是理由站不稳，两边倒。<strong>违自教过</strong>，是你去扶它，扶的时候用错了力气，把自己家的墙推倒了。前一种是病，后一种是吃错了药。下面就照这个次序讲。</p>
+<p>有个法子叫作“拿掉一样，看它塌不塌”。老房子里有一根柱子，你疑心它是摆样子的，工匠说，我不跟你争，我把它搬开，你站远一点看。注家在这里用的就是这个办法。</p>
+<div class="yuan"><p>且不定过者，若<span class="ct">立量云：</span></p><p class="v">真故极成色，定不离眼识。</p><p><span class="ct">因云：</span>眼所不摄。</p><p>喻：如眼识。</p><p>即“眼所不摄”因阔，向异喻后五三上转，皆是眼所不摄故。被外人出不定过云：</p><p class="d1">为如眼识，眼所不摄，眼识不离眼识，证极成色不离眼识耶？为如后五三，亦是眼所不摄，后五三定离眼识，却证汝极成色定离眼识耶？</p></div>
+<div class="bai"><p>先说不定过。要是立成这样：真故极成色，一定不离眼识；理由是，眼所不摄；例子，像眼识。这样一来，“眼所不摄”这个理由太宽，伸到异喻后面那五组三界上去了，因为它们也都不归眼根。人家就会指出不定过说：你这颜色，是像眼识那样，不归眼根，而眼识不离眼识，所以证明颜色不离眼识呢？还是像后面五组三界那样，也不归眼根，而后面五组三界一定离开眼识，反过来证明你的颜色一定离开眼识呢？</p></div>
+<figure class="jie"><div class="g"><i>根</i><span class="gen" data-k="100">眼根</span><span class="in" data-k="010">耳根</span><span class="in" data-k="010">鼻根</span><span class="in" data-k="010">舌根</span><span class="in" data-k="010">身根</span><span class="in" data-k="010">意根</span><i>境</i><span class="in se" data-k="111">色</span><span class="in" data-k="010">声</span><span class="in" data-k="010">香</span><span class="in" data-k="010">味</span><span class="in" data-k="010">触</span><span class="in" data-k="010">法</span><i>识</i><span class="in shi" data-k="111">眼识</span><span class="in" data-k="010">耳识</span><span class="in" data-k="010">鼻识</span><span class="in" data-k="010">舌识</span><span class="in" data-k="010">身识</span><span class="in" data-k="010">意识</span></div><figcaption>只说“眼所不摄”，圈住十七格，只有眼根在外头。</figcaption></figure>
+<p>看这张格子就明白了。“不归眼根”这句话，圈住了多少？十八格里头，除了左上角那一格，其余十七格，全圈进去了。声音不归眼根，鼻子不归眼根，味道也不归眼根。</p>
+<p>“因阔”，理由太宽了。宽有什么不好？第十七讲说过，理由有第三关，<strong>反面的例子里，一个也不许有它</strong>。现在反面的例子一大堆都有它。耳识，声音，鼻子，一共十五样，都不归眼根，可是它们跟眼识隔得老远。</p>
+<p>于是对方不用自己立什么，只把你的话接过去，问你一句：</p>
+<table class="stack"><thead><tr><th>照这一头比</th><th>照那一头比</th></tr></thead><tbody><tr><td data-l="照这一头比">像眼识，不归眼根，不离眼识</td><td data-l="照那一头比">像声音，也不归眼根，却离开眼识</td></tr><tr><td data-l="照这一头比">所以颜色不离眼识？</td><td data-l="照那一头比">所以颜色离开眼识？</td></tr></tbody></table>
+<p>两头都说得通，等于没有说。<strong>这就叫不定，你的理由，替你说话，也替别人说话。</strong></p>
+<p>有人说，他一定是个好人，因为他爱笑。爱笑的好人有，爱笑的坏人也有，这句话就悬在那里了。</p>
+<p>我们心里拿来判人判事的理由，拎出来看，十有八九是这样的宽。他没有回我的话，一定是生气了。生气的人不回话，忙的人也不回话，手机没有电的人也不回话。<strong>一个理由要是连反面也套得进去，它就不能定你的心。</strong></p>
+<div class="yuan"><p><b class="wen">问</b>今大乘言后五三亦不离眼识，得不？</p><p><b class="da">答</b>设大乘许后五三亦不离眼识，免犯不定，便违自宗。大乘宗说后五三定离眼识故，故置“初三摄”半因，遮后五三非初三摄故。</p></div>
+<div class="bai"><p>问：现在大乘就说，后面五组三界，也都不离开眼识，行不行？答：假使大乘承认后面五组也不离眼识，不定过是免了，却违背了自己的宗。因为大乘宗里说，后面五组三界一定离开眼识。所以要放上“初三摄”这半截理由，把后面五组拦在外头，因为它们不归头三界。</p></div>
+<p>有人想出一个偷懒的办法。你们大乘不是说万法唯识吗？那就干脆说，声音香味，统统也不离开眼识，反面的例子不就没有了？</p>
+<p>不行。<strong>“万法不离识”，没有说万法不离“眼识”。</strong>耳识管声音，鼻识管香味，各有各的。眼识看不见响声，闻不到花香，大乘自己家就是这么说的。为了赢这一场，把自己家的规矩拆了，叫“违自宗”。</p>
+<p>这一句，对学唯识的人是当头一下。许多人把“唯识”听成一团糊涂，反正都是心。大乘的唯识，<strong>分得比谁都清楚</strong>，哪个境，归哪个识，差一点也不行。大珠和尚说过，饿了吃饭，困了睡觉，也是各归各的，人家问他这跟一般人有什么两样，他说，一般人吃饭的时候不肯吃饭，百种须索。心里乱，往往就乱在一样东西没有待在它自己的格子里。</p>
+<p>所以“初三摄”这半截不能少，它像一道门槛，把后面十五格，<strong>拦在门外</strong>。</p>
+<p>那好，只要这道门槛，后半截不要了，行不行呢？下一讲再拿掉另一根柱子。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>看见“因阔”，就以为理由越窄越好。窄到对方不认，又犯了别的过失。要的是刚好圈住该圈的。</p><p>听见“后五三定离眼识”，就说那声音香味不是唯识了。它们离开眼识，没有离开识，各归各的识。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>理由有两截，每一截都有它专门要拦的东西。</li><li>只说“不归眼根”，圈住十七格，反面的例子进来十五个。</li><li>替你说话也替别人说话的理由，叫不定。</li><li>唯识没有把六个识搅成一团，各管各的。</li></ul></div>
+<p class="q">停一下，想一想：你最近心里认定的一件事，那个理由，反面套得进去吗？</p>
+</section><section class="lec" id="l22"><header><p class="kicker brush">第二十二讲</p><h2>少了“眼所不摄”，门里还坐着一个</h2><p class="dek">眼根是自己立的反面例子，它也在头三界里。</p></header>
+<div class="yuan"><p><b class="wen">问</b>但言“初三摄”，不言“眼所不摄”，复有何过？</p><p><b class="da">答</b>亦犯二过：一、不定过；二、法自相决定相违过。</p></div>
+<div class="bai"><p>问：只说“初三摄”，不说“眼所不摄”，又有什么过失？答：也犯两种过失，一是不定过，二是法自相决定相违过。</p></div>
+<p>换一根柱子搬开。这回门槛留着，把“眼所不摄”拿走，理由就剩下，“因为它归在头三界里”。</p>
+<figure class="jie"><div class="g"><i>根</i><span class="in gen" data-k="100">眼根</span><span class="" data-k="010">耳根</span><span class="" data-k="010">鼻根</span><span class="" data-k="010">舌根</span><span class="" data-k="010">身根</span><span class="" data-k="010">意根</span><i>境</i><span class="in se" data-k="111">色</span><span class="" data-k="010">声</span><span class="" data-k="010">香</span><span class="" data-k="010">味</span><span class="" data-k="010">触</span><span class="" data-k="010">法</span><i>识</i><span class="in shi" data-k="111">眼识</span><span class="" data-k="010">耳识</span><span class="" data-k="010">鼻识</span><span class="" data-k="010">舌识</span><span class="" data-k="010">身识</span><span class="" data-k="010">意识</span></div><figcaption>只说“初三摄”，圈住三格，眼根也在里头。</figcaption></figure>
+<p>圈子一下子小了，只有三格。后面十五格，一个也进不来。看着挺好的，三格都是一家人，还能出什么事？</p>
+<p>毛病就在家里头。</p>
+<p>名字还是先报一遍，一个不定，前一讲已经认得了；一个“法自相决定相违”，是新来的，名字长，下面专门讲它。你看注家做事，两半截理由，各拿掉一回，各出两种毛病，一笔一笔排得很匀。</p>
+<div class="yuan"><p>且不定者，若<span class="ct">立量云：</span></p><p class="v">真故极成色，定不离眼识。</p><p><span class="ct">因云：</span>初三摄。</p><p>喻：如眼识。</p><p>即“初三摄”因阔，向异喻眼根上转。出不定云：</p><p class="d1">为如眼识，初三摄，眼识不离眼识，证极成色不离眼识耶？为如眼根，亦初三摄，眼根非定不离眼识，证汝极成色非定不离眼识耶？</p></div>
+<div class="bai"><p>先说不定过。要是立成这样：真故极成色，一定不离眼识；理由是，初三摄；例子，像眼识。这样，“初三摄”的理由也宽了，伸到异喻的眼根上去。人家指出不定过说：你这颜色，是像眼识那样，归在头三界里，而眼识不离眼识，所以证明颜色不离眼识呢？还是像眼根那样，也归在头三界里，而眼根并不是一定不离眼识，所以证明你的颜色，也并不是一定不离眼识呢？</p></div>
+<p>格子左上角那一格，眼根，也在头三界里头。可是玄奘自己把眼根放在“异喻”，不同类的例子里，牌子上写得明明白白，“异喻，如眼根”。这不是自己打了自己？<strong>反面的例子，坐在理由的圈子里头。</strong></p>
+<p>拿三关来验一验，就更清楚。头一关，颜色归在头三界吗？归，过了。第二关，同类的例子眼识，归在头三界吗？也归，过了。第三关，不同类的例子眼根，归不归？<strong>也归，漏了。</strong>三关过了两关，照因明的规矩，跟一关没有过，是一样的。</p>
+<p>这跟上一讲是同一种病，只不过上一讲漏进来十五个外人，这一讲漏进来一个家里人。漏一个，也是漏。第三关说的是“一个也不许有”。</p>
+<p>对方照样把话接过去，还是那个问法，你的颜色，到底是跟着眼识走，还是跟着眼根走？</p>
+<div class="yuan"><p><b class="wen">问</b>何不言“定离”，而言“非定不离”？</p><p><b class="da">答</b>大乘眼根，望于眼识，非定即离。且非离者，根因识果，以同时故，即是非离也。又色心各别，名非即故。今但言“非定不离”。</p></div>
+<div class="bai"><p>问：为什么不说眼根“一定离开”眼识，却说“并不是一定不离开”呢？答：照大乘，眼根对着眼识来看，不能一定说它就是眼识，也不能一定说它离开眼识。说它不是离开，因为根是因，识是果，两个同时在，所以说不离。又因为根是色法，识是心法，各各不同，叫作不即。所以现在只说“并不是一定不离开”。</p></div>
+<p>“非定不离”，四个字绕得人头晕，慢慢解。</p>
+<p>眼根跟眼识，<strong>是什么关系</strong>？佛经里说的眼根，说的是里头那个能发起“看”的细微作用，属于物质这一边。眼识，是看见了的那个知道，属于心这一边。</p>
+<p>说它们离开吧，根一动，识就起来，同一刻，一个是因，一个是果，像鼓槌落下来，鼓就响了，<strong>离不开</strong>。说它们就是一回事吧，一个是物质，一个是心，睡着的人眼根好好的，没有在看，<strong>又不是一个</strong>。</p>
+<p>所以不能说“定离”，也不能说“定不离”。只能老实说一句，<strong>它不在“一定不离”那一边</strong>。</p>
+<div class="box"><b>为什么要这么小心</b><p>这话是替对方说的。对方要是图痛快，说一声“眼根一定离开眼识”，大乘马上可以回他，我们家没有这么说。他用的例子别人不认，自己就先犯了过。所以连驳人的人，话也得说得刚刚好。</p></div>
+<p>这四个字，还照见一件平常的事。人跟人，人跟自己的身体，大多也是这个样子，说不上是一个，也说不上是两个。儿女长大了，跟你是一个人吗？不是。跟你没有关系吗？也不是。急着要一个干脆的说法，往往就伤了人。前面第三、四讲“非一非异”，第十讲“非即非离”，到因明里，变成了一条说话的规矩，<strong>该含着的时候，别把话说死</strong>。</p>
+<div class="yuan"><p>二、犯法自相决定相违过者，言“法自相”者，即宗后陈法之自相；言“决定相违”者，即因违于宗也。</p></div>
+<div class="bai"><p>第二，犯“法自相决定相违”的过失。说“法自相”，就是主张后半截那个“法”，字面上的意思。说“决定相违”，就是理由跟主张反着来。</p></div>
+<p>名字又是一长串，拆开来。</p>
+<p><strong>法</strong>，第十七讲学过，主张的后半截，这里就是“不离眼识”。<strong>自相</strong>，字面上直接说出来的那个意思。往后第二十四讲，会碰到另外一个词“差别”，说的是字底下含着的意思，两个是一对。<strong>决定相违</strong>，理由一出来，正好跟你的主张对着干。</p>
+<p>合起来就是，你搬出一条理由，本来是要帮自己的，结果<strong>它走到对面去，替人家作了证</strong>。</p>
+<div class="yuan"><p><span class="ct">外人申相违量云：</span></p><p>真故极成色，是有法。</p><p>非不离眼识，宗。</p><p><span class="ct">因云：</span>初三摄故。</p><p>喻：如眼根。</p><p>即外人将前量异喻为同喻，将同喻为异喻。</p></div>
+<div class="bai"><p>外人就立一条相反的论式说：真故极成色，这是要讨论的东西；并不是不离眼识，这是主张；理由是，初三摄；例子，像眼根。这就是外人把前面那条论式的异喻，拿来当同喻，把同喻，拿来当异喻。</p></div>
+<p>看他怎么翻的。同一个颜色，同一条理由，他一个字也没有另外添，只把两个例子对调了一下：</p>
+<table class="stack"><thead><tr><th>谁立的</th><th>主张</th><th>理由</th><th>像谁</th><th>不像谁</th></tr></thead><tbody><tr><td data-l="谁立的">玄奘（少了半截的）</td><td data-l="主张">不离眼识</td><td data-l="理由">归在头三界</td><td data-l="像谁">眼识</td><td data-l="不像谁">眼根</td></tr><tr><td data-l="谁立的">外人</td><td data-l="主张">并不是不离眼识</td><td data-l="理由">归在头三界</td><td data-l="像谁">眼根</td><td data-l="不像谁">眼识</td></tr></tbody></table>
+<p><strong>一把刀，刀柄换了个方向。</strong>你递过去的时候，刀柄朝着你，他接过来，刀尖就朝着你了。</p>
+<p>所以“眼所不摄”这半截，就是去把那唯一的一格，眼根，挪出圈子。挪出去以后，外人再想拿眼根做例子，眼根就不在理由里头了，他那条相反的论式，也就散了。</p>
+<p>看到这里，两截理由各管什么，已经很清楚。<strong>“初三摄”，拦外头的十五个；“眼所不摄”，请出家里头的一个。</strong>一个管门外，一个管门里。玄奘在印度学了十几年，回国以前写下这十几个字，哪一个字都没有闲着。</p>
+<p>我们说一件事的理由，一般只会防着外头的人，很少回头看看，<strong>自己家里那一个，是不是也坐在圈子里</strong>。说别人不守时，说得头头是道，自己上个星期三也晚了半个钟头。对方只要轻轻提一句，那上个星期三呢，刀柄就换了方向。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人看“非定不离”，觉得是滑头，说了等于没有说。它说得很准，眼根和眼识，本来就在“一定是”和“一定不是”的中间。</p><p>又有人把根当成眼珠子。眼珠子叫扶尘根，经论里说能生起识的，是里头那个净色根。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>只说“归在头三界”，圈子里还坐着眼根，它是自己立的反面例子。</li><li>眼根和眼识，因果同时，所以不离；一个是色，一个是心，所以不即。</li><li>理由一不小心，会替对方作证。</li><li>两截理由，一截拦门外，一截清门里。</li></ul></div>
+<p class="q">停一下，想一想：你拿来说别人的那条理由，圈子里坐着你自己没有？</p>
+</section><section class="lec" id="l23"><header><p class="kicker brush">第二十三讲</p><h2>驳人的话，也要拿尺子量</h2><p class="dek">两种看着像、其实没有犯的过失，还有一张可以点的格子。</p></header>
+<div class="yuan"><p><b class="wen">问</b>得成法自相相违耶？</p><p><b class="da">答</b>非真能破。夫法自相相违之量，须立者同无异有，敌者同有异无，方成法自相相违。今立敌两家，同喻有，异喻有，故非真法自相相违过。</p></div>
+<div class="bai"><p>问：外人那条，算得上真正的“法自相相违”吗？答：它不算真的能破。要成“法自相相违”，得是立论的这边，理由在同喻里没有，在异喻里却有；对论的那边，理由在同喻里有，在异喻里没有，这才成立。现在两家，同喻里都有，异喻里也都有，所以不是真的法自相相违。</p></div>
+<p>上一讲，外人把刀柄换了方向，看着很厉害。这一讲，注家请大家坐下来，把外人那条也放到尺子上量一量。<strong>驳人的话，也要验。</strong></p>
+<p>先弄明白，真正的“法自相相违”是什么样。因明书里现成有一个例子，有人说，声音是常住不坏的，因为它是做出来的。同类的例子该是虚空，虚空不坏，可虚空不是做出来的，<strong>同喻里没有这个理由</strong>；反面的例子是瓶子，瓶子会坏，瓶子偏偏是做出来的，<strong>异喻里倒有</strong>。这条理由，一点也没有帮他，全帮了对面。对面的人把它捡起来，一字不改，就证成了“声音是无常的”。这才叫理由反了。</p>
+<p>现在这一条呢？少了半截的理由，“归在头三界”，在眼识身上有，在眼根身上也有。</p>
+<table class="stack"><thead><tr><th></th><th>同喻里有没有</th><th>异喻里有没有</th><th>结果</th></tr></thead><tbody><tr><td data-l="">理由好的</td><td data-l="同喻里有没有">有</td><td data-l="异喻里有没有">没有</td><td data-l="结果">成立</td></tr><tr><td data-l="">真正相违的</td><td data-l="同喻里有没有">没有</td><td data-l="异喻里有没有">有</td><td data-l="结果">反过来成立</td></tr><tr><td data-l="">现在这一条</td><td data-l="同喻里有没有">有</td><td data-l="异喻里有没有">有</td><td data-l="结果">两边都不成</td></tr></tbody></table>
+<p>所以外人拿它来反，也反不成。他用眼根作例子，人家照样可以拿眼识问回去。<strong>玄奘少半截站不住，外人捡过去，一样站不住。</strong>一根断了的棍子，谁拿在手里都是断的。</p>
+<div class="yuan"><p><b class="wen">问</b>既非法自相相违，作决定相违不定过得不？</p><p><b class="da">答</b>亦非。夫决定相违不定过，立敌共诤一有法，因喻各异，皆具三相：</p><p>遍是宗法性。</p><p>同品定有性。</p><p>异品遍无性。</p><p>但互不生其正智，两家犹预不能定成一宗，名决定相违不定过。</p></div>
+<div class="bai"><p>问：既然不是法自相相违，那么算是“决定相违不定过”，行不行？答：也不是。决定相违不定过，是立论的和对论的，同争一个东西，各人用各人的理由和例子，每一家的理由都具足三相，就是：在讨论的东西上普遍有，在同类里一定有，在异类里普遍没有。只是谁也没有办法叫对方生出正确的了解，两家都犹豫着，定不下一个主张来，这才叫决定相违不定过。</p></div>
+<p>又换了一个罪名，看套不套得上。</p>
+<p>这一种过失很有意思。两个人争一件事，一个有一条好理由，三关都过；另一个也有一条好理由，三关也都过。<strong>两把好尺，量出来不一样长</strong>，听的人左看有理，右看有理，僵在那里。</p>
+<p>古印度真有这样一桩官司，有人说声音无常，因为是做出来的，像瓶子；有人说声音常住，因为是耳朵听得见的，像“声性”。照当时的规矩看，两边的论式都排得整齐。因明把这个也算作过失，不怪谁的理由坏，怪的是<strong>定不下来</strong>。</p>
+<p>“声性”，是当时一派学者的说法，说一个一个的声音会停，可是“声音之所以叫声音”的那个性，一直都在，而且耳朵听得见。佛家不认有这么一个东西，可是在那个场面上，人家的论式排得没有毛病，你也只好先承认，这一局是和棋。“两家犹预”，犹预就是犹豫，<strong>谁也没有说服谁，连听的人也不知道该信谁</strong>。</p>
+<p>顺手把三关的正式名字记一下，“遍是宗法性”，在要讨论的东西上普遍有；“同品定有性”，在同类里一定有；“异品遍无性”，在异类里一个也没有。第十七讲说过意思，这里原文自己点了名。</p>
+<div class="yuan"><p>今“真故极成色”，虽是共诤一有法，因且是共，又各阙第三相，故非决定相违不定过。</p></div>
+<div class="bai"><p>现在这个“真故极成色”，虽然是两家同争一个东西，可是理由是同一条，而且两边都缺了第三相，所以不是决定相违不定过。</p></div>
+<p>一比就知道不像。</p>
+<p>决定相违，要“因喻各异”，各拿各的理由；这里呢，<strong>两边拿的是同一条</strong>，“初三摄”。决定相违，要两边都过三关；这里呢，<strong>两边都卡在第三关</strong>，反面的例子里头也有它。</p>
+<p>人家是两把好尺，这里是一把坏尺，两个人抢着用。</p>
+<p>所以这一问，等于又替外人把反驳的门关了一扇。他想说，好，我虽然没有打倒你，起码跟你打成平手。注家说，平手也说不上，平手要两边都站得住，<strong>你们两个，这会儿都坐在地上</strong>。</p>
+<div class="yuan"><p><b class="wen">问</b>既无此过，何以《因明疏》云“犯法自相相违决定过”？</p><p><b class="da">答</b>但是疏主纵笔之势，是前共不定过中分出，是似法自相相违决定过，非真有故。</p></div>
+<div class="bai"><p>问：既然没有这个过失，为什么《因明疏》里说，“犯法自相相违决定过”？答：那只是疏主顺着笔势写下来的，是从前面说的共不定过里分出来的，看着像法自相相违决定过，并不是真有。</p></div>
+<p>这一问很有胆子。《因明疏》是谁写的？窥基，玄奘的大弟子，这门学问在中国的祖师。问的人说，可是疏上明明这么写着。</p>
+<p>答的人怎么办？他没有硬撑，说疏上的话一定对；也没有说窥基错了。他说，<strong>“但是疏主纵笔之势”</strong>，写到那里，笔顺着就滑过去了。</p>
+<div class="box"><b>共不定</b><p>共不定，就是上两讲说的那种不定，同类里有，异类里也有，两边共用。注家的意思是，真正犯的只是这一种，疏上那个长长的罪名，是它的一个影子。</p></div>
+<p>这句话说得厚道，也说得硬。敬重老师，<strong>敬重到不替他隐瞒</strong>，只替他说一句情由。禅门里也有这个风气，《景德传灯录》里头，洞山和尚给先师云岩做斋，有人问他，您还肯定先师吗？他说：</p>
+<div class="yuan bi"><p>半肯半不肯。</p><span class="src">《景德传灯录》洞山章</span></div>
+<p>人家问，为什么不全肯呢？他说，全肯了，就辜负先师了。</p>
+<p>读书读到大人物的书里有一处过不去的地方，心里往往先怪自己笨。怪一怪也好，怪完了，还是要把那一处量一量。</p>
+<div class="yuan"><p>有此所因，故置“初三摄、眼所不摄”，更互简诸不定及相违等过。</p></div>
+<div class="bai"><p>因为有这些缘故，所以把“初三摄、眼所不摄”一齐放上，两截互相配合，把不定、相违这些过失都挡掉。</p></div>
+<figure class="jie play"><div class="bt" role="group" aria-label="理由怎么说"><button type="button" id="jie0" data-j="0" aria-pressed="false">只说“初三摄”</button><button type="button" id="jie1" data-j="1" aria-pressed="false">只说“眼所不摄”</button><button type="button" id="jie2" data-j="2" aria-pressed="true">两截合起来</button></div><div class="g"><i>根</i><span class="gen" data-k="100">眼根</span><span class="" data-k="010">耳根</span><span class="" data-k="010">鼻根</span><span class="" data-k="010">舌根</span><span class="" data-k="010">身根</span><span class="" data-k="010">意根</span><i>境</i><span class="in se" data-k="111">色</span><span class="" data-k="010">声</span><span class="" data-k="010">香</span><span class="" data-k="010">味</span><span class="" data-k="010">触</span><span class="" data-k="010">法</span><i>识</i><span class="in shi" data-k="111">眼识</span><span class="" data-k="010">耳识</span><span class="" data-k="010">鼻识</span><span class="" data-k="010">舌识</span><span class="" data-k="010">身识</span><span class="" data-k="010">意识</span></div><figcaption>两截合起来，只剩色和眼识两格。</figcaption></figure>
+<p>三个按钮，你自己点一点。只点前半截，眼根还在里头；只点后半截，十五个外人涌进来；<strong>两截一合，剩下两格，色和眼识</strong>。色是要证明的，眼识是拿来作例子的，圈子里除了这两个，再没有别人。</p>
+<p>“更互简”，更互，是你来我往。前半截的漏洞，后半截补；后半截的漏洞，前半截补。单看哪一截都是破的，搭在一起，一点缝也没有。两根芦苇，单立哪一根都倒，靠在一起，就站住了。《楞严经》里讲根和尘的关系，用的正是这个比方，“相见无性，同于交芦”。</p>
+<p>正面的理由，到这里算是查完了。延寿跟着旧注，把一条十来个字的理由，查了整整三讲。你要问，查得这么细，为了什么？下面第二十八讲他会说。这里先说一点，<strong>心里头的一个“一定”，也值得这么查</strong>。我一定不行，他一定看不起我，这事一定完了。把理由请出来，放在格子上，一格一格圈过去，看看里头混进来了多少外人。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>看见外人的反驳也不成立，就以为玄奘少半截也行。两边都不成，才要把另外半截请回来。</p><p>听说疏主也有“纵笔”，就看轻注疏。没有这几部注疏，这块牌子我们一个字也读不懂。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>驳人的话，跟立论的话，要用同一把尺子量。</li><li>真正的相违，是理由全跑到对面去；现在这一条，是两边都有，谁也用不成。</li><li>两边各有一条过得了三关的好理由，僵住了，才叫决定相违。</li><li>两截理由，互相补着对方的漏洞。</li></ul></div>
+<p class="q">停一下，想一想：你心里那个“一定”，拿格子圈一圈，里头混进来几个外人？</p>
+</section><div class="rdiv" id="r6"><span class="brush">第六段　“自许”两个字，防什么</span><p>牌子上有一处破绽，玄奘自己知道。对手会从字底下钻进来，他早早写好了两个字等着。</p></div><section class="lec" id="l24"><header><p class="kicker brush">第二十四讲</p><h2>字面上一层，字底下一层</h2><p class="dek">“色”字底下有本质色、相分色两岔，他心里说的是后一种。</p></header>
+<div class="yuan"><p>次明寄言简过者。</p><p><b class="wen">问</b>因初“自许”之言何用？</p><p><b class="da">答</b>缘三藏量中，犯有法差别相违过。因明之法，量若有过，许着言遮。今三藏量既有此过，故置“自许”言遮。</p></div>
+<div class="bai"><p>接着说明带在前头挡过失的那句话。问：理由前头，“自许”两个字有什么用？答：因为三藏的论式里，会犯“有法差别相违”的过失。照因明的规矩，论式要是有过失，许可你加一句话来遮。现在三藏的论式既然有这个过失，所以放上“自许”两个字来遮它。</p></div>
+<figure class="pai"><div><i>宗</i><p><b>真故</b><b>极成</b><b>色</b>，<b>定不离眼识</b></p></div><div><i>因</i><p><b class=on>自许</b><b>初三摄</b>，<b>眼所不摄故</b></p></div><div><i>喻</i><p><b>如眼识</b></p></div><figcaption>这一讲讲亮着的这几个字</figcaption></figure>
+<p>最后一块盾牌。这一回，注家说得很坦白，<strong>“今三藏量既有此过”</strong>。这块挂了十八天、没有人敢碰的牌子，里头有一个破绽，玄奘自己知道。</p>
+<p>知道了怎么办？他没有藏着，也没有盼着人家看不出来。因明许可“着言遮”，加上一句话，先把那地方护住。所以“自许”两个字，等于在破绽旁边立了个小牌子，此处我知道。</p>
+<p>罪名叫“有法差别相违”。<strong>有法</strong>，前头学过，要讨论的那个东西，这里是“色”。<strong>差别</strong>，跟第二十二讲的“自相”是一对，自相是字面，差别是字底下含着的意思。合起来，毛病出在“色”这个字底下。</p>
+<div class="yuan"><p><b class="wen">问</b>何得有此过耶？</p><p><b class="da">答</b>谓三藏量有法中，言虽不带，意许谙含。缘大乘宗有两般色：有离眼识本质色，有不离眼识相分色。若离眼识色，小乘即许；若不离眼识色，小乘不许。</p></div>
+<div class="bai"><p>问：怎么会有这个过失呢？答：是说三藏的论式里，“色”这个字，话上虽然没有带出来，心里许可的意思，却暗暗地含在里头。因为大乘的宗里，有两种颜色，一种是离开眼识的本质色，一种是不离开眼识的相分色。要是说离开眼识的颜色，小乘就承认；要是说不离开眼识的颜色，小乘就不承认。</p></div>
+<p>第二十讲末了留着一句，“但诤言陈，未推意许”。现在来推了。<strong>你嘴上说颜色，心里想的到底是哪一种颜色？</strong></p>
+<p>原来大乘说的颜色，有两层。</p>
+<p>你抬头看一座山。远远的那座山，不管你看不看，它在那里；山的样子，映在你的看里头，青青的一片，你一低头它就没有了。前一个，唯识家叫<strong>本质色</strong>，本来的底子；后一个，叫<strong>相分色</strong>，眼识自己变出来的影子。</p>
+<div class="box"><b>山在哪里</b><p>要当心，“离开眼识”，不等于“离开识”。照唯识家说，本质色也没有跑到心外头去，它是第八识变出来的，第五讲说过，第八识“了别外器世界”。只是它不归眼识管，所以对着眼识来说，叫作离。</p></div>
+<table class="stack"><thead><tr><th></th><th>离不离眼识</th><th>从哪里来</th><th>小乘认不认</th></tr></thead><tbody><tr><td data-l="">本质色</td><td data-l="离不离眼识">离</td><td data-l="从哪里来">第八识所变</td><td data-l="小乘认不认">认，他们说颜色本来就在外头</td></tr><tr><td data-l="">相分色</td><td data-l="离不离眼识">不离</td><td data-l="从哪里来">眼识自己变的影子</td><td data-l="小乘认不认">不认，他们没有听说过有这么一层</td></tr></tbody></table>
+<p>破绽就在这里。牌子上只写了一个“色”字，光看这个字，两家都点头。可是玄奘心里头，说的是相分色，那一种，人家是不认的。</p>
+<div class="yuan"><p>今三藏量云“真故极成色”，是有法。若望言陈自相，是立敌共许色；及举“初三摄、眼所不摄”因，亦但成立共许色不离于眼识。若望三藏意中所许，但立相分色不离眼识，将“初三摄、眼所不摄”因，成立有法上意之差别相分色定不离眼识。</p></div>
+<div class="bai"><p>现在三藏的论式说“真故极成色”，是要讨论的东西。要是照话面上看，是两家都承认的颜色；等举出“初三摄、眼所不摄”的理由来，也只证成了两家共许的颜色不离开眼识。要是照三藏心里许可的来看，他只立相分色不离开眼识，拿“初三摄、眼所不摄”的理由，来证成“色”字底下含着的那一种，相分色，一定不离开眼识。</p></div>
+<p>同一块牌子，读法有两种。<strong>照字面读</strong>，说的是大家都看见的颜色；<strong>照心里读</strong>，说的是眼识上映出来的那一层影子。</p>
+<p>注家在这里说得很细，“及举初三摄、眼所不摄因，亦但成立共许色不离于眼识”，就是说，理由一搬出来，照字面，它证到的也只是大家共许的那个颜色。要等你把他心里的那一层拿来对，它才证到相分色上去。<strong>同一条理由，照着面子，就证面子；照着里子，就证里子。</strong>理由没有变，变的是你把它放在哪一层上看。</p>
+<p>这算不算骗人呢？你要这样想，也难怪。不过细想一想，他要说的恰好就是这件事，你一向以为看见的是外头那个颜色，其实你真正碰着的，从头到尾，只有眼识上现出来的那一层。要把人领到这一步，只能从他认得的那个“色”字开始。话面上的颜色，是门口；心里的颜色，是屋里头。</p>
+<p>《楞伽经》里佛说，凡夫看东西，像看镜子里的影子，像看水里的月亮，不晓得那是自己的心现出来的。这也是从人人看得见的镜子和水说起的。</p>
+<div class="yuan"><p><span class="ct">故《因明疏》云：</span></p><p class="d1">谓“真故极成色”，是有法自相；“定不离眼识色”，是法自相；“定离眼识色、非定离眼识色”，是有法差别。立者意许，是不离眼识色。</p></div>
+<div class="bai"><p>所以《因明疏》说：“真故极成色”，是要讨论的那个东西的字面意思；“定不离眼识色”，是主张的字面意思；而“一定离眼识的颜色”，“并不是一定离眼识的颜色”，这两样，是那个东西底下含着的差别。立论的人心里许可的，是不离眼识的颜色。</p></div>
+<p>窥基把它排得整整齐齐。一个“色”字，面上是一层，<strong>底下还分着两岔</strong>，一岔是离眼识的，一岔是不离眼识的。讲的人心里在哪一岔，听的人心里在哪一岔，光看字，看不出来。</p>
+<p>天底下的误会，一多半出在这里。妈妈说“你忙吧”，女儿听成了“那就不用管我了”。字是两家都认的，底下的岔口，各走各的。</p>
+<p>因明把这种毛病，专门立了一条罪名，<strong>有法差别相违</strong>，就是说，对方可以顺着你字底下含着的那个意思，来跟你作对。字面上他打不进来，他会从字底下钻进来。</p>
+<div class="yuan"><p><b class="wen">问</b>外人出三藏量有法相违过时，“自许”之言如何遮得？</p><p><b class="da">答</b>待外人申违量时，将“自许”两字，出外人量不定过。外量既自带过，更有何理能显得三藏量中有法差别相违过耶？</p></div>
+<div class="bai"><p>问：外人指出三藏论式里“有法”相违的过失时，“自许”两个字怎么遮得住？答：等外人立出他那条相反的论式，就拿“自许”两个字，指出他那条论式有不定过。他的论式自己先带了过失，还拿什么道理，来显出三藏的论式里有“有法差别相违”的过失呢？</p></div>
+<p>遮的办法，出人意料。照一般想，有破绽，应该拿东西去堵那个洞。这里不去堵。他等着对方出手，<strong>对方一伸手，手上就先中了一下</strong>。你那条拿来打我的论式，自己先不定了，那你就没有资格说我不定。</p>
+<p>这里只先说了一个大概，像说书的先把结局告诉你。对方怎么出手，下一讲讲；“自许”怎么叫他先中一下，再下一讲讲。</p>
+<p>这一讲停下来看，有一样东西很难得。一个人把话说到了最圆满的地步，<strong>还肯在话里头留一块地方，写上，这是我自己承认的</strong>。说话说到满，人家就只能来推你；留着这两个字，人家才坐得下来。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人听说牌子上有破绽，就说玄奘输了。有过失先遮住，是因明许可的规矩，遮得住，就不算过失。</p><p>有人把“相分色”听成一个影子，“本质色”听成真东西，又回到心外有山。两样都在识里，一个是第八识变的，一个是眼识变的。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>“自许”两个字，护着牌子上一处他自己知道的破绽。</li><li>“色”字底下有两岔，本质色离眼识，相分色不离眼识。他心里说的是后一种。</li><li>字面两家都认，底下的意思可以各走各的，误会多半从这里来。</li><li>遮的办法，是叫对方那条论式自己先站不住。</li></ul></div>
+<p class="q">停一下，想一想：你昨天说的哪一句话，字面上谁都懂，底下的意思只有你自己知道？</p>
+</section><section class="lec" id="l25"><header><p class="kicker brush">第二十五讲</p><h2>对手把理由原样还了回来</h2><p class="dek">小乘怎么一个字不改，就把结论掉了头。</p></header>
+<div class="yuan"><p><b class="wen">问</b>小乘申违量，行相如何？</p><p><b class="da">答</b><span class="ct">小乘云：</span></p><p class="d1">乍观立者言陈自相，三支无过；及推所立，元是谙含。</p></div>
+<div class="bai"><p>问：小乘立那条相反的论式，是怎么个样子？答：小乘说，猛一看，立论的人话面上的意思，三支都没有过失；等追究他到底要立什么，原来是暗暗含着的。</p></div>
+<p>轮到对面说话了。注家替小乘写的这一段，写得很公道，没有把他写成一个傻子。</p>
+<p>“乍观”，猛一看，三支没有过失。他先承认你写得好。“及推所立，元是谙含”，等我往下追一追，你到底要证明什么，才发现，<strong>你另外有话，没有说出来</strong>。</p>
+<p>会读合同的人就是这么读的。头一遍看字，第二遍问，他写这个字，是想要什么。</p>
+<p>所以这一位对手，是个高手。他看出来，跟“色”字的面子打没有用，要打，就打它的里子，那个相分色。</p>
+<div class="yuan"><p class="d1">若于有法上意之差别，将因喻成立有法上意许相分色不离眼识者，即眼识不得为同喻。</p><p class="d1">且如眼识无不离色，以一切色皆离眼识故。既离眼识，不得为同喻，便成异喻。即“初三”等因，却向异喻眼识上转。</p></div>
+<div class="bai"><p>要是你拿理由和例子，来证成“色”字底下含着的那一种，证成你心里许可的相分色不离开眼识，那么，眼识就不能做同喻了。因为眼识并没有哪一种“不离眼识的颜色”，一切颜色都是离开眼识的。既然离开眼识，就不能当同喻，反而成了异喻。这样一来，“初三摄”那条理由，就反过来伸到异喻，眼识上头去了。</p></div>
+<p>这几句是全卷最难转弯的地方，我把它拆成四步，你跟着走。</p>
+<p>第一步，你心里真正要证的，是有一种“<strong>不离眼识的颜色</strong>”，就是相分色。好，那么同喻，该举一个跟它同类的例子。</p>
+<p>第二步，你举的例子是眼识。可是在我们小乘看，<strong>颜色统统在眼识外头</strong>，眼识这里，哪有什么“不离眼识的颜色”？眼识自己不是颜色，它也没有带着一种长在自己身上的颜色。</p>
+<p>第三步，那么眼识就不是你的同类，它站到我这边来了，是我的例子，你的反例。</p>
+<p>第四步，可是你的理由，“归在头三界里，又不归眼根”，在眼识身上，偏偏是有的。</p>
+<table class="stack"><thead><tr><th></th><th>牌子上原来的样子</th><th>小乘翻过来以后</th></tr></thead><tbody><tr><td data-l="">要证的</td><td data-l="牌子上原来的样子">颜色不离眼识</td><td data-l="小乘翻过来以后">有一种不离眼识的颜色</td></tr><tr><td data-l="">眼识是</td><td data-l="牌子上原来的样子">同类的例子</td><td data-l="小乘翻过来以后">不同类的例子</td></tr><tr><td data-l="">理由在眼识上</td><td data-l="牌子上原来的样子">有，正好</td><td data-l="小乘翻过来以后">有，坏了</td></tr></tbody></table>
+<div class="box"><b>一句有几种读法</b><p>底本“眼识无不离色”，几部注解讲法有一点出入。这里照明末智旭的讲法，意思是说，眼识所对的颜色，没有一样不离眼识。</p></div>
+<p>他没有动你一个字，<strong>只是把“你到底要证什么”换了一个说法</strong>，你最得力的那个例子，就跑到他那边去了。</p>
+<div class="yuan"><p><span class="ct">故论云：</span></p><p class="d1">同品无处，不成立者之宗；异品有处，返成敌者相违宗义。</p></div>
+<div class="bai"><p>所以论里说：理由在同类里没有地方落脚，就证不成立论的人的主张；在不同类里倒有，反过来证成了对方那个相反的主张。</p></div>
+<p>这就是上一讲学过的真的“相违”，<strong>理由全跑到对面去了</strong>。同类里没有，异类里却有。</p>
+<p>看人家的手段就知道，小乘这一下，打得比前两讲那两下都准。前两下，是因为把理由拿掉了一半，才有空子可钻；这一下，理由是完整的，两截一截不少，他也能钻进来。他钻的是言和意当中那条缝。</p>
+<div class="yuan"><p>即小乘不改立者之因，申相违量云：</p><p>真故极成色，是有法。</p><p>非不离眼识，宗。</p><p><span class="ct">因云：</span>初三摄，眼所不摄故。</p><p>同喻：如眼识。</p></div>
+<div class="bai"><p>于是小乘一点也不改你的理由，立出一条相反的论式：真故极成色，是要讨论的东西；并不是“不离眼识”的，这是主张；理由是，归在头三界里，不归眼根；同类的例子，像眼识。</p></div>
+<p>“不改立者之因”，这几个字很有杀气。<strong>你的理由，我一个字不动，原样还给你。</strong>连例子也还是你的，眼识。</p>
+<p>两条论式并排放着看：</p>
+<table class="stack"><thead><tr><th></th><th>玄奘</th><th>小乘</th></tr></thead><tbody><tr><td data-l="">要讨论的</td><td data-l="玄奘">真故极成色</td><td data-l="小乘">真故极成色</td></tr><tr><td data-l="">主张</td><td data-l="玄奘">定不离眼识</td><td data-l="小乘">非不离眼识</td></tr><tr><td data-l="">理由</td><td data-l="玄奘">初三摄，眼所不摄</td><td data-l="小乘">初三摄，眼所不摄</td></tr><tr><td data-l="">例子</td><td data-l="玄奘">如眼识</td><td data-l="小乘">如眼识</td></tr></tbody></table>
+<p>四样里头，三样一模一样，只有主张掉了个头。</p>
+<p>少了的那一样，你留心没有？<strong>“自许”两个字，他没有抄。</strong>他也抄不得，那两个字是玄奘自己的话。下一讲就讲这两个字。</p>
+<div class="yuan"><p><span class="ct">合云：</span>诸初三摄、眼所不摄故者，皆非不离眼识。同喻如眼识。</p></div>
+<div class="bai"><p>合起来说：凡是归在头三界里、又不归眼根的，都不是“不离眼识”的。同类的例子，像眼识。</p></div>
+<p>照规矩，论式要合一遍，把理由和主张连成一句“凡是”。玄奘合的是，“皆不离眼识”；小乘合的是，“皆非不离眼识”。</p>
+<p>听着真是针锋相对。可是说到“凡是”，就要当心了。<strong>凡是</strong>这两个字，胃口很大，只要找得出一个不听话的，它就塌了。下一讲，玄奘就去找这么一个。</p>
+<div class="yuan"><p>言“非”者，无也。小乘云“无不离眼识色”，即遮三藏意许相分色是无也。</p></div>
+<div class="bai"><p>这里说的“非”，是“没有”的意思。小乘说“没有不离开眼识的颜色”，就是要把三藏心里许可的那个相分色挡回去，说它根本没有。</p></div>
+<p>末了把一个字说死，非，就是无。小乘的意思一句话，<strong>你心里那个东西，天下没有</strong>。</p>
+<p>你想，争到这里，争的是什么？不是谁口才好。是有人说，我看见的颜色，原来是我这个看里头现出来的；另一个人说，没有这回事，颜色就在外头，你看不看它都一样。这两句话，我们自己心里，也天天在争。平时站在小乘那一边，难过的时候听人劝一句“境由心造”，又站到大乘那边去，过了两天，再站回来。</p>
+<p>所以小乘这位高手，也住在我们心里。<strong>他不坏，他只是信得过自己的眼睛。</strong>他说出来，倒是好事，道理要有人这么结结实实地顶一下，才看得出它站得牢不牢。</p>
+<p>这一段还有一样值得学的，是注家的度量。他是替大乘说话的，可是写到对手，把对手最厉害的一招，一步不少写给你看，没有挑一个软的来打。《因明入正理论》里分得很清楚，能立、能破，都有真的，有像是而不是的。<strong>连对手也要给他一个“真”的样子</strong>，这场辩论才有分量。</p>
+<p>那么玄奘怎么办？牌子早就挂出去了，十八天里改不得一个字。好在有两个字，从头就写在那里。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人看小乘“不改立者之因”，就当他是耍赖。他用的全是正规的办法，因明里叫“申相违量”。</p><p>有人把小乘的见解当成笑话。颜色在外头，是人人生下来就信的；讥笑它的人，出门看见红灯，也是当它在外头的。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>对手追问的是，你这个字底下，到底要证什么。</li><li>一追到相分色，眼识就从你的例子，变成了他的例子。</li><li>他一字不改你的理由，只把主张掉了头，单单没有抄“自许”。</li><li>“非”就是“无”，他要说的是，没有不离眼识的颜色。</li></ul></div>
+<p class="q">停一下，想一想：有人原样拿你的话来驳你，你头一个反应是恼，还是去看那条缝在哪里？</p>
+</section><section class="lec" id="l26"><header><p class="kicker brush">第二十六讲</p><h2>请他方佛来作证</h2><p class="dek">一个“凡是”，只要一个例外就塌。要拿自己家的例子，先说明是我自己承认的。</p></header>
+<div class="yuan"><p>所以三藏预着“自许”之言句，取他方佛色，却与外人量作不定过。</p></div>
+<div class="bai"><p>所以三藏预先放上“自许”这句话，拿他方佛的颜色，来给外人的论式，加上一个不定过。</p></div>
+<figure class="pai"><div><i>宗</i><p><b>真故</b><b>极成</b><b>色</b>，<b>定不离眼识</b></p></div><div><i>因</i><p><b class=on>自许</b><b>初三摄</b>，<b>眼所不摄故</b></p></div><div><i>喻</i><p><b>如眼识</b></p></div><figcaption>这一讲讲亮着的这几个字</figcaption></figure>
+<p>上一讲，小乘说了一句很大的话，“皆非不离眼识”，凡是归在头三界里、不归眼根的，都不是不离眼识的。要叫这句话塌下来，只要找到<strong>一个例外</strong>。</p>
+<p>到哪里去找？在两家都认的颜色里头找，找不着，那正是要争的东西。玄奘去的地方，谁也没有想到，<strong>他方佛色</strong>。第十九讲里，这三个字刚刚被请出门去，因为小乘不认。现在他把门打开，又请了回来。</p>
+<div class="yuan"><p><span class="ct">出过云：</span></p><p class="d1">为如眼识，是初三摄、眼所不摄，眼识非不离眼识色，证汝极成色非不离眼识色耶？为如我自许他方佛色，亦是初三摄、眼所不摄，他方佛色是不离眼识色，却证汝极成色是不离眼识耶？</p></div>
+<div class="bai"><p>指出过失说：你这颜色，是像眼识那样，归在头三界里，不归眼根，眼识不是不离眼识的颜色，所以证明你说的极成色，也不是不离眼识的颜色呢？还是像我自己承认的他方佛的颜色那样，也是归在头三界里，不归眼根，他方佛的颜色是不离眼识的颜色，反过来证明你说的极成色，是不离眼识的呢？</p></div>
+<p>这就是第二十一讲学过的那个问法，一条理由，两头都套得上，你到底跟哪一头走？</p>
+<p>把两头摆出来：</p>
+<table class="stack"><thead><tr><th>归在头三界、不归眼根的</th><th>它是哪一种</th><th>往哪边证</th></tr></thead><tbody><tr><td data-l="归在头三界、不归眼根的">眼识</td><td data-l="它是哪一种">不是“不离眼识的颜色”</td><td data-l="往哪边证">往小乘那边证</td></tr><tr><td data-l="归在头三界、不归眼根的">我所承认的他方佛色</td><td data-l="它是哪一种">是不离眼识的颜色</td><td data-l="往哪边证">往大乘这边证</td></tr></tbody></table>
+<p>他方佛，在别的世界，隔着无数的国土。照大乘的讲法，一个人在定中，在念佛的时候，看见阿弥陀佛的金色身，那个颜色，<strong>没有从别处搬过来，就是他自己这个看里头现出来的</strong>。所以它是一个“不离眼识的颜色”，它又归在头三界里，也不是眼根。</p>
+<p>有了这一个，小乘那句“凡是”就兜不住了。他的理由，也变成两头都套得上，这叫<strong>不定</strong>。</p>
+<p>《观无量寿经》里说到看佛，说得最直：</p>
+<div class="yuan bi"><p>是心作佛，是心是佛。</p><span class="src">《观无量寿经》</span></div>
+<p>心想佛的时候，这个心就是佛的三十二相。玄奘西去的路上，在恒河遇见强盗，要拿他祭神，他坐下来一心想着弥勒菩萨，史书上说他心里欢喜，连自己在哪里都忘了。这样的人，搬出“他方佛色”四个字，怕不只是在用一个技巧。</p>
+<div class="yuan"><p>外人相违量，既犯共中他不定过，明知非真能破也。三藏量却成真能立也。</p></div>
+<div class="bai"><p>外人那条相反的论式，既然犯了“共中他不定过”，就清清楚楚知道，它不是真的能破。三藏的论式，也就成了真的能立。</p></div>
+<p>对方那条先倒了，这边的就立住了。</p>
+<div class="box"><b>共中他不定过</b><p>两家共同用的论式里头，拿一方自己承认的例子，去叫对方的理由不定。名目很细，知道有这么一条就行，不必记。</p></div>
+<p>你可能还不服气，他方佛是大乘自己认的，小乘又不认，怎么拿自己家的东西去打人家？问得好，下面就问到了。</p>
+<div class="yuan"><p><b class="wen">问</b>因中若不言“自许”，空将他方佛色，与外人相违量作不定过，有何不可？</p><p><b class="da">答</b>若空将他方佛色，不言“自许”者，即他小乘不许，犯一分他随一过。他不许此一分他方佛色在“初三摄、眼所不摄”因中故。<span class="ct">故《因明疏》云：</span></p><p class="d1">若不言“自许”，即不得以他方佛色而为不定，此言便有随一过故。</p></div>
+<div class="bai"><p>问：理由里头要是不说“自许”，就直接拿他方佛的颜色，去给外人的相违量加一个不定过，有什么不可以？答：要是直接拿他方佛的颜色，不说“自许”，他小乘是不承认的，就犯了“一分他随一”的过失，因为他不承认这一部分他方佛的颜色，在“初三摄、眼所不摄”的理由里头。所以《因明疏》说，要是不说“自许”，就不能拿他方佛的颜色来作不定，那样说，就有随一的过失。</p></div>
+<p>这一问，把“自许”两个字的用处，彻底问出来了。</p>
+<p>没有这两个字，你说“比方他方佛的颜色”，小乘马上回你，什么他方佛，我不认。这叫<strong>随一不成</strong>，两家里头，有一家不点头。你的反例，还没有落地就被打掉了。</p>
+<p>有了这两个字呢？你说的是，<strong>“照我自己承认的”</strong>。这句话，对方没有办法驳。他可以不认他方佛，可他不能说，你没有承认他方佛。你确实承认。</p>
+<p>记得第十八讲那张表吗？自许，汝执，胜义，三块牌子，说明你站在哪里说话。这里就是一次活用。整条论式是站在“胜义”上，两家共用的地方说的，只有理由前头，玄奘用两个字给自己留了一小块地，<strong>在这一小块地上，我站着我自己的</strong>。</p>
+<p>一场这么大的辩论，关口上靠的，是一句老老实实的“这是我自己承认的”。他没有说全天下都该承认，也没有说我是大乘，我说了算。</p>
+<p>我们跟人说理，有时候真话是，“这个我没有办法叫你信，可是我自己信。”这句话说出来，往往比说一百条道理还稳。人家可以不同意，可他没有地方来推你。</p>
+<div class="yuan"><p><b class="wen">问</b>何不待外人申违量后，着“自许”言？何要预前着耶？</p><p><b class="da">答</b>临时恐难，所以先防。</p></div>
+<div class="bai"><p>问：为什么不等外人立出相违量以后，再加上“自许”这句话？为什么要预先放上呢？答：到时候怕来不及，所以先防着。</p></div>
+<p>末了一问，平平常常，答得也平平常常。“临时恐难，所以先防。”八个字，像一个出过远门的人，教你带伞。</p>
+<p>牌子挂出去，改不得。人家一条论式打过来，你再说，等一等，我那里其实还有两个字，谁听你的？</p>
+<p>所以用功也有这么一层。有气的时候，才去找对付气的办法，多半来不及了。<strong>平时看着没有用的那两个字，是给来得最急的那一刻预备的。</strong>《遗教经》里佛交代弟子，要守住正念不忘，有一句比方，“譬如着铠入阵，则无所畏”，好比穿了铠甲上阵，就不怕了。铠甲要在家里穿好，没有人到了阵上才穿。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人觉得，拿对方不认的他方佛做例子，是取巧。所以才要先写上“自许”，把话说在明处。取巧的人，是不会先告诉你的。</p><p>又有人把“自许”学成了一句“反正我是这么认为的”，一说出口就不许人家问了。他的“自许”，是放在一条谁都可以来验的论式里头的。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>对方说了“凡是”，只要一个例外就够。</li><li>他方佛色，前面请出去，这里请回来。大乘认它不离眼识，它就成了那个例外。</li><li>要拿自己家的例子，先说明是“我自己承认的”，对方才没有话说。</li><li>“临时恐难，所以先防”，要紧的两个字，是平时就写好的。</li></ul></div>
+<p class="q">停一下，想一想：急的那一刻用得上的两个字，你替自己预备下了没有？</p>
+</section><section class="lec" id="l27"><header><p class="kicker brush">第二十七讲</p><h2>散场以后的五个问题</h2><p class="dek">两个“眼识”有什么分别，为什么不直说“相分”，到底证成了哪一种颜色。</p></header>
+<div class="yuan"><p>次申问答者。</p><p><b class="wen">一问</b>“真故”二字已简违教过，何故前陈宗依上，若不着“极成”言，又有违宗之失？</p><p><b class="da">答</b>“真故”二字，但简宗体上违教过，不简宗依上违宗。若“极成”二字，即简宗依上违宗等过也。</p></div>
+<div class="bai"><p>接下来一问一答。第一问：“真故”两个字，已经挡住了违教的过失，为什么前半截的宗依上，要是不放“极成”，又会有违宗的过失呢？答：“真故”两个字，只挡住宗体上的违教过失，挡不住宗依上的违宗。至于“极成”两个字，就是挡宗依上违宗这些过失的。</p></div>
+<p>金牌拆完了，还剩几个小疙瘩，注家用五个问答，一个一个解开。这一讲就像散场以后，几个用功的学生围着老师，不肯走。</p>
+<p>头一个问题，<strong>两块盾牌是不是重复了</strong>？“真故”挡违教，“极成”也挡违宗，不都是防着跟教义打架吗？</p>
+<p>分别在挡的地方。第二十讲学过，<strong>宗依是零件，宗体是整句话</strong>。</p>
+<table class="stack"><thead><tr><th>盾牌</th><th>护着哪里</th><th>挡什么</th></tr></thead><tbody><tr><td data-l="盾牌">真故</td><td data-l="护着哪里">整句话，“颜色不离眼识”</td><td data-l="挡什么">人家说，这句话跟常识不合，跟《阿含》不合</td></tr><tr><td data-l="盾牌">极成</td><td data-l="护着哪里">零件，“颜色”这个词</td><td data-l="挡什么">人家说，你这个颜色里头，有我们不认的</td></tr></tbody></table>
+<p>拿一件事来试。要是只写“真故”，不写“极成”，人家说，你这个“色”里头，包着太子在王宫的那个身子，你们大乘自己说它不是染污的，根本没有这样东西，现在你又把它算进来，说它不离眼识，这不是拿自己家的规矩开玩笑吗？这一下，“真故”帮不上忙，因为人家没有说你整句话错，人家说的是，<strong>你手里这个零件，来路不对</strong>。</p>
+<p>一个护身子，一个护手指头。身子护住了，手指头还是会受伤的。</p>
+<div class="yuan"><p><b class="wen">问</b>后陈眼识，与同喻眼识何别？</p><p><b class="da">答</b>言后陈眼识虽同，意许各别。后陈眼识，意许是自证分；同喻眼识，意许是见分。即见不离自证分故，如同宗中相分不离自证分也。</p></div>
+<div class="bai"><p>问：主张后半截里的“眼识”，跟例子里的“眼识”，有什么分别？答：话上虽然同是“眼识”，心里许可的意思各各不同。后半截里的眼识，意思是自证分；例子里的眼识，意思是见分。见分不离开自证分，正像主张里头，相分不离开自证分。</p></div>
+<p>第二个问题，厉害。牌子上“眼识”两个字出现了两回，“定不离<strong>眼识</strong>”，“如<strong>眼识</strong>”。要是同一个东西，那就成了“眼识不离眼识”，好像拿自己给自己作证。</p>
+<p>要懂这个答，先要认识<strong>四分</strong>。唯识家说，一个识起来，里头有四个部分：</p>
+<table class="stack"><thead><tr><th>四分</th><th>做什么</th><th>拿看花来说</th></tr></thead><tbody><tr><td data-l="四分">相分</td><td data-l="做什么">被看见的那个样子</td><td data-l="拿看花来说">花的红</td></tr><tr><td data-l="四分">见分</td><td data-l="做什么">去看的那个作用</td><td data-l="拿看花来说">看</td></tr><tr><td data-l="四分">自证分</td><td data-l="做什么">知道自己在看</td><td data-l="拿看花来说">看的时候，你晓得自己正看着</td></tr><tr><td data-l="四分">证自证分</td><td data-l="做什么">再替自证分作个证</td><td data-l="拿看花来说">晓得自己是晓得的，不用再往后找</td></tr></tbody></table>
+<p><strong>自证分是体</strong>，相分和见分，是从它身上分出来的两头，像蜗牛伸出两只角，注家爱用这个比方。角是两只，蜗牛是一个。</p>
+<p>这下看清楚了。牌子的里子是，相分，这只角，不离开蜗牛；好比见分，那只角，也不离开蜗牛。拿一只角，去证明另一只角。</p>
+<p>第八讲《密严经》说“所取能取转”，被抓的和去抓的，一起转出来。说的就是这两只角。</p>
+<div class="yuan"><p><b class="wen">问</b>若尔，何不<span class="ct">立量云：</span></p><p>相分是有法，定不离自证分，是宗。</p><p><span class="ct">因云：</span>初三摄，眼所不摄故。</p><p>同喻：如见分。</p><p><b class="da">答</b>小乘不许有四分故，恐犯随一等过故，但言眼识。</p></div>
+<div class="bai"><p>问：既然这样，为什么不干脆这样立：相分，是要讨论的东西；一定不离自证分，是主张；理由是，初三摄，眼所不摄；例子，像见分？答：因为小乘不承认有四分，恐怕犯了随一这些过失，所以只说眼识。</p></div>
+<p>第三个问题，是急性子问的。里子既然是这个，<strong>何不直接把里子写在牌子上</strong>，省得猜？</p>
+<p>一写就坏了。“相分”“自证分”“见分”，小乘没有这些词，一个也不认。零件不极成，整块牌子当场就倒了。</p>
+<p>所以他用“眼识”，这两个字，两家都有。这里头有个很老的道理，<strong>真想说给你听，就得用你有的字</strong>。佛说法也是这样，对种田的说种田，对放牛的说放牛。《法华经》里，大富长者为了接近那个跑掉的儿子，脱下好衣服，换上又粗又脏的，手里拿着除粪的家伙，走到他跟前去。</p>
+<div class="yuan"><p><b class="wen">问</b>此量言陈，立得何色耶？</p><p><b class="da">答</b>若但望言陈，即相、质二色皆成不得。若将意就言，即立得相分色也。又解：若小乘未征问前，即将言就意立；若大乘答后，即将意就言立也。</p></div>
+<div class="bai"><p>问：这条论式话面上，立成的是哪一种颜色呢？答：要是只看话面，相分、本质两种颜色都立不成；要是拿心里的意思来配合这句话，就立成了相分色。又有一种解释：小乘还没有追问以前，是拿话来将就意思而立的；大乘回答以后，是拿意思来将就话而立的。</p></div>
+<p>第四个问题问到了底，<strong>说了半天，你到底证成了哪一个</strong>？</p>
+<p>答得很老实。光看字，“色”这个字包着两种，本质色是离眼识的，跟主张不合；相分色人家又不认，所以<strong>光凭字面，哪一种都没有立成</strong>。把心里的意思加进来，才立成了一种，相分色。</p>
+<p>后头的“又解”，说的是先后。人家没有问之前，牌子上写着“色”，意思藏在里头，这叫拿话迁就意思；人家问出来了，你也答了，意思已经摆到桌面上，再回头看那个“色”字，它说的就是相分色，这叫拿意思迁就话。</p>
+<div class="box"><b>这两句</b><p>“将言就意”“将意就言”，几家注解说得都不多。上面是照智旭的意思讲的。</p></div>
+<p>字是死的，<strong>问过答过一遍，同一个字就活了</strong>。庄子说，“言者所以在意，得意而忘言”，话是用来装意思的，意思拿到了，话就可以放下。可是在拿到以前，话一个字也马虎不得，这二十多个问答，就是在做这件事。</p>
+<div class="yuan"><p><b class="wen">问</b>既分相分、本质两种色，便是不极成故，前陈何言极成色耶？相分非共许故。</p><p><b class="da">答</b>若望言陈有法自相，立敌共许色，故着“极成”。若相分色，是大乘意许，何关言陈自相，宁有不极成乎？</p></div>
+<div class="bai"><p>问：既然分成相分、本质两种颜色，那就是不极成的了，前半截为什么说“极成色”呢？相分色可不是两家共许的。答：照话面上那个字来看，立的是两家共许的颜色，所以放上“极成”。至于相分色，那是大乘心里许可的，跟话面上的字有什么关系，哪里会不极成呢？</p></div>
+<p>第五个问题，绕回来咬自己的尾巴，你说极成，可是里头明明有一种不极成。</p>
+<p>答的意思是，<strong>账要分开算</strong>。字面归字面，心里归心里。极成两个字，管的是字面上那个“色”，两家看见的红红绿绿，这个没有问题。</p>
+<p>问的人这样想，一样东西，里头有一半人家不认，整样东西就不能叫“两家共认”。听着也有理。答的人请他回去看牌子，牌子上写的是什么？一个“色”字。这个字，两家谁也没有说不认。你说的那个相分色，牌子上有吗？没有，它在玄奘心里。<strong>拿心里的东西，来说纸上的字写错了，这笔账算不到纸上。</strong></p>
+<p>那要不要追究心里的意思呢？要的，前面三讲就是在追究，追究它用的是另外一条规矩，叫“有法差别相违”。每一种过失，归每一种过失管，别拿这一条的尺子，去量那一条的布。</p>
+<div class="yuan"><p>诸钞皆云不得分开者，非也。若尔，小乘执佛有漏色，大乘佛无漏色等，在于前陈，若不分开，应名极成色耶？彼既不尔，此云何然？</p></div>
+<div class="bai"><p>有好几家的钞解都说，不能这样分开，这话不对。要是照他们说的，小乘执着佛有有漏的颜色，大乘说佛有无漏的颜色，这些放在前半截里，要是不分开，难道也该叫作极成色吗？那里既然不能不分，这里怎么就说不能分呢？</p></div>
+<p>末了延寿引的这位注家，跟别的几家也争了一句。他们说，“色”就是一个“色”，不许拆成两种。他说，前面讲“极成”的时候，你们不是把颜色拆开了吗？哪些两家认，哪些不认，拆得好好的。<strong>那里拆得，这里就拆不得？</strong>道理要前后一样用。</p>
+<p>因明这一大段，到这里全讲完了。从第十七讲到这一讲，一共十一讲，十来个字，翻过来，倒过去。你要是觉得累，不妨回想一下，拆来拆去，真正要护着的是哪一句？</p>
+<p>是“<strong>你看见的那个颜色，没有离开你这个看</strong>”。</p>
+<p>这句话说出来，一口气都不用。可它是所有人生下来就不信的话，所以要拿这么多字，一层一层地把它护住，送到你面前。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人学完四分，就去心里找哪一个是自证分。你去找，找的是见分，被找的是相分，自证分早就在那里晓得了。</p><p>有人觉得只看里子就行，字面随便。二十多个问答，就是一个字一个字争出来的。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>“真故”护着整句话，“极成”护着零件。</li><li>两个“眼识”，一个指自证分，一个指见分。两只角，都不离开蜗牛。</li><li>不写“相分”，因为对方没有这个词。要说给人听，就用他有的字。</li><li>只看字面，哪一种颜色都没有立成；意思摆明了，立成的是相分色。</li></ul></div>
+<p class="q">停一下，想一想：有一句你一直说不进对方心里的话，要是换成他有的字，该怎么说？</p>
+</section><div class="rdiv" id="r7"><span class="brush">第七段　谈心性的人，为什么讲因明</span><p>延寿替读的人把这一问问了出来。回答里有陈那的事，有一个最小的例子，也有沩山和尚的两句话。</p></div><section class="lec" id="l28"><header><p class="kicker brush">第二十八讲</p><h2>木头要弹墨线</h2><p class="dek">诸佛说法也依世俗的道理。因明破歪的，立正的。</p></header>
+<div class="yuan"><p><b class="wen">问</b>今谈宗显性，云何广引三支比量之文？</p><p><b class="da">答</b>诸佛说法，尚依俗谛，况三支比量。理实五明，以破立为宗，言生智了为体，摧凡小之异执，定佛法之纲宗。</p></div>
+<div class="bai"><p>问：现在谈的是宗旨，要显的是心性，为什么大段大段地引三支比量的文字？答：诸佛说法，还要依着世俗的道理来说，何况三支比量呢。道理上说，五明都通着它。它拿破邪和立正作宗旨，拿“话能生出了解、智能明白道理”作它的体，用来摧倒凡夫、小乘各样的执着，定住佛法的总纲。</p></div>
+<p>读了十一讲因明，这句话你大概早就想问了。<strong>这是一部讲心的书，讲因明干什么？</strong>延寿替你问了出来。</p>
+<p>他的回答分三层。</p>
+<p>头一层，“诸佛说法，尚依俗谛”。俗谛，是世间通行的道理和说法。佛自己住在说不出来的地方，可是一开口，用的还是村里人的话，说牛车，说井，说着火的房子。不借世间的话，一个人也度不了。因明也是世间的一样工具，佛都肯用世间的话，你还嫌什么工具？</p>
+<p>第二层，“理实五明”，五明是印度读书人要通的五门学问，声明讲文字音韵，因明讲立论，医方明讲治病，工巧明讲技艺，内明讲佛法。菩萨五样都要学，为的是<strong>到哪一种人跟前，都有话说</strong>。</p>
+<div class="box"><b>两个字</b><p>“理实五明”，智旭的本子作“理贯五明”，说它的道理贯通五明，更顺一些。</p></div>
+<p>第三层，说因明自己是个什么东西。“以破立为宗”，歪的破掉，正的立起来，它就管这两件事。“言生智了为体”，这五个字要拆开。我说一番有条理的话，在你心里<strong>生</strong>出一个了解来，这叫言生；你拿你的智慧，把道理<strong>照亮</strong>了，这叫智了。话是我的，明白是你自己的。少哪一头，都不成。</p>
+<p>所以再好的话，也只能走到门口。门里头那一下明白，要你自己来。</p>
+<div class="yuan"><p>所以教无智至不圆，木非绳而靡直。</p><p>比之可以生诚信，伏邪倒之疑心；量之可以定真诠，杜狂愚之妄说。故得正法之轮永转，唯识之旨广行。则事有显理之功，言有定邦之力。</p></div>
+<div class="bai"><p>所以，教法没有智慧，就不圆满；木头不用墨绳，就不会直。拿它来比度，可以生出真实的信心，伏住歪邪颠倒的疑心；拿它来衡量，可以定准真实的道理，堵住狂妄愚笨的乱说。所以正法的轮子能一直转下去，唯识的宗旨能广泛流行。这样看，事情有显出道理的功劳，话语有安定国家的力量。</p></div>
+<p>“木非绳而靡直”，靡是不。木匠弹墨线，拉直了，啪地一弹，木头上一条黑线，照着锯。眼睛再好的木匠，也要弹这一下。</p>
+<p>我们对自己的心，常常不弹线。觉得对，就是对了。<strong>有时候“觉得对”，只是觉得舒服。</strong></p>
+<p>底下两句是一对，“比之”，“量之”。一边生信，一边止妄。先看“可以生诚信，伏邪倒之疑心”。疑心，拿“别疑了，信就是了”是压不下去的，压下去，夜里又浮上来。把道理一格一格走通了，疑自己就落了，这叫伏。再看“可以定真诠，杜狂愚之妄说”，杜是堵住。自己说错了没有觉得，也靠它堵一堵。</p>
+<p>末了“言有定邦之力”，听着夸张，想想曲女城那十八天，几千人坐着，一条论式挂在那里，没有动一刀一枪，“无有破者”。话说得正，是有这个力量的。</p>
+<p>延寿自己为什么这么看重？他是法眼宗的禅师，那时候有的人学禅，拿一句“不立文字”，经也不看，道理也不讲，张口就来。他写一百卷《宗镜录》，把各家经论搬来给禅作证，用意也在这里。<strong>禅是自己明白，可是明白得对不对，得有一根墨线。</strong></p>
+<div class="yuan"><p><span class="ct">如慈恩大师云：</span></p><p class="d1">因明论者，元唯佛说，文广义散，备在众经。<span class="ct">故《地持论》云：</span>“菩萨求法，当于何求？当于一切五明处求。求因明者，为破邪论，安立正道。”</p></div>
+<div class="bai"><p>像慈恩大师说：因明这种论，原来就是佛说的，文字广，意思散，各部经里头都有。所以《地持论》说：“菩萨求法，应该到哪里去求？应该到一切五明里去求。求因明，是为了破掉邪的论，安立正的道。”</p></div>
+<p>慈恩大师，就是窥基，住在长安大慈恩寺。这一段，是他《因明疏》开头的话。</p>
+<p>《地持论》，是《瑜伽师地论》里“菩萨地”的另一个译本。它问得很有意思，菩萨求法，到哪里去求？一般人要说，到庙里去求，到经里去求。它说，<strong>到一切五明里去求</strong>，学医的地方有，学手艺的地方也有。</p>
+<p>各样学问，求法的用意不一样。求因明，“为破邪论，安立正道”。别的译本里还补了一句，没有信的叫他信，已经信的叫他信得更深，用意全在对面那个人身上。</p>
+<p>因明最容易学成的毛病，就是嘴快。学会了几条过失的名字，听人说话，专等着抓他。经上先把用意摆在前头，<strong>为的是叫人走正道</strong>。带着这个用意，话到嘴边，自然会慢一点。</p>
+<div class="yuan"><p class="d1">劫初足目，创标真似；爰暨世亲，再陈轨式。虽纪纲已列，而幽致未分，故使宾主对扬，犹疑立破之则。</p></div>
+<div class="bai"><p>劫初的时候，有位足目仙人，开创了什么是真的论式、什么是像真的论式；到了世亲菩萨，又重新讲了规矩。虽然大纲细目都已经排出来，可是深的地方还没有分清楚，所以主人客人辩论起来，对于怎样立、怎样破的法则，还是拿不准。</p></div>
+<p>讲来历了。足目，印度正理派传说中的祖师，据说他看书的时候眼睛望着空中，脚底下另外长了眼睛看路，所以叫足目。“创标真似”，标，是立个记号；<strong>真的，和像真的，分开来</strong>。这个分法，是因明起家的本钱。</p>
+<p>世亲，就是写《唯识三十颂》和《二十唯识论》的那位菩萨，他也写过几部讲论式的书。到他手里，架子搭好了，“幽致未分”，深细的地方还含糊。</p>
+<p>“宾主对扬，犹疑立破之则”，两个人坐下来辩，辩到一半，要先停下来争规矩，你这样说算不算犯规？规矩不清，辩赢了也没有人服。</p>
+<p>所以还缺一个人，来把这根墨线弹直。那个人是谁，下一讲就说到他。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人看延寿替因明说话，就去专攻因明，把参究放下了。他说得清楚，“言生”以后还有“智了”，墨线弹好了，木头还是要锯的。</p><p>也有人说，禅宗不讲这个。延寿就是禅宗的人，他整整抄了一大段在这里。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>佛开口也用世间的话，因明是世间话里最讲规矩的一种。</li><li>它做两件事，破歪的，立正的。话能生了解，明白要靠自己。</li><li>木头要弹线，心里那个“觉得对”，也要弹一弹。</li><li>菩萨学因明，是为了叫人走正道。</li></ul></div>
+<p class="q">停一下，想一想：你心里有哪一个“觉得对”，还没有弹过墨线？</p>
+</section><section class="lec" id="l29"><header><p class="kicker brush">第二十九讲</p><h2>那一声弹指</h2><p class="dek">陈那差一点依了国王，去证自己的小果。文殊只弹了一下手指。</p></header>
+<div class="yuan"><p class="d1">有陈那菩萨，是称命世，贤劫千佛之一佛也。匿迹岩薮，栖峦等持，观述作之利害，审文义之繁约。</p></div>
+<div class="bai"><p>有一位陈那菩萨，是名动当世的人，贤劫一千佛里头的一位佛。他隐藏在山岩草木之间，住在山峰上修定，看前人写的书，哪里有益，哪里有害，考查文字和道理，哪里太繁，哪里太简。</p></div>
+<p>这一段还是窥基《因明疏》开头讲的。陈那，大约是五世纪末、六世纪的人，因明到他手里，换了一副样子，后来的人把他以前的叫古因明，他以后的叫新因明。</p>
+<p>“匿迹岩薮”，薮是草木深密的地方，藏起来了，没有人知道。“栖峦等持”，峦是山，<strong>等持就是定</strong>，心平平地持着，不昏也不散。一个要写天下最讲道理的书的人，先到山里头坐着。</p>
+<p>坐着干什么呢？“观述作之利害，审文义之繁约”，看前人的书，哪一条说了反而有害，哪一处说得太啰嗦。他的定，不是一块石头。心静下来，字里头的毛病，一条一条自己浮上来。</p>
+<p>世间总觉得，讲道理的人和打坐的人，是两种人。这里是一个人。</p>
+<div class="yuan"><p class="d1">于时岩谷振吼，云霞变彩，山神捧菩萨足，高数百尺，唱言：“佛说因明，玄妙难究。如来灭后，大义沦绝。今幸福智攸邈，深达圣旨，因明论道，愿请重弘。”</p></div>
+<div class="bai"><p>那时候，山岩山谷震动吼叫，云霞变出彩色，山神捧起菩萨的脚，高几百尺，大声说：“佛说的因明，玄妙难懂，如来灭度以后，这么大的道理沦落断绝了。如今幸好您的福德智慧这样深远，透彻了解圣人的意思，因明这门立论的道，愿意请您重新弘扬。”</p></div>
+<p>山神是住在山里的，这座山有什么动静，他头一个知道。陈那在山里坐着，自己没有说过一句“我要弘扬因明”，可是那一点用心，山先知道了，石头吼，云变了颜色。</p>
+<p>山神捧着他的脚升到半空，这是印度人记大事的写法。《西域记》里玄奘也记了这件事，说在案达罗国的一座孤山上。</p>
+<p>捧脚，在印度是最敬的礼。敬他什么？<strong>敬他能把一样断了的东西接起来</strong>。“大义沦绝”四个字，读来有点凉。佛说过的话，字还在，懂的人没有了，就叫沦绝。</p>
+<div class="yuan"><p class="d1">菩萨乃放神光，照烛机感。时彼南印土按达罗国王，见放光明，疑入金刚喻定，请证无学果。</p><p class="d1">菩萨曰：“入定观察，将释深经，心期大觉，非愿小果。”</p></div>
+<div class="bai"><p>菩萨就放出神光，照着有缘的众生。那时候南印度案达罗国的国王，看见他放光，疑心他入了金刚喻定，就请他证无学果。菩萨说：“我入定观察，是要解释深奥的经，心里期望的是大觉，不是想要小果。”</p></div>
+<div class="box"><b>金刚喻定</b><p>修行到最后，断尽烦恼的那一定，像金刚一样，什么都能打碎。从这个定里出来，就证无学，成阿罗汉。</p></div>
+<p>“照烛机感”，烛是照，机感是众生的机缘跟菩萨的心碰上了。光放出来，本来是给人看见路的，国王看见的是一个快要入涅槃的圣人。<strong>同一道光，各人看见自己心里最高的那一样东西。</strong></p>
+<p>国王看见光，<strong>猜错了</strong>。他以为这个人要入最后的定了，出来就是罗汉。这是一番好意，他能想到的最高的事，就是这个。</p>
+<p>陈那答得很清楚，<strong>我不是为自己来的</strong>。“心期大觉”，期，是约好了的意思。心里早跟一件大事有了约。</p>
+<div class="yuan"><p class="d1">王言：“无学果者，诸圣攸仰，请尊速证。”</p></div>
+<div class="bai"><p>国王说：“无学果，是一切圣人都仰慕的，请您快快证得。”</p></div>
+<p>第二回劝。这句话厉害，厉害在它不错。无学果，烦恼断尽，生死了结，“诸圣攸仰”，没有一个圣人不敬的。</p>
+<p>“诸圣攸仰”，攸是“所”，圣人们所仰望的。“请尊速证”，还加了一个“速”字，快一点，不要等。国王大概是真心替他着急，机会这么难得，光都放出来了，怎么还不进去？</p>
+<p>坏事来劝你，你认得出来。<strong>好事来劝你，就难了。</strong>劝你歇一歇的，总是疼你的人，说的总是好话，这些年够辛苦了，该替自己想想了。</p>
+<div class="yuan"><p class="d1">菩萨抚之，欲遂王请。妙吉祥菩萨因弹指警曰：“何舍大心，方兴小志？为广利益者，当转慈氏所说瑜伽；匡正颓纲，可制因明，重成规矩。”</p></div>
+<div class="bai"><p>菩萨心里被打动了，打算依了国王的请求。妙吉祥菩萨因此弹指警告他说：“怎么把大心舍了，起了小志？要广泛利益众生，就该去转慈氏所说的瑜伽；要匡正已经败坏的纲纪，可以造因明论，重新把规矩立起来。”</p></div>
+<p>原文写“欲遂王请”，四个字，陈那动摇了。这样一位菩萨，也动摇了，窥基没有替他遮掩。</p>
+<p>《西域记》里，文殊菩萨说的话，更有感情：</p>
+<div class="yuan bi"><p>惜哉！如何舍广大心，为狭劣志，从独善之怀，弃兼济之愿？</p><span class="src">玄奘《大唐西域记》卷十</span></div>
+<p>可惜啊。怎么把那么大的一颗心，换成了这么窄的志向？</p>
+<p>妙吉祥，就是文殊师利，管智慧的菩萨。他没有骂陈那，也没有说罗汉果不好，<strong>只弹了一下手指</strong>。那一声很轻。人快要睡过去的时候，轻轻一声就够了。</p>
+<p>他给指了两件事，一件，去弘扬慈氏的瑜伽，慈氏就是弥勒，瑜伽就是唯识这一家；另一件，造因明论。你看，在文殊眼里，讲心的书和讲立论规矩的书，是摆在一起的两件事，<strong>都叫大心</strong>。延寿问“今谈宗显性，云何广引三支比量”，答案其实就在这句话里了。</p>
+<div class="yuan"><p class="d1">陈那敬受指诲，奉以周旋。于是谭思研精，乃作《因明正理门论》。“正理”者，诸法本真之体义；“门”者，权衡照解之所由。</p></div>
+<div class="bai"><p>陈那恭敬地接受了教诲，照着去做。于是深深地思考，精细地研究，写成了《因明正理门论》。“正理”，是诸法本来真实的体和义；“门”，是称量、照明、了解，从这里进去的路。</p></div>
+<p>“谭思研精”，谭思，就是深思。一声弹指以后，是很多年的苦功。</p>
+<p>“门者，权衡照解之所由”，权衡，是秤砣和秤杆。第九讲《密严经》说，诸佛的教理，“审量一切法，如秤如明镜”，这里又是秤，又是照。<strong>一个从定里说，一个从论里说，拿出来的，是同一杆秤。</strong></p>
+<p>门是让人走进去的，不是叫人站着看的。这部书给人开了一扇门，门里头是“诸法本真”，每一样东西本来真实的样子。</p>
+<p>现在回头看玄奘那块牌子，就知道它是从哪里来的。没有山里头这一声弹指，也就没有后来曲女城的那十八天。</p>
+<div class="yuan"><p><span class="ct">又《瑜伽论》云：</span></p><p class="d1">云何名因明处？为于观察义中，诸所有事。所建立法，名观察义；能随顺法，名诸所有事。诸所有事，即是因明，为因照明观察义故。</p></div>
+<div class="bai"><p>又，《瑜伽论》说：什么叫因明处？就是在要观察的道理里头，所有的那些事。所建立的那个法，叫作观察义；能随顺它的法，叫作诸所有事。诸所有事，就是因明，因为它是个因，能照亮所观察的道理。</p></div>
+<p>这几句话干巴巴的，其实只有两样东西。<strong>一样是你要弄明白的那件事</strong>，叫观察义；<strong>一样是帮你把它弄明白的一切手段</strong>，叫诸所有事，理由，例子，规矩，都算。</p>
+<p>后头解释“因明”两个字怎么合在一起，“为因，照明观察义”，拿它作因，把要看的道理照亮。因是灯油，明是灯光。</p>
+<p>灯照的是东西，灯自己不是那个东西。因明再精，照的还是那个道理，<strong>颜色不离开你这个看</strong>。别拿着灯，只顾着看灯。</p>
+<p>这一讲值得记一辈子的，还是那一下弹指。人这一生，起过一个大心，然后慢慢地，一回一回，被一些很有道理的好话，劝小了。有的人后来听见了那一声，有的人没有听见。陈那听见了，他没有辩，<strong>“敬受指诲，奉以周旋”</strong>，转过身就去写书。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>有人读到这里，就看不起自己了生死的人。文殊没有说小果不好，他说的是，你这一颗心本来不止这么大。</p><p>有人把神光、山神当作要紧处。要紧处是国王两次来劝，陈那差一点答应。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>陈那先在山里修定，然后看书，看出前人的毛病。</li><li>国王的好意，劝得他动了心。好话也能把大心劝小。</li><li>文殊只弹了一下手指。他说，讲瑜伽，造因明，都是大心里头的事。</li><li>因明是灯，照的是道理。</li></ul></div>
+<p class="q">停一下，想一想：你起过的那个大一点的心，是被哪一句好话劝小的？</p>
+</section><section class="lec" id="l30"><header><p class="kicker brush">第三十讲</p><h2>一句难听的话，常不常</h2><p class="dek">拿“声音是无常的”从头演一遍，再把牌子放下。</p></header>
+<div class="yuan"><p>且如外道执声为常，若不以量比破之，何由破执？如外道<span class="ct">立量云：</span></p><p>声是有法，定常为宗。</p><p><span class="ct">因云：</span>所作性故。</p><p>同喻：如虚空。</p><p>所以虚空非所作性，则因上不转，引喻不齐，立声为常不成。</p></div>
+<div class="bai"><p>比方外道执着声音是常住的，要是不拿比量来破他，用什么来破这个执着？要是外道立论式说：声音，是要讨论的；一定常住，这是主张；理由是，因为它是做出来的；例子，像虚空。可是虚空并不是做出来的，理由在它身上转不过去，例子跟理由配不上，所以“声音常住”立不成。</p></div>
+<p>讲了这么多规矩，延寿拿一个最小的例子，从头到尾演一遍给你看。</p>
+<p>外道为什么要说声音是常住的？那一家信奉《吠陀》，以为《吠陀》里的字音是从来就有的，没有谁造它，天地坏了它也不坏。所以“声音常不常”，在印度是天大的事，牵着一整个信仰。</p>
+<p>现在来验。主张，声音常住。理由，它是做出来的。例子，虚空。</p>
+<p>拿第十七讲那三关去量。头一关，声音是做出来的吗？是。嘴唇一碰，舌头一动，就有了。第二关，同类的例子里头，有没有这个理由？虚空是常住的，<strong>可虚空不是做出来的</strong>。没有人造过虚空。理由和例子，各走各的，“引喻不齐”。</p>
+<p>这条论式，不用你推，它自己就散了。第二十三讲说，真正的“相违”，是理由全跑到对面去，拿的就是这个例子。</p>
+<div class="yuan"><p>若佛法中，声是无常，<span class="ct">立量云：</span></p><p>声是有法，定无常为宗。</p><p><span class="ct">因云：</span>所作性故。</p><p>同喻：如瓶盆。</p><p>异喻：如虚空等。</p></div>
+<div class="bai"><p>要是佛法里头，说声音是无常的，立论式说：声音，是要讨论的；一定无常，这是主张；理由是，因为它是做出来的；同类的例子，像瓶子、盆子；不同类的例子，像虚空这些。</p></div>
+<p>理由一个字没有换，还是“做出来的”。例子换成瓶子，<strong>一下子就站稳了</strong>。瓶子是做的，瓶子会坏；声音是做的，声音会没有。虚空不是做的，虚空也不坏。三关都过。</p>
+<p>第六讲《密严经》说，“皆如瓶等，坏灭为性”，用的也是这个瓶子。经里头是一句比方，到了因明里，是一条走得通的路。</p>
+<p>那么，知道声音无常，对你我有什么用？我们又不信《吠陀》。</p>
+<p>《楞严经》里佛叫罗睺罗敲钟，敲一下，问阿难，你现在听见没有？听见了。声音停了，又问，听见没有？没有了。再敲，再问。问了几遍以后佛说，<strong>声音有来有去，你那个听，没有跟着来去</strong>。声音是无常的，这一句，经里敲着钟教过，论里排着论式教，说的是同一件事。</p>
+<p>有用。你把昨天那句难听的话拿出来，“<strong>他说我没有用</strong>”。这是声音。声音是做出来的，嘴唇一碰，舌头一动，三秒钟，就没有了。照论式讲，它是无常的，像瓶子，早就碎了。可是你心里放了一夜，今天早上刷牙的时候还在响。<strong>你把它立成常住的了。</strong></p>
+<p>照外道的样子，把你心里那条论式写出来看看：那句话，一直都在；理由是，他说过；例子呢？你去找一个“说过就一直都在”的东西来做例子，找不着。那句话早就停了，后来的一遍一遍，都是你自己说的。</p>
+<p>所以破执着，不一定要走到印度去跟外道辩。那个说声音常住的外道，天天晚上在我们枕头边上立论。</p>
+<div class="yuan"><p>是知若无此量，曷能显正摧邪？所以实际理地，不受一尘；佛事门中，不舍一法。</p></div>
+<div class="bai"><p>由此知道，要是没有这个量，怎么能显正摧邪呢？所以真实究竟的地方，一粒灰尘也不受；做佛事的门里头，一样法也不丢。</p></div>
+<p>后面这一对话，是沩山和尚说的，在禅门里传得很广。《景德传灯录》里的话是，“实际理地，不受一尘；万行门中，不舍一法”，延寿用的时候，写作“佛事门中”。</p>
+<p>先把两个地方认清。“实际理地”，实际，是真实到了边，再没有更真的；理地，是道理立脚的那块地。站在这块地上看，没有一样东西是另外有的。“佛事门中”，是出了这块地，走到人堆里来，有人饿，有人病，有人想不通，一件一件都是事。<strong>一个是脚底下，一个是两只手。</strong></p>
+<p>“实际理地，不受一尘”，讲到究竟，心里一点东西也不留，论式也好，道理也好，连“佛”字也是一粒灰。</p>
+<p>“佛事门中，不舍一法”，要做事情，度人，一样也不能少。扫地是，煮饭是，因明也是。</p>
+<p>两句话，难在合起来。只有前半句的人，干净，可是别人来问他，他两手一摊，说不可说，不可说，人家空着手走了。只有后半句的人，什么都会，忙得团团转，心里堆得满满的。沩山是<strong>一尘不受的那个人，正在一样不少地做着</strong>。</p>
+<p>延寿在这里说这句话，刚好把“谈宗显性，为什么讲因明”那一问收住。讲因明的时候，十一讲，一个字一个字地拆，这叫不舍一法；拆完了，牌子放下，心里不留一个字，这叫不受一尘。</p>
+<div class="yuan"><p>若欲学诸佛方便，须具菩萨遍行，一一洞明，方成大化。</p></div>
+<div class="bai"><p>要是想学诸佛的方便，就得具备菩萨普遍的修行，一样一样都看得透亮，才能成就广大的教化。</p></div>
+<p>“菩萨遍行”，遍，是样样都去做，没有挑拣。《华严经》里善财童子去参访，五十几位善知识，有比丘，有长者，有船师，有卖香的，有小孩子，有国王，一人教他一样。没有一位说，我这里全有了，你不用再走。</p>
+<p>“一一洞明”，一样一样，透亮。没有说学得多，是说<strong>学到的那一样，要通到底</strong>。这一卷里讲因明，就是把十几个字，通到底的一个样子。</p>
+<p>“方成大化”，化，是化人。自己通了一样，就有一种人，能跟你说得上话。会木工的，跟木匠说得上话；吃过苦的，跟正在吃苦的人说得上话。你身上没有哪一样经历，是白搭的。</p>
+<p>因明到这里，真的放下了。剩下最后一段，延寿要回过头来，把整卷收成几句话。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>拿“实际理地不受一尘”当扫把，把读书、讲理、做事全扫出门。后一句他没有念完。</p><p>拿“不舍一法”当借口，什么都往身上揽。先问一问，前一句，你受了几粒尘？</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>外道拿“做出来的”证声音常住，例子是虚空，配不上，自己就散了。</li><li>佛法用同一条理由，例子是瓶子，证声音无常，站住了。</li><li>一句难听的话早就停了，放在心里反复响，是自己把它立成了常住。</li><li>究竟处一尘不受，做事时一法不舍，两句要一起拿。</li></ul></div>
+<p class="q">停一下，想一想：你枕头边上那个说声音常住的外道，昨晚又立了哪一句？</p>
+</section><div class="rdiv" id="r8"><span class="brush">第八段　合上书</span><p>最后一段没有问答，延寿自己开口，把整卷收成几句话。</p></div><section class="lec" id="l31"><header><p class="kicker brush">第三十一讲</p><h2>狂歇了，头本来就在</h2><p class="dek">第八本识，就是真如一心。怎么迷的，怎么回去的。</p></header>
+<div class="yuan"><p>如上广引藏识之文，祖佛所明，经论共立。第八本识，真如一心，广大无边，体性微细。</p></div>
+<div class="bai"><p>像上面大量引用讲藏识的文字，是祖师和佛所说明的，经和论一同建立的。第八本识，就是真如一心，广大没有边，它的体性很细微。</p></div>
+<p>最后一段，没有问，也没有答，延寿自己开口了。前面整整一卷，都是他引别人的话，到这里合上书，用自己的话说一遍。这样的文字，念着是有节拍的，最好念出声来。</p>
+<p>头一句，“祖佛所明，经论共立”，祖是祖师，佛是佛，一边传心，一边传经，<strong>说的是同一个</strong>。回头看这一卷，《起信》《密严》《显扬》《摄论》《唯识》，一家一家走过来，口气不同，争的地方也不少，他一把收拢。</p>
+<p>“第八本识，真如一心”，他把两个名字，划了等号。照唯识家分得细的说法，识是识，真如是真如。延寿的宗旨在“一心”，波浪和水不肯分开讲，第一讲到第四讲，都是在说为什么可以这样讲。</p>
+<p>“广大无边，体性微细”，又大，又细。大得没有边，所以你跑不出去；细得觉察不到，所以你天天用着，不知道。</p>
+<div class="yuan"><p>显心原而无外，包性藏以该通；擅持种之名，作总报之主；建有情之体，立涅槃之因。</p></div>
+<div class="bai"><p>它显出心的源头，外面再没有别的；它包着性的宝藏，什么都贯通。它担着“持种”的名字，做着总报的主人；它建立众生的身命，也立下涅槃的因。</p></div>
+<p>四句，每一句都是前面讲过的，你对一对：</p>
+<table class="stack"><thead><tr><th>原文</th><th>说的是</th><th>在哪几讲</th></tr></thead><tbody><tr><td data-l="原文">显心原而无外</td><td data-l="说的是">源头只有一个，外头没有别的</td><td data-l="在哪几讲">第二、三讲</td></tr><tr><td data-l="原文">包性藏以该通</td><td data-l="说的是">样样功德都在里头</td><td data-l="在哪几讲">第七、第十五讲</td></tr><tr><td data-l="原文">擅持种之名，作总报之主</td><td data-l="说的是">存着种子，这一生的身子从它这里来</td><td data-l="在哪几讲">第五、第十六讲</td></tr><tr><td data-l="原文">建有情之体，立涅槃之因</td><td data-l="说的是">做众生靠它，成佛也靠它</td><td data-l="在哪几讲">第十六讲</td></tr></tbody></table>
+<p>“总报”，是说你这辈子生成一个人，不是一匹马，这是总的那一份果报。</p>
+<p>末一句最要看，“建有情之体，立涅槃之因”，<strong>把你困住的，和让你出去的，是同一个</strong>。跌倒在这块地上，也要撑着这块地站起来。</p>
+<div class="yuan"><p>居初位而总号赖耶，处极果而唯称无垢；备本后之智地，成自他之利门。随有执无执而立多名，据染缘净缘而作众体。孕一切而如太虚包纳，现万法而似大地发生，则何法不收，无门不入？</p></div>
+<div class="bai"><p>在开头的地位，总起来叫阿赖耶；到了最高的果位，就只称无垢。它预备着根本智、后得智的地，成就利己利人的门。随着有执着、没有执着，立出许多名字；依着染的缘、净的缘，做成种种的体。它孕育一切，像太虚空包纳着万物；现出万法，像大地生长着草木。这样说来，哪一样法它不收，哪一扇门它不进？</p></div>
+<p>“居初位”，刚开头，还在迷里；“处极果”，走到底了。<strong>名字换了，从头到尾是它。</strong>第七讲“佛与诸菩萨，皆是赖耶名”，说的是这个；第十一讲到第十五讲，十个名字，说的也是这个。</p>
+<p>“本后之智地”，本，是根本智，直接见到真如的那个智；后，是后得智，见到以后，回过头来，在人堆里做事的那个智。一个利己，一个利人。上一讲沩山的两句话，正好配它们，一个不受一尘，一个不舍一法。</p>
+<p>“随有执无执而立多名”，有执着，叫它阿赖耶，叫它我；没有执着，叫无垢，叫佛。好像屋子没有变，有人赖着不走，叫囚房；门开着，叫客厅。</p>
+<p>太虚空和大地，两个比方也都见过了，太虚空在第六讲，大地在第七讲。空着，所以装得下；厚着，所以长得出。</p>
+<p>末了反问一句，“则何法不收，无门不入”。哪一样法它不收？烦恼也收，菩提也收。哪一扇门它不进？念佛的门，参禅的门，立论的门，都通到它那里去。所以延寿编这部书，敢把各家的经论请到一间屋子里来，<strong>他知道底下是同一块地</strong>。</p>
+<div class="yuan"><p>但以迷一真之解，作第二之观。初因觉明能了之心，发起内外尘劳之相。于一圆湛，析出根尘；聚内四大为身，分外四大为境；内以识情为垢，外因想相成尘。</p></div>
+<div class="bai"><p>只因为迷了那一个真实的了解，起了“有第二个”的看法。最初，由觉明这个能了知的心，发起了里里外外尘劳的样子。在那一片圆满澄清里头，析出了根和尘；把地水火风聚在里头，当作身子，把地水火风分在外头，当作境界；里头，以识和情为污垢，外头，因为想和相，成了尘。</p></div>
+<p>笔锋一转，<strong>那我们是怎么弄成现在这个样子的</strong>？</p>
+<p>“迷一真之解，作第二之观”，本来只有一个，看出了第二个。这是第三讲“不如实知真法一故”，也是第十三讲那一伸头。</p>
+<p>后面几句，是从《楞严经》里化出来的。佛对富楼那说，“性觉必明，妄为明觉”。本来就是明的，你要去明它一下，就有了一个去明的，有了一个被明的，从这里一路分下去：</p>
+<table class="stack"><thead><tr><th>一步</th><th>原文</th><th>平常话</th></tr></thead><tbody><tr><td data-l="一步">一</td><td data-l="原文">觉明能了之心</td><td data-l="平常话">起了一个要去弄明白的心</td></tr><tr><td data-l="一步">二</td><td data-l="原文">于一圆湛，析出根尘</td><td data-l="平常话">一片清水，分成看的和被看的</td></tr><tr><td data-l="一步">三</td><td data-l="原文">聚内四大为身</td><td data-l="平常话">地水火风，抱在怀里的这一小堆，叫我的身子</td></tr><tr><td data-l="一步">四</td><td data-l="原文">分外四大为境</td><td data-l="平常话">一样的地水火风，剩下的，叫外头的世界</td></tr><tr><td data-l="一步">五</td><td data-l="原文">识情为垢，想相成尘</td><td data-l="平常话">里头有了好恶，外头有了东西</td></tr></tbody></table>
+<p>第三步、第四步，好好看一看。<strong>里头的四大和外头的四大，是一样的四大。</strong>刚才那口气，在外头，叫空气；吸进来，叫我的呼吸；吐出去，又不是我了。杯子里的水，喝下去，就成了我。那条线，是在哪里划的？</p>
+<p>《楞严经》里佛还说了怎么回去，“想相为尘，识情为垢，二俱远离，则汝法眼应时清明”。延寿只抄了前半句，因为后半句，他要自己来写。</p>
+<div class="yuan"><p>无念而境贯一如，有想而真成万别。</p></div>
+<div class="bai"><p>没有那个念，境就贯通成一如；有了那个想，真就变成了千差万别。</p></div>
+<p>全卷的话，缩成了两句，十四个字，一正一反。</p>
+<p>“无念”，别听成心里空白一片。六祖大师说，“于诸境上，心不染，曰无念”，对着样样境，心不沾上去，叫无念。山还是山，树还是树，鸟在叫，<strong>样样分明，没有隔开</strong>，这叫境贯一如。</p>
+<p>“有想而真成万别”，也没有说世界是坏的。真，还是那个真，被那一想，切成了一块一块，我的，你的，好的，坏的，得到的，得不到的。</p>
+<p>同一个早晨，两种过法。</p>
+<div class="yuan"><p>若能心融法界，境豁真空，幻翳全消，一道明现，可谓裂迷途之致网，抽觉户之重关。惛梦醒而大觉常明，狂性歇而本头自现。</p></div>
+<div class="bai"><p>要是能够把心融进法界，把境界豁开成真空，幻的遮障全消掉，一道光明现前，那就可以说，是撕开了迷路上密密的网，抽掉了觉悟门上重重的门闩。昏沉的梦醒了，大觉是常明的；狂的性子歇了，本来的头，自己就现出来。</p></div>
+<p>末了几句，写得又快又亮。</p>
+<p>“心融法界，境豁真空”，融，是冰化在水里，再找不到边；豁，是一下子打开。心这一头，没有边了；境那一头，也不堵着了。两头一齐松开，中间那条线，自然就没有了，所以说“一道明现”，<strong>没有两道</strong>。</p>
+<p>“幻翳”，翳是眼睛里的膜。膜在眼睛上，满天都是花；膜没有了，花也用不着去摘。“致网”，致是密，密密的网，网是自己织的。“抽觉户之重关”，关是门闩。留心他用的是“<strong>抽</strong>”，门没有锁，是从里头闩上的，<strong>闩在你这一边</strong>。</p>
+<p>最后两句，“惛梦醒而大觉常明，狂性歇而本头自现”，前一句是一个睡着的人，后一句是一个发狂的人。</p>
+<p>发狂的那位，名叫演若达多，是《楞严经》里的。有一天早上，他照镜子，看见镜子里的人，眉眼很清楚，很喜欢，忽然一想，咦，怎么镜子里有头，我自己的头我看不见，我的头呢？吓得跑出门去，满城乱跑，找头。</p>
+<p>佛问富楼那，这个人为什么发狂？富楼那说，没有什么缘故，他就是心狂了。佛说，等他的狂歇下来，<strong>头是从外头找回来的吗</strong>？</p>
+<div class="yuan bi"><p>忽然狂歇，头非外得。纵未歇狂，亦何遗失？</p><span class="src">《楞严经》卷四</span></div>
+<p>忽然歇了，头没有从外头得来。就算没有歇，满街跑的时候，头又丢在了哪里？他正是顶着那个头，在找头。</p>
+<p>延寿拿它做一卷的结尾，用心很深。这一卷从“阿赖耶识，因何得名”问起，问到最后，<strong>不是给你一样新东西</strong>。问的那一个，就是它。你捧着这卷书，一段一段找第八识，用的就是第八识。</p>
+<p>“狂性歇”，歇，就是停下来。原文没有教你再加什么功夫。</p>
+<p>那么今天晚上洗脸的时候，不妨在镜子跟前多站一会儿。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>听见“狂性自歇”，就躺下来等它歇。前头三十讲，讲的都是怎么看出自己在跑。看出来了，脚就慢了。</p><p>把“大觉常明”想成一种很亮的境界，坐着等光。光等来了，也是境。常明的，是这会儿知道自己在等的那个。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>第八本识，就是真如一心，迷的时候叫阿赖耶，到了底叫无垢。</li><li>困住你的和放你出去的，是同一个。</li><li>毛病从“看出第二个”开始，身子和世界，本来是一样的四大。</li><li>门是从里头闩上的。头没有丢过，找头的，正顶着它。</li></ul></div>
+<p class="q">停一下，想一想：满街跑着找头的时候，你在找的是什么？</p>
+</section>
+<section class="lec" id="close"><header><p class="kicker brush">合书</p><h2>照着原来的次序，再走一遍</h2></header>
+<p>三十一讲走完了。合书以前，照着原文的次序，把他问的、答的，一句一句再过一遍。哪一条想不起来了，点回去看看。</p>
+<table class="stack"><thead><tr><th>讲</th><th>问的是</th><th>一句话的答</th></tr></thead><tbody><tr><td data-l="讲">一</td><td data-l="问的是"><a href="#l1">名字和样子怎么来的</a></td><td data-l="一句话的答">样子从心起，名字照着样子安，离了心两样都没有</td></tr><tr><td data-l="讲">二</td><td data-l="问的是"><a href="#l2">为什么叫阿赖耶</a></td><td data-l="一句话的答">真和妄合在一起，才得这个名字</td></tr><tr><td data-l="讲">三</td><td data-l="问的是"><a href="#l3">不觉是什么</a></td><td data-l="一句话的答">像迷路，错的方向叠在真的方向上，没有离开过</td></tr><tr><td data-l="讲">四</td><td data-l="问的是"><a href="#l4">心和念头是一是二</a></td><td data-l="一句话的答">像水和浪，说一个、说两个都不成</td></tr><tr><td data-l="讲">五</td><td data-l="问的是"><a href="#l5">它的因和果</a></td><td data-l="一句话的答">对从前说是果，对往后说是因</td></tr><tr><td data-l="讲">六</td><td data-l="问的是"><a href="#l6">哪一个坚牢</a></td><td data-l="一句话的答">根本心，像水的湿，在浪里头不坏</td></tr><tr><td data-l="讲">七</td><td data-l="问的是"><a href="#l7">它在我们身上是什么样子</a></td><td data-l="一句话的答">像月亮在群星当中，佛和菩萨也是它的名字</td></tr><tr><td data-l="讲">八</td><td data-l="问的是"><a href="#l8">它变出来的东西呢</a></td><td data-l="一句话的答">像戏法，砖瓦是有的，象是你看成的</td></tr><tr><td data-l="讲">九</td><td data-l="问的是"><a href="#l9">它在流转吗</a></td><td data-l="一句话的答">流转是看的人说的，看出是梦，就是转依</td></tr><tr><td data-l="讲">十</td><td data-l="问的是"><a href="#l10">灭的是谁，留的是谁</a></td><td data-l="一句话的答">鹅喝掉了奶，水还在</td></tr><tr><td data-l="讲">十一</td><td data-l="问的是"><a href="#l11">一共几种</a></td><td data-l="一句话的答">十种叫法，先是总名，再是最黑的和最亮的</td></tr><tr><td data-l="讲">十二</td><td data-l="问的是"><a href="#l12">烦恼的力气哪里来</a></td><td data-l="一句话的答">从觉那里借的，像鬼神靠着楞伽王</td></tr><tr><td data-l="讲">十三</td><td data-l="问的是"><a href="#l13">世界怎么现出来</a></td><td data-l="一句话的答">动，见，现，三步</td></tr><tr><td data-l="讲">十四</td><td data-l="问的是"><a href="#l14">真如和始觉</a></td><td data-l="一句话的答">一颗珠子，和摸到珠子的手</td></tr><tr><td data-l="讲">十五</td><td data-l="问的是"><a href="#l15">毛病和好处哪个牢</a></td><td data-l="一句话的答">好处不离不断，毛病若离若脱</td></tr><tr><td data-l="讲">十六</td><td data-l="问的是"><a href="#l16">没有第八识行不行</a></td><td data-l="一句话的答">不行，烦恼和清净都没有了来处</td></tr><tr><td data-l="讲">十七</td><td data-l="问的是"><a href="#l17">牌子上写了什么</a></td><td data-l="一句话的答">两家都认的颜色，一定不离眼识</td></tr><tr><td data-l="讲">十八</td><td data-l="问的是"><a href="#l18">真故</a></td><td data-l="一句话的答">先说明白站在哪里说话</td></tr><tr><td data-l="讲">十九</td><td data-l="问的是"><a href="#l19">极成</a></td><td data-l="一句话的答">只拿两边都点头的来说</td></tr><tr><td data-l="讲">二十</td><td data-l="问的是"><a href="#l20">对方不认，怎么立</a></td><td data-l="一句话的答">零件要共认，结论要相争</td></tr><tr><td data-l="讲">二十一</td><td data-l="问的是"><a href="#l21">为什么要“初三摄”</a></td><td data-l="一句话的答">拦住门外的十五个</td></tr><tr><td data-l="讲">二十二</td><td data-l="问的是"><a href="#l22">为什么要“眼所不摄”</a></td><td data-l="一句话的答">请出门里的一个</td></tr><tr><td data-l="讲">二十三</td><td data-l="问的是"><a href="#l23">驳人的话要不要验</a></td><td data-l="一句话的答">要，用同一把尺</td></tr><tr><td data-l="讲">二十四</td><td data-l="问的是"><a href="#l24">自许</a></td><td data-l="一句话的答">护着一处他自己知道的破绽</td></tr><tr><td data-l="讲">二十五</td><td data-l="问的是"><a href="#l25">对手怎么打</a></td><td data-l="一句话的答">理由一字不改，追问你到底要证什么</td></tr><tr><td data-l="讲">二十六</td><td data-l="问的是"><a href="#l26">怎么挡住</a></td><td data-l="一句话的答">请出他方佛，先说明是我自己承认的</td></tr><tr><td data-l="讲">二十七</td><td data-l="问的是"><a href="#l27">到底证成了什么</a></td><td data-l="一句话的答">看见的样子，不离开这个看</td></tr><tr><td data-l="讲">二十八</td><td data-l="问的是"><a href="#l28">讲心为什么讲因明</a></td><td data-l="一句话的答">木头要弹墨线</td></tr><tr><td data-l="讲">二十九</td><td data-l="问的是"><a href="#l29">因明是谁立的规矩</a></td><td data-l="一句话的答">陈那，听见了文殊那一声弹指</td></tr><tr><td data-l="讲">三十</td><td data-l="问的是"><a href="#l30">声音常不常</a></td><td data-l="一句话的答">做出来的都不常，一句难听的话也是</td></tr><tr><td data-l="讲">三十一</td><td data-l="问的是"><a href="#l31">合起来怎么说</a></td><td data-l="一句话的答">狂歇了，头本来就在</td></tr></tbody></table>
+<p>这一卷，前后两半，看着像两本书。前半在水里，浪啊，月亮啊，梦啊；后半在讲堂里，一个字一个字地争。延寿把它们订在一起，是因为说的是一件事。前半叫你<strong>看见</strong>，你没有离开过那个心；后半叫你<strong>说得出来</strong>，说得出来，才知道自己是真看见了，还是只觉得舒服。</p>
+<p>带三样东西走，就很够了。</p>
+<p>一样是水的湿。浪起的时候，别忙着找那个不动的，<strong>它就在浪里头</strong>。</p>
+<p>一样是极成。跟人说不拢的时候，<strong>先找一小块两个人都点头的地方</strong>。</p>
+<p>一样是那个满街找头的人。哪一天又跑起来了，<strong>停一停，摸一摸，头在</strong>。</p>
+<p>卷五十二，延寿接着往下讲识。茶凉了，先歇着。</p>
+</section>
+</main>
+<section class="band words" id="words">
+<h2 class="brush">随手查</h2>
+<h3>第一讲　名字和样子，从哪里起</h3><dl class="gloss"><div><dt>诠表</dt><dd>说明白，表达出来。</dd></div><div><dt>行状</dt><dd>活动的情形，这里拿来解释“相”。</dd></div><div><dt>分别事识</dt><dd>这里指第六识，事事都要分辨。名字出自《楞伽经》。</dd></div><div><dt>现识</dt><dd>这里指第七识，说的是无明熏着妄心。唯识宗多叫它末那。</dd></div><div><dt>真识</dt><dd>第九识，体性不改的那一个。唯识宗只讲八识，不立第九。</dd></div><div><dt>自性</dt><dd>不靠别的、自己就站得住的本性。心和境都没有。</dd></div><div><dt>互夺、相资</dt><dd>互相抵消，两边都不见；互相帮扶，两边都现出来。</dd></div><div><dt>影像相、所执相</dt><dd>心里映出来的像；凭着执着硬加上去、没有实体的相。</dd></div></dl><h3>第二讲　真和妄合在一起，才叫阿赖耶</h3><dl class="gloss"><div><dt>自生痴等四痴</dt><dd>把一样东西的来路说死了，自己生、别的生、合起来生、没有原因生，四种都不通。道理出自《中论》。</dd></div><div><dt>世谛悉檀</dt><dd>顺着世间人听得懂的话来讲法。悉檀，意思是成就。</dd></div><div><dt>生灭门</dt><dd>《起信论》说一心开两门，真如门讲不变的一面，生灭门讲迷和悟的一面。</dd></div><div><dt>如来藏</dt><dd>众生心里藏着的、跟佛一样的本心。</dd></div><div><dt>本觉、始觉</dt><dd>本来就有的觉；迷了以后，才开始醒过来的觉。两个不是两样东西。</dd></div><div><dt>究竟觉</dt><dd>一直觉到心最初动的地方，醒到了底。</dd></div><div><dt>平等法身</dt><dd>佛和众生分不出两个相来的那个本心。</dd></div></dl><h3>第三讲　迷路的人，没有离开过方向</h3><dl class="gloss"><div><dt>不觉</dt><dd>没有照实知道真实的法只是一个，因此起了妄念。</dd></div><div><dt>依方故迷</dt><dd>先有东西南北，人才会迷失方向。比方先有觉，才有不觉。</dd></div><div><dt>自无实相</dt><dd>自己没有一个实在的样子，拿不出来给人看。</dd></div><div><dt>真觉亦遣</dt><dd>“真觉”是对着“不觉”说的，不觉没有了，这个名字也放下。</dd></div><div><dt>举体动</dt><dd>整个儿都动起来，没有一块留在后头不动。</dd></div><div><dt>神解</dt><dd>灵明会知道的那个作用。</dd></div><div><dt>和合</dt><dd>不生灭的心和生灭的念头谁也离不开谁。不是两样东西搅在一起。</dd></div></dl><h3>第四讲　说一个不行，说两个也不行</h3><dl class="gloss"><div><dt>别有生灭来与真合</dt><dd>以为外头另有一个“生灭”跑来跟真心合在一起。原文说没有这回事。</dd></div><div><dt>水相、风相</dt><dd>浪头鼓起来的样子是风，鼓起来的东西是水。比方无明和心分不开。</dd></div><div><dt>断边</dt><dd>以为念头灭了，心也跟着没有了。</dd></div><div><dt>常边</dt><dd>以为心永远不动，跟起起落落的念头毫不相干。</dd></div><div><dt>互熏</dt><dd>觉熏不觉，生出净法；不觉熏本觉，生出染法。</dd></div><div><dt>元晓</dt><dd>七世纪新罗的僧人，注过《起信论》，延寿这里多处用他的解释。</dd></div></dl><h3>第五讲　它是果，也是因</h3><dl class="gloss"><div><dt>显扬论</dt><dd>《显扬圣教论》，无著造，玄奘译。</dd></div><div><dt>戏论熏习</dt><dd>心里没完没了的分别言说，熏进去成了种子。</dd></div><div><dt>异熟</dt><dd>隔了时候才熟，熟的时候跟因的性质不一样。因有善恶，果说不上善恶。</dd></div><div><dt>执受</dt><dd>抓住，当成自己的，托着不让它散。</dd></div><div><dt>无覆无记</dt><dd>说不上善恶，自己也不盖住什么。</dd></div><div><dt>自相、果相、因相</dt><dd>第八识的三面，它本身，它是业的果，它存着种子做往后的因。</dd></div><div><dt>六因、五果</dt><dd>把因和果各种情形分成六类、五类的老功课。</dd></div><div><dt>离系果</dt><dd>烦恼的绳子解开，也就是涅槃。第八识没有这一种。</dd></div></dl><h3>第六讲　万法都在变，哪一个坚牢</h3><dl class="gloss"><div><dt>根本心</dt><dd>这里指藏识清净的本体，没有生起、停住、灭掉可说。</dd></div><div><dt>前际、中际、后际</dt><dd>过去、现在、将来。</dd></div><div><dt>精鉴妍丑</dt><dd>照得清楚，好看难看都分明。</dd></div><div><dt>密严经</dt><dd>《大乘密严经》，在密严净土说藏识。延寿用的是唐朝地婆诃罗的译本。</dd></div><div><dt>九识</dt><dd>把第八识清净的一面另立一个名字，叫阿摩罗识，无垢的意思。</dd></div><div><dt>十二分</dt><dd>十二因缘，从无明一环一环到老死。</dd></div><div><dt>非非想</dt><dd>非想非非想处，三界最高的一层天，仍在生死里。</dd></div><div><dt>坏灭为性</dt><dd>会坏，是它的本性，生下来就带着。</dd></div></dl><h3>第七讲　佛和菩萨，都是它的名字</h3><dl class="gloss"><div><dt>藏识</dt><dd>就是阿赖耶识。阿赖耶是“藏”的意思。</dd></div><div><dt>三十二相</dt><dd>佛和转轮王都具足的三十二种好相貌。</dd></div><div><dt>欲天主</dt><dd>欲界天的主人，比如帝释。</dd></div><div><dt>日天子</dt><dd>印度传说里管太阳的天人，坐宝宫绕须弥山走。</dd></div><div><dt>十地</dt><dd>菩萨修行从初地到第十地的台阶。</dd></div><div><dt>受记</dt><dd>佛当面预告一个人将来成佛。</dd></div><div><dt>辟支佛</dt><dd>自己观察因缘而悟道的圣者。</dd></div><div><dt>见理无怯人</dt><dd>见到了道理，敢认下来，心里不往后退的人。</dd></div></dl><h3>第八讲　变戏法的砖瓦</h3><dl class="gloss"><div><dt>所取、能取</dt><dd>被抓的境，和去抓它的心。两头是一起起来的。</dd></div><div><dt>阳焰</dt><dd>热气蒸起来，远看像水，走近了没有。</dd></div><div><dt>毛轮</dt><dd>眼睛有病，看东西边上多出来的毛圈影子。</dd></div><div><dt>离一即皆无</dt><dd>长和短，去掉一头，另一头也就没有了。</dd></div><div><dt>过未</dt><dd>过去和未来。</dd></div><div><dt>在在</dt><dd>处处。</dd></div><div><dt>能幻</dt><dd>会变戏法的那一个。经上说，立一个真的能幻，也是妄说。</dd></div><div><dt>幻师砖瓦</dt><dd>印度变戏法的人，用砖瓦草木变出象马的样子。</dd></div></dl><h3>第九讲　流转，是看的人说的</h3><dl class="gloss"><div><dt>随于分别转</dt><dd>前面几个识一分别，藏识就跟着动。</dd></div><div><dt>摩尼宝</dt><dd>如意珠，自己没有颜色，随着所对的现出颜色。</dd></div><div><dt>见之谓流转</dt><dd>看的人说它在流转，它本来没有流转。</dd></div><div><dt>转依</dt><dd>依是依靠的底子，转是翻过来。底子从染的换成净的。</dd></div><div><dt>标相</dt><dd>路口的标牌。</dd></div><div><dt>断灭</dt><dd>以为一切都是空的，什么也没有，善恶因果都不作数。</dd></div><div><dt>杂染</dt><dd>烦恼、业和苦，混在一起染着。</dd></div></dl><h3>第十讲　水和奶，鹅分得开</h3><dl class="gloss"><div><dt>本识、非本识</dt><dd>本识是第八识，非本识是前七识这些带着烦恼的。</dd></div><div><dt>转依位</dt><dd>底子翻过来的那个地步。</dd></div><div><dt>摄大乘论</dt><dd>无著造，唯识家的根本书之一，有真谛、玄奘等几种译本。</dd></div><div><dt>释云</dt><dd>世亲解释《摄大乘论》的话。</dd></div><div><dt>鹅饮乳</dt><dd>传说鹅能从掺了水的奶里只喝到奶。</dd></div><div><dt>非即非离</dt><dd>不能说就是它，也不能说离开它。</dd></div><div><dt>能所俱寂</dt><dd>作用的一边和受作用的一边，都没有实在的动。</dd></div><div><dt>习绳</dt><dd>习气像一根绳子，牵着人走。</dd></div></dl><h3>第十一讲　最黑的一面，最亮的一面</h3><dl class="gloss"><div><dt>释摩诃衍论</dt><dd>解释《起信论》的书，题龙树造，多半是托名。</dd></div><div><dt>契经</dt><dd>佛经。</dd></div><div><dt>决择摄</dt><dd>决定、挑选、归类。“当何决择摄”，该归到哪里。</dd></div><div><dt>本论</dt><dd>这里指《起信论》。</dd></div><div><dt>大摄主</dt><dd>总收一切的那个识。</dd></div><div><dt>刹阇只多提王识</dt><dd>音译的名字，意思说不准，这里就是根本无明。</dd></div><div><dt>黑品、白品</dt><dd>染的一类，净的一类。</dd></div><div><dt>四种镜</dt><dd>如实空镜、因熏习镜、法出离镜、缘熏习镜，说本觉的四面。</dd></div></dl><h3>第十二讲　楞伽王，和他的鬼神</h3><dl class="gloss"><div><dt>染净本觉</dt><dd>走进染的环境里头去的本觉。</dd></div><div><dt>陀罗尼</dt><dd>总持，抓得住，不散失。</dd></div><div><dt>不守自性</dt><dd>不死抱着自己的本性不放，肯随着缘动。</dd></div><div><dt>楞伽王</dt><dd>住在大海摩罗山上的夜叉王，请佛说《楞伽经》的就是他。</dd></div><div><dt>承赖</dt><dd>依靠。</dd></div><div><dt>共转</dt><dd>一块儿活动，不相离开。</dd></div><div><dt>随转觉智</dt><dd>随着缘转，而仍旧是觉的那个智。</dd></div></dl><h3>第十三讲　动一下，看一眼，世界就在那里</h3><dl class="gloss"><div><dt>三细</dt><dd>《起信论》说从不觉生出的三步极细的相，业相、能见相、境界相。</dd></div><div><dt>业相</dt><dd>这里的业是“动”，心最初的一动。</dd></div><div><dt>键摩</dt><dd>音译，照旧注指业识，动的意思。</dd></div><div><dt>精动隐流</dt><dd>极细的动转，暗暗地流着。</dd></div><div><dt>转相</dt><dd>从动里转出一个能见的作用。</dd></div><div><dt>现相</dt><dd>能见一起，境界就在对面现出来。</dd></div><div><dt>无记</dt><dd>说不上善，说不上恶。</dd></div><div><dt>六粗</dt><dd>三细以后的六步，分别好坏、相续、抓取、起名字、造业、受苦。</dd></div></dl><h3>第十四讲　珠子，和摸到珠子的手</h3><dl class="gloss"><div><dt>正智</dt><dd>没有歪曲的智慧，跟真如之间没有隔着“我在看”。</dd></div><div><dt>如如</dt><dd>就是真如，样样照本来的样子。</dd></div><div><dt>非识识摄</dt><dd>不归在能分别的那种“识”里头。</dd></div><div><dt>质境</dt><dd>真实所对的那个境。</dd></div><div><dt>始觉</dt><dd>今天才开始醒过来的觉。</dd></div><div><dt>本觉</dt><dd>本来就醒着的觉。</dd></div><div><dt>菩提树王</dt><dd>这部经里跟佛说话的人，名号如此，别处查不到。</dd></div><div><dt>无价宝珠</dt><dd>《法华经》里的比方，缝在醉汉衣里的珠子，比方本有的佛性。</dd></div></dl><h3>第十五讲　毛病也是圆满的，可是掉得了</h3><dl class="gloss"><div><dt>染净始觉</dt><dd>在染的环境里一步一步醒过来的觉。</dd></div><div><dt>剖字别相门</dt><dd>拆开来一个一个说明的那一部分。</dd></div><div><dt>总识摄生圆满门</dt><dd>合起来说这个大识怎么收尽、怎么生出一切。</dd></div><div><dt>功德圆满</dt><dd>好处一样不缺。这些好处跟本性相应，不离不断。</dd></div><div><dt>过患圆满</dt><dd>毛病也一样不缺。这些毛病跟本性不相应，若离若脱。</dd></div><div><dt>恒沙</dt><dd>恒河的沙子，比方多得数不清。</dd></div><div><dt>若离若脱</dt><dd>离得开，脱得掉。</dd></div></dl><h3>第十六讲　没有它，路就断了</h3><dl class="gloss"><div><dt>识论</dt><dd>《成唯识论》，玄奘编译，唯识家的主要论典。</dd></div><div><dt>持种</dt><dd>拿住种子，不让它散失。</dd></div><div><dt>界地往还</dt><dd>在三界九地里头，生上去，又生回来。</dd></div><div><dt>无染心后</dt><dd>一段没有染污的心过去以后。</dd></div><div><dt>有学、无学</dt><dd>还在修学的圣人，修学已经完成的圣人。</dd></div><div><dt>法尔种</dt><dd>本来就有，没有谁种下去的种子。</dd></div><div><dt>异类心</dt><dd>性质不同的另一类心。</dd></div><div><dt>断果</dt><dd>断了烦恼得到的果。</dd></div><div><dt>自性相违</dt><dd>两样东西性质相反，不能同在。</dd></div></dl><h3>第十七讲　曲女城的那块牌子</h3><dl class="gloss"><div><dt>真唯识量</dt><dd>玄奘在曲女城立的一条论式，证明色不离识。</dd></div><div><dt>无遮大会</dt><dd>什么人都可以来的大法会。</dd></div><div><dt>比量</dt><dd>由推理得来的知识，也指排成宗、因、喻的论式。</dd></div><div><dt>三支</dt><dd>宗、因、喻，三段话。</dd></div><div><dt>有法、前陈</dt><dd>主张的前半截，要讨论的那个东西。</dd></div><div><dt>法、后陈、能别</dt><dd>主张的后半截，说那个东西怎么样。</dd></div><div><dt>同喻、异喻</dt><dd>同类的例子，不同类的例子。</dd></div><div><dt>因三相</dt><dd>理由要过的三关，在要讨论的东西上有，在同类里有，在异类里一个也没有。</dd></div><div><dt>初三摄</dt><dd>归在十八界的头三界，眼根、色、眼识。</dd></div><div><dt>眼所不摄</dt><dd>不归在眼根里。</dd></div></dl><h3>第十八讲　先说明白，站在哪里说话</h3><dl class="gloss"><div><dt>真故</dt><dd>依胜义来说，从最真实的道理上讲。</dd></div><div><dt>世间相违</dt><dd>主张跟大家都知道的事顶着来，因明里算过失。</dd></div><div><dt>违教</dt><dd>跟自己或对方信奉的经教相违。</dd></div><div><dt>自比量、他比量、共比量</dt><dd>用自己承认的、用对方承认的、用两家都承认的材料来立的论式。</dd></div><div><dt>自许、汝执、胜义</dt><dd>三种论式各自挂的牌子。</dd></div><div><dt>非学世间、学者世间</dt><dd>没有学过佛法的一般人，和学过的人。</dd></div><div><dt>四种胜义谛</dt><dd>体用显现、因果差别、依门显实、废诠谈旨，由浅到深的四层真实。</dd></div><div><dt>阿含经</dt><dd>早期佛经的总称，小乘依据的经典。</dd></div></dl><h3>第十九讲　只拿两边都点头的来说</h3><dl class="gloss"><div><dt>极成</dt><dd>立论的一方和对方都彻底承认。</dd></div><div><dt>小乘二十部</dt><dd>佛灭度后佛门陆续分出的二十个部派。</dd></div><div><dt>最后身菩萨</dt><dd>这一生就要成佛的菩萨，指在王宫时的悉达多太子。</dd></div><div><dt>有漏、无漏</dt><dd>跟烦恼相连的，和不相连的。</dd></div><div><dt>经部</dt><dd>二十部之一，只依经不依论，看法常比别家灵活。</dd></div><div><dt>他方佛</dt><dd>这个世界以外其他世界的佛，比如阿弥陀佛。</dd></div><div><dt>所别</dt><dd>宗的前半截，被讨论的东西，跟“能别”相对。</dd></div><div><dt>一分</dt><dd>一部分。</dd></div><div><dt>随一不成</dt><dd>两家里有一家不承认。</dd></div><div><dt>所依不成</dt><dd>理由要靠着的那个东西不成立。</dd></div></dl><h3>第二十讲　零件要共认，结论要相争</h3><dl class="gloss"><div><dt>立敌</dt><dd>立论的一方和对论的一方。</dd></div><div><dt>宗依</dt><dd>拼成一句主张的零件，要两家都承认。</dd></div><div><dt>宗体</dt><dd>零件合成的整句主张，要立论的认，对方不认。</dd></div><div><dt>能别不极成</dt><dd>用来说明的那半截，对方不承认。</dd></div><div><dt>亲取其体</dt><dd>直接取到那个东西本身。</dd></div><div><dt>相扶（相符）</dt><dd>说的话对方本来就同意，用不着立。</dd></div><div><dt>言陈</dt><dd>说出口、写出来的话。</dd></div><div><dt>意许</dt><dd>心里含着、没有说出来的意思。</dd></div></dl><h3>第二十一讲　少了“初三摄”，门外进来十五个</h3><dl class="gloss"><div><dt>正因</dt><dd>真正拿来证明的理由。</dd></div><div><dt>寄言简过</dt><dd>前头带一句话，用来挡过失，指“自许”两个字。</dd></div><div><dt>十八界</dt><dd>六根、六境、六识。</dd></div><div><dt>三六界</dt><dd>就是十八界，三组，每组六个。</dd></div><div><dt>后五三</dt><dd>十八界里后面五组，耳、鼻、舌、身、意，每组有根、境、识三个，一共十五界。</dd></div><div><dt>不定过</dt><dd>理由在正反两面的例子里都有，定不下来。</dd></div><div><dt>因阔</dt><dd>理由太宽。</dd></div><div><dt>违自宗（违自教）</dt><dd>跟自己家的教义相违。</dd></div></dl><h3>第二十二讲　少了“眼所不摄”，门里还坐着一个</h3><dl class="gloss"><div><dt>非定不离</dt><dd>不能一定说不离开。眼根对着眼识，说“就是”不对，说“离开”也不对。</dd></div><div><dt>根因识果</dt><dd>根是因，识是果，两个同时在。</dd></div><div><dt>色心各别</dt><dd>眼根属于色法，眼识属于心法，性质不同。</dd></div><div><dt>法自相</dt><dd>主张后半截字面上说出来的意思。</dd></div><div><dt>决定相违</dt><dd>理由证成了跟主张相反的东西。</dd></div><div><dt>相违量</dt><dd>对方立出来、结论正好相反的论式。</dd></div><div><dt>异喻</dt><dd>不同类的例子，本来不该有理由里说的那一样。</dd></div><div><dt>净色根</dt><dd>能发起识的微细的根，跟看得见的眼珠子不同。</dd></div></dl><h3>第二十三讲　驳人的话，也要拿尺子量</h3><dl class="gloss"><div><dt>能破</dt><dd>真能驳倒对方的论式。</dd></div><div><dt>法自相相违</dt><dd>理由在同类里没有，反倒在异类里有，等于替对方证成。</dd></div><div><dt>决定相违不定过</dt><dd>两家各有一条三相具足的理由，结论相反，定不下来。</dd></div><div><dt>遍是宗法性</dt><dd>理由在要讨论的东西上普遍有。</dd></div><div><dt>同品定有性</dt><dd>理由在同类的例子里一定有。</dd></div><div><dt>异品遍无性</dt><dd>理由在异类的例子里一个也没有。</dd></div><div><dt>共不定</dt><dd>理由在同类、异类里都有。</dd></div><div><dt>纵笔之势</dt><dd>写得顺手，笔就带过去了。</dd></div><div><dt>更互简</dt><dd>彼此配合着，把过失挡掉。</dd></div></dl><h3>第二十四讲　字面上一层，字底下一层</h3><dl class="gloss"><div><dt>寄言</dt><dd>带在前头的一句说明。</dd></div><div><dt>着言遮</dt><dd>加上一句话，把过失挡住。</dd></div><div><dt>有法差别相违</dt><dd>对方顺着前半截字底下含着的意思来反驳。</dd></div><div><dt>言陈、意许</dt><dd>说出口的话，心里许可的意思。</dd></div><div><dt>谙含（暗含）</dt><dd>暗暗地包在里头。</dd></div><div><dt>本质色</dt><dd>颜色的底子，第八识所变，对眼识来说是离。</dd></div><div><dt>相分色</dt><dd>眼识自己变出来的影像，不离眼识。</dd></div><div><dt>自相、差别</dt><dd>字面上的意思，字底下的意思。</dd></div></dl><h3>第二十五讲　对手把理由原样还了回来</h3><dl class="gloss"><div><dt>申违量</dt><dd>立出一条结论相反的论式。</dd></div><div><dt>乍观</dt><dd>猛一看。</dd></div><div><dt>有法上意之差别</dt><dd>“色”这个字底下含着的那一层意思，指相分色。</dd></div><div><dt>同品无处、异品有处</dt><dd>理由在同类里没有落脚处，在不同类里倒有。</dd></div><div><dt>不改立者之因</dt><dd>原样用对方的理由。</dd></div><div><dt>合</dt><dd>把理由和主张连成“凡是……都……”的一句。</dd></div><div><dt>非者，无也</dt><dd>这里的“非”，当“没有”讲。</dd></div></dl><h3>第二十六讲　请他方佛来作证</h3><dl class="gloss"><div><dt>预着</dt><dd>预先放上。</dd></div><div><dt>他方佛色</dt><dd>其他世界的佛的色身。大乘承认，小乘十九部不承认。</dd></div><div><dt>不定过</dt><dd>理由在正反两面的例子里都有，定不下来。</dd></div><div><dt>共中他不定过</dt><dd>在两家共用的论式里，用一方承认的例子，叫对方的理由不定。</dd></div><div><dt>一分他随一过</dt><dd>有一部分是对方不承认的。</dd></div><div><dt>能立、能破</dt><dd>能证成主张的论式，能驳倒对方的论式。</dd></div></dl><h3>第二十七讲　散场以后的五个问题</h3><dl class="gloss"><div><dt>四分</dt><dd>一个识里的四部分，相分、见分、自证分、证自证分。</dd></div><div><dt>相分</dt><dd>被认识到的那个样子。</dd></div><div><dt>见分</dt><dd>去认识的那个作用。</dd></div><div><dt>自证分</dt><dd>识自己的体，知道自己在认识。</dd></div><div><dt>将言就意、将意就言</dt><dd>拿话来配意思，拿意思来配话。</dd></div><div><dt>诸钞</dt><dd>别家解释因明疏的几种钞。</dd></div><div><dt>本质</dt><dd>影像所依的底子。</dd></div></dl><h3>第二十八讲　木头要弹墨线</h3><dl class="gloss"><div><dt>俗谛</dt><dd>世间通行的道理和说法。</dd></div><div><dt>五明</dt><dd>声明、因明、医方明、工巧明、内明，古印度的五门学问。</dd></div><div><dt>破立</dt><dd>破掉歪的主张，立起正的主张。</dd></div><div><dt>言生、智了</dt><dd>立论的话在听者心里生出了解；听者自己的智慧照明白了道理。</dd></div><div><dt>靡直</dt><dd>不直。</dd></div><div><dt>慈恩大师</dt><dd>窥基，玄奘的弟子，著《因明入正理论疏》。</dd></div><div><dt>地持论</dt><dd>《菩萨地持经》，《瑜伽师地论》菩萨地的早期译本。</dd></div><div><dt>足目</dt><dd>印度正理派传说中的祖师。</dd></div><div><dt>真似</dt><dd>真的和像真的，指真能立与似能立等。</dd></div></dl><h3>第二十九讲　那一声弹指</h3><dl class="gloss"><div><dt>陈那</dt><dd>印度论师，约五世纪末到六世纪，新因明的开创者。</dd></div><div><dt>贤劫千佛</dt><dd>现在这一大劫里次第成佛的一千位佛。</dd></div><div><dt>匿迹岩薮</dt><dd>隐居在山岩草木里。</dd></div><div><dt>等持</dt><dd>定，梵语三摩地的意译。</dd></div><div><dt>金刚喻定</dt><dd>断尽最后烦恼的那一个定。</dd></div><div><dt>无学果</dt><dd>阿罗汉果。</dd></div><div><dt>妙吉祥</dt><dd>文殊师利菩萨。</dd></div><div><dt>慈氏</dt><dd>弥勒菩萨。</dd></div><div><dt>因明正理门论</dt><dd>陈那造，玄奘译。</dd></div><div><dt>观察义、诸所有事</dt><dd>要弄明白的道理，和帮人弄明白它的理由、例子这些。</dd></div></dl><h3>第三十讲　一句难听的话，常不常</h3><dl class="gloss"><div><dt>执声为常</dt><dd>以为声音常住不坏，是信奉《吠陀》的声论一派的说法。</dd></div><div><dt>所作性</dt><dd>是做出来的，靠条件造成的。</dd></div><div><dt>引喻不齐</dt><dd>例子跟理由配不上。</dd></div><div><dt>实际理地</dt><dd>真实究竟的地方。</dd></div><div><dt>不受一尘</dt><dd>一点也不沾着。</dd></div><div><dt>佛事门中，不舍一法</dt><dd>做利益众生的事，哪一样也不丢掉。沩山原话作“万行门中”。</dd></div><div><dt>遍行</dt><dd>普遍地修一切行。</dd></div><div><dt>大化</dt><dd>广大的教化。</dd></div></dl><h3>第三十一讲　狂歇了，头本来就在</h3><dl class="gloss"><div><dt>真如一心</dt><dd>延寿的宗旨，万法只是这一个真实的心。</dd></div><div><dt>总报</dt><dd>一生整个的果报，比如生为人。</dd></div><div><dt>无垢</dt><dd>第八识到佛位的名字，无垢识。</dd></div><div><dt>本后之智</dt><dd>根本智和后得智，一个见真如，一个在世间做事。</dd></div><div><dt>第二之观</dt><dd>在一个真实里，看出了第二个。</dd></div><div><dt>圆湛</dt><dd>圆满澄清，指本来的心。</dd></div><div><dt>四大</dt><dd>地、水、火、风。</dd></div><div><dt>致网</dt><dd>细密的网。</dd></div><div><dt>重关</dt><dd>一重一重的门闩。</dd></div><div><dt>演若达多</dt><dd>《楞严经》里照镜子以后，满街找自己头的人。</dd></div></dl>
+</section>
+<footer>宗镜录卷五十一 · 茶边细读 · <a href="#top">回到开头</a></footer>
+<script>
+{const f=document.querySelector('.jie.play');if(f){const c=f.querySelector('figcaption'),b=f.querySelectorAll('button'),S=['只说“初三摄”，圈住三格，眼根也在里头。眼根并不是一定不离眼识，漏洞就在这一格。', '只说“眼所不摄”，圈住十七格，后面五组全跟了进来。耳识、声音都离着眼识，漏洞有十五处。', '两截合起来，只剩色和眼识两格。色是要证明的，眼识是拿来作比的，外头一格也没有漏进来。'];
+b.forEach(x=>x.addEventListener('click',()=>{const j=+x.dataset.j;b.forEach(y=>y.setAttribute('aria-pressed',y===x));f.querySelectorAll('[data-k]').forEach(s=>s.classList.toggle('in',s.dataset.k[j]==='1'));c.textContent=S[j]}))}}
+</script>
+</body>
+</html>

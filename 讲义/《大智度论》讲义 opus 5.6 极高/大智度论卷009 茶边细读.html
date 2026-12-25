@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大智度论卷九细读</title>
+<meta name="claude:search" content="《大智度论》卷九（初品中放光释论之余、十方诸菩萨来释论第十五）的带读讲义，按原文次序逐段解读，先经后论，一问一答一段不跳，用喝茶聊天的口语讲：佛受九罪报，法性身与生身，常身，诸天，散华化台，佛独为我说法，世界有边无边，日出三昧，四依，十方有没有佛，佛为什么不来，普贤乘白象。附路线图、对照表和词语随手查。页面是云海上一枝层层开出去的金莲。也可叫作大智度论茶边细读、大智度论卷第九讲义。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+<style>
+/* 琉璃青、阎浮金、云白。云海里一枝金莲，层层开上去。 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f9fbfa,#0d1615);
+--ink:light-dark(#19302e,#e2ebe7);
+--ink2:light-dark(#4f6764,#a3b8b3);
+--qing:light-dark(#12655f,#86cdc3);
+--qing2:light-dark(#e3f0ed,#14211f);
+--jade:light-dark(#f4efe0,#1d2320);
+--line:light-dark(#c3d8d4,#2b3f3c);
+--zhu:light-dark(#a8480f,#f2a765);
+--gold:light-dark(#8a6213,#dfba66);
+--sky1:light-dark(#8fc9c4,#08100f);
+--sky2:light-dark(#d9eeea,#17302d);
+--m1:light-dark(#6fb0ac,#24514d);
+--m2:light-dark(#3f8a86,#2c625d);
+--m3:light-dark(#1f5a57,#0f2b29);
+--cloud:light-dark(rgba(255,255,255,.97),rgba(150,190,184,.3));--co:.55;
+--sun:light-dark(#fff6d8,#f7d98f);
+--p1:light-dark(#fff3c4,#ffe9a8);
+--p2:light-dark(#f0bf4c,#e0a93a);
+--p3:light-dark(#c98320,#a86a18);
+--stem:light-dark(#1d8a83,#3aa79e);
+--fig:light-dark(#fffdf2,#fff4cf)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "Noto Serif SC","Songti SC","STSong","SimSun",serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--qing);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--zhu)}
+:focus-visible{outline:2px solid var(--zhu);outline-offset:2px}
+.brush{font-family:"Zhi Mang Xing","Ma Shan Zheng","STKaiti","KaiTi",cursive;font-weight:400}
+.band{padding-block:clamp(30px,4vw,60px);padding-inline:max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2) 58%,var(--bg));min-height:clamp(620px,58vw,860px)}
+.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(460px,52vw,830px)}
+.hero .txt{position:relative;padding:clamp(28px,4.4vw,64px) max(5vw,16px,calc((100vw - 1240px)/2)) 0}
+.hero h1{margin:0;font-size:clamp(80px,11.5vw,156px);line-height:.95;letter-spacing:.03em}
+.hero h1 small{display:block;font:600 clamp(18px,2vw,23px)/1.5 "Noto Serif SC",serif;letter-spacing:.2em;color:var(--qing);margin-top:.7em}
+.hero p{margin:.7em 0 0;max-width:25em}
+.halo{animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.65}to{opacity:1}}
+.drift{animation:drift 56s ease-in-out infinite alternate}
+.drift.b{animation-duration:74s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-46px)}to{transform:translateX(46px)}}
+@media (prefers-reduced-motion:reduce){.drift,.halo{animation:none}}
+
+.map{background:var(--qing2)}
+h2.brush{margin:0 0 .25em;font-size:clamp(32px,3.6vw,44px);line-height:1.1}
+.map .sub{margin-top:0;margin-bottom:22px;color:var(--ink2);font-size:15.5px;line-height:1.85}
+.legs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 34px}
+.leg h3{display:flex;align-items:baseline;gap:.5em;margin:0;font-size:20px;line-height:1.4;color:var(--qing)}
+.leg h3 .brush{font-size:34px;line-height:1;color:var(--zhu)}
+.leg>p{margin:.2em 0 .7em;font-size:15px;line-height:1.75;color:var(--ink2)}
+.leg ol{list-style:none;margin:0;padding:0}
+.leg li{border-top:1px solid var(--line)}
+.leg li a{display:grid;grid-template-columns:2.9em minmax(0,1fr);padding:10px 0;color:var(--ink);text-decoration:none}
+.leg li.todo>span{display:grid;grid-template-columns:2.9em minmax(0,1fr);padding:10px 0;color:var(--ink2)}
+.leg li i{font-style:normal;color:var(--zhu);font-size:15px;line-height:1.7}
+.leg li b{display:block;font-size:16.5px;line-height:1.55;font-weight:600}
+.leg li em{display:block;font-style:normal;font-size:14.5px;line-height:1.65;color:var(--ink2)}
+.leg li a:hover b{color:var(--zhu)}
+
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.nav .scroll{display:flex;gap:2px;padding:6px max(5vw,16px);scrollbar-width:thin}
+.nav a{flex:none;min-width:42px;min-height:44px;display:grid;place-items:center;padding:0 .7em;border-radius:22px;text-decoration:none;font-size:15px;color:var(--ink2);white-space:nowrap}
+.nav a:hover{background:var(--jade);color:var(--zhu)}
+
+main{padding:0 max(5vw,16px) 40px}
+.rdiv{max-width:46em;margin:76px auto 0;padding-top:26px;border-top:1px solid var(--line)}
+.rdiv .brush{display:block;font-size:clamp(38px,5vw,56px);line-height:1.1;color:var(--qing)}
+.lec{max-width:46em;margin:0 auto;padding-top:46px}
+.lec>header{margin-bottom:26px}
+.kicker{margin:0;font-size:30px;color:var(--zhu);line-height:1.2}
+.lec h2{margin:.15em 0 .45em;font-size:clamp(31px,4.2vw,44px);line-height:1.15;font-weight:700;text-wrap:balance}
+.dek{margin:0;color:var(--ink2);font-size:16.5px;line-height:1.9}
+.rdiv p{margin:.5em 0 0;color:var(--ink2);font-size:16.5px}
+.ask{position:relative;margin-top:6px;padding:2px 0 2px 66px}
+.ask::before{content:"问";position:absolute;left:0;top:4px;width:46px;height:46px;display:grid;place-items:center;border-radius:6px;background:var(--zhu);color:var(--bg);font:400 32px/1 "Zhi Mang Xing","STKaiti","KaiTi",cursive}
+.lec .ask .q0{margin:0;font-size:20px;line-height:1.7;letter-spacing:.03em;font-weight:600}
+.lec .ask .q1{margin:.15em 0 0;color:var(--ink2);font-size:16.5px;line-height:1.8}
+.lec h3{margin:2.3em 0 .7em;font-size:22px;line-height:1.45;font-weight:700}
+.lec h3 .n{color:var(--gold);margin-right:.65em}
+.lec p{margin:0 0 1.05em}
+strong{color:var(--qing);font-weight:700}
+.yuan{position:relative;margin:1.5em 0 1.6em;padding:26px 24px 14px;background:var(--qing2);border-radius:4px;border-block:1px solid var(--line);font-size:18px;line-height:2.05;letter-spacing:.03em}
+.yuan::before{content:"原文";position:absolute;top:-13px;left:20px;background:var(--zhu);color:#fff;font-size:13px;letter-spacing:.2em;padding:0 .5em 0 .7em;border-radius:3px;line-height:26px}
+:root[data-theme=dark] .yuan::before{color:#1b0f0b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .yuan::before{color:#1b0f0b}}
+.yuan.bi{background:transparent}
+.yuan.bi::before{content:"参看";background:var(--qing)}
+.yuan p{margin:0 0 .55em}
+.yuan .jing,.yuan .lun{display:inline-block;margin-right:.55em;padding:0 .45em;border-radius:3px;background:var(--qing);color:var(--bg);font-size:.8em;line-height:1.65;font-weight:600;letter-spacing:0}
+.yuan .lun{background:var(--gold)}
+.yuan:has(+.bai){margin-bottom:0;border-bottom:0;border-radius:4px 4px 0 0}
+.bai{margin:0 0 1.6em;padding:13px 24px 15px;border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px;font-size:16.5px;line-height:1.9;color:var(--ink2)}
+.bai p::before{content:"白话";color:var(--zhu);font-weight:600;font-size:14px;letter-spacing:.12em;margin-right:.7em}
+.bai p{margin:0!important}
+.yuan .wen,.yuan .da{white-space:nowrap;display:inline-block;margin-right:.5em;padding:0 .4em;border-radius:3px;border:1px solid var(--zhu);color:var(--zhu);font-size:.82em;line-height:1.55;letter-spacing:.05em}
+.yuan .da{border-color:var(--qing);color:var(--qing)}
+.yuan .ct{color:var(--qing);font-weight:600}
+.tw{overflow-x:auto;margin:1.5em 0}.tw table{margin:0}
+td b{color:var(--qing)}
+.yuan .v{margin-left:1.2em}
+.yuan .src{display:block;font-size:14px;color:var(--ink2);letter-spacing:0;margin:.1em 0 .5em}
+.box{margin:1.7em 0;padding:16px 20px;border-radius:10px;background:var(--jade);font-size:16px;line-height:1.9}
+.box>b:first-child{display:block;margin-bottom:.3em;font-size:15.5px;color:var(--qing)}
+.box p{margin:0 0 .6em}.box p:last-child{margin:0}
+.box ul{margin:.3em 0 0;padding-left:1.2em}
+.box.wai{margin-top:2.6em}
+.box.wai>b:first-child{color:var(--zhu)}
+.box.take{background:transparent;border:1px solid var(--line)}
+.lec .q{font-size:19px;line-height:1.85;color:var(--qing);margin:1.4em 0 0!important}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.5em 0}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.5em 0}
+.duo>div,.tri>div{padding:14px 16px;border-radius:10px;background:var(--jade);font-size:15.5px;line-height:1.8}
+.duo b,.tri b{display:block;font-size:17.5px;color:var(--qing)}
+.duo em,.tri em{display:block;font-style:normal;color:var(--zhu);margin-top:.35em}
+.lec ul,.lec ol{padding-left:1.3em;margin:0 0 1.05em}
+.lec li{margin-bottom:.45em}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.75;margin:1.4em 0}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--qing)}
+
+.lotus{margin:1.8em 0;padding:18px 20px 16px;border-radius:10px;background:var(--jade)}
+.lotus svg{display:block;width:100%;height:auto}
+.lotus label{display:block;font-size:15.5px;color:var(--ink2);margin-top:8px}
+.lotus input{width:100%;height:44px;margin:0;accent-color:var(--zhu)}
+.lotus .say{margin:.2em 0 0;font-size:17.5px;color:var(--qing);min-height:3.8em}
+.words{background:var(--qing2)}
+.words h3{margin:1.5em auto .4em;font-size:17px;color:var(--gold)}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-block:0}
+.gloss div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.75}
+.gloss dt{font-weight:700;color:var(--qing)}
+.gloss dd{margin:0}
+.next{background:linear-gradient(180deg,var(--bg),var(--sky1));padding-bottom:70px}
+.next .in{max-width:46em}
+footer{padding:24px max(5vw,16px) 40px;color:var(--ink2);font-size:14px;text-align:center;background:var(--sky1)}
+@media (max-width:1000px){.hero{min-height:780px}.legs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.nav{position:static}html{scroll-padding-top:12px}}
+@media (max-width:640px){body{font-size:16.5px}.yuan{font-size:17px;padding:24px 16px 10px}.legs,.duo,.tri,.gloss{grid-template-columns:minmax(0,1fr)}.hero svg{height:420px}}
+@media (max-width:480px){.hero{min-height:calc(330px + 119vw)}.hero svg{width:225vw;left:-111vw;right:auto;height:119vw}}
+
+@media (max-width:640px){.bai{padding:12px 16px}table.stack thead{display:none}table.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}table.stack td{display:block;border:0;padding:1px 0}table.stack td:first-child{font-weight:700;color:var(--qing)}}
+.lt-stem{fill:none;stroke:var(--stem);opacity:.75}
+.lt-petal{fill:var(--p2);stroke:var(--p3);stroke-width:.7}
+.lt-bud{fill:light-dark(#c98320,#d2923a)}
+.lt-halo{fill:light-dark(rgba(255,243,196,.55),rgba(255,233,168,.13))}
+.lt-stop{stop-color:var(--p2)}
+.lt-dot{fill:var(--p2)}
+@media (min-width:1200px){.nav a{min-width:0;padding:0 .42em;font-size:13.5px}.nav .scroll{gap:0;padding-inline:24px;justify-content:space-between}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<svg viewBox="0 0 1440 760" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="云海里长出一枝金色千叶莲花，花上坐着一尊佛，从佛那里又开出四枝莲花，花上又各有佛，一层一层开到天顶；左边山崖上，一位比丘捧着钵抬头望着">
+<defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m1)" stop-opacity="0.85"/><stop offset="0.6" stop-color="var(--m1)" stop-opacity="0"/></linearGradient><linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m2)" stop-opacity="0.9"/><stop offset="0.62" stop-color="var(--m2)" stop-opacity="0"/></linearGradient><linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m3)" stop-opacity="1"/><stop offset="0.7" stop-color="var(--m3)" stop-opacity="0.75"/><stop offset="1" stop-color="var(--m3)" stop-opacity="0"/></linearGradient><radialGradient id="cl"><stop offset="0" stop-color="var(--cloud)" stop-opacity="1"/><stop offset="0.6" stop-color="var(--cloud)" stop-opacity="0.55"/><stop offset="1" stop-color="var(--cloud)" stop-opacity="0"/></radialGradient><radialGradient id="sn"><stop offset="0" stop-color="var(--sun)" stop-opacity="1"/><stop offset="0.28" stop-color="var(--sun)" stop-opacity="0.75"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient><linearGradient id="pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--p1)" stop-opacity="1"/><stop offset="0.55" stop-color="var(--p2)" stop-opacity="1"/><stop offset="1" stop-color="var(--p3)" stop-opacity="1"/></linearGradient><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--p2)" stop-opacity="1"/><stop offset="1" stop-color="var(--p3)" stop-opacity="1"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--stem)" stop-opacity="0.95"/><stop offset="0.4" stop-color="var(--p1)" stop-opacity="0.7"/><stop offset="1" stop-color="var(--stem)" stop-opacity="1"/></linearGradient>
+<g id="lo"><path transform="translate(0 4) rotate(-84)" fill="url(#pb)" d="M0 0C-15 -30 -14.2 -72 0 -100C14.2 -72 15 -30 0 0Z"/><path transform="translate(0 4) rotate(-70)" fill="url(#pb)" d="M0 0C-15 -30 -14.2 -72 0 -100C14.2 -72 15 -30 0 0Z"/><path transform="translate(0 4) rotate(-56)" fill="url(#pb)" d="M0 0C-15 -27.6 -14.2 -66.2 0 -92C14.2 -66.2 15 -27.6 0 0Z"/><path transform="translate(0 4) rotate(-42)" fill="url(#pb)" d="M0 0C-15 -27.6 -14.2 -66.2 0 -92C14.2 -66.2 15 -27.6 0 0Z"/><path transform="translate(0 4) rotate(-28)" fill="url(#pb)" d="M0 0C-15 -27.6 -14.2 -66.2 0 -92C14.2 -66.2 15 -27.6 0 0Z"/><path transform="translate(0 4) rotate(-14)" fill="url(#pb)" d="M0 0C-15 -27.6 -14.2 -66.2 0 -92C14.2 -66.2 15 -27.6 0 0Z"/><path transform="translate(0 4) rotate(0)" fill="url(#pb)" d="M0 0C-15 -27.6 -14.2 -66.2 0 -92C14.2 -66.2 15 -27.6 0 0Z"/><path transform="translate(0 4) rotate(14)" fill="url(#pb)" d="M0 0C-15 -27.6 -14.2 -66.2 0 -92C14.2 -66.2 15 -27.6 0 0Z"/><path transform="translate(0 4) rotate(28)" fill="url(#pb)" d="M0 0C-15 -27.6 -14.2 -66.2 0 -92C14.2 -66.2 15 -27.6 0 0Z"/><path transform="translate(0 4) rotate(42)" fill="url(#pb)" d="M0 0C-15 -27.6 -14.2 -66.2 0 -92C14.2 -66.2 15 -27.6 0 0Z"/><path transform="translate(0 4) rotate(56)" fill="url(#pb)" d="M0 0C-15 -27.6 -14.2 -66.2 0 -92C14.2 -66.2 15 -27.6 0 0Z"/><path transform="translate(0 4) rotate(70)" fill="url(#pb)" d="M0 0C-15 -30 -14.2 -72 0 -100C14.2 -72 15 -30 0 0Z"/><path transform="translate(0 4) rotate(84)" fill="url(#pb)" d="M0 0C-15 -30 -14.2 -72 0 -100C14.2 -72 15 -30 0 0Z"/><path transform="translate(0 8) rotate(-77)" fill="url(#pa)" d="M0 0C-16 -25.8 -15.2 -61.9 0 -86C15.2 -61.9 16 -25.8 0 0Z"/><path transform="translate(0 8) rotate(-63)" fill="url(#pa)" d="M0 0C-16 -25.8 -15.2 -61.9 0 -86C15.2 -61.9 16 -25.8 0 0Z"/><path transform="translate(0 8) rotate(-49)" fill="url(#pa)" d="M0 0C-16 -22.2 -15.2 -53.3 0 -74C15.2 -53.3 16 -22.2 0 0Z"/><path transform="translate(0 8) rotate(-35)" fill="url(#pa)" d="M0 0C-16 -22.2 -15.2 -53.3 0 -74C15.2 -53.3 16 -22.2 0 0Z"/><path transform="translate(0 8) rotate(-21)" fill="url(#pa)" d="M0 0C-16 -22.2 -15.2 -53.3 0 -74C15.2 -53.3 16 -22.2 0 0Z"/><path transform="translate(0 8) rotate(-7)" fill="url(#pa)" d="M0 0C-16 -22.2 -15.2 -53.3 0 -74C15.2 -53.3 16 -22.2 0 0Z"/><path transform="translate(0 8) rotate(7)" fill="url(#pa)" d="M0 0C-16 -22.2 -15.2 -53.3 0 -74C15.2 -53.3 16 -22.2 0 0Z"/><path transform="translate(0 8) rotate(21)" fill="url(#pa)" d="M0 0C-16 -22.2 -15.2 -53.3 0 -74C15.2 -53.3 16 -22.2 0 0Z"/><path transform="translate(0 8) rotate(35)" fill="url(#pa)" d="M0 0C-16 -22.2 -15.2 -53.3 0 -74C15.2 -53.3 16 -22.2 0 0Z"/><path transform="translate(0 8) rotate(49)" fill="url(#pa)" d="M0 0C-16 -22.2 -15.2 -53.3 0 -74C15.2 -53.3 16 -22.2 0 0Z"/><path transform="translate(0 8) rotate(63)" fill="url(#pa)" d="M0 0C-16 -25.8 -15.2 -61.9 0 -86C15.2 -61.9 16 -25.8 0 0Z"/><path transform="translate(0 8) rotate(77)" fill="url(#pa)" d="M0 0C-16 -25.8 -15.2 -61.9 0 -86C15.2 -61.9 16 -25.8 0 0Z"/><ellipse cx="0" cy="-30" rx="46" ry="11" fill="var(--p1)"/><circle cx="0" cy="-98" r="27" fill="var(--sun)" opacity=".85"/><circle cx="0" cy="-98" r="27" fill="none" stroke="var(--p2)" stroke-width="1.6"/><path fill="var(--fig)" stroke="var(--p3)" stroke-width="1" d="M0 -121a5 5 0 0 1 4.6 6.4A11 12.5 0 0 1 6 -88C17 -86 23 -78 24 -62C28 -52 40 -46 40 -38C40 -32 20 -30 0 -30S-40 -32 -40 -38C-40 -46 -28 -52 -24 -62C-23 -78 -17 -86 -6 -88A11 12.5 0 0 1 -4.6 -114.6A5 5 0 0 1 0 -121Z"/><path fill="none" stroke="var(--p3)" stroke-width="1" opacity=".7" d="M-9 -87C-4 -74 8 -66 22 -62M-24 -62C-16 -50 16 -50 24 -62M-30 -42C-12 -36 12 -36 30 -42"/><path transform="translate(0 12) rotate(-70)" fill="url(#pa)" d="M0 0C-17 -21 -16.1 -50.4 0 -70C16.1 -50.4 17 -21 0 0Z"/><path transform="translate(0 12) rotate(-50)" fill="url(#pa)" d="M0 0C-17 -21 -16.1 -50.4 0 -70C16.1 -50.4 17 -21 0 0Z"/><path transform="translate(0 12) rotate(-30)" fill="url(#pa)" d="M0 0C-17 -15 -16.1 -36 0 -50C16.1 -36 17 -15 0 0Z"/><path transform="translate(0 12) rotate(-10)" fill="url(#pa)" d="M0 0C-17 -15 -16.1 -36 0 -50C16.1 -36 17 -15 0 0Z"/><path transform="translate(0 12) rotate(10)" fill="url(#pa)" d="M0 0C-17 -15 -16.1 -36 0 -50C16.1 -36 17 -15 0 0Z"/><path transform="translate(0 12) rotate(30)" fill="url(#pa)" d="M0 0C-17 -15 -16.1 -36 0 -50C16.1 -36 17 -15 0 0Z"/><path transform="translate(0 12) rotate(50)" fill="url(#pa)" d="M0 0C-17 -21 -16.1 -50.4 0 -70C16.1 -50.4 17 -21 0 0Z"/><path transform="translate(0 12) rotate(70)" fill="url(#pa)" d="M0 0C-17 -21 -16.1 -50.4 0 -70C16.1 -50.4 17 -21 0 0Z"/></g></defs>
+<circle class="halo" cx="1030" cy="318" r="318" fill="url(#sn)"/>
+<path fill="url(#m1)" d="M-10 650L-10 502.5L3.3 500L16.5 498.1L29.8 491.5L43.1 482.8L56.4 476.8L69.6 471.3L82.9 463.3L96.2 463.9L109.5 476.2L122.7 486.2L136 490.8L149.3 494.9L162.5 500.7L175.8 504.1L189.1 505.5L202.4 509.8L215.6 513.6L228.9 511.6L242.2 504.2L255.5 497L268.7 489.9L282 479.5L295.3 469.6L308.5 464.1L321.8 458.6L335.1 456.9L348.4 467.2L361.6 478.7L374.9 487.3L388.2 492.2L401.5 499.2L414.7 508.9L428 515.6L441.3 518.1L454.5 517L467.8 511.2L481.1 499.4L494.4 485.6L507.6 475.4L520.9 466.6L534.2 454.4L547.5 441.2L560.7 431.3L574 447.2L587.3 458.2L600.5 469.7L613.8 484.3L627.1 497.3L640.4 499.8L653.6 492.7L666.9 479.2L680.2 454.2L693.5 419.1L706.7 383.9L720 348.3L733.3 382.2L746.5 402.6L759.8 416.8L773.1 422.2L786.4 415L799.6 398.8L812.9 434.9L826.2 463.3L839.5 486.1L852.7 506.7L866 520L879.3 520L892.5 520L905.8 520L919.1 520L932.4 520L945.6 519.3L958.9 520L972.2 520L985.5 520L998.7 517.2L1012 516.3L1025.3 515.8L1038.5 513.3L1051.8 513.3L1065.1 517.9L1078.4 520L1091.6 520L1104.9 520L1118.2 520L1131.5 520L1144.7 520L1158 520L1171.3 520L1184.5 520L1197.8 508.5L1211.1 488.2L1224.4 462.8L1237.6 430L1250.9 394.7L1264.2 361.4L1277.5 326L1290.7 289.5L1304 329.6L1317.3 365.7L1330.5 387.3L1343.8 397.7L1357.1 403.8L1370.4 406.3L1383.6 399.3L1396.9 380.3L1410.2 400.3L1423.5 431.8L1436.7 455.9L1450 475.3L1450 650Z"/>
+<g class="drift"><ellipse cx="620" cy="560" rx="300" ry="40" fill="url(#cl)"/><ellipse cx="1330" cy="540" rx="280" ry="46" fill="url(#cl)"/><ellipse cx="900" cy="590" rx="300" ry="40" fill="url(#cl)"/></g>
+<path fill="url(#m2)" d="M-10 740L-10 586L3.3 579.3L16.5 577.4L29.8 575.6L43.1 567.5L56.4 556.7L69.6 561L82.9 568.9L96.2 573L109.5 579.4L122.7 590.1L136 597.2L149.3 596.9L162.5 596.1L175.8 596.3L189.1 592.4L202.4 586.4L215.6 584.7L228.9 584L242.2 581.2L255.5 587.7L268.7 596.5L282 604.1L295.3 606.7L308.5 610L321.8 618.2L335.1 620L348.4 620L361.6 620L374.9 620L388.2 620L401.5 615.5L414.7 607.9L428 601.4L441.3 590.4L454.5 575.6L467.8 562.2L481.1 547.4L494.4 526.3L507.6 503.4L520.9 488L534.2 513.3L547.5 534.2L560.7 554.2L574 575.3L587.3 591.1L600.5 595.9L613.8 595.3L627.1 593.6L640.4 584.1L653.6 566.3L666.9 568L680.2 585.7L693.5 596.3L706.7 602L720 609.3L733.3 614.3L746.5 614L759.8 615.1L773.1 620L786.4 620L799.6 620L812.9 620L826.2 620L839.5 620L852.7 620L866 620L879.3 620L892.5 620L905.8 620L919.1 618.5L932.4 617.6L945.6 613.9L958.9 611L972.2 614.3L985.5 618.9L998.7 618.6L1012 617.3L1025.3 619.2L1038.5 620L1051.8 617.7L1065.1 618.6L1078.4 620L1091.6 620L1104.9 620L1118.2 620L1131.5 620L1144.7 620L1158 613.4L1171.3 602.6L1184.5 590.8L1197.8 572.2L1211.1 549.5L1224.4 527.5L1237.6 502.5L1250.9 509L1264.2 517.5L1277.5 525.5L1290.7 527.9L1304 520.8L1317.3 508.6L1330.5 489.8L1343.8 457.8L1357.1 419.6L1370.4 437.5L1383.6 472.3L1396.9 502.3L1410.2 528.2L1423.5 554.8L1436.7 577.9L1450 592.2L1450 740Z"/>
+<g class="drift b"><ellipse cx="760" cy="650" rx="340" ry="46" fill="url(#cl)"/><ellipse cx="1240" cy="660" rx="330" ry="46" fill="url(#cl)"/><ellipse cx="480" cy="690" rx="300" ry="40" fill="url(#cl)"/></g>
+<g opacity=".5">
+<use href="#lo" opacity=".75" transform="translate(730 90.1) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(744 99.3) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(758.1 108.6) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(772.1 79.1) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(786.2 88.6) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(800.2 98.2) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(814.3 69) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(828.3 78.8) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(842.3 88.8) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(856.4 59.9) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(870.4 70.1) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(884.5 80.4) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(898.5 51.9) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(912.6 62.5) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(926.6 73.2) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(940.6 45) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(954.7 56) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(968.7 67.2) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(982.8 39.5) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(996.8 51) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1010.9 62.7) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1024.9 35.6) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1038.9 47.7) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1053 60.1) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1067 34.1) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1081.1 47.7) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1095.1 61.6) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1109.1 36.7) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1123.2 51) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1137.2 65.5) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1151.3 41.2) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1165.3 56) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1179.4 71) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1193.4 47.2) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1207.4 62.5) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1221.5 77.9) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1235.5 54.4) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1249.6 70.1) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1263.6 85.9) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1277.7 62.8) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1291.7 78.8) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1305.7 95) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1319.8 72.2) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1333.8 88.6) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1347.9 105.1) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1361.9 82.6) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1376 99.3) scale(.075)"/>
+<use href="#lo" opacity=".75" transform="translate(1390 116.1) scale(.075)"/>
+</g><g opacity=".78">
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M775 278C775 233.1 710 233.1 710 188.2"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M775 278C775 237.6 752.7 237.6 752.7 197.2"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M775 278C775 220.6 795.3 220.6 795.3 163.2"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M775 278C775 226.1 838 226.1 838 174.2"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M938 222C938 182.2 880.7 182.2 880.7 142.4"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M938 222C938 189 923.3 189 923.3 155.9"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M938 222C938 174.5 966 174.5 966 127"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M938 222C938 183.1 1008.7 183.1 1008.7 144.2"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M1122 222C1122 172.1 1051.3 172.1 1051.3 122.2"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M1122 222C1122 185.5 1094 185.5 1094 149"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M1122 222C1122 178 1136.7 178 1136.7 133.9"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M1122 222C1122 193.2 1179.3 193.2 1179.3 164.4"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M1285 278C1285 215.1 1222 215.1 1222 152.2"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M1285 278C1285 231.6 1264.7 231.6 1264.7 185.2"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M1285 278C1285 226.6 1307.3 226.6 1307.3 175.2"/>
+<path fill="none" stroke="var(--stem)" stroke-width="1.4" stroke-linecap="round" d="M1285 278C1285 244.1 1350 244.1 1350 210.2"/>
+<use href="#lo" transform="translate(710 185.2) scale(0.2)"/>
+<use href="#lo" transform="translate(752.7 194.2) scale(0.2)"/>
+<use href="#lo" transform="translate(795.3 160.2) scale(0.2)"/>
+<use href="#lo" transform="translate(838 171.2) scale(0.2)"/>
+<use href="#lo" transform="translate(880.7 139.4) scale(0.2)"/>
+<use href="#lo" transform="translate(923.3 152.9) scale(0.2)"/>
+<use href="#lo" transform="translate(966 124) scale(0.2)"/>
+<use href="#lo" transform="translate(1008.7 141.2) scale(0.2)"/>
+<use href="#lo" transform="translate(1051.3 119.2) scale(0.2)"/>
+<use href="#lo" transform="translate(1094 146) scale(0.2)"/>
+<use href="#lo" transform="translate(1136.7 130.9) scale(0.2)"/>
+<use href="#lo" transform="translate(1179.3 161.4) scale(0.2)"/>
+<use href="#lo" transform="translate(1222 149.2) scale(0.2)"/>
+<use href="#lo" transform="translate(1264.7 182.2) scale(0.2)"/>
+<use href="#lo" transform="translate(1307.3 172.2) scale(0.2)"/>
+<use href="#lo" transform="translate(1350 207.2) scale(0.2)"/>
+</g>
+<path fill="none" stroke="var(--stem)" stroke-width="3.4" stroke-linecap="round" d="M1030 520C1030 422 775 422 775 324"/>
+<path fill="none" stroke="var(--stem)" stroke-width="3.4" stroke-linecap="round" d="M1030 520C1030 394 938 394 938 268"/>
+<path fill="none" stroke="var(--stem)" stroke-width="3.4" stroke-linecap="round" d="M1030 520C1030 394 1122 394 1122 268"/>
+<path fill="none" stroke="var(--stem)" stroke-width="3.4" stroke-linecap="round" d="M1030 520C1030 422 1285 422 1285 324"/>
+<use href="#lo" transform="translate(775 318) scale(0.5)"/>
+<use href="#lo" transform="translate(938 262) scale(0.5)"/>
+<use href="#lo" transform="translate(1122 262) scale(0.5)"/>
+<use href="#lo" transform="translate(1285 318) scale(0.5)"/>
+<path fill="none" stroke="var(--stem)" stroke-width="11" stroke-linecap="round" d="M1046 760C1046 686 1030 686 1030 612"/>
+<use href="#lo" transform="translate(1030 604) scale(1.18)"/>
+<g class="drift"><ellipse cx="1030" cy="722" rx="420" ry="52" fill="url(#cl)"/><ellipse cx="700" cy="730" rx="340" ry="44" fill="url(#cl)"/><ellipse cx="1330" cy="726" rx="300" ry="46" fill="url(#cl)"/></g>
+<path fill="url(#m3)" d="M250 760C300 700 330 676 372 668C396 640 430 634 470 638C500 626 540 628 566 640C574 650 566 660 548 664C556 690 590 720 640 760Z"/>
+<g fill="none" stroke="var(--m3)" stroke-linecap="round"><path stroke-width="6" d="M404 650C398 610 414 590 402 556C396 536 410 520 420 508"/><path stroke-width="3" d="M404 590C384 580 372 582 354 570M406 560C430 552 444 556 464 540M414 520C400 510 392 512 378 500"/></g>
+<g fill="var(--m3)"><ellipse cx="350" cy="564" rx="34" ry="9"/><ellipse cx="334" cy="572" rx="24" ry="7"/><ellipse cx="470" cy="534" rx="36" ry="9"/><ellipse cx="488" cy="542" rx="24" ry="7"/><ellipse cx="420" cy="500" rx="38" ry="10"/><ellipse cx="376" cy="494" rx="26" ry="8"/><ellipse cx="446" cy="494" rx="24" ry="7"/><ellipse cx="398" cy="486" rx="24" ry="8"/></g>
+<g transform="translate(524 634)"><path fill="var(--zhu)" d="M-7 -44C-15 -38 -16 -18 -17 2H15C15 -14 14 -26 9 -34L20 -36L18 -42L6 -45Z"/><path fill="none" stroke="var(--fig)" stroke-width="1.4" opacity=".7" d="M-9 -40C0 -30 6 -16 8 2M-13 -24C-6 -18 -2 -10 -2 2"/><circle cx="0" cy="-52" r="7.4" fill="var(--p1)"/><path fill="var(--m3)" d="M12 -44H26C26 -36 22 -33 19 -33S12 -36 12 -44Z"/></g>
+<g class="drift b"><ellipse cx="420" cy="744" rx="330" ry="34" fill="url(#cl)"/><ellipse cx="150" cy="742" rx="260" ry="30" fill="url(#cl)"/></g>
+</svg>
+<div class="txt">
+<h1 class="brush">大智度论<small>卷第九 · 茶边细读</small></h1>
+<p>佛的光照到十方，怎么自己还会挨饿受冻？天底下是不是只有释迦牟尼一位佛？真有十方诸佛，怎么不来救人？这一卷里有个人一直在问，问得一点也不客气。咱们就跟着他，一段一段往下读。</p>
+</div>
+</header>
+<section class="band map" id="map">
+<h2 class="brush">路线图</h2>
+<p class="sub">这部论的写法是先抄一段经，再一问一答地讲。二十七讲分六段走，前三段讲佛坐在师子座上露出来的种种样子，第四段是世界有没有边，第五、第六段是全卷最要紧的一场辩论，十方到底有没有佛。</p>
+<div class="legs"><div class="leg"><h3><span class="brush">一</span>这么大的德，怎么还挨饿</h3><p>经里把佛说得像须弥山，问的人马上搬出九桩狼狈的事来。</p><ol><li><a href="#l1"><i>一</i><span><b>因缘大，果报亦大</b><em>转轮王、天神、圣人也都有光，为什么单说佛的最大？</em></span></a></li><li><a href="#l2"><i>二</i><span><b>九桩难堪的事</b><em>被人诬赖，被石头砸，讨饭讨不着，这也叫威德巍巍？</em></span></a></li><li><a href="#l3"><i>三</i><span><b>两个身子</b><em>受苦的是哪一个佛？不受苦的又是哪一个？</em></span></a></li><li><a href="#l4"><i>四</i><span><b>空着的那只钵</b><em>佛空着钵回来，是替谁空的？</em></span></a></li><li><a href="#l5"><i>五</i><span><b>阿难去讨牛奶</b><em>佛说身上不舒服，要喝牛奶，维摩诘为什么拦着？</em></span></a></li></ol></div><div class="leg"><h3><span class="brush">二</span>佛露出平常的样子</h3><p>放完了光，动完了地，佛反倒把平日的身子拿出来给人看。</p><ol><li><a href="#l6"><i>六</i><span><b>照平常的样子坐着</b><em>神通都显过了，为什么末了要露一个平常身？</em></span></a></li><li><a href="#l7"><i>七</i><span><b>天上也分高低</b><em>同样离了欲，同样生在梵天，怎么还分上中下？</em></span></a></li><li><a href="#l8"><i>八</i><span><b>只说头一个和末一个</b><em>四禅有四层天，经上为什么只点了两层的名？</em></span></a></li><li><a href="#l9"><i>九</i><span><b>几层天，一捧花</b><em>天人住在哪儿，手里捧的什么花？人又从哪儿得来天花？</em></span></a></li></ol></div><div class="leg"><h3><span class="brush">三</span>花散上去以后</h3><p>花变成台，台放出光，光里头两边的人互相看见了。</p><ol><li><a href="#l10"><i>十</i><span><b>一捧花，一座台</b><em>佛自己有神力，为什么偏要用人家散的花来变？</em></span></a></li><li><a href="#l11"><i>十一</i><span><b>佛独为我说法</b><em>佛只有一个，怎么人人都觉得他单在跟我说话？</em></span></a></li><li><a href="#l12"><i>十二</i><span><b>两边的人，互相看见了</b><em>天眼第一的人也只看到两千世界，凡人怎么看得到恒河沙数？</em></span></a></li></ol></div><div class="leg"><h3><span class="brush">四</span>世界有没有边</h3><p>经上说多宝世界“最在边”，问的人又抓住了一个字。</p><ol><li><a href="#l13"><i>十三</i><span><b>有边不对，无边也不对</b><em>世界要是有边，众生就度得完；要是没边，佛就知道不完。怎么办？</em></span></a></li><li><a href="#l14"><i>十四</i><span><b>这个名字是怎么来的</b><em>法宝人人都有，为什么单他叫宝积？</em></span></a></li></ol></div><div class="leg"><h3><span class="brush">五</span>除了释迦牟尼，还有没有别的佛</h3><p>全卷最长的一场辩论，问的人有经文做证，答的人也有。</p><ol><li><a href="#l15"><i>十五</i><span><b>阿难替佛发愁</b><em>一位佛的本事就够大了，还要别的佛做什么？</em></span></a></li><li><a href="#l16"><i>十六</i><span><b>冷的给暖，热的给风</b><em>那么多化佛，都去做了些什么？</em></span></a></li><li><a href="#l17"><i>十七</i><span><b>他搬出了佛的原话</b><em>佛亲口说过世上没有两位佛，这还怎么辩？</em></span></a></li><li><a href="#l18"><i>十八</i><span><b>手指和月亮</b><em>一句经文摆在面前，该怎么读，才不会读死？</em></span></a></li><li><a href="#l19"><i>十九</i><span><b>哪一句可以照字面听</b><em>同样是佛说的话，为什么有的算“了义”，有的算“未了”？</em></span></a></li><li><a href="#l20"><i>二十</i><span><b>一位佛，管多大一片</b><em>“世无二佛”，这个“世”到底有多大？</em></span></a></li><li><a href="#l21"><i>二十一</i><span><b>同住一座城，没有听说过佛</b><em>佛在舍卫城住了二十五年，怎么还有三分之一的人不知道他？</em></span></a></li><li><a href="#l22"><i>二十二</i><span><b>有病的地方，就该有医生</b><em>小乘经里，其实早就说着十方佛了？</em></span></a></li><li><a href="#l23"><i>二十三</i><span><b>那佛为什么不早说</b><em>真有十方佛，佛当初为什么不说明白？信和不信，差在哪里？</em></span></a></li></ol></div><div class="leg"><h3><span class="brush">六</span>有佛，怎么不来</h3><p>问到这里，问的已经不是道理，是一肚子委屈了。</p><ol><li><a href="#l24"><i>二十四</i><span><b>太阳出来了，有人看不见</b><em>众生这么苦，那么多佛菩萨都到哪里去了？</em></span></a></li><li><a href="#l25"><i>二十五</i><span><b>佛看的是时候</b><em>明知道人在受苦，为什么还要等？</em></span></a></li><li><a href="#l26"><i>二十六</i><span><b>来过的那几回</b><em>真有人见过菩萨来吗？</em></span></a></li><li><a href="#l27"><i>二十七</i><span><b>知道，还是要问一声</b><em>本事这么大的菩萨，看见一道光，怎么还要去问佛？</em></span></a></li></ol></div></div>
+</section>
+<nav class="nav" aria-label="各讲"><div class="scroll"><a href="#map">路线图</a><a href="#l1" aria-label="第一讲">一</a><a href="#l2" aria-label="第二讲">二</a><a href="#l3" aria-label="第三讲">三</a><a href="#l4" aria-label="第四讲">四</a><a href="#l5" aria-label="第五讲">五</a><a href="#l6" aria-label="第六讲">六</a><a href="#l7" aria-label="第七讲">七</a><a href="#l8" aria-label="第八讲">八</a><a href="#l9" aria-label="第九讲">九</a><a href="#l10" aria-label="第十讲">十</a><a href="#l11" aria-label="第十一讲">十一</a><a href="#l12" aria-label="第十二讲">十二</a><a href="#l13" aria-label="第十三讲">十三</a><a href="#l14" aria-label="第十四讲">十四</a><a href="#l15" aria-label="第十五讲">十五</a><a href="#l16" aria-label="第十六讲">十六</a><a href="#l17" aria-label="第十七讲">十七</a><a href="#l18" aria-label="第十八讲">十八</a><a href="#l19" aria-label="第十九讲">十九</a><a href="#l20" aria-label="第二十讲">二十</a><a href="#l21" aria-label="第二十一讲">二十一</a><a href="#l22" aria-label="第二十二讲">二十二</a><a href="#l23" aria-label="第二十三讲">二十三</a><a href="#l24" aria-label="第二十四讲">二十四</a><a href="#l25" aria-label="第二十五讲">二十五</a><a href="#l26" aria-label="第二十六讲">二十六</a><a href="#l27" aria-label="第二十七讲">二十七</a><a href="#close">合书</a><a href="#words">随手查</a></div></nav>
+<main>
+<section class="lec" id="open">
+<header><p class="kicker brush">开场</p><h2>读之前，先认认路</h2></header>
+<p>书名先拆开。“大”是摩诃，“智”是般若，“度”是波罗蜜，合起来就是摩诃般若波罗蜜。所以《大智度论》这个书名，意思是“讲《摩诃般若波罗蜜经》的一部论”。题下写着龙树菩萨造，鸠摩罗什在长安译成汉文。</p>
+<p>它的写法很老实，<strong>先抄一段经，再讲这一段</strong>。你往下看，方框里头标着“经”的，是《般若经》的原文；标着“论”的，是龙树的讲解。讲解又多半用一问一答，标着“问曰”“答曰”。</p>
+<p>这个“问曰”是谁在问，得留点心。有时候是刚入门的人，听见一个名字不懂，问一句。有时候是心里不服的人，抓住经里一个字，要把你问倒。到了这一卷的后半，来的是一位很熟小乘经典的先生，他肚子里有经文，一条一条往外搬。龙树不躲，人家问得越狠，他答得越细。<strong>咱们读的时候，不妨先站到问的那一边去</strong>，觉得他问得有理，再看龙树怎么接，这样才听得出滋味。</p>
+<p>“答曰”里头，常常碰到两个字，“复次”，意思是再说、还有一层。一个问题，他肯答上三四遍，每一遍的说法都不一样，有时候前后两条还不大对得上。别急着替他统一。听的人不同，心里卡住的地方不同，他是一把钥匙一把钥匙地试。</p>
+<p>再说咱们现在走到哪儿了。《般若经》开头，佛坐在王舍城的耆阇崛山，马上要讲般若了，可是没有急着开口。他自己铺好座位坐下，入定，放光，毛孔里都含着笑，又放常光，又现舌相，又把大地震动了六回。这一卷打开的时候，这些事刚刚做完，佛坐在师子座上，光还亮着。</p>
+<p>一个字的般若还没有讲。可是问的人已经坐不住了。</p>
+</section>
+<div class="rdiv" id="r1"><span class="brush">第一段　这么大的德，怎么还挨饿</span><p>经里把佛说得像须弥山，问的人马上搬出九桩狼狈的事来。</p></div><section class="lec" id="l1"><header><p class="kicker brush">第一讲</p><h2>因缘大，果报亦大</h2><div class="ask"><p class="q0">佛以何力故于一切众生中其德特尊？</p><p class="q1">转轮王、天神、圣人也都有光，为什么单说佛的最大？</p></div></header>
+<h3><span class="n">一</span>佛坐在那里，光照出去</h3>
+<div class="yuan"><p><b class="jing">经</b>尔时，世尊在师子座上坐，于三千大千世界中，其德特尊，光明色像威德巍巍，遍至十方如恒河沙等诸佛世界。譬如须弥山王光色殊特，众山无能及者。</p></div>
+<div class="bai"><p>这时候，世尊坐在师子座上，在这个三千大千世界里头，他的德最为尊贵，光明、身相、威德都高高大大的，一直照到十方像恒河沙那么多的佛世界。好比须弥山王，光彩颜色就是跟别的山不一样，哪一座山都赶不上。</p></div>
+<p>先把几个词认清楚，往后二十几讲都用得着。</p>
+<p><strong>师子座</strong>。师子就是狮子。有人以为佛真坐在一张雕着狮子的椅子上，龙树在前两卷自己说过，“是号名师子，非实师子也”，这是个称呼，不是真狮子。佛在人里头，好比狮子在野兽里头，走到哪里都没有怕的。所以佛坐的地方，不管是床还是地，都叫师子座。你在草地上坐下来，心里没有怕，那块草地也有一点师子座的意思。</p>
+<p><strong>三千大千世界</strong>。古印度人说世界，是这么往上数的。一个太阳、一个月亮、一座须弥山、四面四块大洲，算一个小世界。一千个小世界，叫小千世界。一千个小千，叫中千世界。一千个中千，叫大千世界。因为一共乘了三回千，所以叫“三千大千世界”，数目是十亿个小世界，不是三千个。</p>
+<p><strong>须弥山王</strong>。每个小世界正当中的那座大山。它高在哪里，第九讲会讲到。这里只取一个意思，它跟别的山不在一个量级上。</p>
+<p><strong>恒河沙</strong>。恒河两岸的沙子又细又多，佛在世的时候常在恒河边上走，说到数不清的东西，随手抓一把沙子就是个比方。“十方”，是东南西北，加上四个斜角，再加上头顶和脚下。“遍至十方如恒河沙等诸佛世界”，光往前后左右、天上地下一齐出去，照到的地方，拿一条恒河的沙子来数，一粒沙算一个佛世界。你看这句话的走法，先说“三千大千世界中，其德特尊”，这是在自己家里；再说“遍至十方”，这就出了家门，到别的佛那里去了。这一卷后半为了“别处到底有没有佛”吵了那么久，头一粒种子，在第一句经文里就撒下了。</p>
+<p>“其德特尊”，特尊就是独一份的尊贵。底下说光明，说色像，说威德，都是从这个“德”字上发出来的。德是里头的，光是外头的。看见光，要往里头问，问它是哪儿来的。下面这个人，就是这么问的。</p>
+<h3><span class="n">二</span>别人也有光，凭什么单说他</h3>
+<div class="yuan"><p><b class="lun">论</b><b class="wen">问曰</b>佛以何力故于一切众生中其德特尊，光明、威德巍巍乃如是耶？</p><p>如转轮圣王、诸天、圣人亦有大力、光明、威德，何以独言佛德特尊？</p></div>
+<div class="bai"><p>有人问：佛是凭着什么力量，能在一切众生里头德最尊贵，光明、威德高大到这个样子？像转轮圣王、天神、得道的圣人，也都有大力量、有光明、有威德，为什么偏偏只说佛的德最尊？</p></div>
+<p>问的人一口气举了三种人。</p>
+<p>转轮圣王，是印度人心里最好的帝王，不靠打仗，凭着德行把四大洲都管了，天下太平。这是世间福报的顶。诸天，是天上的神，身上自带光，活得长，要什么有什么。这是天上福报的顶。圣人，指得了道的阿罗汉、辟支佛，生死的事已经了了。这是修行上的高人。</p>
+<p>你看他问得多公道。他没有说佛不尊贵，他说，<strong>这几样人也有呀，你们怎么不提？</strong>这话搁在今天也常听见。别的宗教也教人行善，别的哲学也讲得很深，为什么你单说佛？这是一句正经话，值得正经答。</p>
+<p>再听听他的口气，“乃如是耶”，竟然到这个地步吗？这四个字里头有惊叹，也有点不信。佛经里头，会问的人总是这样，心里两样东西都有。光有惊叹，跟着拜就完了，什么也问不出来；光有不信，掉头就走，也问不出来。</p>
+<h3><span class="n">三</span>太阳出来，星星就看不见了</h3>
+<div class="yuan"><p><b class="da">答曰</b>此诸贤圣虽有光明、威德，有量有限。譬如众星，日光既出，则没不现。</p><p>佛从无量阿僧祇劫集大功德，一切具足，因缘大故果报亦大；余人无此。</p></div>
+<div class="bai"><p>答：这些贤人圣人，虽然也有光明威德，可都是有数的、有边的。好比满天的星星，太阳一出来，就隐没不见了。佛是从数不清的阿僧祇劫以来，积攒大功德，样样都具足了，因缘大，所以果报也大，别的人没有这个。</p></div>
+<p>他先认账，“虽有光明威德”，人家是有，不抹掉人家。星星是真亮，夜里赶路，全靠它。</p>
+<p>然后说差别，“有量有限”。限在哪里？转轮王的德，管得了四大洲，管不了生死。天神的福，享完了还要掉下来。阿罗汉自己的事办妥了，别人的事，他能帮的有限。每一位都有一条边，走到那条边上，光就照不过去了。</p>
+<p>“日光既出，则没不现。”没，是隐没。白天你抬头，星星其实都还挂在原来的地方，一颗没有少，只是看不出来了。太阳没有去灭星星，也没有跟谁比，它只是出来了。</p>
+<p>接着他给了理由，八个字，<strong>“因缘大故果报亦大”</strong>，这一讲就挂在这八个字上。阿僧祇，意思是数不过来；劫，是极长的时间。佛的光大，是因为他攒得久，攒得全。“一切具足”这四个字也要紧。有的人专修禅定，有的人专讲布施，一样修得很高，别的就短一截。佛是样样都修满了，所以没有哪一面是暗的。</p>
+<h3><span class="n">四</span>他是怎么攒起来的</h3>
+<div class="yuan"><p>复次，佛世世修诸苦行，无量无数头、目、髓、脑常施众生，岂唯国、财、妻、子而已！</p><p>一切种种戒、种种忍、种种精进、种种禅定，及无比清净不可坏不可尽智慧，世世修行，已具足满。此果力故，得不可称量殊特威神，以是故言“因缘大故果报亦大”。</p></div>
+<div class="bai"><p>再说，佛一辈子又一辈子地修种种苦行，数不清多少回，把自己的头、眼睛、骨髓、脑子拿出来给众生，哪里只是国土、钱财、妻子、儿女！种种的戒、种种的忍、种种的精进、种种的禅定，还有那没有东西比得上的、清净的、坏不掉也用不尽的智慧，一世一世地修，都已经修满了。凭着这个果的力量，得到说不出有多大的威神，所以说“因缘大，果报也大”。</p></div>
+<p>“复次”来了，还有一层。上一段说攒，这一段把账本翻开给你看，攒的是哪几样。你数一数，施、戒、忍、精进、禅定、智慧，正好六样，就是<strong>六波罗蜜</strong>，也叫六度。整部《大智度论》讲的就是这六样，尤其是末一样，所以龙树在这里先点一回名。</p>
+<p>第一样是布施，他说得最重。国土、钱财、妻子、儿女，这些是身外的人和物。头、目、髓、脑，是身上的。人把钱拿出去，疼一下；要把自己身上的东西拿出去，就连“我”都动了。</p>
+<p>今天的人读到这里，心里多半会别扭，妻子儿女怎么能拿去送人呢？这是古印度本生故事的讲法，那时候的人把妻儿也算在一个男人最舍不得的东西里头。龙树把它们排在一起，是照着“舍不得”的深浅一层一层往里数，数到最里头，剩下的就是这条命。你读的时候，<strong>看他要说的是哪一头，别去学那件事</strong>。咱们没有谁来要眼睛，倒是天天有人来要点时间，要点耐心，要你认个错。你试试看，有时候认错比割肉还疼。</p>
+<p>然后是戒、忍、精进、禅定，每一样前头都加了“种种”。种种，就是不止一样。忍，有人骂你时的忍，有挨饿受冻的忍，还有人家夸你、捧你，你站得住的那种忍。</p>
+<p>戒也不止一种。有怕受罚才守的戒，有要面子才守的戒，有想升天才守的戒；守到后来，心里压根不想害谁，那时候没有人看着，它也不破。精进也不止一种，有一鼓作气的，三天热闹过后就凉了；有一种看不出来的，像水磨石头，今天看一眼，明年再看一眼，才知道它一直在动。禅定更是，坐在静屋子里的定是一种，走在菜市场里心不乱，又是一种。龙树一个一个说“种种”，意思是<strong>每一种他都走过，没有哪一种是跳过去的</strong>。所以后来碰见什么样的人，在哪一步上卡住了，他都认得那个地方。</p>
+<p>到了智慧，他换了词，不说种种，说“无比、清净、不可坏、不可尽”。前五样都是做出来的，做出来的东西，会有用完的时候。布施，国库总有空的一天；禅定，出了定，那份静就散了。只有看清楚事情本来面目的那个智慧，看清了就是看清了，拿不走，也用不完。有它在里头，前头五样才不会漏。</p>
+<p>“世世修行，已具足满。”这一句读着平平常常，里头是多长的一条路。所以佛身上的光，你要把它当成一个结果来看。它跟你家里那棵老树的荫凉是一回事，今天坐在底下乘凉，这片荫是几十年的雨水和日头攒出来的。</p>
+<h3><span class="n">五</span>跟咱们有什么关系</h3>
+<p>读经读到放光，有人会觉得，这是神话，跟我没关系；也有人一听就磕头，觉得佛天生就是这样的，我是凡夫，更没关系。两种人都从这一段旁边走过去了。</p>
+<p>龙树说的是，<strong>这个光有来历，来历是一件一件做出来的事</strong>。既然是做出来的，那条路就开着。他没有说你明天就能放光，他只告诉你，光是从哪一头开始攒的。</p>
+<p>反过来，也别拿自己今天的一点亮去跟人比。念了三年佛，坐了五年禅，心里静一点了，觉得比旁边的人强。这点亮是真的，星星也是真的亮。你先记着，后头还有太阳。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“则没不现”，别听成佛一出来，别人都不算数了。星星没有灭，是显不出来。龙树对转轮王、天神、圣人，说的都是“虽有光明威德”。</p><p>“因缘大故果报亦大”，也别听成做一件大事就换一份大报。他说的大，是久、是全，是“世世”和“具足”。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>师子座是个称呼，佛坐下来没有怕，床和地都是师子座。</li><li>三千大千世界，是乘了三回一千，十亿个小世界。</li><li>别人的德有量有限，好比星星；佛的德样样修满，好比太阳。</li><li>光是果，因是六样：施、戒、忍、精进、禅定、智慧。</li></ul></div>
+<p class="q">停一下，想一想：你身上有没有哪一点亮，是自己一天一天攒出来的？它攒了多久？</p>
+</section><section class="lec" id="l2"><header><p class="kicker brush">第二讲</p><h2>九桩难堪的事</h2><div class="ask"><p class="q0">若佛神力无量，何以故受九罪报？</p><p class="q1">被人诬赖，被石头砸，讨饭讨不着，这也叫威德巍巍？</p></div></header>
+<h3><span class="n">一</span>刚夸完，就有人来翻旧账</h3>
+<div class="yuan"><p><b class="wen">问曰</b>若佛神力无量，威德巍巍，不可称说，何以故受九罪报？</p></div>
+<div class="bai"><p>又有人问：佛的神力要是没有边，威德高大得说不出来，那为什么还受了九种罪报？</p></div>
+<p>上一讲把佛比作太阳，话音还没有落，问的人就站起来了。“若”字起头，<strong>你要是说得不错，那么请你解释解释下面这几件事</strong>。</p>
+<p>“罪报”，就是从前做了不好的事，今天来还。照佛教自己的规矩，好事有好报，坏事有坏报。佛的功德既然“一切具足”，他身上怎么还会出坏事呢？要么是神力没有你们说的那么大，要么是罪没有还干净。这一问，两头都堵住了。</p>
+<p>他不是空口说。底下一口气数了九件，件件有名有姓。咱们一件一件过，因为往后几讲的答话，都是冲着这几件去的。</p>
+<h3><span class="n">二</span>被人诬赖的两件</h3>
+<div class="yuan"><p>一者，梵志女孙陀利谤，五百阿罗汉亦被谤；</p><p>二者，旃遮婆罗门女系木盂作腹谤佛；</p></div>
+<div class="bai"><p>第一件，外道女子孙陀利诬赖佛，五百位阿罗汉也跟着一起被诬赖。第二件，婆罗门女子旃遮，在肚子上绑了一只木盆，装成怀孕的样子来诬赖佛。</p></div>
+<p>梵志，是在婆罗门一路里出家修行的人。孙陀利是他们那边的一个女子。经里说，外道看见人都去供养佛，自己这边冷落了，就让孙陀利常常往佛住的祇园跑，让满城的人都看见。过些日子，他们把她害了，埋在祇园里头，再去报官，说是佛的弟子干的。五百位阿罗汉走到街上，人人指着骂。</p>
+<p>第二件更当面。佛正在给大众讲法，旃遮挺着肚子走进来，指着佛说，你光会给别人讲道理，自己家里的事怎么不管？我就要生了。玄奘后来到舍卫城，还有人把当年的地方指给他看。他记下来的说法是，天帝释变成一只白老鼠，把绳子咬断了，木盂掉在地上，咣当一声，大家都听见了。</p>
+<div class="box"><b>佛当时是什么样子</b><p>这部论的第二十六卷又提过这两件事，说旃遮带着木盂来谤佛的时候，“佛无惭色；事情既露，佛无悦色”。人家诬赖他，他脸上没有难堪；事情弄清楚了，他脸上也没有得意。下几讲讲到佛受不受苦，这两句可以先放在心里。</p></div>
+<p>这两件事的难堪，跟疼不一样。身上挨一下，忍过去就好了；清白的人叫人泼一身脏水，你解释是错，不解释也是错。佛也碰上过。</p>
+<p>还有一层。这两件事，挑的都是最难说清楚的罪名。你说你没有偷东西，可以翻口袋；说你跟一个女人不干净，你翻什么给人看呢？外道的人想得很准，要毁掉一个修行人，不用驳他的道理，往他名声上泼一盆水就够了。再看连累的人，五百位阿罗汉，个个是断了烦恼的，走在街上让人指着脊梁骨骂。自己受气是一回事，看着跟随自己的人一起受气，是另外一回事。</p>
+<h3><span class="n">三</span>身上挨的几下</h3>
+<div class="yuan"><p>三者，提婆达推山压佛，伤足大指；</p><p>四者，迸木刺脚；</p><p>五者，毗楼璃王兴兵杀诸释子，佛时头痛；</p></div>
+<div class="bai"><p>第三件，提婆达多从山上推石头压佛，砸伤了脚上的大拇指。第四件，迸起来的木刺扎了脚。第五件，毗楼璃王起兵，杀了许多释迦族的人，佛那时候头痛。</p></div>
+<p>提婆达就是提婆达多，佛的堂弟，也是佛的弟子，后来想自己当头，就起了杀心。佛在耆阇崛山，也就是灵鹫山下头走，他从山上往下推石头。法显到王舍城的时候，说那块石头还在。</p>
+<p>迸木刺脚，走路叫一根木刺扎了。这一件最小，谁没有扎过刺呢。可是搁在“威德巍巍”旁边一看，偏偏是这种小事最说不过去。</p>
+<p>毗楼璃王，也写作琉璃王，是舍卫国波斯匿王的儿子，跟释迦族有旧怨。他当了王，带兵去灭了迦毗罗卫，那是佛的老家。佛拦过他，没有拦住。族人一个一个死了，那一天，佛头痛。</p>
+<p>读到这一件，不妨停一停。论里只说“兴兵杀诸释子，佛时头痛”，没有说佛哭，没有说佛怒，就说头痛。</p>
+<h3><span class="n">四</span>吃不上饭的几件</h3>
+<div class="yuan"><p>六者，受阿耆达多婆罗门请而食马麦；</p><p>七者，冷风动故脊痛；</p><p>八者，六年苦行；</p><p>九者，入婆罗门聚落，乞食不得，空钵而还。</p></div>
+<div class="bai"><p>第六件，受了婆罗门阿耆达多的邀请，结果吃的是喂马的麦子。第七件，受了冷风，脊背痛。第八件，六年苦行。第九件，进婆罗门的村子讨饭，没有讨着，空着钵回来。</p></div>
+<p>阿耆达多请佛和五百比丘到他那里去过夏天的安居，三个月，说好了他来供养。人到了，他自己忘了，关起门来不见客。那年又碰上荒年，讨不到饭，有个贩马的人把喂马的麦子匀了一些出来，佛和比丘就吃了三个月马料。</p>
+<p>脊背痛，是上了年纪的人都懂的。经里好几处写着，佛讲着讲着，对舍利弗说，我背痛，要躺一会儿，你接着给大家讲。</p>
+<p>六年苦行这一件，摆在这里有点特别。别的几件，都是外头来的，这一件是他自己找的。他那时候相信，把身体折磨到头，心就自由了，那时候好些修行的人都这么信。六年下来，路走错了。问的人把它也算成“罪报”，意思是说，<strong>佛要是一开始就什么都知道，怎么会白白走六年弯路？</strong>这一问也不冤枉人。</p>
+<p>六年苦行，是成佛以前的事。一天只吃一点点，瘦得皮包着骨头，后来他自己说这条路不通，才起来洗了澡，喝了奶粥，走到菩提树下去。</p>
+<p>末了一件，空着钵回来。佛一辈子讨饭，那天走遍了一个村子，没有一家给。这一件看着最轻，龙树后面专门拿它来说话，你先记着。</p>
+<h3><span class="n">五</span>还有些更小的</h3>
+<div class="yuan"><p>复有冬至前后八夜，寒风破竹，索三衣御寒。又复患热，阿难在后扇佛。如是等世界小事，佛皆受之。</p></div>
+<div class="bai"><p>还有，冬至前后那八个夜里，冷风把竹子都冻裂了，佛要了三件衣来挡寒。又有时候热得难受，阿难站在后头给佛打扇。像这样世间的小事，佛都受着。</p></div>
+<p>九件说完，他意犹未尽，又添了两件，一件冷，一件热。</p>
+<p>你把这九件归一归，刚好是三类。被人冤枉，伤的是名声；石头、木刺、头痛、背痛，伤的是身子；吃马麦、空着钵，是没有饭吃。人活在世上，怕的不就是这三样吗？名声，身体，饭碗。问的人不见得有意这么排，可是九件事摆出来，咱们自己这一辈子提心吊胆的东西，差不多齐了。所以这一篇账，看着是在翻佛的旧账，读着读着，翻到自己头上来了。</p>
+<p>出家人的三件衣，来历就在这里。冬至前后最冷的八个夜晚，竹子都冻裂了。佛夜里先披一件，到了后半夜不够，再加一件，天快亮的时候又加一件，三件能过去了，就定下来，比丘有三衣就够。你看，<strong>这条规矩是佛自己冻过一夜，才定得下来的</strong>。</p>
+<p>“世界小事”，这四个字说得好。冷了要加衣，热了要人扇，跟街上哪个老人家有两样？</p>
+<h3><span class="n">六</span>他到底问的是什么</h3>
+<div class="yuan"><p>若佛神力无量，三千大千世界乃至东方恒河沙等诸佛世界，南、西、北方、四维、上下，光明色像威德巍巍，何以故受诸罪报？</p></div>
+<div class="bai"><p>要是佛的神力没有边，在三千大千世界，一直到东方恒河沙那么多的佛世界，南方、西方、北方、四个斜角、上面下面，光明、身相、威德都那么高大，那为什么还要受这些罪报？</p></div>
+<p>他把开头那句话又说了一遍，说得更满，把十个方向都数上了。四维，是东南、西南、东北、西北四个角。一头是十方世界都装不下的光，一头是脚上的一根木刺，<strong>他把这两样并排摆在你面前，看你怎么说</strong>。</p>
+<p>这个问题不是他一个人的。读佛经的人，早晚都要碰上。你读《阿含经》，里头的佛会累，会病，会讨不到饭，临终那几天一路走一路歇。你读《般若经》《华严经》，佛的身子充满虚空，一个毛孔里头坐着无数的佛。这两个佛，是同一个人吗？</p>
+<p>这部论的第一卷，其实已经替他说出过这句心里话：</p>
+<div class="yuan bi"><p>复次，有人念言：佛与人同，亦有生死，实受饥渴、寒热、老病苦。</p><span class="src">《大智度论》卷一</span></div>
+<p>那里说，佛讲《般若经》，有一个缘故就是要断这种人的疑。所以这个人问的不是闲话，他正好问在这部经开口的地方。</p>
+<p>有人遇到这种问题，心里先慌了，觉得是不敬。龙树一点也不慌，他让他把九件都说完，连打扇子的事也让他说完。<strong>一个能把话听到底的人，才配答话。</strong></p>
+<p>那么现在，换了是你，你怎么答？你可以把书合上想一想。龙树的答话有好几层，下一讲听头两层。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“罪报”两个字，是问的人的说法，先别当成定论。后面龙树要辩的，正是这些事算不算“罪报”。</p><p>也有别的经，像《兴起行经》，是把这些事一件一件讲成佛从前生的旧账的。同一件事，佛教里头本来就有不止一种讲法，下面听的是龙树这一家。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>九件事：两回被诬赖，砸了脚，扎了刺，头痛，吃马麦，背痛，六年苦行，空钵。</li><li>又添两件小事：冷了加衣，热了打扇。</li><li>真正的问题只有一句：身子照遍十方的佛，跟脚上扎刺的佛，是一个还是两个？</li></ul></div>
+<p class="q">停一下，想一想：九件里头，哪一件最让你心里动了一下？为什么是这一件？</p>
+</section><section class="lec" id="l3"><header><p class="kicker brush">第三讲</p><h2>两个身子</h2><div class="ask"><p class="q0">是人岂受罪报，为寒热等所困？</p><p class="q1">受苦的是哪一个佛？不受苦的又是哪一个？</p></div></header>
+<h3><span class="n">一</span>就算只讲人身，他也不至于叫冷热难住</h3>
+<div class="yuan"><p><b class="da">答曰</b>佛在人中生，人父母，受人身力，一指节力胜千万亿那由他白象力，神通力无量无数、不可思议。</p></div>
+<div class="bai"><p>答：佛生在人里头，有人的父母，受的是人的身子、人的力气。可是他一节手指的力，就胜过千万亿那由他头白象的力；他的神通力，更是没有数、没有边，想不出来。</p></div>
+<p>龙树先不讲玄的，先顺着问的人说。你说佛有人的身子，对，“人父母，受人身力”，他认了。父亲是净饭王，母亲是摩耶夫人，一样是十月怀胎生下来的。</p>
+<p>可就算只看这个人身，也不是平常的人身。那由他，是极大的一个数。白象是印度人见过的力气最大的兽。一节手指头，就抵得过那么多白象。这种数目字，你不用去算，<strong>它是说这股力气跟寻常力气已经不能放在一起称了</strong>。</p>
+<p>他这么答，是在给问的人看，你的问题里头有一处接不上。你一手拿着一节手指胜过那么多白象的力气，一手拿着“叫一阵冷风吹得背疼”，这两样怎么会在同一个身子上？接不上，就说明后头那一样，你恐怕看得不对。</p>
+<h3><span class="n">二</span>当初就是为了这个出家的</h3>
+<div class="yuan"><p>是净饭王子，厌老、病、死苦，出家得佛道——是人岂受罪报，为寒热等所困！如佛神力不可思议，不可思议法中，何有寒热诸患？</p></div>
+<div class="bai"><p>这位净饭王的太子，厌离老、病、死的苦，出家去，得了佛道。这样的人，难道还会受罪报，还会给寒冷炎热这些困住吗！佛的神力不可思议，在不可思议的法里头，哪里来的寒热这些毛病？</p></div>
+<p>这一层更近人情。你想想他当初为什么出家。太子出城，看见老人，看见病人，看见死人，回到宫里睡不着，半夜骑马走了。他一辈子要解决的，就是这个老病死。后来他解决了，才叫成佛。</p>
+<p>现在你说，这个人成了佛以后，又让老病死给难住了。那他这个佛，成的是什么呢？一个人为了治腿疼，学了几十年医，成了天下第一的大夫，你说他腿还疼得走不了路，那不是笑话他，那是说他根本没有学成。</p>
+<p>话里头有一个字要看仔细，<strong>“困”</strong>。“为寒热等所困”，困，是围在里头出不来。冷，会冷；热，会热；龙树问的是，他会不会困在里头？第二讲插过一句，这部论第二十六卷还列了一长串佛遇上的好事坏事，说到吃马麦，说到空钵：</p>
+<div class="yuan bi"><p>毗兰若国食马麦，不以为恶。诸大国王供奉上馔，不以为得；入萨罗聚落，空钵而出，不以为失。</p><span class="src">《大智度论》卷二十六</span></div>
+<p>马麦吃了，不觉得坏；国王的好饭吃了，不觉得赚了；空着钵出来，不觉得亏了。你看，事情一样都没有少来，只是没有哪一样把他困住。<strong>咱们平常说的苦，一大半是困，小半才是疼。</strong>外头冷是一回事，心里抱怨“怎么偏偏今天这么冷，怎么偏偏是我”，是另一回事。</p>
+<h3><span class="n">三</span>佛有两个身子</h3>
+<div class="yuan"><p>复次，佛有二种身：</p><p>一者，法性身；</p><p>二者，父母生身。</p></div>
+<div class="bai"><p>再说，佛有两种身：一种是法性身，一种是父母生的身。</p></div>
+<p>第二层答话来了，换了一把钥匙。这一把很有名，后来中国的祖师讲法身、报身、化身，根子都连着这里。</p>
+<p>父母生身好懂，净饭王和摩耶夫人生下来的那一个，会走路，会吃饭，八十岁在拘尸那城的两棵娑罗树中间躺下。法性身是什么？往下听。</p>
+<div class="yuan"><p>是法性身满十方虚空，无量无边，色像端正，相好庄严，无量光明，无量音声，听法众亦满虚空。</p><p>（此众亦是法性身，非生死人所得见也。）</p></div>
+<div class="bai"><p>这个法性身，充满十方的虚空，没有数、没有边，身相端正，种种好相庄严，光明没有数，音声也没有数，来听法的大众，也充满虚空。（原来的小注：这些大众，也都是法性身，不是还在生死里头的人看得见的。）</p></div>
+<p>这几句，你要是照着画一幅画，会画出一个大得没有边的巨人，坐在天上，底下围着一圈一圈的人。画出来了，也就画错了。</p>
+<p>“法性”，是一切事情本来的那个样子。水是湿的，火是热的，花开了会谢，来的会去，这个“本来如此”，没有哪一处没有，没有哪一刻停过。佛是把这个看到底、跟它不隔着的人。所以说他的身满虚空，好比说空气满屋子，你不能问它坐在哪一把椅子上。</p>
+<p>那么底下说的“色像端正，相好庄严，无量光明，无量音声”，又怎么讲呢？没有形状，哪里来的端正庄严？你可以这么体会，法性没有形状，可是它不是空空一片什么都不出。春天它就是花的颜色，山里它就是水的声音，到了一位菩萨的心里，它就是说不尽的道理。凡夫看见花就是花，听见水就是水；看得透的人，看花的时候，看见的是它。苏东坡在庐山上住了一夜，写过一句“溪声便是广长舌”，溪水整夜在那里响，他听着听着，听成了佛在说法。<strong>“无量音声”，差不多就是这么个无量法。</strong></p>
+<p>龙树自己怕人听岔，在这部论快到末尾的时候，把话说得更干净：</p>
+<div class="yuan bi"><p>复次，佛有二种身：一者、法身，二者、色身。法身是真佛，色身为世谛故有。</p><span class="src">《大智度论》卷九十九</span></div>
+<p>底下接着就说，这个法身，就是诸法实相，没有从哪里来，也没有往哪里去。世谛，是世间人说话办事用的那一层道理。黄檗禅师讲得更利索，他说一般人总以为法身在虚空里头，虚空里头装着一个法身，“不知法身即虚空，虚空即法身也”。你把两处搁在一起看，那个大巨人就散了。</p>
+<p>那行小注也有意思。来听法的人，也是法性身，凡夫看不见。我们的眼睛，看的是有边有角的东西，一样没有边的东西摆在眼前，眼睛反倒说，什么也没有呀。</p>
+<h3><span class="n">四</span>一刻也没有歇的那一个</h3>
+<div class="yuan"><p>常出种种身、种种名号、种种生处、种种方便度众生，常度一切，无须臾息时。如是法性身佛，能度十方世界众生。</p></div>
+<div class="bai"><p>它时时现出种种的身，用种种的名字，在种种的地方出生，用种种的方便来度众生，永远在度一切人，没有一会儿歇着的时候。这样的法性身佛，能度十方世界的众生。</p></div>
+<p>须臾，就是一小会儿。这一段一连四个“种种”，<strong>身子不固定，名字不固定，生在哪里不固定，用什么法子也不固定</strong>。</p>
+<p>《法华经》里讲观世音菩萨，也是这个讲法。应该用佛的身子来度的，就现佛的身子，应该用国王的、长者的、小孩子的、女人的身子来度的，就现那样的身子，一口气数了三十几种。底下的人问，观世音菩萨到底长什么样？经里不回答这个。它只管一路数下去，<strong>你是什么样的人，他就长成你能认得的样子。</strong></p>
+<p>那么它来过没有，你怎么认得出来？你盼着的是金光闪闪的那一种，来的却可能是一个替你说了句公道话的生人，一场让你停下来的病，一本别人忘在车站的旧书。当然，不能见着什么都说是佛变的，那就成了糊涂。可是“种种”两个字，至少让你别先把门开成一条窄缝。</p>
+<h3><span class="n">五</span>受苦的是这一个</h3>
+<div class="yuan"><p>受诸罪报者是生身佛，生身佛次第说法如人法。以有二种佛故，受诸罪无咎。</p></div>
+<div class="bai"><p>受那些罪报的，是父母生的那个佛。这个生身的佛，照着人间的规矩，一步一步地说法。因为佛有这两种，所以说佛受那些罪，也就没有过失了。</p></div>
+<p>问的人把“照遍十方的佛”和“脚上扎刺的佛”并排摆出来，说接不上。龙树把它们分开放好，照遍十方的，是法性身；扎刺的，是生身。两句经文，各说各的，谁也没有说谎。</p>
+<p>“次第说法如人法”，这七个字别滑过去。次第，是一步一步来；如人法，是照人的规矩。佛到了人间，就按人间的样子活。要走路，一步走一步；要讲法，从浅讲到深，今天讲不完，明天接着讲；冷了添衣，饿了讨饭。<strong>他要是一伸手就变出饭来，一挥手就不冷了，那么他教人忍冷忍饿，谁还听得进去呢？</strong>你心里会说，你当然不怕，你是佛嘛。</p>
+<p>你回头看看佛这一辈子，真是一步也没有跳。他学过，学错过，改过来；悟了以后，走了好几百里路，去找从前离开他的那五个同伴，头一回开口，人家还不大想理他。后来规矩一条一条地定，出了事才定一条，没有出事，不预先吓唬人。临终那几天，走一程，歇一程，跟阿难说，我口渴。照人的规矩来，就是连这些也都照着来。</p>
+<p>无咎，就是没有毛病。龙树的“无咎”，常常不是说“你错了我对了”，是说，把两边的意思都摆正，这个冲突就没有了。</p>
+<p>有一处要给你提个醒。这一讲里，龙树其实给了两种答法。头一种说，这个人根本不会叫寒热困住；第二种说，有一个生身在那里受。这两种，严格说起来不完全一样。下一讲还有第三种，说连生身受的，也是做给人看的。你别忙着问，到底哪一种是标准答案。开场说过，他是一把钥匙一把钥匙地试。你心里的锁是哪一种，就听哪一层。</p>
+<h3><span class="n">六</span>你也不妨这么看自己</h3>
+<p>佛有两个身子，听着跟咱们没有关系。可是你想，你自己不也是这样吗？</p>
+<p>一个你，会老，会牙疼，会为了一句话睡不着。还有一个，你牙疼的时候，它清清楚楚知道牙在疼，它自己并不疼；你发火的时候，它知道你在发火，它自己没有火。我不是说这就是法性身，那样说就说大了。我是说，<strong>疼跟困，中间是有一道缝的</strong>，佛在那道缝里站得稳稳的，咱们偶尔也能侧着身子挤进去一会儿。</p>
+<p>下回哪里不舒服了，先试着只说“疼”，别接着往下说“怎么又疼了，会不会好不了，都怪那天”。你会发现，光是疼，比你以为的要小。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>听了两个身子，容易想成一真一假，法性身是真的，生身是演戏的木偶。论里没有这么说。没有生身，谁来“次第说法”，咱们今天连一句经也听不到。</p><p>也容易把法性身想成一个看不见的大神。龙树说的是“法性”，是事情本来的样子，不是另外住在哪里的一位。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>头一层：净饭王子就是为了老病死出家的，得了道，还会叫寒热困住吗？</li><li>第二层：佛有法性身，有父母生身。照遍十方的是法性身，脚上扎刺的是生身。</li><li>生身照人间的规矩走，一步一步说法，这样咱们才听得进去。</li><li>疼是一回事，困是另一回事。</li></ul></div>
+<p class="q">停一下，想一想：最近哪一件难受的事里头，疼的那一份是多少，困的那一份又是多少？</p>
+</section><section class="lec" id="l4"><header><p class="kicker brush">第四讲</p><h2>空着的那只钵</h2><div class="ask"><p class="q0">云何方便怜愍未来世？</p><p class="q1">佛空着钵回来，是替谁空的？</p></div></header>
+<h3><span class="n">一</span>好的坏的，那一天都清了</h3>
+<div class="yuan"><p>复次，佛即得道时，一切不善法尽断，一切善法皆成就，云何今实有不善法报可受？但怜愍未来世众生故，现方便受此诸罪。</p></div>
+<div class="bai"><p>再说，佛在得道的那一刻，一切不善的法都断干净了，一切善的法都成就了，怎么现在还真有不善的报应可以受呢？他只是怜悯将来世上的众生，用方便的法子，显出受这些罪的样子来。</p></div>
+<p>第三把钥匙。上一讲说，有一个生身在那里受。这一讲再往前推一步，<strong>连生身也没有什么账要还</strong>。</p>
+<p>道理很直。报应从哪里来？从不善的业来。得道那一刻，不善的法断尽了，根都没有了，叶子从哪里长？所以“云何今实有不善法报可受”，这个“实”字是眼睛，实实在在的罪报，没有。</p>
+<p>没有，那脚上的刺、背上的疼、空着的钵，又是什么？他说，“现方便”。现，是显出来；方便，是为了帮人用的巧法子。为谁？“怜愍未来世众生”。说到底，是给还没有生出来的人准备的。这话怎么讲，底下他拿第九件事，空钵，仔仔细细算了一笔账。</p>
+<p>“一切不善法尽断，一切善法皆成就”，你别看成两句套话。平常一个人，坏毛病改了一样，又冒出来一样，好事做了一件，心里还等着人夸，善和不善是搅在一锅里的。佛得道的那一夜，这一锅清了，坏的断到底，好的圆到边。拿这样的人来说，“他倒霉，是因为他还有旧账”，话就说不通了。</p>
+<h3><span class="n">二</span>拿一顿饭来比一比</h3>
+<div class="yuan"><p>复次，如阿泥卢豆与一辟支佛食故受无量世乐，心念饮食，应意即得；何况佛世世割肉、出髓以施众生，而乞食不得空钵而还？以是事故，知佛方便为度众生故受此诸罪。</p></div>
+<div class="bai"><p>再说，像阿泥卢豆，只供养过一位辟支佛一顿饭，就享了数不清多少世的福，心里想吃什么，应着心意就有。何况佛一世一世割下肉、取出髓来给众生，倒会讨不着饭，空着钵回来？从这件事就知道，佛是用方便法子，为了度众生，才受这些罪。</p></div>
+<p>阿泥卢豆，也译作阿那律，就是佛弟子里天眼第一的那一位，后头第十二讲他还要出来。他前世的事，《中阿含经》里有他自己讲的一篇。那一年大旱，又下早霜，又闹虫，满城的人都没有饭吃。他是个穷人，靠出城拾柴草过日子。早上出城，碰见一位叫无患的辟支佛进城去讨饭；他背着柴草回来，又碰见这位辟支佛空着手出城。他把自己那一份饭端出来。辟支佛说，今年饥荒，分一半给我，你自己留一半，两个人都活得成。他说，我在家里，有锅有灶，什么时候都能弄点吃的，您就全收了吧。</p>
+<p>辟支佛，是没有遇着佛、自己悟道的人，也叫独觉。</p>
+<p>一碗饭，换来“无量世乐”。这笔账怎么算，且不管它，龙树要的是底下这个比法。<strong>一顿饭都有那么大的福，那么割肉出髓、布施了无量世的人，应该连一顿饭也讨不着吗？</strong>照着因果算，绝对算不出这个结果。算不出来，就说明这只空钵另有缘故。</p>
+<p>这叫“以小况大”，小的尚且这样，大的更不用说。龙树很爱用这种讲法，后面还会碰见好几回。</p>
+<p>这个法子，你自己心里乱的时候也用得上。有人冤枉了你一句，你气得吃不下饭，就想一想，比这重十倍的，有人受过，他是怎么过来的。小的跟大的摆在一起，小的那一件，就缩回它原来的大小去了。</p>
+<h3><span class="n">三</span>将来有人会这样说你</h3>
+<div class="yuan"><p>云何方便怜愍未来世？</p><p>五众佛弟子施福薄故，乞种种自活之具不能得。诸白衣言：</p><p>汝衣食不能得，有病不能除，何能得道以益于人？</p></div>
+<div class="bai"><p>怎么个“用方便怜悯将来的人”呢？将来的五众佛弟子，因为从前布施少，福薄，去讨各样过日子的东西，讨不着。在家人就说：“你们连吃的穿的都弄不到，有病也治不好，还说什么得道，还说什么帮别人？”</p></div>
+<p>五众，是出家的五种人，比丘、比丘尼、沙弥、沙弥尼，还有准备受比丘尼戒的式叉摩那。白衣，就是在家人。印度的在家人穿白，出家人穿染过色的衣服，所以这么叫。</p>
+<p>龙树把镜头一下子拉到佛走了以后。一个出家人，穿得破破烂烂，站在人家门口，饭没有讨着，还咳嗽。里头的人隔着门说了这么一句话。</p>
+<p>这话伤人，伤在它听着有理。你自己都这样了，还来度我？你要真有道，怎么会没有饭吃？今天换个说法，咱们也常听见，<strong>你学了这么多年佛，怎么还生病？怎么还这么穷？怎么还离了婚？</strong>问的人未必是坏心，可是被问的人，往往一句话也答不上来，回去自己先疑上了，是呀，我是不是白修了？</p>
+<h3><span class="n">四</span>佛替他把话准备好了</h3>
+<div class="yuan"><p>是五众当答：</p><p>我等虽无活身小事，有行道福德。我等今日众苦，是先身罪报；今之功德，利在将来。</p><p>我等大师佛入婆罗门聚落乞食，尚亦不得，空钵而还；佛亦有诸病，释子毕罪时佛亦头痛，何况我等薄福下人！</p></div>
+<div class="bai"><p>这五众弟子就应当回答：“我们虽然没有养活身子这些小事，可是有修道的福德。我们今天这些苦，是前世的罪报；今天修的功德，好处在将来。我们的老师，佛，进婆罗门村子讨饭，尚且讨不着，空着钵回来；佛也有种种的病，释迦族人还清旧账的时候，佛也头痛，何况我们这些福薄的下等人！”</p></div>
+<p>你看这个答话，分两截。</p>
+<p>前一截是自己认账，不撑场面。“今日众苦，是先身罪报”，苦是我自己的，我不赖别人；“今之功德，利在将来”，我现在做的事，果子还没有熟。吃饭穿衣，他叫作“活身小事”，活身，养活这个身子。小事没有办好，大事没有放下。</p>
+<p>后一截就把佛请出来了。<strong>我老师当年也空着钵走出来过。</strong>那扇门里头的人，听了这一句，还说得出什么呢？佛总是得了道的吧，佛也讨不着饭。可见讨得着讨不着，跟有没有道，不是一回事。</p>
+<p>“释子毕罪时”，毕，是了结，说释迦族的人那一回是把从前的旧业了结了。佛有那么大的神力，也替他们挡不过去，他陪着头痛。</p>
+<p>所以那只空钵，<strong>是替后来的人空的</strong>。两千多年以后，有个病人躺在床上念佛，心里灰灰的，觉得自己修得不好，才落到这一步。忽然想起来，佛也背痛过，佛也对弟子说，我不舒服，你替我讲吧。心里就松开一点了。这点松开，佛在那个年头就给他留下了。</p>
+<p>这不是龙树一个人的说法，律藏里头有一件事，正好对得上。就是吃马麦的那三个月，比丘们饿得面黄肌瘦，神通第一的目连看不过去，跟佛说，我们有神通的，飞到北边的郁单越去，那里的粳米是自己长出来的，取回来大家吃，没有神通的，我用神力接他们去。佛说：</p>
+<div class="yuan bi"><p>止！止！莫作是语。何以故？汝等丈夫得神足可尔，未来世比丘当云何？</p><span class="src">《四分律》卷一</span></div>
+<p>你们有本事的，可以这么办，<strong>将来的比丘怎么办？</strong>你看，不是没有办法，是有办法，不用。他要是破了这个例，后来的出家人碰上荒年，人家就会说，你们老师当年会飞出去取米，你怎么不会？所以那一年，他就跟大家一起，把马麦吃完了。</p>
+<h3><span class="n">五</span>气消了，饭也送来了</h3>
+<div class="yuan"><p>诸白衣闻已，瞋心则息，便以四种供养、供给比丘，身得安隐，坐禅得道。是为方便故，非实受罪。</p></div>
+<div class="bai"><p>在家人听了，心里的火气就消了，便拿四种东西来供养比丘，比丘身子安稳，坐禅得道。所以说这是方便，不是真的受罪。</p></div>
+<p>安隐，就是安稳。四种供养，吃的、穿的、铺盖、汤药，一个修行人过日子要的就这四样。</p>
+<p>事情这么就圆了。在家人本来是一肚子气，“瞋心”，听完气平了，供养了东西，种了福；出家人吃饱了，病好了，能坐下来用功，得了道，再去教别人。一只空钵，把两边的人都接上了。</p>
+<p>龙树的结论是六个字，“方便故，非实受罪”。</p>
+<p>再看这个次序，龙树写得不快不慢，“瞋心则息”，先是气消了；“以四种供养”，手才伸得出来；“身得安隐”，身子先安稳了；“坐禅得道”，末了才是得道。一步也没有跳。有人以为修行人应该不吃不喝，越苦越好，佛自己试过六年，知道不是那么回事。<strong>饭是道的一部分。</strong>给人端一碗饭的那个人，后来谁得了道，他也有一份在里头。</p>
+<h3><span class="n">六</span>那么佛到底疼不疼</h3>
+<p>读到这里，心里或许还有一句话堵着。照这么说，全是做出来的样子，那佛到底疼不疼？要是不疼，这份陪伴不就打了折扣吗？</p>
+<p>龙树在这一段，没有往下说佛疼不疼，他只说不是“实有不善法报”。他否掉的，是“还债”这个说法，债没有了。至于那个身子踩着刺会不会觉得刺，他上一段才说过，生身“如人法”，照人的规矩来。</p>
+<p>有一个分别，你可以记住。<strong>欠了债去挨饿，和债早还清了，自己走到挨饿的人中间去坐下，样子一模一样，里头不一样。</strong>父母陪着发烧的孩子坐了一夜，没有人罚他，他也没有欠谁，他熬红了眼睛，那眼睛是真红。这个“方便”，有这么重的分量在里头，不是随便演一演。</p>
+<p>反过来，也别把这几句话拿去当挡箭牌。有人懒，不做事，家里过不下去，人家说他两句，他就搬出佛也空过钵来。论里那位比丘能说这话，前头有一句垫着，“有行道福德”。他是真在修。</p>
+<div class="box"><b>另一种讲法</b><p>佛教里头也有把九件事讲成佛还旧业的，比如《兴起行经》，一件一件说到前生，末了劝人护好身口意。那是拿因果来警醒人。龙树这里讲佛已经“一切不善法尽断”，话头不同，用心都是为了后来的人。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>得道那天，不善的根断尽了，没有债要还。</li><li>供一顿饭尚且得福，割肉出髓的人反倒讨不到饭，账对不上，可见另有缘故。</li><li>那只空钵，是给后来讨不到饭、治不好病的修行人留的一句话。</li><li>苦是自己的，认下来；功德的果子，在后头。</li></ul></div>
+<p class="q">停一下，想一想：有没有谁对你说过“你都这样了，还修什么”？换到今天，你会怎么答？</p>
+</section><section class="lec" id="l5"><header><p class="kicker brush">第五讲</p><h2>阿难去讨牛奶</h2><div class="ask"><p class="q0">佛为世尊，已过一切诸不善法，当有何疾？</p><p class="q1">佛说身上不舒服，要喝牛奶，维摩诘为什么拦着？</p></div></header>
+<h3><span class="n">一</span>清早，阿难端着钵出门</h3>
+<div class="yuan"><p>如《毗摩罗诘经》中说：</p><p>佛在毗耶离国，是时佛语阿难：“我身中热风气发，当用牛乳。汝持我钵乞牛乳来。”</p><p>阿难持佛钵，晨朝入毗耶离，至一居士门立。</p></div>
+<div class="bai"><p>像《毗摩罗诘经》里说：佛在毗耶离国，那时候佛对阿难说：“我身子里热风发作，要用牛奶。你拿我的钵去，讨些牛奶来。”阿难端着佛的钵，一清早进了毗耶离城，走到一位居士的门前站着。</p></div>
+<p>《毗摩罗诘经》，就是咱们熟悉的《维摩诘经》，毗摩罗诘，是维摩诘的另一种译音。上一讲刚讲完道理，龙树怕你说他自己编的，马上请出一部经来做证。</p>
+<p>“热风气发”，古印度的医生讲，人身上有地水火风四样，哪一样乱了就生病，热风发作，是身子里头燥热。牛奶性凉，拿来压一压。都是极平常的事，老师不舒服，学生去讨点东西来。</p>
+<p>讨饭的规矩，是站在人家门口等着，不喊，不敲。阿难就那么端着钵站着。天刚亮。</p>
+<p>先把这个场面看清楚。一位八方来拜的老师，躺在屋里，嘴唇干着，说想喝口牛奶。一个跟了他多年的学生，天不亮就起来，借着一点亮光走进城去，手里端的不是自己的钵，是老师的钵。人家往里头倒，倒进去的就是给佛的。这么小的一件事，经里记下来，论里又抄一遍，一千多年以后，咱们还在这里说它。</p>
+<h3><span class="n">二</span>站住！你说什么</h3>
+<div class="yuan"><p>是时，毗摩罗诘在是中行，见阿难持钵而立，问阿难：“汝何以晨朝持钵立此？”</p><p>阿难答言：“佛身小疾，当用牛乳，故我到此。”</p><p>毗摩罗诘言：“止！止！阿难！勿谤如来！佛为世尊，已过一切诸不善法，当有何疾？勿使外道闻此粗语，彼当轻佛，便言：‘佛自疾不能救，安能救人？’”</p></div>
+<div class="bai"><p>这时候，毗摩罗诘正好从那里走过，看见阿难端着钵站着，就问：“你怎么大清早端着钵站在这儿？”阿难说：“佛身上有点小病，要用牛奶，所以我到这里来。”毗摩罗诘说：“住口！住口！阿难！不要诬赖如来！佛是世尊，早已越过了一切不善的法，哪里会有什么病？别让外道听见这种粗话，他们会看不起佛，说：‘佛自己的病都治不了，怎么能救别人？’”</p></div>
+<p>阿难老实，问什么答什么，“佛身小疾”。他没有说错一个字，佛确实这么跟他说的。</p>
+<p>毗摩罗诘是个在家居士，学问见识都在大弟子们之上。他一开口就是“止、止”，接着四个字更重，“勿谤如来”。<strong>说老师生病了，怎么就成了诬赖老师呢？</strong></p>
+<p>他的理由，跟上一讲龙树说的是同一条，“已过一切诸不善法”。病是苦报，苦报从不善来，不善都过去了，病从哪里来？</p>
+<p>他还想到了旁边的人。“粗语”，是没有经过细想的话。这话传到外道耳朵里，就成了一个把柄，自己都救不了，还救人？这一句，跟上一讲在家人隔着门说的那一句，是不是一模一样？</p>
+<p>“佛自疾不能救，安能救人”，这句话我们换个地方也常用，做大夫的自己生了病，教孩子的老师自己的孩子不听话，劝人想开的人自己愁得睡不着，旁边总有人冷冷地来一句，你先管好你自己吧。听着像真理。可是你细想，会游水的人也会抽筋，<strong>抽过筋的人，教起别人来，反倒知道该在哪里多说一句</strong>。后面维摩诘自己把话接过来，说的就是这个意思。</p>
+<h3><span class="n">三</span>可是佛明明这么吩咐的</h3>
+<div class="yuan"><p>阿难言：“此非我意，面受佛敕当须牛乳。”</p></div>
+<div class="bai"><p>阿难说：“这不是我自己的意思，是我当面领了佛的吩咐，说要牛奶。”</p></div>
+<p>敕，是上头的吩咐。你想想阿难这时候有多为难。左边是佛亲口交代的，右边是这位大居士说的句句在理。佛说我病了，居士说佛不会病。<strong>信佛的话，还是信佛的道理？</strong></p>
+<p>读经的人，常常就站在阿难这个地方。这一部经这么说，那一部经那么说，都是佛说的，偏偏打架。阿难的好处是，他没有自作聪明去圆，就老老实实说，“此非我意”，我不懂，可是话是佛说的。</p>
+<h3><span class="n">四</span>吩咐是真的，病是方便</h3>
+<div class="yuan"><p>毗摩罗诘言：“此虽佛敕，是为方便，以今五恶之世故，以是像度脱一切。</p><p>若未来世，有诸病比丘当从白衣求诸汤药。白衣言：‘汝自疾不能救，安能救余人？’诸比丘言：‘我等大师犹尚有病，况我等身如草芥能不病耶？’</p><p>以是事故，诸白衣等以诸汤药供给比丘，使得安隐，坐禅行道。</p></div>
+<div class="bai"><p>毗摩罗诘说：“这虽然是佛的吩咐，却是方便。因为现在是五样恶都全了的世道，佛就用这个样子来度脱大家。将来的世上，有生病的比丘，要向在家人讨汤药。在家人说：‘你自己的病都治不了，怎么能救别人？’比丘们就说：‘我们的老师尚且有病，何况我们这身子像草芥一样，能不病吗？’因为有这件事，在家人就拿汤药来供养比丘，让他们身子安稳，好坐禅修道。</p></div>
+<p>五恶之世，也说五浊恶世，是说世道、人心、寿命这些都浑浊了的年头。在这种年头，佛不能只用金光闪闪的样子来。“以是像度脱一切”，像，就是样子，就用这个会生病的样子。</p>
+<p>后面这一段，跟上一讲几乎是同一段话，只把讨饭换成了讨药。上一讲是龙树自己说，这一讲是经里说，两处一对，你就明白龙树那番话是从哪里来的了。</p>
+<p>“我等大师犹尚有病，况我等身如草芥能不病耶？”你试着把这句话在病床上念一遍。它没有说病不苦，也没有说病了是你修得不好，它说的是，连我老师都病过呢。这么一念，病就从一件丢人的事，变成一件大家都经过的事了。旁边端药进来的人，听见你这么说，心里也是一松。“使得安隐，坐禅行道”，药喝下去，人缓过来，坐得住了，接着用功。经里没有让他病着硬撑。</p>
+<p>“身如草芥”，芥，是小草。这四个字说得谦卑，也说得宽心。<strong>草本来就会枯，会叫虫子咬，草生病了，没有哪一棵觉得丢脸。</strong>咱们一生病，常常先觉得丢脸，怎么是我，我平时吃得那么小心。</p>
+<h3><span class="n">五</span>去吧，把奶拿回去</h3>
+<div class="yuan"><p>有外道、仙人能以药草、咒术除他人病，何况如来一切智德，自身有病而不能除？汝且默然，持钵取乳，勿令余人异学得闻知也。”</p><p>以是故，知佛为方便，非实病也。</p></div>
+<div class="bai"><p>外道、仙人都能拿草药、咒语治好别人的病，何况如来有一切智的德，自己身上有病倒治不了？你先别作声，端着钵去拿牛奶吧，别让旁的人、别的学派听见了。”从这里就知道，佛是方便，不是真病。</p></div>
+<p>又是一个“何况”。外道尚且能治别人，何况如来治自己？</p>
+<p>然后是全篇最妙的一句，<strong>“汝且默然，持钵取乳”</strong>。你看他前头拦得那么凶，止、止，勿谤如来，道理讲了一大篇，末了说的是，去拿奶吧。他没有说既然佛没有病，奶就不用拿了，回去吧。</p>
+<p>道理上，佛没有病；事情上，奶还得去讨。这两句话，他一口气说完，一点也不打架。会说头一句的人不少，读了几本书，知道一切是空，病也是空，药也不吃了，饭也不做了。会说第二句的人更多，天天忙着讨奶煮奶，从来不问一声这是怎么回事。<strong>两句都在一个人嘴里，这个人才算把事情看明白了。</strong></p>
+<p>“默然”，也不是怕丢脸叫他瞒着。对着没有听过这些道理的人，你说佛病了，他听成佛不行；你说佛没有病，他听成你们骗人。话没有到能听的人跟前，就先不说，把奶端回去，要紧的事情先办了。</p>
+<div class="box"><b>跟罗什译的《维摩诘经》对一对</b><p>后来罗什自己译出来的《维摩诘经》，这一段更长，里头有一句“诸如来身，即是法身，非思欲身”，正是第三讲说的那个法性身。结尾也不一样。那里维摩诘只说前半截，把阿难说得又惭愧又没有主意，然后空中有个声音说，居士说得对，只是佛出在五浊恶世，“现行斯法，度脱众生。行矣，阿难！取乳勿惭”。</p><p>论里头，是维摩诘自己把两边都说全了。</p></div>
+<h3><span class="n">六</span>维摩诘自己，也生着病</h3>
+<div class="yuan bi"><p>以一切众生病，是故我病；若一切众生病灭，则我病灭。</p><span class="src">维摩诘语，《维摩诘所说经》</span></div>
+<p>有趣的是，同一部《维摩诘经》里，维摩诘自己从头到尾是躺在床上的。文殊菩萨来看他，问他这病是怎么起的。他就答了上面这一句，又打了个比方，好比一位长者只有一个儿子，儿子病了，父母也病；儿子好了，父母也好。</p>
+<p>拿这句话回过头去看佛的那碗牛奶，“方便”两个字就更暖了。它不冷冰冰，不是装病骗人。<strong>你在病里头，我也到病里头来，你就不会以为病是一个被扔掉的地方。</strong></p>
+<h3><span class="n">七</span>九件事，一并收住</h3>
+<div class="yuan"><p>诸罪因缘皆亦如是。</p><p>以是故言“佛其德特尊，光明色像，威德巍巍”。</p></div>
+<div class="bai"><p>其余那些罪报的因缘，也都是这样。所以经上说：“佛的德最为尊贵，光明、身相，威德巍巍。”</p></div>
+<p>他只细讲了空钵和牛奶两件，剩下七件，一句话交代，“皆亦如是”，你自己照着去想。被旃遮诬赖，是给后来受冤枉的人留的；吃马麦，是给后来约好了又被人忘掉的人留的；头痛，是给后来眼看着亲人受难、自己使不上力的人留的。</p>
+<p>这个读法，往后你可以带着走。读到古人难堪的地方，先别急着替他遮，也别急着看笑话，问一句，<strong>他把这一件留给我，是想叫我在哪一天拿出来用？</strong>《四分律》里佛问目连的那句“未来世比丘当云何”，跟维摩诘这句“若未来世，有诸病比丘”，说的是同一个心思。他们眼睛看着面前的一碗马麦、一碗牛奶，心里想的，是还没有出生的人。</p>
+<p>然后他回到经文那一句。绕了一大圈，九件最狼狈的事都看过了，再念一遍“威德巍巍”，这四个字跟第一讲听着不一样了。第一讲听，是山一样高，太阳一样亮。这会儿听，<strong>那个威德里头，有一只空钵，有一碗牛奶，有一双冻了一夜的手。</strong></p>
+<div class="box wai"><b>这里最容易读歪</b><p>“佛没有真病”，听完了别拿去说病人。人家躺在那里，你说病是空的，那是拿维摩诘的话去打阿难。维摩诘说完了，是叫他把奶拿回去的。</p><p>也别反过来说，既然是方便，那就是假的。奶是真奶，喝下去的人是真的好起来。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>维摩诘拦住阿难：佛已过一切不善，哪里来的病？</li><li>阿难说：这是佛亲口吩咐的。</li><li>维摩诘说：吩咐是真，病是方便，是给将来生病的比丘留的。</li><li>末了一句最要紧：别作声，把牛奶拿回去。</li></ul></div>
+<p class="q">停一下，想一想：你手上有没有一件“道理早就明白，事情还得去做”的事？今天做到哪一步了？</p>
+</section><div class="rdiv" id="r2"><span class="brush">第二段　佛露出平常的样子</span><p>放完了光，动完了地，佛反倒把平日的身子拿出来给人看。</p></div><section class="lec" id="l6"><header><p class="kicker brush">第六讲</p><h2>照平常的样子坐着</h2><div class="ask"><p class="q0">佛何以故以常身示此三千大千世界中一切众生？</p><p class="q1">神通都显过了，为什么末了要露一个平常身？</p></div></header>
+<h3><span class="n">一</span>经上换了一句，“以常身”</h3>
+<div class="yuan"><p><b class="jing">经</b>尔时，世尊以常身示此三千大千世界一切众生。</p><p>是时，首陀会天、梵众天、他化自在天、化自乐天、兜率陀天、夜磨天、三十三天、四天王天，及三千大千世界人与非人，以诸天华、天璎珞、天泽香、天末香、天青莲华、赤莲华、白莲华、红莲华、天树叶香，持诣佛所。</p></div>
+<div class="bai"><p>这时候，世尊拿平常的身子，给这三千大千世界的一切众生看。那时候，首陀会天、梵众天、他化自在天、化自乐天、兜率陀天、夜磨天、三十三天、四天王天，还有三千大千世界的人和不是人的众生，拿着天花、天上的璎珞、天上的香油、香粉，天上的青莲花、赤莲花、白莲花、红莲花，还有天上的树叶香，来到佛这里。</p></div>
+<p>前一句经，还在说光明照遍十方，威德像须弥山王。这一句忽然收回来了，“以常身示”。<strong>常身，就是平常的身子</strong>，佛每天走路、坐下、托着钵的那一个。</p>
+<p>后面跟着一长串天的名字，是从上往下排的，最高的首陀会天在头里，最低的四天王天在末尾。非人，是夜叉、龙、鬼神这一类不是人的众生。他们怎么住、为什么叫这个名字，后面三讲会挨个讲。手里拿的花和香，第九讲讲。这一讲只管一件事，为什么是“常身”。</p>
+<p>你留意来的这些人，天上的来了，地上的来了，连“非人”也来了。夜叉、罗刹，听名字就叫人往后退一步，他们也捧着花，挤在人堆里。没有谁在门口查一查，你是什么来路，你配不配。第一讲问的人说，天神也有大力，圣人也有威德；这会儿，那些有大力、有威德的，都下来了，手里捧着花。<strong>他问的那一句，经文自己先替他答了一半。</strong></p>
+<h3><span class="n">二</span>前头已经显过六回了</h3>
+<div class="yuan"><p><b class="lun">论</b><b class="wen">问曰</b>佛何以故以常身示此三千大千世界中一切众生？</p><p><b class="da">答曰</b></p><p>佛欲说摩诃般若波罗蜜，入三昧王三昧，从足下相轮光明上至肉髻光焰大明。譬如劫尽烧时，诸须弥山王随次燃尽。是光明遍满三千大千世界，乃至十方恒河沙等诸佛世界皆悉大明。众生见者毕至阿耨多罗三藐三菩提。是佛欲说般若波罗蜜初神力。</p></div>
+<div class="bai"><p>有人问：佛为什么拿平常的身子，给三千大千世界的一切众生看？答：佛要讲摩诃般若波罗蜜了，先入了三昧王三昧，从脚底下的轮相放光，一直往上，到头顶的肉髻，光焰大亮。好比劫尽的时候大火烧起来，一座座须弥山王挨着个儿烧尽。这光照满三千大千世界，一直到十方恒河沙那么多的佛世界，全都大亮。见到这光的众生，必定都能到达无上正等正觉。这是佛要讲般若以前的头一回神力。</p></div>
+<p>这一问问得很自然。连十方都照亮了，怎么反倒退回来，露一个平常身？</p>
+<p>龙树不直接答，先把前面的事从头数一遍，一共六件。你要是没有读过前两卷，正好在这里补上。</p>
+<p>头一件是放光。三昧，是定，心安住在一处。三昧王三昧，是一切定里头的王，别的定都收在它里面。佛的脚底下有轮子一样的纹路，叫相轮；头顶上有一块隆起，叫肉髻。光从最低的地方亮起来，一节一节往上，亮到最高的地方。他打的比方很吓人，说像世界毁灭时的大火，一座须弥山烧着了，再烧着下一座。</p>
+<p>光从哪里亮起来，也有讲究。先是脚底，人身上最低的地方，天天踩在泥里的那一块；末了才是头顶。你读多了这一类经，会看见佛做事常常是这样，从最低处起头。那个比方也值得想一想，“诸须弥山王随次燃尽”，随次，是一座挨着一座，不是轰的一下全着了。觉悟的光照过来，也是这么一处一处亮过去的，今天亮到脚踝，明天亮到膝盖。你要是觉得自己身上还有大半是黑的，不奇怪，<strong>看看底下，是不是已经亮了一点</strong>。</p>
+<p>“阿耨多罗三藐三菩提”，是无上正等正觉，就是成佛的那个觉悟。毕至，是终究会到。</p>
+<div class="yuan"><p>第二，一切毛孔皆悉微笑。</p><p>第三，放常光明，面各一丈。</p><p>第四，舌相遍覆三千大千世界而笑。</p><p>第五，入师子游戏三昧，三千大千世界六反震动。</p><p>第六，佛坐师子座，现最胜身光明色像，威德巍巍。</p></div>
+<div class="bai"><p>第二，全身的毛孔都在微笑。第三，放出平日的光明，四面各照一丈。第四，舌头伸出来盖满三千大千世界，含着笑。第五，入师子游戏三昧，让三千大千世界震动了六回。第六，坐在师子座上，现出最殊胜的身子，光明身相，威德巍巍。</p></div>
+<p>毛孔微笑，是说他通身上下没有一处不欢喜。常光一丈，是佛平日身上就有的那圈光，前一卷有人问，佛的光既然没有边，怎么平常只有一丈？龙树说，众生福薄，光太大了眼睛受不了。舌相，印度人相信说真话的人舌头又宽又长，佛现这个相，等于说，我底下要讲的话句句是真的。师子游戏三昧，狮子玩耍的时候自在得很，佛在定里头把大地摇一摇，好叫人知道，连脚底下踩着的地，也不是牢靠不动的。第六件，就是咱们第一讲读的那一段。</p>
+<p>六件事，一件比一件热闹。可是般若，还是一个字没有讲。</p>
+<p>第五件的“师子游戏”，名字起得好。小狗小猫玩，是真的在玩；狮子玩的时候，旁边的野兽都屏着气，它自己松松垮垮，爱怎么翻怎么翻，因为它没有什么要防着的。佛在这个定里头，把大地摇了六回，轻松得像翻了个身。咱们用功，用着用着眉头就皱起来了，牙也咬紧了。狮子的样子，可以常常拿来想一想。</p>
+<h3><span class="n">三</span>有人信了，也有人看傻了</h3>
+<div class="yuan"><p>以此神力感动众生，其有信者皆至阿耨多罗三藐三菩提；其中疑者，示常身，便得信解，而各说言：“今所见者是佛真身。”</p></div>
+<div class="bai"><p>用这些神力去打动众生，那些信了的，都会到达无上正等正觉；里头还有疑心的，就给他们看平常的身子，他们便信了，懂了，各人都说：“今天看见的，才是佛的真身。”</p></div>
+<p>答案在这里，<strong>常身是给疑心的人看的</strong>。</p>
+<p>照咱们想，不信的人，该多给他看点神通才对，光再大一点，地再多震几下，不就信了吗？佛的做法正好反过来。你想一想那个疑心的人，他站在人堆里，看见漫天的光，看见舌头盖住了天，别人都跪下去了，他心里说，这是佛吗？我认得的那位，早上还从我家门口走过。会不会是变戏法？</p>
+<p>神通越大，他离得越远。佛就把光收一收，照平常的样子坐在那里。他一看，哦，是他。心就落了地。</p>
+<p><strong>叫人信服的，往往不是本事最大的那一下，是认得出来的那一下。</strong>你想想你信得过的人，是在哪一刻信他的？多半不是他得奖的时候，是有一天看见他蹲在厨房地上，帮人把打碎的碗捡起来。</p>
+<p>所以经文的次序很用心。光、笑、舌相、地动，把人的心摇松了；末了一个平常身，让人安安稳稳坐下来。要讲般若，得坐下来听。</p>
+<h3><span class="n">四</span>远的近的，都看得见</h3>
+<div class="yuan"><p>以佛力故，此三千大千世界中人见佛常身，远近无碍。</p><p>是时，三千大千世界众生皆大欢喜言：“此真是佛身！佛初生时、初成佛时、初转法轮时皆以此身。”如是思惟，此真是佛身。</p></div>
+<div class="bai"><p>因为佛的力量，这三千大千世界里的人看见佛平常的身子，远的近的都没有阻碍。这时候，三千大千世界的众生都非常欢喜，说：“这真是佛的身子！佛刚生下来的时候，刚成佛的时候，头一回转法轮的时候，都是这个身子。”他们这样想着，认定了，这真是佛身。</p></div>
+<p>“远近无碍”，平常的身子，看见的人却不平常地多，站在天边的也看得清楚。所以常身里头，也还是藏着神力的，只是不叫你觉得。</p>
+<p>看见的人一开口，说的是“此真是佛身”。前面那一身金光，他们没有说不真，可是没有人这么喊。到了平常身出来，大家才松一口气，喊出声来。你在外头见过一个人，西装笔挺，站在台上讲话，讲得好极了，你鼓掌；有一天去他家里，他穿着旧毛衣来开门，手上还沾着面粉，你心里忽然就觉得，哦，这才是他。台上那个也是他，可是<strong>你跟他亲近起来，是从毛衣和面粉开始的</strong>。</p>
+<p>大家欢喜的话，说了三个“初”。初生，在蓝毗尼园；初成佛，在菩提树下；初转法轮，在鹿野苑，对着五个人讲四谛。<strong>一个人生下来、悟道、开口教人，用的都是同一个身子。</strong>悟了，身子没有换；当了天下人的老师，身子也没有换。</p>
+<p>“今所见者是佛真身”，这个“真”字要小心。众生是在说，这个是真的他，不是变出来的，这话在这里很对。可是要论到底，第三讲引过卷九十九的话，“法身是真佛，色身为世谛故有”。《金刚经》里更是一句话把门关上：</p>
+<div class="yuan bi"><p class="v">若以色见我，以音声求我，<br>是人行邪道，不能见如来。</p><span class="src">《金刚般若波罗蜜经》</span></div>
+<p>那到底哪一个才算真？两处的话是对两种人说的。对着看花了眼的人，平常身就是真的，好叫他站稳；对着抓住这个身子不放的人，就告诉他，别在身子上找。临济禅师引过一首古人的偈，头两句是“如来举身相，为顺世间情”。佛现出身子，是顺着人的情来的。<strong>你需要看见他，他就给你看见；你看见了，他又叫你别停在那里。</strong></p>
+<div class="box wai"><b>这里最容易读歪</b><p>“疑者示常身”，别读成信的人高、疑的人低。疑的人也“便得信解”，他要的只是一个认得出来的样子。</p><p>也别把六样神力看成白显了。没有前面那一番，平常身也只是平常身，不会“皆大欢喜”。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>六回神力：放光、毛孔微笑、常光一丈、现舌相、地动、现最胜身。</li><li>对看了神通反而起疑的人，佛拿出平常的身子，他就信了。</li><li>初生、成佛、说法，用的是同一个身子。</li></ul></div>
+<p class="q">停一下，想一想：你真正信得过的那个人，你是在他哪一个平常的样子里信他的？</p>
+</section><section class="lec" id="l7"><header><p class="kicker brush">第七讲</p><h2>天上也分高低</h2><div class="ask"><p class="q0">离欲是同，何以故有贵贱异处？</p><p class="q1">同样离了欲，同样生在梵天，怎么还分上中下？</p></div></header>
+<h3><span class="n">一</span>天的名字，从哪儿来</h3>
+<div class="yuan"><p><b class="wen">问曰</b>何以故名为“净居天”、“梵世天”？</p></div>
+<div class="bai"><p>有人问：为什么叫作“净居天”、“梵世天”？</p></div>
+<p>经文里来了一长串天，这会儿的“问曰”换了一个人，像个刚坐下来的学生，听见名字不懂，举手问一句。</p>
+<p>先画一张大图，后面三讲都用得着。佛教说众生住的地方有三层，叫三界。最下面是<strong>欲界</strong>，人、畜生、地狱，还有六层天，都在里头，大家都离不开吃喝男女。往上是<strong>色界</strong>，那里的天人没有这些欲望了，还有身子，有宫殿，靠禅定活着。再往上是无色界，连身子也没有，只剩下很细的心识。</p>
+<p>色界又照着禅定的深浅分四层，初禅天、二禅天、三禅天、四禅天。经文里的“首陀会天”，就是净居天，在四禅的顶上；“梵众天”，在初禅，属于梵世天。</p>
+<h3><span class="n">二</span>净居天，不回来的人住的</h3>
+<div class="yuan"><p><b class="da">答曰</b>第四禅有八种：</p><p>五种是阿那含住处，是名净居；</p><p>三种，凡夫、圣人共住。</p><p>过是八处，有十住菩萨住处，亦名“净居”，号大自在天王。</p></div>
+<div class="bai"><p>答：第四禅有八种地方。五种是阿那含住的，这就叫净居；另外三种，凡夫和圣人一块儿住。过了这八处，还有十住菩萨的住处，也叫“净居”，号称大自在天王。</p></div>
+<p>阿那含，是小乘四个果位里的第三个，意思是<strong>不还</strong>，不再回欲界来了。他的欲已经断干净，这一生完了，就生到净居天去，在那里把剩下的一点点烦恼磨掉，得阿罗汉。净居，干净人住的地方，名字这么来的。</p>
+<p>另外三处，“凡夫、圣人共住”。这一句很老实。有人没有见道，光凭着禅定功夫深，也能生到第四禅。住处一样，风景一样，<strong>一个往后不回来了，一个福享完了还要掉下去</strong>。光看住在哪里，看不出一个人走到了哪里。</p>
+<p>五处净居，各有各的名字，叫无烦、无热、善见、善现、色究竟。你把头四个连起来念一念，没有烦恼，没有燥热，看得清楚，显得明白，<strong>好像在说一个人心里一天比一天干净的样子</strong>。末一个色究竟，是有形有相的世界走到了顶，再往上，就没有形相了。经里的“首陀会天”，是印度话的音，译过来就是净居。他们看着不干世间的事，其实最管世间的事，人间哪里要出佛了，头一个动身的，总是他们。</p>
+<p>再往上，是十住菩萨的住处，也用了净居这个名。同一个名字，里头的人又高了一大截。龙树怕你混，特地说一声。</p>
+<p>大自在天王，印度人拜他拜得很重，说整个天地都是他造的。龙树把这个名字，安在一位十住菩萨身上。你们拜的那位大自在天，在我们这里，是一位快要成佛的菩萨，他做天王，也是在那里度人。没有跟人家抢，也没有骂人家拜错了，把那个名字<strong>接过来，给它换了一个里头</strong>。他常用这个法子，后面几讲还会碰上。</p>
+<h3><span class="n">三</span>梵世天，也分三等</h3>
+<div class="yuan"><p>“梵世天”者，生处有三种：</p><p>一者，梵众天，诸小梵生处；</p><p>二者，梵辅天，贵梵生处；</p><p>三者，大梵天，是名中间禅生处。</p></div>
+<div class="bai"><p>所谓“梵世天”，出生的地方有三种。一种叫梵众天，是小梵天人出生的地方；一种叫梵辅天，是尊贵的梵天人出生的地方；一种叫大梵天，是修“中间禅”的人出生的地方。</p></div>
+<p>梵，是清净、离欲的意思。这三处都在初禅。拿人间的话来说，梵众是百姓，梵辅是大臣，大梵是王。</p>
+<p>印度人为什么把梵天看得那么重？因为佛出世以前，那里修行的人，想的就是有一天能生到梵天去，跟梵天王在一处，觉得到了那里就到头了。龙树平平常常地告诉你，那是初禅，上头还有二禅、三禅、四禅，再上头还有。<strong>好多人一辈子认作终点的地方，走到了一看，是个路口。</strong></p>
+<p>中间禅，是初禅和二禅当中的那一段。初禅里头，心还有一点粗粗的动，叫觉，好比你去够一样东西；又有一点细细的动，叫观，好比手摸着它。到二禅，两样都停了。当中有一站，粗的停了，细的还在，就叫中间禅。大梵天王是修到这一站的。</p>
+<h3><span class="n">四</span>都离了欲，怎么还有高有低</h3>
+<div class="yuan"><p><b class="wen">问曰</b>离欲是同，何以故有贵贱异处？</p></div>
+<div class="bai"><p>有人问：离欲是一样的，为什么还有尊贵和低下、住处的不同？</p></div>
+<p>问得好。既然都把欲放下了，应该人人平等了呀，怎么到了天上，还有百姓，有大臣，有王？</p>
+<div class="yuan"><p><b class="da">答曰</b>初禅三种：下、中、上。</p><p>若修下禅生梵众；</p><p>若修中禅生梵辅；</p><p>若修上禅生大梵。</p></div>
+<div class="bai"><p>答：初禅有三种，下等、中等、上等。修下等的，生到梵众天；修中等的，生到梵辅天；修上等的，生到大梵天。</p></div>
+<p>他答得很干脆，<strong>离欲是同，功夫有深浅</strong>。不是谁封的，也不是谁的出身好，坐到什么份上，就生在什么地方。</p>
+<p>什么叫下、中、上呢？拿打坐来说，偶尔坐进去一回，下了座就散了，明天怎么也找不回来，这是下。常常坐得进去，可是得挑个安静地方，得没有人来吵，这是中。想坐就坐进去，想出来就出来，坐在哪里都一样，这是上。都叫得初禅，一个像做客，一个像租房子，一个是回自己的家。</p>
+<p>这个道理搁在咱们身上很实用。两个人都戒了酒，一个是咬着牙不碰，见了酒瓶子绕着走；一个是坐在酒桌上陪朋友说笑，面前搁着一杯茶，心里没有想起过酒。你问他们，都不喝酒了吧？都不喝了。“离欲是同”。里头差多少，各人自己知道。</p>
+<p>所以“我也放下了”“我也不争了”，这话说得早。放下，有下禅的放下，有上禅的放下。</p>
+<h3><span class="n">五</span>妙眼师不肯停在那里</h3>
+<div class="yuan"><p>慈行亦如是。如妙眼师念言：“我为众人说法皆生梵天中，我今不应与弟子同处，当修上慈。”修上慈故生大梵天中。</p><p>复次，第一清净心故，生大梵天中。</p></div>
+<div class="bai"><p>修慈心也是这样。像妙眼师，他想：“我给众人说法，他们都生到梵天去了，我现在不应该跟弟子们在同一个地方，应当修上等的慈。”因为修了上等的慈，就生到大梵天里。再说，因为头等清净的心，生到大梵天里。</p></div>
+<p>慈，也能分上中下吗？这部论第二十卷讲过慈心是怎么修大的。它说好比钻木取火，先拿软草和干牛粪引着，火势大了，连湿的大木头也烧得动。又说：</p>
+<div class="yuan bi"><p>初生慈愿时，唯及诸亲族、知识；慈心转广，怨亲同等。</p><span class="src">《大智度论》卷二十</span></div>
+<p>刚开始，盼着自己的亲人朋友好，这个不难。慢慢放宽，到不相干的人。末了，<strong>连得罪过你的人，你也盼着他好，跟盼自己孩子好没有两样</strong>。下慈、中慈、上慈，大致就是这么一路宽出去的。</p>
+<p>妙眼师是很古的一位老师，那时候没有佛，他教人修慈心，弟子们个个学成了，都要生到梵天。他一看，“我今不应与弟子同处”。</p>
+<p>这话乍一听，有点像端架子，我是老师，怎么能跟学生住一层？我倒觉得可以换个方向听。学生都走到老师站的地方了，老师要是还站着不动，他拿什么再教人呢？他没有拦着学生往上，也没有把学生往下按，<strong>他自己再往前走一步</strong>。做父母、做师傅的，到了这一天，也就这一条体面的路。</p>
+<p>末了补的一句，“第一清净心故”，是说生到大梵天，说到底也不在名目，在心干净到什么地步。</p>
+<div class="box"><b>他后来生到了哪一层天</b><p>《中阿含》的《七日经》里也有这位老师，译作善眼大师，念头一模一样，“我今宁可更修增上慈”。只是那部经说他生到了晃昱天，也就是二禅的光音天，比大梵天还高一层。经里佛末了说，那位善眼大师，就是从前的我。两处传下来的不完全一样，意思是一个。</p></div>
+<h3><span class="n">六</span>天上的事，何必讲这么细</h3>
+<p>你也许会想，我又不打算生天，记这些名字有什么用。</p>
+<p>有一点用。这些天，在佛教里头，说的是心的样子。欲界是心里有要抓的东西；初禅，是抓的手松开了，心里头一回尝到清静的欢喜；四禅，是连欢喜都放平了。你今天坐在那里，念头歇下来那么一小会儿，虽说离初禅还远，已经朝着那边挪了一挪。龙树把天讲得有上有下，也是告诉你，<strong>松开以后，还有路</strong>。</p>
+<p>还有一点。净居天的旁边，住着凡夫；大梵天这样的地方，也只是初禅。天上的王，照样在三界里头，福尽了照样要走。下回有人说，修行就是为了将来去一个好地方，你心里就有数了，好地方多着呢，问题是去了以后回不回来，醒没有醒。</p>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>三界：欲界、色界、无色界。色界照禅定深浅分四层。</li><li>净居天在四禅，是“不还”的圣人住的；同在四禅，也有凡夫。</li><li>梵世天在初禅，梵众、梵辅、大梵，照功夫深浅分。</li><li>离欲是同，深浅不同。慈心也一样，能宽到得罪过你的人，才算上慈。</li></ul></div>
+<p class="q">停一下，想一想：你心里的“盼着他好”，现在宽到了哪一圈人，在谁那里停住了？</p>
+</section><section class="lec" id="l8"><header><p class="kicker brush">第八讲</p><h2>只说头一个和末一个</h2><div class="ask"><p class="q0">何以故于四禅中但说初、后，不说中间？</p><p class="q1">四禅有四层天，经上为什么只点了两层的名？</p></div></header>
+<h3><span class="n">一</span>四层只点了两层的名</h3>
+<div class="yuan"><p><b class="wen">问曰</b>何以故于四禅中但说初、后，不说中间？</p></div>
+<div class="bai"><p>有人问：四禅当中，为什么只说头一个和末一个，不说中间的？</p></div>
+<p>你回头看经文那一串名字，首陀会天在第四禅，梵众天在初禅，跟着就是他化自在天，已经到欲界了。二禅、三禅的天，一个也没有提。是漏抄了，还是他们没有来？</p>
+<p>这位读得真仔细。读经读到“少了什么”，比读到“写了什么”还难。龙树显然喜欢这一问，一连给了六个答法。咱们一个一个尝，<strong>好几条都能拿到自己打坐的事情上去用</strong>。</p>
+<p>先认一认这四层。佛教讲禅定，从浅到深是这样的：</p>
+<p>这张表你不用背，当成一条路来看就行。前半条路上，每往前走一步，都多出一点好东西来，先是静，后是喜，再后来是乐。走到后半条，就反过来了，每往前走一步，都要放下一样，放下喜，放下乐，末了连“我在享受清静”这一点也放下。<strong>头里是一样一样得着，后来是一样一样还回去。</strong>四禅就是都还清了，手里空空的，心里也没有觉得少了什么。</p>
+<table class="stack"><thead><tr><th>哪一层</th><th>心里是什么光景</th></tr></thead><tbody><tr><td data-l="哪一层">初禅</td><td data-l="心里是什么光景">刚离开欲，又欢喜又舒服，心里还有点粗细的动静</td></tr><tr><td data-l="哪一层">二禅</td><td data-l="心里是什么光景">动静停了，欢喜从定里头涌出来，喜最大</td></tr><tr><td data-l="哪一层">三禅</td><td data-l="心里是什么光景">欢喜退下去，剩下通身的安乐，乐最深</td></tr><tr><td data-l="哪一层">四禅</td><td data-l="心里是什么光景">苦乐都放平了，清清净净，一点波纹也没有</td></tr></tbody></table>
+<h3><span class="n">二</span>头一步难，末一步也难</h3>
+<div class="yuan"><p><b class="da">答曰</b>初门离欲难故，最后微妙难得故；中间易入故不说。</p></div>
+<div class="bai"><p>答：头一道门，离欲很难；最后一层，微妙难得；中间的容易进去，所以不说。</p></div>
+<p>初门，是第一道门。从欲界跨到初禅，要“离欲”。你在欲界里住惯了，眼睛要看好看的，舌头要吃好吃的，手机一响就要去摸，叫你把这一整套放下来，坐在那里什么也不抓，<strong>这是把住了一辈子的房子搬空</strong>，自然难。</p>
+<p>最后难，是因为它太细。到了三禅，那个安乐是世间没有的，谁肯把它放下？非得连这个也放平，才进得了四禅。前头难在粗，后头难在细。</p>
+<p>这部论讲禅定的那一卷里，有两句偈，说的就是三禅这个乐：</p>
+<div class="yuan bi"><p class="v">圣人得能舍，余人舍为难。</p><span class="src">《大智度论》卷十七</span></div>
+<p>圣人得着了，能舍；别的人，要舍它就难了。你舍得下坏东西，不算本事，谁手上沾了脏东西都会甩。舍得下好东西，而且是一辈子头一回尝到的那么好的东西，才见功夫。</p>
+<p>中间反倒顺。门已经进了，路已经熟了，从初禅往二禅、三禅走，有一股力推着你。</p>
+<p>凡是学过一样本事的人都知道，头三个月最想跑，练到末了，差那么一点点，怎么也上不去；中间那几年，倒是一天一天自己就过去了。所以刚开始坐不住，别怪自己，<strong>人家经里都说了，初门难</strong>。</p>
+<h3><span class="n">三</span>说了头尾，中间就在里头</h3>
+<div class="yuan"><p>复次，言“梵世”已摄色界；以第四禅第一妙故别说。</p><p>复次，以人多识梵天、不识余天，是故但说梵天。以净居天常怜愍众生、常劝请佛故。</p></div>
+<div class="bai"><p>再说，提了“梵世”，已经把整个色界收在里面了；因为第四禅最妙，所以另外单说。再说，人们多半认得梵天，不认得别的天，所以只说梵天；说净居天，是因为他们常常怜悯众生，常常劝请佛说法。</p></div>
+<p>第二个答法，是说话的省事。印度人讲“梵世”，常常就指整个离欲的天界，好比说“上了山”，山腰山顶都在里头。第四禅因为最好，再单提一回。</p>
+<p>第三个答法，看的是听的人。梵天在印度，人人知道，是他们拜的大神。二禅天三禅天叫什么名字，街上没有人晓得。你跟人说话，提他认得的，他才听得进去。</p>
+<p>这一条其实很体贴。经是讲给人听的，不是编一本天上的名册。你给老家的亲戚讲你在外头的事，也是挑他听过的地名讲，说到上海他点头，说到一条他没有听过的街，他眼神就飘走了。龙树看经，一向先看一件事，<strong>这句话，是说给谁听的</strong>。这把钥匙，后面第十八、十九、二十讲，开的全是大锁。</p>
+<p>净居天呢，跟佛有老交情。“常劝请佛”，佛传里头，太子要出家，是净居天人变作老人、病人、死人，还有出家人，在路上等着他。佛成道以后觉得法太深，讲了没有人懂，是大梵天王来求他开口的。这两层天，一个推他出门，一个求他讲话。如今要讲般若了，<strong>请客的人，当然要在座</strong>。</p>
+<h3><span class="n">四</span>佛的声音，先到谁那里</h3>
+<div class="yuan"><p>复次，佛说法声至梵天；佛得道时诸天展转唱告乃至净居天。以是故说初、后，不说中间。</p><p>复次，梵天近欲界故应闻；净居天是色界主，是故应闻。譬如守门人识客，客至其主，主则识之。中间无事故不说。</p></div>
+<div class="bai"><p>再说，佛说法的声音，传到梵天；佛得道的时候，诸天一层一层往上喊着报信，一直报到净居天。所以说头和尾，不说中间。再说，梵天挨着欲界，所以应当听见；净居天是色界的主人，所以应当听见。好比看门的人认得客人，客人到了主人跟前，主人也认得他。中间的没有事，所以不说。</p></div>
+<p>“展转唱告”，这四个字念起来都有声音。佛在菩提树下得了道，地上的神先知道，喊一声，四天王天听见了，再喊给三十三天，一层喊给一层，没有多大工夫，最高的天都知道了，<strong>人间有一个人醒了</strong>。</p>
+<p>《杂阿含经》里也记过一回这样的事，是佛在鹿野苑头一回讲法，五个人当中有一位听懂了，地神先高声喊起来，虚空神接着喊，四天王天、三十三天，一层一层传上去，“须臾之间，闻于梵天身”，一会儿的工夫，梵天就听见了。一个人听懂了一句话，天上一层一层都轰动了。咱们自己听懂一句话的时候，屋里往往静悄悄的，谁也不知道。可是照经里的说法，<strong>有人在那里替你报信呢</strong>。</p>
+<p>后头这个比方是居家的。客人来了，头一个见他的是看门的，后来见他的是堂屋里坐着的主人。当中院子里扫地的、厨房里烧火的，也看见有人走过去，可是跟他们没有事，记事的人就不写了。</p>
+<p>“梵天近欲界故应闻，净居天是色界主是故应闻”，一个凭的是离得近，一个凭的是当家。世上的消息，也多半就是传到这两种人那里，挨着门口的，和拿主意的。中间的人不是不要紧，院子还是他们扫的。你要是正好是当中那个，没有人来通报你，也不必不高兴。</p>
+<p>不写，没有说他们不在。</p>
+<h3><span class="n">五</span>喜和乐，会把人留住</h3>
+<div class="yuan"><p>复次，二禅大喜、三禅大乐，喜、乐放逸，是故不说。</p></div>
+<div class="bai"><p>再说，二禅有大欢喜，三禅有大安乐，欢喜、安乐叫人松懈放逸，所以不说。</p></div>
+<p>六条里头，这一条最短，也最扎人。</p>
+<p>“放逸”两个字，佛看得很重。他临终那一天，对弟子们说的末了几句话里，就有一句“当勤精进，早求解脱”，还是怕他们松下来。奇怪的是，二禅三禅的喜乐，明明是用功用出来的，怎么也算放逸呢？因为放逸说的是这颗心<strong>停下来不走了</strong>，它不管你是停在酒桌旁边，还是停在蒲团上面。</p>
+<p>二禅三禅的天人为什么没有被点名？因为他们太舒服了。佛要讲般若，光都照上去了，他们在大喜大乐里头，没有起身。</p>
+<p>你要是坐过一阵子，会碰上这种时候，身子忽然轻了，心里没来由地高兴，或者整个人像泡在温水里，一点也不想出来。这是好境界，不必害怕。可是第二天你再坐下去，心里就惦记着它，昨天那个怎么还不来？来了，你就抱着不放。<strong>功夫就停在那里了，停得很舒服。</strong></p>
+<p>放逸，平常说的是玩乐、偷懒，这里说的比那个细。苦的时候，人会想办法，会去找老师，会翻书；舒服的时候，谁还去找呢。临济禅师骂过这种坐法，话说得很重，“你若取不动清净境为是，你即认他无明为郎主”，把一片清净当成了到家，等于认了糊涂做主人。</p>
+<p>不光是打坐。日子过顺了，身体好，家里也没有事，人最容易把要紧的事往后放。那几年回头看，什么也没有学到。龙树说得客气，“是故不说”，不提了。</p>
+<h3><span class="n">六</span>一句没有写的话，读出六层</h3>
+<p>六个答法，咱们收一收：头尾难，中间易；说了梵世就包了色界，四禅最妙再单说；人认得梵天，净居天是劝请佛的；声音到梵天，报信到净居；一个看门，一个当主人；中间两层叫喜乐留住了。</p>
+<p>有人会嫌他啰嗦，到底是哪一个呀？第四讲说过，他是一把钥匙一把钥匙地试。这里还可以再添一层意思，<strong>一部经，写了什么是经，没有写什么也是经</strong>。你肯在没有字的地方停一停，它就给你六样东西。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“喜、乐放逸”，不是说欢喜不好。没有初禅二禅的那点欢喜，人根本坐不下去。毛病出在抱着它，不肯往前走。</p><p>“中间易入”，是对已经进了初禅的人说的，咱们可别听了觉得二禅容易。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>头一步要放下粗的，末一步要放下细的，两头都难。</li><li>请客的人在座：净居天推他出家，梵天求他说法。</li><li>二禅大喜，三禅大乐，佛的光照上去了，他们没有起身。</li></ul></div>
+<p class="q">停一下，想一想：你这几年里，有没有哪一段是“停得很舒服”的？</p>
+</section><section class="lec" id="l9"><header><p class="kicker brush">第九讲</p><h2>几层天，一捧花</h2><div class="ask"><p class="q0">若诸天供养应持天华，人及非人云何得天华？</p><p class="q1">天人住在哪儿，手里捧的什么花？人又从哪儿得来天花？</p></div></header>
+<h3><span class="n">一</span>从上往下，数到人间头顶</h3>
+<div class="yuan"><p><b class="wen">问曰</b>何以名“他化自在”？</p><p><b class="da">答曰</b>此天夺他所化而自娱乐，故言“他化自在”。</p><p>“化自乐”者，自化五尘而自娱乐故言“化自乐”。</p><p>“兜率”名知足天。</p><p>“夜摩”名善分天。</p><p>第二名“三十三天”。</p><p>最下天是“四天王诸天”。</p></div>
+<div class="bai"><p>有人问：为什么叫“他化自在”？答：这层天，是把别人变化出来的东西夺过来，自己享乐，所以叫“他化自在”。“化自乐”呢，是自己变化出色声香味触来，自己享乐，所以叫“化自乐”。“兜率”的意思是知足。“夜摩”的意思是善分。从下往上第二层，叫“三十三天”。最底下的，是“四天王”那些天。</p></div>
+<p>欲界的六层天，他从顶上往下数。名字一翻译出来，每一层是什么心，就露出来了。</p>
+<p>最高的<strong>他化自在天</strong>，“夺他所化而自娱乐”。五尘，就是色声香味触，眼睛看的、耳朵听的、鼻子闻的、舌头尝的、身子碰的。为什么叫尘？因为它们像灰，落在心上，一层一层的，擦了又来。这层天的人，自己连变都不用变，底下的天人变出好东西来，他拿过来享用。名字听着神气，自在得很，可是你细看这个“夺”字，<strong>他的快活，样样要靠别人做出来</strong>。咱们如今躺在床上，一条一条看人家唱歌、人家做饭、人家出门旅行，也有点他化自在的意思，一晚上过去，自己什么也没有做。经里说，来扰佛成道的魔王，就住在这一层。</p>
+<p>往下一层<strong>化自乐天</strong>，要什么自己变，自己享。</p>
+<p>这两层摆在一起，差别就在一个“自”字、一个“他”字上。喜欢唱歌，自己唱，是化自乐；坐在那里等着别人唱得好，唱得不好就骂，是他化自在。照理说，自己动手的快活更实在，可是天的次序，他化自在反倒在上头，福更大。福大的人不用自己动手，<strong>福越大，离自己的手越远</strong>，也就离“知足”越远了。要不怎么说，魔王住在那里呢。</p>
+<p>再往下<strong>兜率天</strong>，知足。福够大了，心里有个够。弥勒菩萨现在就住在这里，佛下生以前，也住在这里。六层天里头，候补的佛偏偏挑了“知足”这一层住，不在最高那一层，这一处值得想一想。</p>
+<p><strong>夜摩天</strong>，善分，善于分别时节的意思。那里没有太阳月亮，看花开花合来分昼夜。</p>
+<p><strong>三十三天</strong>，也叫忉利天，帝释天当家，中国人拜的玉皇大帝，常有人拿他来对。最底下，就是庙门口站着的四大天王，他们离人最近，管着人间。</p>
+<h3><span class="n">二</span>山有多高，城在哪儿</h3>
+<div class="yuan"><p>须弥山高八万四千由旬，上有三十三天城。</p><p>须弥山边有山，名由揵陀罗，高四万二千由旬。此山有四头，头各有城，四天王各居一城。</p><p>夜摩等诸天，七宝地在虚空中，有风持之令住。</p><p>乃至净居亦复如是。</p></div>
+<div class="bai"><p>须弥山高八万四千由旬，山上有三十三天的城。须弥山旁边有一座山，名叫由揵陀罗，高四万二千由旬。这座山有四个头，每个头上有一座城，四天王各住一座。夜摩天往上的那些天，七宝的地悬在虚空里，有风托着，叫它停住。一直到净居天，都是这样。</p></div>
+<p>由旬，是印度的路程，牛车走一天的路，折成现在大约十几公里。四天王住的山，正好到须弥山的半腰，四万二千，是八万四千的一半。</p>
+<p>所以六层天里头，底下两层是挨着山的，叫地居天；从夜摩往上，脚底下是空的，“有风持之令住”，<strong>一股风托着一整片宝地</strong>。这是古印度人心里的天地，今天拿望远镜去对，对不上，也不必硬对。龙树借它说一件事，天界再高，也是有东西托着才住得住的。托着的那股风要是停了呢？他没有说，你可以自己想。佛教里头，托着一切天人的，是他们从前的业，业尽了，就下来了。</p>
+<h3><span class="n">三</span>哪种花最好</h3>
+<div class="yuan"><p>如是诸天见佛身清净、大光明净，持诸供具水陆诸华——陆地生华须漫提为第一，水中生华青莲华为第一。</p><p>若树生华、若蔓生华，是诸名华种种异色、种种香熏。各持天华来诣佛所。以此诸华色好、多香、柔软、细滑，是故以此为供养具。</p></div>
+<div class="bai"><p>这些天人看见佛的身子清净，大光明也清净，就拿着各样供养的东西，水里的、地上的花都有。地上长的花，须漫提第一；水里长的花，青莲花第一。有树上开的，有藤上开的，这些名花，各有各的颜色，各有各的香。他们各自拿着天花来到佛这里。因为这些花颜色好、香气浓、又柔软、又细滑，所以拿它来供养。</p></div>
+<p>须漫提，是一种茉莉一类的香花，黄白色，很香。青莲花，就是优钵罗花，花瓣细长，经里常拿它来形容佛的眼睛。</p>
+<p>“若树生华，若蔓生华”，树上开的，藤上爬的，“种种异色，种种香熏”，颜色也不一样，香也不一样。龙树写到这里，好像有点舍不得停笔，一样一样数给你看。你把它想成一条很长很长的队，天人们从高处一层一层走下来，每人手里捧着一束，没有两束是一样的。没有人规定今天统一带青莲花。<strong>各人捧各人的，凑到一起才好看。</strong></p>
+<p>他还说了挑花的四条，颜色好，香气多，柔软，细滑。看的、闻的、摸的，都想到了。<strong>供养，是把自己觉得好的拿出来，不是把剩下的拿出来。</strong>你往供桌上摆水果的时候，手在两个苹果中间停了一停，挑了好的那一个，这一停，就是供养了。</p>
+<p>供花这件事，做久了容易变成例行公事，花蔫了就换，换了就走。你试试照着这四条慢慢挑一回，看看颜色，闻一闻，拿手指轻轻碰一下花瓣，软的，滑的。这么挑一遍，也就两三分钟，心已经静下来了，花还没有供上去，<strong>供花的这个人，先香了</strong>。</p>
+<h3><span class="n">四</span>香气逆着风走</h3>
+<div class="yuan"><p>云何为天华？天华芬熏，香气逆风。</p><p>诸天璎珞悬在佛上，天泽香以涂佛地，天末香以散佛上。</p></div>
+<div class="bai"><p>怎么样的才算天花？天花的香，能逆着风送过去。天上的璎珞，悬在佛的上方；天上的香油，拿来涂佛坐的地；天上的香粉，撒在佛的身上。</p></div>
+<p>人间的花，香气是顺着风走的，你站在下风头才闻得到。天花的香，迎着风也过得去。这个记号很好认。</p>
+<p>佛经里还有一样东西，香气也逆风。《法句经》说：</p>
+<div class="yuan bi"><p>奇草芳花，不逆风熏；近道敷开，德人逼香。</p><span class="src">《法句经·华香品》</span></div>
+<p>再好的花草，也不能逆着风香。走在道上的人，有德的人，香气四面都到。逼，是遍满的意思。所以天花远在天上，<strong>逆风的香，人间倒是有的</strong>。有的人你从来没有见过，隔着几千里、隔着几十年，听人说起他做的一件事，心里就暖一下，那就是逆着风过来的。</p>
+<p>泽香，是抹的香油；末香，是撒的香粉；璎珞，是珠玉穿成的串子。</p>
+<h3><span class="n">五</span>为什么没有黄的</h3>
+<div class="yuan"><p>天莲华青、赤、红、白。何以无黄？黄属火，火非水华所宜故。</p><p>天宝莲华琉璃为茎，金刚为台，阎浮那陀金为叶，柔软且香。并天树叶香，持诣佛所。</p></div>
+<div class="bai"><p>天上的莲花有青的、赤的、红的、白的。为什么没有黄的？黄色属火，火跟水里长的花不相宜。天上的宝莲花，琉璃做茎，金刚做花台，阎浮那陀金做花瓣，又柔软又香。连同天上的树叶香，一齐带到佛这里来。</p></div>
+<p>连花的颜色少一种，他也要问一句，答一句。咱们中国人讲五行，黄是土的颜色，印度的配法不同，黄归了火。火和水不对付，所以水里开不出黄莲花。这是古人的说法，听个意思就行，《阿弥陀经》里的极乐世界，莲花就是“青色青光、黄色黄光”，黄的也有。经跟经之间，这种地方不用替它们调停。</p>
+<p>阎浮那陀金，是传说里最好的一种金子，出在阎浮树下的河里，颜色带着一点紫红。宝莲花的瓣是金的，偏偏又“柔软且香”。金子软得像花，花又结实得像金子，人间凑不到一起的两样，在那里凑到了一起。你先记住这朵花，琉璃茎，金刚台，金瓣，<strong>第十五讲佛入了日出三昧，它会从佛的脐中一层一层开出来</strong>。</p>
+<h3><span class="n">六</span>地上的人，哪来的天花</h3>
+<div class="yuan"><p><b class="wen">问曰</b>若诸天供养应持天华，人及非人云何得天华？</p><p><b class="da">答曰</b>佛以神足放大光明，地六种震动。诸天雨种种妙华，满三千大千世界，以供养佛；是人、非人或取此华而以供养。</p></div>
+<div class="bai"><p>有人问：诸天来供养，自然拿着天花，可是人和非人，怎么也有天花呢？答：佛用神通放大光明，大地六种震动，诸天就下起了各种妙花，满三千大千世界，供养佛。这些人和非人，或许是捡了这些花来供养。</p></div>
+<p>经文说人和非人也“以诸天华”，问的人又抓住了。人住在地上，天花哪里来？</p>
+<p>头一个答法很实在，天上下了一场花雨，落了满地，人弯腰捡起来，就捧着去了。你别笑他是捡来的。<strong>咱们手里能拿去供佛的东西，哪一样不是捡来的？</strong>米是地里长的，香是树上来的，一句好话，也是从前别人教给你的。捡起来，不揣进自己口袋，捧着送到该去的地方，这就算数。</p>
+<p>再说，捡花的也不光是人。“是人、非人或取此华”，夜叉鬼神也弯着腰在那里捡。你想想那个样子，平时张牙舞爪的一个鬼，蹲在地上，小心地拿两个指头，捏起一朵落花来，吹了吹灰。我不知道经里别处还有没有比这更叫人心软的场面。他也没有别的可以供，他也想供。</p>
+<div class="yuan"><p>复次，天竺国法，名诸好物皆名天物。是人华、非人华，虽非天上华，以其妙好故名为天华。是故言“人、非人持诸天华”，是则无咎。</p></div>
+<div class="bai"><p>再说，照印度的习惯，凡是好东西都叫“天物”。人的花、非人的花，虽然不是天上的，因为它好，也叫作天花。所以说“人和非人拿着天花”，没有毛病。</p></div>
+<p>第二个答法，松快得很。印度人说话，好的都叫“天”，好吃的叫天食，好听的叫天乐。所以“天花”，也可以就是一朵好花。</p>
+<p>这么一来，这一段就落到你家阳台上了。你种的一盆茉莉，今天早上开了，你剪下一枝来，插在小瓶子里，搁在佛像前面。它是不是天花？照龙树说，是。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>讲须弥山、讲四天王的城，是照当时人所知道的天地来说的。拿它当地理考，会失望；拿它当心的样子看，每一层都认得。</p><p>“黄属火”这样的地方，知道是古人的配法就好，不必信成规矩。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>他化自在，乐靠别人变；化自乐，乐靠自己变；兜率，知足。</li><li>供养挑的是颜色好、香、软、滑，把自己觉得好的拿出来。</li><li>天花的香逆风，有德的人也是这样。</li><li>地上的人捡了花也能供；好东西，本来就叫天物。</li></ul></div>
+<p class="q">停一下，想一想：今天你手边有哪一样东西，照“好物皆名天物”来说，已经是天花了？</p>
+</section><div class="rdiv" id="r3"><span class="brush">第三段　花散上去以后</span><p>花变成台，台放出光，光里头两边的人互相看见了。</p></div><section class="lec" id="l10"><header><p class="kicker brush">第十讲</p><h2>一捧花，一座台</h2><div class="ask"><p class="q0">何以化作此台在虚空中？</p><p class="q1">佛自己有神力，为什么偏要用人家散的花来变？</p></div></header>
+<h3><span class="n">一</span>花为什么往佛身上散</h3>
+<div class="yuan"><p><b class="jing">经</b>是诸天华乃至天树叶香以散佛上。</p><p><b class="lun">论</b><b class="wen">问曰</b>何以以华散佛身上？</p><p><b class="da">答曰</b>恭敬供养故。又佛光照，皆遥见佛，心大欢喜，供养佛故，皆以诸华而散佛上。</p><p>复次，佛于三界第一福田，以是故华散佛上。</p></div>
+<div class="bai"><p>经：把这些天花，一直到天上的树叶香，都散在佛的身上。论：有人问，为什么拿花散在佛身上？答：因为恭敬供养。又因为佛的光照着，大家远远地都看见了佛，心里非常欢喜，要供养佛，就都拿各样的花往佛身上散。再说，佛是三界里头第一等的福田，所以把花散在佛身上。</p></div>
+<p>上一讲花捧在手里，这一讲花离了手。</p>
+<p>龙树给了三层理由。头一层两个字就说完了，“恭敬”。印度人见了敬重的人，就往他身上散花，跟咱们见了长辈鞠一躬、敬一杯茶差不多。</p>
+<p>第二层，看他用的字，“皆遥见佛，心大欢喜”。遥见，是隔着老远看见了。你在火车站等一个好久没有见的人，人群里头忽然认出他来，手自己就举起来了，那时候你没有想过该不该举手。<strong>花是这么散出去的，心里一欢喜，手就松开了。</strong>所以恭敬在前头，欢喜在后头，两样合起来，才叫供养。光有恭敬没有欢喜，花是摆上去的；有了欢喜，花才是散出去的。</p>
+<p>为什么先前没有散，偏偏这会儿散？因为“佛光照”。光照过来以前，他们各自捧着花，站在自己的那一块地方，黑压压的，谁也看不清谁，心里或许还有点拘束。光一照，忽然看见了。看见了，手就动了。所以这一散，不是他们哪里鼓足了劲，<strong>是光先到了他们身上</strong>。咱们有时候忽然想对人好一点，忽然想打个电话给老母亲，也说不清那个念头从哪里来的，不必全记在自己功劳簿上。</p>
+<p>第三层，“三界第一福田”。福田这个词，佛经里到处都是。田，是种东西的地。你撒一把种子在石头上，白撒了；撒在好田里，秋天收一仓。佛教说，布施、恭敬也是下种，看你种在哪一块田里。佛的德最全，所以是第一等的好田。</p>
+<h3><span class="n">二</span>在半空里，化成一座大台</h3>
+<div class="yuan"><p><b class="jing">经</b>所散宝华，于此三千大千世界上，在虚空中化成大台。</p><p><b class="lun">论</b><b class="wen">问曰</b>何以化作此台在虚空中？</p><p><b class="da">答曰</b>所散华少而化为大台，以示众生因少果多。</p></div>
+<div class="bai"><p>经：所散的宝花，在这三千大千世界的上头，在虚空里头，化成了一座大台。论：有人问，为什么在虚空里化出这座台来？答：散出去的花少，化出来的台大，是要让众生看见，因少，果多。</p></div>
+<p>花散上去，没有落下来。它们停在半空里，聚拢来，变成一座大台，盖住整个三千大千世界。</p>
+<p><strong>“因少果多”</strong>，你把这四个字，跟第一讲那八个字并排放着看。第一讲说“因缘大故果报亦大”，佛的光大，是因为他攒了无量劫。这里说因少，果倒多，几朵花，变成盖满世界的台。那么到底要因大才果大，还是因小也能果大？</p>
+<p>两句话说的是两个人。第一讲说的是佛自己，他是那块田，田有多肥，是他一世一世养出来的，一点也取不了巧。这一讲说的是散花的人，他手里就几朵花，可是<strong>种进了一块养了无量劫的田</strong>。种子小，地好，长出来就不得了。你去问种过地的老人家，都懂这个。</p>
+<p>所以“因少果多”，多出来的那一份，不是凭空来的，是佛替你备在那里的。</p>
+<h3><span class="n">三</span>花台怎么不掉下来</h3>
+<div class="yuan"><p><b class="wen">问曰</b>何以故台在虚空中住而不堕落？</p><p><b class="da">答曰</b>佛以神力欲示众生令知佛为福田得报不失，乃至成佛其福不灭。</p></div>
+<div class="bai"><p>有人问：为什么那座台停在虚空里，不掉下来？答：佛用神力，要让众生知道，佛是福田，在这里种下的，得的报不会丢，一直到成佛，这个福都不会灭。</p></div>
+<p>花掉下来，本来天经地义。手一松，它就该落地，落了地，过一晚上就蔫了。人做好事，心里也常这么想，做就做了，过去就过去了，谁还记得呢。</p>
+<p>佛就让它停在半空里给你看。“得报不失”，<strong>没有丢，还在那里</strong>。“乃至成佛其福不灭”，这句话说得远。你今天散的一朵花，要一直跟着你，跟到你成佛的那一天。</p>
+<p>《法华经》里也有一句差不多的，说有人心里乱纷纷的，走进塔庙，念了一声“南无佛”，“皆已成佛道”。听的人都觉得，怎么会呢，一声佛号，心还是乱的。可是你想想你自己，今天坐在这里愿意听这些，是从哪一天开始的？也许是小时候外婆拉着你进过一回庙，你什么也没有懂，就记得香的味道。那朵花没有落地。</p>
+<p>《贤愚经》里还有一盏灯，跟这座不掉下来的台，说的是一回事。舍卫城有个讨饭的女人，叫难陀，看见国王大臣都去供佛，她什么也没有，就去讨了一天，讨着一个钱，拿到油铺去。卖油的说，一个钱能买多少油，你拿去做什么？她照实说了，人家可怜她，多给了一倍。她点了一盏小灯，放在佛前一大片灯里头。天快亮的时候，别的灯都灭了，只剩她这一盏还亮着，灯芯一点也没有短。目连去收灯，拿手扇它，扇不灭，拿衣服扇，还是不灭。佛说，你扇不灭的，就是把四大海的水都浇上去，拿大风来吹，也灭不了，因为：</p>
+<div class="yuan bi"><p>此是广济发大心人所施之物。</p><span class="src">《贤愚经·贫女难陀品》</span></div>
+<p><strong>一个钱的油，跟满城的灯一起点上，留下来的是这一盏。</strong>“得报不失”，就是这么个不失法。</p>
+<h3><span class="n">四</span>为什么非要用他的花</h3>
+<div class="yuan"><p><b class="jing">经</b>是华台边垂诸璎珞，杂色华盖，五色缤纷。是诸华盖、璎珞遍满三千大千世界。</p><p><b class="lun">论</b><b class="wen">问曰</b>若佛自有神力，何以因所散华而变为台？</p><p><b class="da">答曰</b>欲令人心信清净故。是人见所供养变成此台，心大欢喜，因欢喜故得大福德。</p></div>
+<div class="bai"><p>经：这花台的边上，垂着各样的璎珞，还有杂色的花盖，五色缤纷。这些花盖和璎珞，铺满了三千大千世界。论：有人问，佛自己就有神力，为什么要借着人家散的花来变成台？答：是要让人的心生起信，变得清净。这个人看见自己供养的东西变成了这座台，心里非常欢喜，因为欢喜，就得了大福德。</p></div>
+<p>花台的边上又挂出珠串，撑起花伞一样的宝盖，一层一层铺开去，直到把世界铺满。</p>
+<p>这一问，是这一讲里头最好的一问。佛要一座台，手一指就有了，何必等你那几朵花？</p>
+<p>你要是做过主人，请人来家里吃饭，就懂得这一问里头的意思。客人提了一袋橘子来，你说，哎呀，带什么东西。要是转身就搁到墙角去，他坐在那里，手脚都不知道往哪里放。要是当场剥开来，切了一盘子，端上桌，大家一人一瓣，说真甜，他整个晚上的话都多了。<strong>佛收了花，当场就用上了，还用在了最显眼的地方。</strong></p>
+<p>龙树说，因为那是<strong>你的</strong>花。“是人见所供养变成此台”，他抬起头，在满天的宝盖里头，认得出自己手里出去的那一朵。这一下子的高兴，别人给不了他。</p>
+<p>带过孩子的人都见过。你一个人包饺子，十分钟就包完了，偏偏要留几张皮给他捏。他捏得歪歪扭扭，下到锅里，盛出来，他一眼就认出哪几只是他的，满桌的菜，他就吃那几只。你要的哪里是饺子。</p>
+<p>佛要的，也哪里是花。他什么也不缺，缺的是你心里那一声“呀，我也能”。<strong>“因欢喜故得大福德”，福德就长在这一下欢喜里头。</strong>所以帮人的时候，也学一学这个法子，留一手给他自己做。你全替他做了，他得了东西，没有得着欢喜。</p>
+<p>“心信清净”，信字后头跟着清净两个字。人真高兴的时候，心里是干净的，那时候没有算计。</p>
+<h3><span class="n">五</span>世界变成了金色，边界也没有了</h3>
+<div class="yuan"><p><b class="jing">经</b>以是华盖、璎珞严饰故，此三千大千世界皆作金色，及十方如恒河沙等诸佛世界皆亦如是。</p><p><b class="lun">论</b>有人言：转轮圣王四世界主，梵天王千世界主，佛三千大千世界主。是语非实！以是故，佛所变化，乃至十方恒河沙等诸佛世界。</p></div>
+<div class="bai"><p>经：因为有这些花盖、璎珞装点着，这三千大千世界都变成了金色，十方像恒河沙那么多的佛世界，也都是这样。论：有人说，转轮圣王是四大洲的主，梵天王是一千个世界的主，佛是三千大千世界的主。这话不实在！所以佛变化出来的，一直到了十方恒河沙那么多的佛世界。</p></div>
+<p>那几朵花，变成台，台边垂出璎珞、宝盖，把这个世界染成了金色，又一路染到十方去了。</p>
+<p>龙树在这里忽然没有等人问，自己跳出来驳了一句。当时有人给佛排座次，转轮王管四大洲，梵天王管一千个世界，佛呢，往上再排一格，管三千大千世界。听着是尊敬，把佛排在了最高处。</p>
+<p><strong>“是语非实！”</strong>他说得一点也不含糊。毛病在哪里？在那个“主”字，也在那个数字。这么一排，佛就成了一个更大的王，管的地盘大一些罢了，还是有边。</p>
+<p>往深里想，为什么把佛排在最高处，反倒是错的呢？因为一排，就要拿同一把尺子来量，量的是谁管的地方多，谁说了算。转轮王、梵天王，靠的都是这个。佛走的是另外一条路，王位他早就扔了，半夜里骑着马出城，扔的就是这一样。你拿他扔掉的东西去夸他，夸他扔掉的那样东西比谁都多，他听了，大概也只好笑一笑。</p>
+<p>所以经里头，光要照到十方恒河沙，金色也要染到十方恒河沙，都是要把这条边抹掉。你先记住这里抹掉的这条边，到第二十讲，它还要回来，那时候的问题是，<strong>既然没有边，佛到底管多大一片</strong>？</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“因少果多”，听成做买卖就糟了，散一朵花，等着收一座台。龙树说福德是“因欢喜故得”，手里打着算盘的时候，那份欢喜先就没有了。</p><p>“佛为福田”，也不是说花只该散给佛。这部论别处讲布施，父母、病人、穷人都在里头。这里是在讲佛，所以单说佛。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>散花，恭敬是头，欢喜是尾。</li><li>因少果多，是因为田好；田好，是佛养了无量劫。</li><li>花不落地：种下的好处不会丢，一直跟到成佛。</li><li>佛偏要用你的花来变，要的是你那一下欢喜。</li><li>佛不是一个更大的王，他没有地盘。</li></ul></div>
+<p class="q">停一下，想一想：你做过的哪一件小事，后来你在别处忽然认出它来，心里“呀”了一声？</p>
+</section><section class="lec" id="l11"><header><p class="kicker brush">第十一讲</p><h2>佛独为我说法</h2><div class="ask"><p class="q0">今诸众生何以各各见佛在前说法？</p><p class="q1">佛只有一个，怎么人人都觉得他单在跟我说话？</p></div></header>
+<h3><span class="n">一</span>人人心里都冒出同一句话</h3>
+<div class="yuan"><p><b class="jing">经</b>尔时，三千大千世界及十方众生各各自念：“佛独为我说法，不为余人。”</p></div>
+<div class="bai"><p>经：这时候，三千大千世界，还有十方的众生，每一个人心里都想：“佛单单是在给我说法，不是在给别人说。”</p></div>
+<p>你把这个场面想一想。金色的世界里头，坐着、站着、飞着的，数也数不清。没有一个人开口，可是每个人心里，都有同一句悄悄话，<strong>他在跟我说</strong>。</p>
+<p>“各各自念”，各各，是一个一个，谁也没有落下；自念，是自己在心里想，没有说出来。要是说出来了，旁边的人一听，怎么你也是？那就热闹了。</p>
+<p>“三千大千世界及十方众生”，里头有大菩萨，有大阿罗汉，有天王，也有昨天才听说有佛这么一回事的人，有路过进来歇脚的，有抱着孩子的。经文没有分，没有说上等根器的觉得佛在跟他说，别的人就在旁边听听。<strong>越是坐在最后一排的那个人，这句话对他越是要紧。</strong>他本来以为没有他的份。</p>
+<p>“佛独为我说法，不为余人。”这话单拿出来看，是不对的，佛明明在对着所有人说。可是经就这么写着，没有说他们想错了。为什么一句不对的话，经里倒当成好事记下来？往下看。</p>
+<h3><span class="n">二</span>一个身子，怎么分给那么多人</h3>
+<div class="yuan"><p><b class="lun">论</b><b class="wen">问曰</b>佛以一身示三千大千世界及十方，今诸众生何以各各见佛在前说法？</p><p><b class="da">答曰</b>佛有二种神力：</p><p>一者，一处坐说法，令诸众生远处皆见、远处皆闻；</p><p>二者，佛在一处说法，能令一一众生各自见佛在前说法。</p></div>
+<div class="bai"><p>论：有人问，佛是拿一个身子给三千大千世界和十方的人看，现在这些众生，怎么一个一个都看见佛就在自己跟前说法？答：佛有两种神力。一种，佛坐在一个地方说法，叫众生隔着老远都看得见、听得见。第二种，佛在一个地方说法，能叫每一个众生各自看见，佛就在自己面前说。</p></div>
+<p>问的人还是那个脾气，先把数目对清楚，佛是“一身”，看见佛的是“各各”，一怎么变成了多？</p>
+<p>龙树把两种本事分开讲。</p>
+<p>头一种，好比声音很大，光很亮。你坐得远，也听得见，也看得见，可是你知道自己坐得远，前头隔着好多人的后脑勺。上几讲的放光、地动，还有第六讲说的“远近无碍”，都是这一种。</p>
+<p>这部论下一卷里讲过一件事。神通第一的目连，想试一试佛的声音到底传得多远，就一直往远处飞，飞过了无量千万亿个佛世界，才停下来歇一歇，一听，佛的话还是在耳边，跟坐在跟前一样。那个世界的人个子极大，正在吃饭，他就站在人家的钵沿上。那边佛的弟子低头看见了，问他们的佛，这只头上的小虫子是从哪里来的，怎么还穿着出家人的衣服？那边的佛就说，你别看轻他，他是释迦牟尼佛的弟子。又对目连说，你要找佛声音的边，再走无量亿劫，也走不到。</p>
+<p>你当故事听也行。可是你想，那时候佛在恒河边上，对几个人说的一句话，没有喇叭，也没有电线，今天在你耳朵边上，还是清清楚楚的。<strong>这算不算“远处皆闻”？</strong></p>
+<p>第二种不一样，<strong>你压根不觉得远</strong>。你觉得他就在你对面，眼睛看着你，说的那句话，就是冲着你昨天晚上那件事来的。前一种，是把声音送到你耳朵里；后一种，是把话送到你心里。</p>
+<p>一位好老师，也有这两种本事。几百人的教室，最后一排听得清，这是头一种。下课了，三个学生凑到一块儿，一个说，他今天讲的是我；另一个说，怎么是你，那不是在讲我吗？这就有点第二种的意思了。</p>
+<div class="yuan"><p>譬如日出，影现众水。</p></div>
+<div class="bai"><p>好比太阳出来，影子映在各处的水里。</p></div>
+<p>八个字，把两种神力都说明白了。</p>
+<p>太阳只有一个，没有分成一万块。河里有一个太阳，井里有一个太阳，你家门口的脸盆里也有一个太阳，个个是圆的，没有哪一个是半个。脸盆里的那个，跟大江里的那个，一样圆。</p>
+<p>太阳也没有挑。它没有说这盆水干净，我进去；那盆水脏，我不进去。<strong>有水，它就在。</strong></p>
+<p>只是水要是搅着，太阳就碎成一片一片的金点子，看不出圆来。这时候太阳也没有碎，是水在动。等水停了，它自己又圆了。所以听法听不进去的那几天，心里像一锅开水，不用怪佛不跟你说话，也不用怪这部经不好，<strong>先让水停一停</strong>。</p>
+<p>后来永嘉大师《证道歌》里那两句，差不多就是从这个比方里开出来的：</p>
+<div class="yuan bi"><p class="v">一月普现一切水，一切水月一月摄。</p><span class="src">《永嘉证道歌》</span></div>
+<p>一个月亮，映在一切的水里；一切水里的月亮，都收在那一个月亮里头。《华严经》说得更像今天这一讲的场面：</p>
+<div class="yuan bi"><p class="v">佛身充满于法界，普现一切众生前，<br>随缘赴感靡不周，而恒处此菩提座。</p><span class="src">《大方广佛华严经·如来现相品》，八十卷本</span></div>
+<p>随着各人的缘去应他，没有一处不周到，可是佛一直坐在菩提座上，<strong>没有起过身</strong>。</p>
+<h3><span class="n">三</span>各人要的，本来就不一样</h3>
+<div class="yuan"><p>复次，众生不同：有人见佛身遍三千大千世界而得净信，有人各各见佛在前说法，得心清净，信乐欢喜。</p><p>以是故，佛今各各在前而为说法。</p></div>
+<div class="bai"><p>再说，众生各不相同，有的人看见佛的身子遍满三千大千世界，就生起清净的信；有的人要看见佛就在自己面前说法，心才清净，才信，才爱听，才欢喜。因为这样，佛现在就在每一个人的面前，给他说法。</p></div>
+<p>前面说的是太阳，这里说的是水。水跟水不一样。</p>
+<p>有的人要看大的。看见星空、大海、千年的石窟，心里一下子空了，哦，有比我大得多的东西，他就信了。</p>
+<p>有的人看大的没有感觉。天地再大，跟我有什么相干？他要有一个人坐到他对面，叫他一声名字。</p>
+<p>两种人，佛都照顾到了。前面几讲的放光、地动、化台，是给头一种的；这一讲，是给第二种的。<strong>你要哪一样，他给哪一样。</strong>你自己是哪一种，也不妨认一认。有些人读《华严》读得泪流满面，有些人翻两页就困了，回头读《阿含》里佛跟一个种田的说话，读着读着眼睛湿了，都没有错。</p>
+<p>这也是给教人的人提个醒。你自己是被星空打动的，见了人就拉着他看星空，他看了半天，说脖子酸。你就觉得他没有慧根。其实他要的，是你坐下来，问他一句，昨天晚上睡得好不好。“众生不同”，这四个字龙树说得平平淡淡，<strong>好多好心办坏的事，都坏在忘了这四个字上</strong>。</p>
+<p>《维摩诘经》里宝积长者子赞佛，也说到这一层：</p>
+<div class="yuan bi"><p class="v">佛以一音演说法，众生随类各得解，<br>皆谓世尊同其语，斯则神力不共法。</p><span class="src">《维摩诘所说经·佛国品》，罗什译</span></div>
+<p>佛说的是一样的话，各类众生各自听懂，都觉得世尊说的正是我那里的话。</p>
+<h3><span class="n">四</span>“独为我”，好在哪里</h3>
+<p>回到开头那个疑问。明明佛是对大家说的，人人都想成“独为我”，经里为什么当好事来写？</p>
+<p>你想想一般人听课是怎么听的。老师说，人不要太爱面子。底下的人都点头，心里都想，<strong>说得对，说的就是他</strong>。人人都听见了，没有一个人听进去。</p>
+<p>佛在世的时候，那些听了一句话就开悟的人，靠的多半也不是记性好。佛说一句“诸行无常”，旁边坐着一百个人，九十九个想，对，世间是无常的；有一个人忽然想起，自己今天早上看见的那片落叶，想起自己的娘，想起自己的手，汗就下来了。话是同一句话，<strong>他听成了在说他</strong>。</p>
+<p>“佛独为我说法”，正好把这个毛病翻了过来。这句话是说给我的，躲不掉了。读经也是一样，你看见经上写“众生有无量劫罪垢厚重”，要是想着，嗯，众生真可怜，那就白看了。那个众生，是我。</p>
+<p>所以往后你翻开一部经，头一句“如是我闻”，不妨就当成佛坐在你对面，今天就讲给你一个人听的。你今天带着什么来，他就在你什么地方说话。同一段经，三年前读，平平常常；三年后再读，忽然有一句站起来看着你。经一个字没有改，是你这盆水，今天静了一点。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“独为我说”，是说一句也不许推给别人听。要是听成佛偏心，单疼我，不疼你，那就成了抢着说“佛是我一个人的”。经文里头，是人人都这么觉得。</p><p>也别拿着自己脸盆里的那个太阳，去说人家井里的不圆。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>佛有两种神力：远处的人都看得见、听得见；每个人都觉得他就在自己跟前。</li><li>日出，影现众水：太阳没有分开，水里个个是圆的。</li><li>有人要看大的才信，有人要在跟前才信，佛都给。</li><li>“独为我说”，就是一句也不推给别人。</li></ul></div>
+<p class="q">停一下，想一想：最近读到或听到的哪一句话，你心里先想的是“这话该让某某听听”？把它收回来，给自己听一遍。</p>
+</section><section class="lec" id="l12"><header><p class="kicker brush">第十二讲</p><h2>两边的人，互相看见了</h2><div class="ask"><p class="q0">今一切人云何能见东方恒河沙等诸佛世界？</p><p class="q1">天眼第一的人也只看到两千世界，凡人怎么看得到恒河沙数？</p></div></header>
+<h3><span class="n">一</span>又笑了，又放光了</h3>
+<div class="yuan"><p><b class="jing">经</b>尔时，世尊在师子座熙怡而笑，光从口出，遍照三千大千世界。</p><p>以此光故，此间三千大千世界中众生皆见东方恒河沙诸佛及僧，彼间恒河沙等世界中众生亦见此间三千大千世界中释迦牟尼佛及诸大众。南、西、北方、四维、上下亦复如是。</p></div>
+<div class="bai"><p>经：这时候，世尊在师子座上，和和悦悦地笑了，光从口里出来，照遍三千大千世界。因为这道光，这边三千大千世界里的众生，都看见了东方恒河沙那么多的佛，还有那里的僧众；那边恒河沙那么多世界里的众生，也看见了这边三千大千世界里的释迦牟尼佛和大众。南方、西方、北方、四个斜角、上方下方，也都是这样。</p></div>
+<p>熙怡，是和气、舒展的样子。佛没有大笑，就是脸上开了，像看见孩子们都坐好了，要开讲了，心里高兴。</p>
+<p>光这一回是从口里出来的。前面脚底、毛孔、身上、舌头，都放过光了，这一回从嘴里出来，也快轮到开口说话了。</p>
+<p>这道光照到的地方，出了一件前头没有过的事，<strong>两边的人互相看见了</strong>。经文很细心，写了去，又写了来。“此间……众生皆见东方”，咱们这边看见那边；“彼间……众生亦见此间”，那边也看见咱们这边。</p>
+<p>还有一处细的地方。经文说看见的是“诸佛及僧”，不光是佛，还有坐在底下的人。那边的人看过来，看见的也是“释迦牟尼佛及诸大众”。大众，就是你我这样坐在下头的。所以那一会儿，恒河沙数的世界里，有数不清的眼睛，<strong>看见了站在人堆里的你</strong>。你当时可能正在挠头，或者抱着孩子，或者打瞌睡刚醒。</p>
+<h3><span class="n">二</span>前头放过那么多光，这一回为什么</h3>
+<div class="yuan"><p><b class="lun">论</b><b class="wen">问曰</b>佛上已多放光明，今以何故复放斯光？</p><p><b class="da">答曰</b>先放光明，各各有事，如先说。今以彼此众会两未相见故，以光明神力，令彼此世界一切大会两得相见。</p></div>
+<div class="bai"><p>论：有人问，佛前面已经放过好多回光了，现在为什么又放这道光？答：前面放的光，每一回有每一回的用处，前头都说过了。现在是因为那边和这边的法会，两边还没有互相看见，所以用光明的神力，叫这边那边世界里的一切大会，两边都能看见。</p></div>
+<p>“各各有事”，<strong>佛没有白放一回光</strong>。头一回放光，是叫人知道他要讲大法了；地动，是叫人别把世界当成牢靠的；露常身，是给疑心的人看的。这一回，是叫两边见面。</p>
+<p>为什么要见面？你想，般若这么深的道理要开讲了，听的人心里难免嘀咕，天底下就我们这里讲这个吗？一抬头，看见东方恒河沙那么多的佛，每一位前头都坐着一群人，跟咱们一样伸着脖子在听。心里就踏实了，<strong>原来不是我们一家关起门来说的话</strong>。</p>
+<p>龙树在下一卷里，把这一层说破了。他说，两边的菩萨听来听去，发现两位佛讲的道理是一样的，就说：</p>
+<div class="yuan bi"><p>世界虽远，法相不异！</p><span class="src">《大智度论》卷十</span></div>
+<p>隔着恒河沙那么多的世界，没有通过气，讲出来的是同一回事。你在自己的小屋子里，琢磨明白了一点什么，有一天翻开一本一千多年前的书，看见一个从来没有见过面的人，把你那一点明白，原原本本写在那里，那一刻的高兴，就是这个高兴。</p>
+<p>那边的人也一样。他们看见这个世界里头，寿命只有几十年，地上有石头有荆棘，佛会背痛，会讨不到饭，居然也坐了一地的人，要听般若。他们会怎么想？恐怕是要合掌的。</p>
+<h3><span class="n">三</span>天眼第一的人，也只看得见两千</h3>
+<div class="yuan"><p><b class="wen">问曰</b>如弟子中天眼第一大阿罗汉长老阿泥卢豆，暂观见小千世界，谛观见二千世界；大辟支佛暂观见二千世界，谛观见三千大千世界。</p><p>今一切人云何能见东方恒河沙等诸佛世界？</p></div>
+<div class="bai"><p>有人问：像佛弟子里头天眼第一的大阿罗汉，阿泥卢豆长老，随便一看，看见小千世界；仔细看，看见二千世界。大辟支佛随便一看，看见二千世界；仔细看，看见三千大千世界。现在所有的人，怎么能看见东方恒河沙那么多的佛世界？</p></div>
+<p>天眼，是修禅定得来的一种眼力，不隔远近，不隔墙壁。阿泥卢豆就是第四讲施过一顿饭的那一位。据说他从前听法打瞌睡，挨了佛的说，发愤不睡觉，把肉眼熬坏了，后来修出了天眼。</p>
+<p>暂观，是瞥一眼；谛观，是定住了细细地看。二千世界，指一千个小千，就是中千世界。把这几个人的眼力排一排：</p>
+<p>《维摩诘经》里，这位阿泥卢豆自己讲过一件糗事。有位梵王来问他，你的天眼看得见多少？他说，我看这三千大千世界，像看手掌心里的一颗果子。旁边维摩诘就问他，你这个看，是有一个样子摆在那里给你看呢，还是没有？他答不上来，站在那里不出声。梵王就问，那世上谁有真天眼呢？维摩诘说：</p>
+<div class="yuan bi"><p>佛、世尊得真天眼，常在三昧，悉见诸佛国，不以二相。</p><span class="src">《维摩诘所说经·弟子品》</span></div>
+<p>不以二相，就是没有一个我在这边看，一个世界在那边被看。看得见两千世界的，还有个“远”字；到了佛那里，<strong>连远近也没有了</strong>。</p>
+<table class="stack"><thead><tr><th>谁在看</th><th>瞥一眼</th><th>细细看</th></tr></thead><tbody><tr><td data-l="谁在看">阿泥卢豆，天眼第一</td><td data-l="瞥一眼">小千世界（一千个小世界）</td><td data-l="细细看">二千世界（一百万个）</td></tr><tr><td data-l="谁在看">大辟支佛</td><td data-l="瞥一眼">二千世界（一百万个）</td><td data-l="细细看">三千大千世界（十亿个）</td></tr><tr><td data-l="谁在看">今天在场的随便哪一个人</td><td data-l="瞥一眼">十方恒河沙数的佛世界</td><td data-l="细细看"></td></tr></tbody></table>
+<p>问的人算得很清楚，天眼第一的人，把眼睛睁到最大，也就看到中千世界。今天站在人堆里的一个挑夫、一个孩子，凭什么看得见恒河沙数？</p>
+<h3><span class="n">四</span>那是佛的力，不是咱们的力</h3>
+<div class="yuan"><p><b class="da">答曰</b>是佛神力令彼得见，非众生力也。设阿罗汉及辟支佛等亦以佛力故所见无限。</p><p>譬如转轮圣王飞行，一切营从及诸象马众畜皆亦随去。今佛神力故，众生虽在远处亦得相见。</p></div>
+<div class="bai"><p>答：这是佛的神力叫他们看见的，不是众生自己的力量。就是阿罗汉、辟支佛这些人，也因为借着佛的力，看见的就没有限量了。好比转轮圣王在天上飞，跟着他的随从，还有象、马这些牲口，也都跟着飞去了。现在因为佛的神力，众生虽然隔得很远，也能互相看见。</p></div>
+<p>答得一点也不客气，<strong>“非众生力也”</strong>，你别以为是你眼睛好。</p>
+<p>连阿罗汉、辟支佛，他也一起算在里头，“亦以佛力故所见无限”。平日里你看两千，我看三千，高高低低分得很清楚，今天这道光一来，挑夫跟天眼第一的长老，肩并肩站着，看见的是一样远。这种时候，长老不会觉得吃亏，挑夫也不该觉得自己涨了本事。</p>
+<p>转轮王有一件宝贝叫轮宝，他要巡视天下，轮子在前头飞，他就跟着飞起来，后面的兵将、厨子、马夫、象、马，统统离了地。你去问那匹马，你会飞吗？马说我不会呀，我就是跟着走。可是它这会儿脚底下是云。</p>
+<p>这个比方，修行的人听了要出一身汗，也可以松一口气。出汗的是，有时候你坐在一位好老师旁边，心里特别静，什么道理都通，你以为自己修得不错了，一回家，脚就落了地。那几天，你是那匹马。松气的是，<strong>跟对了人，本事不大也走得了远路</strong>。</p>
+<div class="yuan"><p>又如般舟三昧力故，虽不得天眼而见十方佛，眼耳无碍。</p><p>亦如劫尽烧时，一切众生自然皆得禅定，得天眼、天耳。</p><p>佛以神力故，令一切众生皆得远见亦复如是。</p></div>
+<div class="bai"><p>又好比修般舟三昧的力量，虽然没有得天眼，也能见到十方的佛，眼睛耳朵都没有阻碍。又好比劫尽大火烧起来的时候，一切众生自然都得了禅定，得了天眼、天耳。佛因为神力，叫一切众生都能看得远，也是这个道理。</p></div>
+<p>又添了两个比方，说明不靠自己的天眼，也有别的门路看得远。</p>
+<p>般舟三昧，也叫“佛立三昧”，专心念佛，念到十方的佛像站在眼前一样。讲这个法门的《般舟三昧经》自己就说，修它的人“不持天眼彻视，不持天耳彻听”，就坐在这个地方，见到阿弥陀佛，听他说法。这是<strong>靠一门心思</strong>。</p>
+<p>劫尽，是一个世界到了要毁的时候，火从底下往上烧，一直烧到初禅天。佛经里说，那时候的众生，自然都厌离了欲界，一个个得了二禅，生到火烧不到的地方去。平日里怎么教也坐不住的人，到了那一天，全都坐住了。这是<strong>靠到了时候</strong>。</p>
+<p>一个是佛力，一个是三昧力，一个是时节的力。龙树把三样摆在一起，说的是一件事，眼睛看得多远，不全在眼睛。</p>
+<h3><span class="n">五</span>那边的人看过来，又是谁的力</h3>
+<div class="yuan"><p>“尔时，世尊在师子座而笑”，“笑”如先说，余未说者今当说。</p><p><b class="wen">问曰</b>此间众生远见彼方是佛神力，彼间众生亦见此方是谁力耶？</p><p><b class="da">答曰</b>是释迦牟尼佛力，令彼得见此间三千大千世界，及见释迦牟尼佛并一切众会；南、西、北方、四维、上下亦复如是。</p></div>
+<div class="bai"><p>“那时候，世尊在师子座上笑”，笑是什么意思，前面讲过了，没有讲的现在来讲。有人问：这边的众生远远看见那边，是佛的神力，那边的众生看见这边，是谁的力呢？答：是释迦牟尼佛的力，叫他们看见这边的三千大千世界，看见释迦牟尼佛和一切大众。南方、西方、北方、四个斜角、上方下方，也都是这样。</p></div>
+<p>问的人又补了一刀。去的那一半，是释迦牟尼佛的力，那么来的那一半呢？那边有那边的佛呀，总该是他们自己的佛出力了吧？</p>
+<p>龙树说，也是释迦牟尼佛的力。这一头的光照过去，两头都亮了，<strong>一盏灯提到两个人中间，你看见他，他也看见你</strong>，用不着他那边再点一盏。</p>
+<p>这一卷往后，就要从这两边相见里头，走出一大串问题来。那边最远的一个世界叫什么？那边的佛叫什么？既然看得见十方的佛，那么有人就要说了，且慢，天底下哪里来的十方佛？佛不是只有一位吗？</p>
+<p>热闹的在后头。</p>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>这一回放光，单为叫两边的法会互相看见。</li><li>天眼第一的人，细看也只到二千世界；众人看到恒河沙数，靠的是佛力。</li><li>转轮王飞，马也跟着飞；别把跟着走的那一段，算成自己会飞。</li><li>那边看得见这边，也是这一道光照的。</li></ul></div>
+<p class="q">停一下，想一想：你有没有过“跟着飞”的时候？那一段路，是谁带着你走的？</p>
+</section><div class="rdiv" id="r4"><span class="brush">第四段　世界有没有边</span><p>经上说多宝世界“最在边”，问的人又抓住了一个字。</p></div><section class="lec" id="l13"><header><p class="kicker brush">第十三讲</p><h2>有边不对，无边也不对</h2><div class="ask"><p class="q0">一切世界无量无边，云何言其世界最在边？</p><p class="q1">世界要是有边，众生就度得完；要是没边，佛就知道不完。怎么办？</p></div></header>
+<h3><span class="n">一</span>最远的那个世界</h3>
+<div class="yuan"><p><b class="jing">经</b>是时，东方过如恒河沙等诸佛世界，其世界最在边，世界名多宝，佛号宝积，今现在为诸菩萨摩诃萨说般若波罗蜜。</p></div>
+<div class="bai"><p>经：这时候，往东方去，过了像恒河沙那么多的佛世界，在最边上有一个世界，名叫多宝，那里的佛名叫宝积，现在正给各位大菩萨讲般若波罗蜜。</p></div>
+<p>从这里起，论的品名也换了，叫“十方诸菩萨来”。那边的菩萨看见了光，要动身过来听法了。经文先讲东方，东方最远的一个世界，叫多宝世界。</p>
+<p>菩萨摩诃萨，摩诃萨是大士，就是大菩萨。你留意一句，“今现在为诸菩萨摩诃萨说般若波罗蜜”，<strong>那边也在讲同一个东西</strong>。上一讲说两边相见，看见的就是这个。</p>
+<p>听的人听到这里，多半在想那个世界有多好看。偏偏有一位，听见了三个字，“最在边”。</p>
+<h3><span class="n">二</span>“边”这个字，惹了祸</h3>
+<div class="yuan"><p><b class="lun">论</b><b class="wen">问曰</b>如佛所说“一切世界无量无边”，云何言“其世界最在边”？</p><p>“最在边”者，是堕有边相；若世界有边，众生应尽。何以故？无量诸佛，一一佛度无量阿僧祇众生令入无余涅槃，更无新众生，故者应尽！</p></div>
+<div class="bai"><p>论：有人问，佛说过“一切世界无量无边”，怎么又说“那个世界在最边上”？说“最在边”，就落到“有边”里头去了。要是世界有边，众生就应该有度完的一天。为什么呢？佛有无量位，每一位佛都度了无量阿僧祇的众生进无余涅槃，又没有新的众生添进来，旧的就应该度完了呀！</p></div>
+<p>这位的脑子真快，咱们跟着他的步子走一遍。</p>
+<p>第一步，你说有个世界在最边上，那就是说，世界有个边。</p>
+<p>第二步，世界有边，好比一间屋子有墙，里头装的人再多，总是有数的。</p>
+<p>第三步，佛是无量的，一位佛就能度走数不清的众生。无余涅槃，是彻底了了，不再来受生。</p>
+<p>第四步，“更无新众生”，佛教不讲谁造出人来，众生是无始以来就在那里转的，<strong>没有新来的，只有走掉的</strong>。</p>
+<p>第五步，那么屋子里的人只出不进，总有一天要走空。</p>
+<p>他没有往下说，可是意思摆在那里，走空了，佛也就没有事做了，将来也不会有佛了。这跟经里别处说的都对不上。一个“边”字，牵出这么长一串，你不能不服。</p>
+<p>你也许心里早就闪过这个念头，佛度了那么多人，怎么世界上受苦的人一点也不见少？他问的，就是你这一句，只不过他一步一步推得更整齐。所以别嫌他抠字眼。<strong>从一个“边”字，他抠出来的，是大家都不敢问的一件事，这条路到底走不走得完。</strong></p>
+<h3><span class="n">三</span>说无边是方便，说有边也不对</h3>
+<div class="yuan"><p><b class="da">答曰</b>佛经虽言世界无量，此方便说，非是实教。如实无神，方便故说言有神。</p><p>此十四难，世界有边、无边俱为邪见。</p></div>
+<div class="bai"><p>答：佛经虽然说世界无量，这是方便的说法，不是说到实处的教法。好比实实在在是没有“神”的，为了方便，也说有“神”。世界有边、世界无边，都在那十四个难题里头，两样都是邪见。</p></div>
+<p>你以为他会替“无边”说话，把“最在边”圆过去。他不，<strong>他把“无边”也一起撤了</strong>。</p>
+<p>“实无神，方便故说言有神”，这个神，不是天神，是“神我”，印度人说的那个住在身子里头、常住不变的我。佛讲无我，可是佛平日说话，也说“我从前如何”“某某人生到了天上”，总得有个称呼才好说话。这叫方便。说世界无量，也是这个意思，是叫你心里宽一点，别拿自己这一小块当成全部，不是叫你去记一条“世界无边”的知识。</p>
+<p>“十四难”，是当时外道专门拿来考人的十四个题目，世界是常的还是无常的，有边还是无边，死了以后有我还是没有我，身子跟我是一样还是两样。佛一概不答。这部论第二卷里也有人拿这个来说事，佛要是什么都知道，为什么答不上来？龙树说，这种问题，好比问：</p>
+<p>《中阿含》里有一部《箭喻经》，就是为这几个题目说的。有位弟子缠着佛，你今天要是不告诉我世界有没有边，我就不跟你学了。佛说，好比有个人中了毒箭，亲人赶紧给他请大夫来，他说，慢着，先别拔。我要先知道射箭的人姓什么，叫什么，是高是矮，是黑是白，住在东边还是西边；弓是桑木的还是柘木的，弦是筋做的还是麻做的，箭上的羽毛是哪一种鸟的。佛说：</p>
+<div class="yuan bi"><p>彼人竟不得知，于其中间而命终也。</p><span class="src">《中阿含·箭喻经》</span></div>
+<p>没有等他问明白，人已经死了。佛不是答不出箭羽是哪一种鸟的，<strong>他着急的是，箭还在你身上。</strong></p>
+<div class="yuan bi"><p>譬如人问搆牛角得几升乳，是为非问，不应答。</p><span class="src">《大智度论》卷二</span></div>
+<p>搆，是挤奶。<strong>你问我从牛角里挤得出几升奶，我说三升也错，说一升也错，说没有，你又要问为什么没有。</strong>问的头一步就踩空了，后面怎么答都是空的。佛不答，是不陪你踩空。</p>
+<p>世界有边无边，头一步踩空在哪里？在它先认定了有一个叫“世界”的东西，整整的一个，摆在那里，好让你去量它的边。</p>
+<h3><span class="n">四</span>两头各有一个坑</h3>
+<div class="yuan"><p>若无边，佛不应有一切智。何以故？智慧普知，无物不尽，是名一切智。若世界无边，是有所不尽。</p><p>若有边，如先说咎。</p></div>
+<div class="bai"><p>要是说无边，佛就不应该有一切智了。为什么？智慧普遍知道一切，没有哪一样知道不尽的，这才叫一切智。世界要是没有边，那就有知道不尽的了。要是说有边，又有前面说过的那个毛病。</p></div>
+<p>他把两边的坑都挖开给你看。</p>
+<p>站在“有边”这一头，众生会度完，这是刚才人家问的，“如先说咎”，咎，是毛病。</p>
+<p>站在“无边”那一头呢？佛号称“一切智”，没有不知道的。可是没有边的东西，你怎么知道得完？知道完了，它就有边了；知道不完，佛就不是一切智了。</p>
+<table class="stack"><thead><tr><th>你说世界</th><th>就会掉进</th></tr></thead><tbody><tr><td data-l="你说世界">有边</td><td data-l="就会掉进">众生有度完的一天，往后没有佛了</td></tr><tr><td data-l="你说世界">没有边</td><td data-l="就会掉进">佛的智慧有够不着的地方</td></tr></tbody></table>
+<p>学佛的人听到这里，心里多半发急，那到底有边没有边呀？你看，<strong>急着要一个答案的这个心，就是这两个坑的坑口</strong>。</p>
+<div class="yuan"><p>此二俱邪见。何以故？依无边以破有边故。</p></div>
+<div class="bai"><p>这两样都是邪见。为什么？是靠着“无边”，来破“有边”的缘故。</p></div>
+<p>这一句短，也容易读岔。他说，经上说“无边”，派的是什么用场？是拿来打掉“有边”的。有人把世界想成一只盒子，佛就说，没有边。盒子打掉了，“无边”这句话也就用完了。你要是把它捡起来，抱在怀里，当成世界的真相，那就又做了一只更大的盒子。</p>
+<p>好比脚上扎了刺，拿另一根刺去把它挑出来。挑出来了，<strong>两根一起扔</strong>。没有人把第二根刺再扎回肉里去。</p>
+<p>读般若经，这个手法要早一点认得。它说空，是为了打掉你抓着的有；你要是转过身来抓住空，它就连空也要空掉。往后你在《大智度论》里会一回一回碰见，今天算是头一次打照面。</p>
+<h3><span class="n">五</span>那么“最在边”，到底在哪里</h3>
+<div class="yuan"><p>是多宝世界非一切世界边，是释迦牟尼佛因缘众生可应度者最在边。譬如一国中最在边，不言一阎浮提最在边。</p></div>
+<div class="bai"><p>这个多宝世界，不是一切世界的边，是跟释迦牟尼佛有因缘、可以由他度的众生里头，在最边上。好比说在一国的最边上，并没有说在整个阎浮提的最边上。</p></div>
+<p>道理讲完，他回过头来，老老实实把这三个字解释了。</p>
+<p>阎浮提，就是咱们住的这一块大洲。你说漠河在最北边，人家知道你说的是中国的最北边，没有谁会跑来跟你吵，说再往北还有西伯利亚。说话都有个范围，只是平常不用说出来。</p>
+<p>经上说多宝世界“最在边”，范围是<strong>释迦牟尼佛的缘</strong>。这位佛能照应到的人，最远的一家，住在那里。再往外，还有世界，还有众生，那是跟别的佛有缘的了。</p>
+<p>这个答法你要收好。后面那位先生要搬出“世无二佛”来，龙树用的，还是这一把尺子，<strong>先问清楚，这句话是在多大的范围里说的</strong>。</p>
+<div class="yuan"><p>“若无边，佛不应一切智”者，如上佛义中答，佛智无量故应知，譬如函大故盖亦大。</p></div>
+<div class="bai"><p>至于你说“要是无边，佛就不应该有一切智”，前面讲“佛”这个名号的时候已经答过，佛的智慧也没有量，所以能够知道，好比匣子大，盖子也就大。</p></div>
+<p>函，是匣子。匣子有多大，盖子就有多大，总是盖得上。世界无量，佛智也无量，刚刚好。</p>
+<p>“佛智无量故应知”，也别想成佛脑子里装着一本没有尽头的账。第一讲说过，那个智慧是“不可坏、不可尽”的。水能知道湿，不用把天下的水都喝一遍；看清了一件事为什么会生、为什么会灭，来一万件，还是这么生、这么灭。所以说匣子大，盖子也大，不是说盖子很辛苦地一寸一寸追着匣子长。</p>
+<p>人家的难处是，拿一个有数的智慧，去量一个没有数的世界，量到天荒地老也量不完。龙树说，你把佛的智慧想小了，<strong>他不是拿着尺子一寸一寸量过去的</strong>。你站在屋里，灯一开，整间屋子一下子都看见了，没有从左边墙角一块砖一块砖看过来。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>别读成“佛教不知道宇宙有没有边”。他是说，这个题目问法本身有毛病，答哪一头都会带你走偏。天文学家去量星系，那是另一件事，不归这一段管。</p><p>也别读成“什么都别问”。这位问得又狠又好，龙树一句一句都接了，接完了才请他放下。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>说有边，众生会度完；说无边，佛会知道不完。两头都是坑。</li><li>“无边”是拿来打掉“有边”的，打掉了，它自己也该放下。</li><li>“最在边”，是跟释迦牟尼佛有缘的众生里头，最远的那一家。</li><li>函大盖亦大。</li></ul></div>
+<p class="q">停一下，想一想：你心里有没有一个非要分出“是”或“不是”的问题？先看看，它的头一步踩在哪里？</p>
+</section><section class="lec" id="l14"><header><p class="kicker brush">第十四讲</p><h2>这个名字是怎么来的</h2><div class="ask"><p class="q0">一切佛皆应号宝积，何以独称彼佛为宝积？</p><p class="q1">法宝人人都有，为什么单他叫宝积？</p></div></header>
+<h3><span class="n">一</span>多的是哪一种宝</h3>
+<div class="yuan"><p><b class="wen">问曰</b>世界名多宝。宝有二种：财宝、法宝，何等宝多名为“多宝世界”？</p><p><b class="da">答曰</b>二种皆有。</p></div>
+<div class="bai"><p>有人问：那个世界名叫多宝。宝有两种，财宝和法宝，是哪一种宝多，才叫“多宝世界”？答：两种都有。</p></div>
+<p>刚吵完有边无边，气氛松下来了，这会儿问的是名字。</p>
+<p>财宝，是金银珠玉。法宝，是能叫人醒过来的道理和功夫。换了咱们来答，八成要说，当然是法宝啦，财宝算什么。龙树偏偏说，“二种皆有”，都有。</p>
+<p>他没有把财宝看低。一个地方，人有饭吃，有屋子住，不用天天为钱发愁，坐下来听法，听得进去。第四讲那位讨不到饭的比丘，要的也不过是这个，“身得安隐，坐禅得道”。<strong>法是要紧，肚子也是真的。</strong></p>
+<p>佛经里头讲净土，也从来不忌讳说金说银。极乐世界，地是金的，树是七宝的。有人听了要皱眉头，说修行人怎么还贪这个。你想，把金子铺在地上叫人踩，<strong>那金子还是我们心里的金子吗？</strong>满地都是，就没有人去抢了，没有人睡不着觉数它了。它就剩下好看，亮堂堂的。多宝世界的多宝，大约也是这个意思，多到不用藏，它才真是宝，不是祸根。</p>
+<div class="yuan"><p>又多菩萨照法性等诸宝（言此宝大菩萨所有，以为宝冠；宝冠中皆见诸佛。又了达一切诸法之性），多故名为“多宝”。</p></div>
+<div class="bai"><p>又有许多菩萨的“照法性”这一类的宝（原注：是说这种宝，大菩萨才有，拿来做宝冠，在宝冠里头都看得见诸佛，又能通达一切法的本性）。因为多，所以叫“多宝”。</p></div>
+<p>这是说第三样，财宝和法宝合在一起的宝。菩萨头上戴一顶冠，冠上镶着宝珠，看着是财宝；可是珠子里头照得见诸佛，照得见一切事情本来的样子，那又是法宝了。</p>
+<p>法性，第三讲说过，是一切事情本来如此的那个样子。“照法性”，好比一面镜子，摆在那里，什么来了就照出什么的本来面目。一个人头上顶着这么一颗珠子走路，<strong>他看见的每一样东西，都比我们看见的多一层</strong>。</p>
+<p>戴在头上，也有讲究。咱们头上戴什么，是给别人看的，自己看不见。菩萨的宝冠，别人抬头一看，看见里头坐着诸佛。也就是说，<strong>人家走到他跟前，看见的不是他这个人多了不起，是佛。</strong>有的老师，你跟他坐了一下午，回来想想，记不起他说自己什么，只觉得想回去把经再读一遍。他头上大概就有这么一颗珠子。</p>
+<p>小括号里头的话，是原来夹在正文里的注，大概是翻译的时候，罗什跟旁边的人解释了一句，就记下来了。</p>
+<h3><span class="n">二</span>佛为什么叫宝积</h3>
+<div class="yuan"><p>是中有佛名“宝积”。以无漏根、力、觉、道等法宝集故，名为“宝积”。</p></div>
+<div class="bai"><p>那里头有一位佛，名叫“宝积”。因为无漏的根、力、觉、道这些法宝积聚在一起，所以叫“宝积”。</p></div>
+<p>根、力、觉、道，一个字管一组，都是修行人的功课。拆开来看：</p>
+<table class="stack"><thead><tr><th>简称</th><th>全名</th><th>里头有什么</th></tr></thead><tbody><tr><td data-l="简称">根</td><td data-l="全名">五根</td><td data-l="里头有什么">信、精进、念、定、慧，刚扎下根</td></tr><tr><td data-l="简称">力</td><td data-l="全名">五力</td><td data-l="里头有什么">还是这五样，长成了力气，风吹不倒</td></tr><tr><td data-l="简称">觉</td><td data-l="全名">七觉支</td><td data-l="里头有什么">念、择法、精进、喜、轻安、定、舍，心醒着的七个样子</td></tr><tr><td data-l="简称">道</td><td data-l="全名">八正道</td><td data-l="里头有什么">正见、正思惟、正语、正业、正命、正精进、正念、正定</td></tr></tbody></table>
+<p>漏，是烦恼漏出来，无漏，就是不漏了。这几组功课，凡夫也能修，修着修着，烦恼从缝里往外冒；佛的，是干干净净不漏的。</p>
+<p>你看这位佛的“宝”，一样也摆不到柜子里去。信，算不算宝？人在最难的那几天，靠什么撑过来的？念，算不算宝？话已经到了嘴边，忽然醒了一下，没有说出去，<strong>那一下值多少钱？</strong></p>
+<p>五根和五力，明明是一样的五件，为什么要分成两组？根，是树刚扎下去的根，看不见，可是活了，怕人摇它。力，是长了些年头，风来了，它自己站得住。信也是这样，刚信的时候，别人说一句“这都是骗人的”，你心里就要晃半天；信到后来，人家说一百句，你还能给他倒杯茶，听他慢慢讲完。<strong>东西还是那一样东西，中间隔着的是日子。</strong></p>
+<p>“积”，也不是一天攒出来的。</p>
+<h3><span class="n">三</span>人人都有，凭什么单叫他</h3>
+<div class="yuan"><p><b class="wen">问曰</b>若尔者，一切佛皆应号宝积！何以独称彼佛为“宝积”？</p><p><b class="da">答曰</b>虽一切诸佛皆有此宝，但彼佛即以此宝为名。如弥勒名为慈氏，诸佛虽皆有慈，但弥勒即以慈为名。</p></div>
+<div class="bai"><p>有人问：要是这样，一切佛都应该叫宝积呀，为什么单单称那位佛是宝积？答：虽然一切佛都有这些宝，只是那位佛就拿这个宝做了名字。像弥勒，意思是慈氏，诸佛虽然都有慈心，只是弥勒就拿慈做了名字。</p></div>
+<p>这一问又是个死结。你说因为他有五根五力，所以叫宝积，那哪一位佛没有五根五力？</p>
+<p>龙树拿弥勒来做比方。弥勒，译过来是“慈”，慈氏，就是姓慈的。哪一位佛没有慈心？可是提起“慈”，你头一个想到的就是他。<strong>名字没有把别人排除在外，它是从这个人身上，挑一样最显眼的来叫。</strong></p>
+<p>咱们叫人，也是这么叫的。胡同里有个“热心肠老李”，别人也热心，可是一说热心肠，大家都知道是说老李。你要去较真，难道老王不热心吗？那就没法说话了。</p>
+<p>这里头还有一层，龙树没有明说。十方诸佛，得的是一样的觉悟，可是名字个个不同，有的叫宝积，有的叫燃灯，有的叫宝华。觉悟了，<strong>没有变成一个模子里倒出来的</strong>。你要是怕学佛学到后来，连自己是谁都没有了，看看这些名字，可以放心。</p>
+<h3><span class="n">四</span>生下来那一天的样子</h3>
+<div class="yuan"><p>复次，如宝华佛生时，一切身边有种种华色光明故，名宝华太子。</p><p>如燃灯佛生时，一切身边如灯故，名燃灯太子，作佛亦名燃灯。</p><p>（丹注云：旧名定光佛也。）</p></div>
+<div class="bai"><p>再说，像宝华佛出生的时候，身子周围有种种花色的光明，所以叫宝华太子。像燃灯佛出生的时候，身子周围像点着灯一样，所以叫燃灯太子，后来成了佛，也还叫燃灯。（用红笔写的注说：从前译作定光佛。）</p></div>
+<p>第二个答法，名字是出生那天的光景起的。</p>
+<p>光，花，灯，宝物，都是围在“身边”的。一位要成佛的人生下来，头一眼看见他的人，还不知道他将来是谁，先看见他周围亮了。咱们没有这样的本事，可是一个孩子生下来，一屋子的人，脸上也都亮了。灯是没有点，那个亮是真有的。每个人的头一天，都当过这么一会儿的燃灯太子。</p>
+<p>燃灯佛是释迦牟尼佛的老师。经里说，释迦佛前世有一回，看见路上有一摊泥水，怕佛踩脏了脚，就把自己的头发解开铺在地上，请佛走过去。燃灯佛就是在那一天，对他说，你将来要成佛，名叫释迦牟尼。这个故事，第二十六讲里还会照见一个影子。</p>
+<p>“作佛亦名燃灯”，他生下来叫这个，成了佛还叫这个，一辈子没有换。第六讲说佛初生、成佛、说法都是同一个身子，这里是同一个名字。</p>
+<p>丹注，是用朱笔写在旁边的注。抄经的人把它也抄下来了，咱们今天就还看得见。</p>
+<div class="yuan"><p>宝积佛亦如是，应当初生时亦多诸宝物生，或地生、或天雨，种种宝集故名为“宝积”。</p></div>
+<div class="bai"><p>宝积佛也是这样，应当是他刚出生的时候，也有许多宝物出现，或是从地里长出来，或是从天上落下来，各样的宝聚在一起，所以叫“宝积”。</p></div>
+<p>看这个“应当”。宝积佛出生的时候到底是什么样，龙树手里没有经文，他就说，照着前两位推想起来，应当是这样的吧。<strong>有根据的，他说“如佛说”；推想的，他说“应当”。</strong>一千多年前的人写东西，一个词也不肯含糊。</p>
+<h3><span class="n">五</span>你的名字里头有什么</h3>
+<p>两个答法放在一起，名字有两种来路。一种从里头来，他修成了什么，就叫什么；一种从外头来，他生的时候有什么兆头，就叫什么。</p>
+<p>咱们的名字都是第二种，父母看着襁褓里那张脸，盼着点什么，给起的。叫“静”的，也许一辈子风风火火；叫“安”的，说不定操碎了心。名字起在前头，人还没有长出来。</p>
+<p>可是还有另一个名字，户口本上没有，在认得你的人心里。人家背后提起你，说“就是那个从来不发脾气的”，或者“就是那个借了钱从来不提的”。这一种，才跟宝积佛的头一种来路一样，<strong>是你自己一天一天积出来的</strong>。</p>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>多宝世界，财宝法宝都多，还有照得见法性的宝。</li><li>宝积的宝，是信、精进、念、定、慧这些，摆不进柜子，却在难的时候撑得住人。</li><li>一切佛都有慈，弥勒拿慈做名字；名字是挑显眼的一样来叫。</li><li>有根据的说“如”，推想的说“应当”，龙树不含糊。</li></ul></div>
+<p class="q">停一下，想一想：认得你的人在背后，会拿哪几个字来叫你？你自己愿意是哪几个字？</p>
+</section><div class="rdiv" id="r5"><span class="brush">第五段　除了释迦牟尼，还有没有别的佛</span><p>全卷最长的一场辩论，问的人有经文做证，答的人也有。</p></div><section class="lec" id="l15"><header><p class="kicker brush">第十五讲</p><h2>阿难替佛发愁</h2><div class="ask"><p class="q0">唯有释迦牟尼一佛，无十方佛。何以故？</p><p class="q1">一位佛的本事就够大了，还要别的佛做什么？</p></div></header>
+<h3><span class="n">一</span>有人站起来说，只有一位佛</h3>
+<div class="yuan"><p><b class="wen">问曰</b>唯有释迦牟尼一佛，无十方佛。何以故？是释迦文尼佛无量威力、无量神通，能度一切众生，更无余佛。</p></div>
+<div class="bai"><p>有人说：只有释迦牟尼一位佛，没有什么十方佛。为什么呢？这位释迦牟尼佛有无量的威力、无量的神通，能度一切众生，再没有别的佛了。</p></div>
+<p>全卷最长的一场辩论，从这一句开始，要一直说到第二十六讲。</p>
+<p>释迦文尼，就是释迦牟尼，译音不同。这位“问曰”，口气跟前几位不一样。前几位是问，这一位是<strong>先下了断语</strong>，“唯有一佛，无十方佛”。听他后面引的经，都是小乘四部《阿含》一路的，他是个熟读声闻经典的人。</p>
+<p>声闻，是听佛的声音、照着修行、求自己解脱的弟子，后来就用它称小乘。那个时候，很多老派的比丘都这么看，天底下同一个时候只有一位佛。你们大乘经一开口就是东方恒河沙佛、西方恒河沙佛，从哪里来的？</p>
+<p>他说的理由，也不是看不起佛，正相反，<strong>他是太敬重释迦牟尼佛了</strong>。这一位的本事已经没有边了，一个人就度得完，还要别的佛来做什么？你看，前面几讲，龙树费了多少力气把佛说得大，如今人家顺着他的话，拿佛的大，来堵他的嘴。</p>
+<p>光说不算，他讲了一个故事，讲得真好看。</p>
+<h3><span class="n">二</span>阿难心里发愁</h3>
+<div class="yuan"><p>如说：</p><p>阿难一心思惟：“过去诸佛宝华、燃灯等，皆生好世，寿命极长，能度一切众生。今释迦牟尼佛，恶世生，寿命短，将无不能度一切弟子耶？”如是心疑。</p></div>
+<div class="bai"><p>像经里说的：阿难一心一意在想：“从前的佛，宝华佛、燃灯佛这些，都生在好世道，寿命很长，能度一切众生。如今释迦牟尼佛，生在恶世，寿命又短，怕是度不完所有的弟子吧？”他心里这么疑着。</p></div>
+<p>“将无”，是莫非、怕是，心里没有底的口气。</p>
+<p>宝华、燃灯，上一讲刚见过这两个名字。从前的佛，生在太平年头，人活得长，佛也活得长，几万岁几万岁地慢慢教。阿难跟着的这一位，生在一个乱糟糟的时代，七八十岁，背也痛了，牙也不好了。阿难天天给他打水、铺床、扇扇子，看得最清楚。</p>
+<p>《长阿含经》里，佛自己给大家算过一回这笔账，说从前鞞婆尸佛的时候，人活八万岁，后来的佛，一位比一位短，七万，六万，四万，三万，到迦叶佛，人还活两万岁，然后轮到他自己：</p>
+<div class="yuan bi"><p>我今出世，人寿百岁，少出多减。</p><span class="src">《长阿含经·大本经》</span></div>
+<p>现在的人，能活一百岁，超过的少，不到的多。佛说得平平常常，一点没有抱怨自己生得不是时候。阿难坐在底下听，听进去的，恐怕就是末尾这一句，后来就在心里压着了。</p>
+<p>阿难的愁，是那种做学生的愁。他没有嫌老师不行，他是<strong>心疼老师，怕时间不够</strong>。伺候过老人的人，都有过这样的晚上，灯底下看着他的手，心里算，还有几年。</p>
+<h3><span class="n">三</span>太阳出来的时候，佛也入了定</h3>
+<div class="yuan"><p>佛时即知阿难心之所念，即以日出时入日出三昧。</p><p>尔时，佛身一切毛孔出诸光明，亦如日边出诸光明，其光遍照阎浮提内；其明满已，照四天下；照四天下满已，照三千大千世界；照三千大千世界满已，照十方无量世界。</p></div>
+<div class="bai"><p>佛马上就知道阿难心里在想什么，就在太阳出来的时候，入了日出三昧。那时候，佛身上一切毛孔都放出光来，就像太阳的边上放出光来一样。那光先照遍阎浮提；照满了，照四大洲；四大洲照满了，照三千大千世界；三千大千世界照满了，照十方无量的世界。</p></div>
+<p>佛没有开口劝他。他挑了一个时候，<strong>天边太阳正出来，他入的定，名字也叫日出</strong>。外头一个太阳，里头一个太阳，一齐亮起来。</p>
+<p>光走得有次序，这个“满已”用得好，一处满了，再到下一处，像水漫过一块一块的田。先是阎浮提，就是我们脚下这块地；再是四大洲；再是十亿个小世界；末了是十方，没有边了。阿难担心佛只照顾得了眼前这几个人，他就一圈一圈地看着那光走出去，走到他想不到的地方。</p>
+<p>还有一处，“佛身一切毛孔出诸光明”。毛孔，是人身上最小的口子，平常谁也不去看它。阿难担心的是，一个人只有一张嘴，两条腿，几十年，讲得了多少，走得了多远？佛就让他看，<strong>不靠嘴，也不靠腿，每一个最小的地方，都在往外送。</strong>第六讲说过毛孔都在微笑，这一回，毛孔都在放光。</p>
+<h3><span class="n">四</span>从脐里开出一朵花来</h3>
+<div class="yuan"><p>尔时世尊从脐边出诸宝莲华，如偈说：</p><p class="v">青光琉璃茎，千叶黄金色，<br>金刚为华台，琥珀为华饰，<br>茎软不粗曲，其高十余丈，<br>真青琉璃色，在佛脐中立。<br>其叶广而长，白光间妙色，<br>无量宝庄严，其华有千叶。<br>妙华色如是，从佛脐中出。</p></div>
+<div class="bai"><p>那时候，世尊从肚脐边上生出许多宝莲花来，偈子里这么说：青光的琉璃茎，一千片花瓣是黄金的颜色，金刚做花台，琥珀做装饰。茎是软的，不粗也不弯，高有十几丈，真正青琉璃的颜色，在佛的脐中立着。它的花瓣又宽又长，白光夹着美妙的颜色，无量的宝装点着，每朵花有一千片瓣。美妙的花是这个样子，从佛的脐中出来。</p></div>
+<p>前头讲的都是散文，到这里换成偈子，一句五个字，念起来像唱。印度人讲到最高兴的地方，就要唱起来。</p>
+<p>叶，这里是花瓣。你照着他的话，在心里慢慢画，先是一根茎，琉璃做的，青幽幽透着光。“茎软不粗曲”，琉璃本来又硬又脆，它偏偏是软的，软，可是又不弯。高十几丈，三四层楼那么高。茎的顶上，一朵金莲花，一千片瓣，花心里金刚的台子，镶着琥珀。第九讲说到天上的宝莲花，请你先记住的，就是它。</p>
+<p>为什么从肚脐出来？孩子在娘肚子里，是靠脐带活着的。<strong>脐是一个生命从另一个生命里接出来的地方。</strong>这里没有细讲，可是印度人看见这个画面，不用讲也明白，底下要生出东西来了。</p>
+<h3><span class="n">五</span>花上有佛，佛上有花</h3>
+<div class="yuan"><p class="v">是四华台上，宝座曜天日，<br>座各有坐佛。如金山四首，<br>光曜等如一。从四佛脐中，<br>各出妙宝华；华上有宝座，<br>其座各有佛。从是佛脐中，<br>展转出宝华，华华皆有座，<br>座座各有佛。如是展转化，<br>乃至净居天。</p></div>
+<div class="bai"><p>这四座花台上，宝座的光亮过天上的太阳，每个座上都有一尊坐着的佛，好像金山的四个山头，光亮都是一样的。从四尊佛的脐中，又各自生出美妙的宝花；花上有宝座，座上又各有佛。从这些佛的脐中，一层接一层地再生出宝花，每朵花都有座，每个座都有佛。这样一层一层变化出去，一直到净居天。</p></div>
+<p>原来出来的是四枝花。四朵花上，坐着四尊佛。四尊佛的脐中，又各自开出花来，花上又有佛，佛的脐中又开花。</p>
+<p>“光曜等如一”，这五个字别放过。<strong>四尊佛的光一样亮，分不出哪一尊是正的，哪一尊是副的。</strong>往后一层一层再开出去，也没有说哪一层暗下来。你点一支蜡烛，去点第二支，第二支再点第三支，点到第一百支，火苗还是那么大。</p>
+<p>“如金山四首”，他还打了个比方，像一座金山有四个山头。你从远处看，是四个，一个一个清清楚楚；顺着往下看，底下是一座山。四尊佛，也可以这么看。后来有人争，化出来的佛是真佛还是假佛，你就叫他去看这座山，<strong>问他哪一个山头是假的</strong>。</p>
+<p>“展转”两个字，他用了两回。你自己来试一试，把它一层一层开出去：</p>
+<div class="lotus"><svg id="lt" viewBox="0 0 800 440" role="img" aria-label="一尊佛的脐中开出四枝莲花，每朵花上又坐着佛，一层一层往上开"></svg><label for="lv">往右推，让花再开一层</label><input type="range" id="lv" min="0" max="5" step="1" value="2"><p class="say" id="ls" aria-live="polite">第二层：四尊佛的脐中又各自开花，十六朵花，十六尊佛。</p></div>
+<p>（论里只说头一层是四枝，往后每尊佛再开几枝，没有交代，这里照着四枝来画。）</p>
+<h3><span class="n">六</span>有多高？扔块石头下来</h3>
+<div class="yuan"><p class="v">若欲知近远，<br>当以譬喻说：有一大方石，<br>纵广如太山，从上放令下，<br>直过无所碍，万八千三百，<br>八十有三岁，如是年岁数，<br>尔乃得到地。</p></div>
+<div class="bai"><p>你要是想知道有多远，得拿个比方来说：有一块大方石头，长宽像太山那么大，从上头放手叫它掉下来，一直往下，什么也不挡它，要过一万八千三百八十三年，这么多年，才能落到地上。</p></div>
+<p>净居天有多高，报个里数你也没有感觉。他就说，从那上头扔一块石头下来，要掉一万八千三百八十三年。太山，就是极大的山，译经的人拿中国人熟悉的山来说。</p>
+<p>连零头都报出来了，八十三年。好像真有人站在底下等过似的。这种说法很古，也很会讲，<strong>数目越大，越要给个零头，听的人才觉得那是一段一段真的日子</strong>。石头掉下来的时候，底下的王朝换了几十个，没有一个人抬头看见它。</p>
+<p>这么长的一段虚空，里头填满了什么？填满了花，填满了佛。下一讲，看这些佛在做什么。</p>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>这回站出来的是熟读小乘经的先生：只有释迦牟尼一佛，没有十方佛。</li><li>他的理由是敬重：一佛的神力就够了。</li><li>阿难疼老师，怕他寿命短，度不完。</li><li>日出时入日出三昧，脐中开花，花上有佛，一层一层，光都一样亮。</li></ul></div>
+<p class="q">停一下，想一想：你有没有替谁发过这种愁，怕他时间不够？</p>
+</section><section class="lec" id="l16"><header><p class="kicker brush">第十六讲</p><h2>冷的给暖，热的给风</h2><div class="ask"><p class="q0">以是故言一佛功德神力无量，现化十方，无异佛也。</p><p class="q1">那么多化佛，都去做了些什么？</p></div></header>
+<h3><span class="n">一</span>天地之间，坐满了佛</h3>
+<div class="yuan"><p class="v">于是两中间，<br>化佛满其中，其光大盛明，<br>逾于火日月。有佛身出水，<br>亦有身出火，或复现经行，<br>有时静默坐，有佛行乞食，<br>以此福众生。或复说经行，<br>有时放光明，</p></div>
+<div class="bai"><p>在这上头和底下的中间，满满的都是化佛，他们的光非常亮，胜过火、太阳和月亮。有的佛身上流出水来，有的身上发出火来，有的在来回走着经行，有的静静坐着，有的佛在讨饭，用这个来给众生造福。有的在讲经教人修行，有的放出光明。</p></div>
+<p>两中间，一头是净居天，一头是地面，石头要掉一万多年的那一段。</p>
+<p>化佛，是变化出来的佛。你要是以为他们都端端正正坐在花上，让人看着好看，那就错了。你往近处看，<strong>每一尊手里都有事</strong>。</p>
+<p>身上出水，身上出火，是佛显神通时有名的一招，水火本来不相容，在一个身子上一齐出来。这是给要看神通才信的人看的。</p>
+<p>经行，是来回慢慢走，一边走一边用功，坐久了起来走一走，修行人天天这样。静默坐，就是坐着，什么也不说。这两样最平常，也排在里头。<strong>有人看见一个人安安静静走过去，心里的火就下去了一半，用不着他开口。</strong></p>
+<p>“或复现经行，有时静默坐”，你看他用的是“或”，是“有时”。同一位佛，这会儿在走，过会儿坐下了，又过会儿出去讨饭了，回来讲讲经，然后放一放光。这不就是一个人的一天吗？<strong>原来佛变化出无量的身子，变化来变化去，变出来的是平平常常的一天。</strong>里头只有放光那一样，我们做不来，别的几样，走路，坐着，吃饭，跟人说几句有用的话，样样都是现成的。</p>
+<p>“有佛行乞食，以此福众生。”这一句，你该想起第四讲那只空钵了。佛又不饿，讨什么饭？给你一个往他钵里添一勺饭的机会。你添了，那是你的福。所以讨饭的人，倒是来送东西的。</p>
+<div class="yuan"><p class="v">或到三恶趣，<br>冰暗火地狱。和气济寒冰，<br>光明照暗狱，热处施凉风，<br>随事救其害，安之以无患，<br>度之以法乐！</p></div>
+<div class="bai"><p>有的到了三恶道，到了寒冰的、黑暗的、烈火的地狱里去。拿暖和的气，去救寒冰里的；拿光明，去照黑暗的牢狱；在火热的地方，送上凉风。看见是什么事，就救什么难，先让他安稳下来，没有祸患，再拿法的快乐来度他。</p></div>
+<p>三恶趣，是地狱、饿鬼、畜生三条苦路。趣，是往那里去。</p>
+<p>前一段的佛，坐在莲花上，在天和地的中间，光亮得胜过太阳。读到这里，笔锋一沉，“或到三恶趣”，一下子到了最底下。偈子里没有用“派”，没有用“救拔”这样居高临下的字，用的是一个“到”字，<strong>他走到那里去了</strong>。冰的地方，他站在冰里头；火的地方，他站在火里头。</p>
+<p>全篇偈子，这几句最叫人心里发热。那些佛走到地狱里去了，进去头一件事做什么？<strong>冷的，给他一口暖气；黑的，给他一点亮；热的，给他一阵凉风。</strong></p>
+<p>你看，没有一位佛走进寒冰地狱，张口就讲“诸法皆空，寒也是空”。也没有拿着同一样东西，见人就发。冷的人你给他凉风，热的人你给他火炉，都是好东西，都要了他的命。“随事救其害”，随事，就是看着他那里到底是什么事。</p>
+<p>再看后头两句的先后，“安之以无患”在前，“度之以法乐”在后。<strong>先叫他安稳，再跟他讲法。</strong>这个次序，第四讲第五讲说供养比丘的时候见过，“身得安隐，坐禅得道”。到了地狱里，还是这个次序。</p>
+<p>法乐这两个字，也值得一说。乐有好多种。吃饱是一种乐，暖和是一种乐，欲界的人都懂。法的乐，是忽然明白了一件事，心里亮堂堂的，这份高兴谁也拿不走，也不用怕它用完。佛先给前头那一种，“和气济寒冰”，再给后头这一种，“度之以法乐”。<strong>给了前头就停手，那是个好心人；前头不给，光给后头，那个人冻都冻死了，听不见。</strong>两样都给，次序也不乱，这才叫度。</p>
+<p>拿到咱们过日子上来，这几句话，够用一辈子的。家里有人难受，你走过去，先别讲道理，也先别讲你自己从前怎么熬过来的。看一看，他这会儿是冷，是黑，还是烧得慌？冷的，陪他坐一会儿；黑的，告诉他一件他还不知道的好事；烧得慌的，把窗子打开，让他自己待一待，你别在旁边扇。等他缓过来了，他自己会来问你的。</p>
+<h3><span class="n">二</span>一会儿的工夫，又回来了</h3>
+<div class="yuan"><p>如是种种方便，一时顷能度十方无量众生；度众生已，还入本处住佛脐中。</p></div>
+<div class="bai"><p>这样种种的方便，在一会儿的工夫里，能度十方无量的众生；度完了众生，又回到原来的地方，进到佛的脐中。</p></div>
+<p>一时顷，是短短的一段时间。上头那么大的场面，花开到天顶，佛走遍地狱，前后就这么一会儿，太阳大概也才离开地面一点点。</p>
+<p>“还入本处住佛脐中”，花一层一层收回来，佛一尊一尊收回来，末了，树底下还是坐着那一位，七十多岁，袈裟旧旧的，跟刚才没有两样。</p>
+<p><strong>做了那么多，没有留下一点痕迹。</strong></p>
+<p>要是换了我们，做成这么一件大事，总得留一朵花在那里，好让后来的人知道，那天早上是我开的。佛一朵也没有留。第十讲的花台停在半空不掉下来，那是人家供养的，佛替他存着，一点也不能丢；自己做的，收得干干净净。<strong>别人的好处，给他留着；自己的好处，不留。</strong>这两处，要合起来看。</p>
+<div class="yuan"><p>尔时，世尊从日出三昧起，问阿难言：“汝见此三昧神通力不？”</p><p>阿难白佛：“唯然！已见。”</p><p>重白佛言：“若佛住世一日之中，所度弟子可满虚空，何况在世八十余年！”</p></div>
+<div class="bai"><p>那时候，世尊从日出三昧里起来，问阿难说：“你看见这个三昧的神通力了吗？”阿难对佛说：“是，看见了。”又对佛说：“佛要是在世间只住一天，度的弟子就能把虚空填满了，何况在世八十多年！”</p></div>
+<p>佛从头到尾，没有说破阿难心里想的什么。他就问了一句，看见了没有？</p>
+<p>阿难回答得也短，“唯然，已见”，是，看见了。然后过了一下，他又说了一句。“重白佛言”，重，是再。中间这一小停，那块压在心上的石头，就落了地。他先前算的是，老师只剩几年了；现在他算的是，<strong>一天就够把虚空填满了，还有八十多年呢！</strong></p>
+<p>佛的这个教法也很妙。阿难心里的疑，是一个字也没有说出口的；佛也没有点破他，不说“阿难，你小看我了吧”。问的是，你看见了没有。阿难这辈子听佛讲过的道理，比谁都多，道理他全会背。这一回，佛没有再给他加一条道理，<strong>让他自己看</strong>。看见了，那个疑，连提都不用提了。</p>
+<p>年数没有变，还是那几十年。他眼里头的“一天”变了。</p>
+<h3><span class="n">三</span>这个好故事，用来证明什么</h3>
+<div class="yuan"><p>以是故言一佛功德神力无量，现化十方，无异佛也。</p></div>
+<div class="bai"><p>所以说，一位佛的功德神力就没有量，能在十方现出变化来，没有另外的佛。</p></div>
+<p>故事讲完了，那位先生把它收到自己的结论上来，<strong>“无异佛也”</strong>。你们看见的十方佛，东方恒河沙、西方恒河沙，不都是释迦牟尼佛一个人从脐中变化出去的吗？哪里有什么别的佛。</p>
+<p>咱们停一停，替他把这个道理理一理。</p>
+<table class="stack"><thead><tr><th>他说的</th><th>对不对</th></tr></thead><tbody><tr><td data-l="他说的">释迦牟尼佛神力无量</td><td data-l="对不对">龙树一路也在这么说</td></tr><tr><td data-l="他说的">佛能在十方化出无数的佛</td><td data-l="对不对">对，经里有</td></tr><tr><td data-l="他说的">所以十方没有别的佛</td><td data-l="对不对">这一步，跳得太快了</td></tr></tbody></table>
+<p>一位大夫的医术再高，一个时辰能看一百个病人，也只能说明他了不起，说明不了天底下没有第二位大夫。从“他够好”，走到“只有他”，当中少了一座桥。</p>
+<p>可是这个跳法，人情上太容易明白了。你碰到一位真好的老师，把你从泥里拉出来，你心里就会觉得，天底下就这一位。别人说起别的老师，你听着都不大高兴。<strong>爱得深了，就容易说“只有”。</strong></p>
+<p>这里头还有一层，他没有说出来，别的佛要是也有，那么释迦牟尼佛在我心里的分量，是不是就轻了一点？孩子头一回知道，妈妈也很疼弟弟的时候，心里也有过这么一下。其实疼没有分薄。你站在太阳底下，隔壁院子也站着一个人晒太阳，你身上并没有因此少暖和一点。</p>
+<p>所以龙树后面跟他辩，一句也没有说释迦牟尼佛不够好。他只是把“只有”两个字，轻轻地拿开。</p>
+<p>不过这位先生手里还有更硬的东西。故事只是开场，他底下要搬的，是佛的原话。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>这个日出三昧的故事，是问的人讲的，讲来证明没有十方佛。读的时候别弄混了，以为是龙树拿它证明十方佛多。龙树没有驳这个故事，他驳的是那个结论。</p><p>“地狱里也有佛”，是说佛去救他们，别听成地狱里也不错。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>化佛个个有事做：显神通的，走路的，静坐的，讨饭的，讲经的。</li><li>冷的给暖，黑的给光，热的给风，看着他的事去救。</li><li>先安稳他，再跟他讲法。</li><li>从“他够好”到“只有他”，中间差一座桥。</li></ul></div>
+<p class="q">停一下，想一想：你身边正难受的那个人，这会儿是冷，是黑，还是烧得慌？</p>
+</section><section class="lec" id="l17"><header><p class="kicker brush">第十七讲</p><h2>他搬出了佛的原话</h2><div class="ask"><p class="q0">若有十方佛，何以故言余劫无佛，甚可怜愍？</p><p class="q1">佛亲口说过世上没有两位佛，这还怎么辩？</p></div></header>
+<h3><span class="n">一</span>佛的原话，他背得很熟</h3>
+<div class="yuan"><p>复次，如佛所言：</p><p>女人不得作转轮圣王，不得作天帝释、魔天王、梵天王，不得作佛。</p><p>转轮圣王不得一处并治，十力世尊亦无一世二佛。</p></div>
+<div class="bai"><p>再说，像佛说过的：女人不能做转轮圣王，不能做天帝释、魔天王、梵天王，不能做佛。转轮圣王不能两位在一处一起治理，有十力的世尊，也不会一世有两位佛。</p></div>
+<p>这位先生“复次”了。故事讲得再好，人家可以说那是故事。这一回搬出来的，是佛亲口的话。</p>
+<p>“十力世尊”，是佛的一个称呼，佛有十种别人没有的智力，所以叫十力。他要的是末一句，<strong>“亦无一世二佛”</strong>，跟“天无二日，民无二王”一个口气。前面两件，是连着背下来的，好叫你听出来，佛说这句话的时候有多斩钉截铁。</p>
+<p>“一处并治”，是在同一块地方，两个人一起管。你要是在单位里待过，就知道一个部门有两位头头是什么光景，今天这个说往东，明天那个说往西，底下的人站在走廊里，不知道该听谁的。所以这句话单听起来，实在很有道理，<strong>一国不能有两个王，一世当然也不能有两个佛</strong>。龙树后面答的时候，头一件事就是告诉你，这句话，他也同意。</p>
+<div class="box"><b>“女人不得作佛”，这句话怎么看</b><p>今天读到这一句，心里会不舒服。这句话确实在《中阿含经》里，叫“女人不得行五事”。</p><p>龙树在本卷没有回头说它，在这部论的后面说了两回。卷五十六说，经里讲了这五样，“闻是五碍不得作佛，女人心退，不能发意”，女人听了心就退了，所以《般若经》特意“说善男子、善女人”；又说“女人可得作佛”，五碍说的只是这一世的这个身子。卷七十五讲一位女子授记，还记了“不转女身而得受记”的说法。《法华经》里有八岁的龙女，《维摩诘经》里有天女，都是冲着这一句来的。</p><p>所以这一句，<strong>在这里是那位先生引来帮忙的，不是龙树的结论</strong>。</p></div>
+<h3><span class="n">二</span>世上没有两位佛</h3>
+<div class="yuan"><p>又佛说言：</p><p>佛言不虚，世无二佛。</p><p>一法难值，是佛世尊也。</p></div>
+<div class="bai"><p>佛又说：佛的话不虚，世上没有两位佛。有一样东西最难遇上，就是佛世尊。</p></div>
+<p>“世无二佛”，四个字，比上一句更干脆。</p>
+<p>“一法难值”，一法，就是有一样；值，是遇上。世间难遇的东西很多，稀世的宝贝，百年的知己，<strong>最难遇的一样，是佛</strong>。</p>
+<p>这四个字，要是关起门来自己读，是很珍贵的。学佛的人念的那首偈，“百千万劫难遭遇，我今见闻得受持”，就是从这个意思来的。它是叫你手里捧着一本经的时候，掂一掂它的分量。现在这位先生把它拿到辩论场上来了，用它去证明别处没有佛。话还是那句好话，<strong>使的地方不对，好话也会变成一堵墙</strong>。</p>
+<p>先生的意思你听出来了没有？佛要是像你们大乘说的，东方也有，西方也有，遍地都是，那还有什么难值的？佛自己说难值，可见没有那么多。</p>
+<h3><span class="n">三</span>九十一劫，只有三劫有佛</h3>
+<div class="yuan"><p>无量亿劫时时一有。是九十一劫中，三劫有佛。贤劫之前九十一劫，初有佛名鞞婆尸（秦言种种见）。</p><p>第三十一劫中有二佛：</p><p>一名尸弃（秦言火）；</p><p>二名鞞恕婆附（秦言一切胜）。</p><p>是贤劫中有四佛：</p><p>一名迦罗鸠餐陀；</p><p>二名迦那伽牟尼（秦言金仙人也）；</p><p>三名迦叶；</p><p>四名释迦牟尼。</p><p>除此余劫皆空无佛，甚可怜愍。</p></div>
+<div class="bai"><p>无量亿劫里头，隔很久才有一位。这九十一劫当中，只有三劫有佛。从贤劫往前数九十一劫，头一位佛名叫鞞婆尸，译成秦地的话是“种种见”。第三十一劫里有两位佛，一位叫尸弃，意思是火；一位叫鞞恕婆附，意思是一切胜。这个贤劫里有四位佛，一位叫迦罗鸠餐陀，一位叫迦那伽牟尼，意思是金仙人，一位叫迦叶，第四位是释迦牟尼。除了这几劫，其余的劫都是空的，没有佛，非常可怜。</p></div>
+<p>劫，是世界成了又坏、坏了又成的一个大周期，长得没有法子算。贤劫，就是咱们现在住着的这一劫，因为出的贤圣多，所以叫贤。</p>
+<p>他一位一位报出名字来，咱们排成一张表，从远到近：</p>
+<table class="stack"><thead><tr><th>哪一劫</th><th>哪几位佛</th></tr></thead><tbody><tr><td data-l="哪一劫">往前数第九十一劫</td><td data-l="哪几位佛">鞞婆尸</td></tr><tr><td data-l="哪一劫">往前数第三十一劫</td><td data-l="哪几位佛">尸弃、鞞恕婆附</td></tr><tr><td data-l="哪一劫">现在的贤劫</td><td data-l="哪几位佛">迦罗鸠餐陀、迦那伽牟尼、迦叶、释迦牟尼</td></tr></tbody></table>
+<p>一加二加四，一共七位，这就是<strong>“过去七佛”</strong>。后来禅宗讲自己的来历，都从这七位佛讲起，一位传一位，传到释迦牟尼，再传给迦叶尊者。你要是读过《景德传灯录》，头一卷就是他们，名字译得略有不同，毗婆尸、尸弃、毗舍浮、拘留孙、拘那含牟尼、迦叶、释迦牟尼。</p>
+<p>“秦言”，是秦地的话怎么说。鸠摩罗什在长安译经，那时候长安是姚家的秦国，所以他把汉话叫作秦言。译到这些名字，他怕人不懂，随口解释一句，抄写的人就记下来了。</p>
+<p>那几个名字的意思，你也不妨记一记。鞞婆尸，“种种见”，看得见种种的样子；尸弃，“火”；鞞恕婆附，“一切胜”；迦那伽牟尼，“金仙人”。你还记得第十四讲吧，一位佛的名字，不是从他修成的宝来，就是从他出生的光景来。这里又多了好几位，各有各的名字，走过的路是同一条。</p>
+<p>你再看中间空着的那些劫。从第九十一劫，到第三十一劫，当中六十劫，一位佛也没有。从第三十一劫到现在，又是三十劫，也没有。那么长的年月里头，生了多少人，死了多少人，<strong>没有一个人听见过一句佛法</strong>。</p>
+<p>佛经里头讲世界，一劫一劫地过，成了又坏，坏了又成，太阳照常出来，花照常开。人也照常过日子，生孩子，盖房子，打仗，办喜事。那些世界里头，什么都不缺，就缺一样，<strong>没有人告诉他，苦是从哪里来的，怎么才能不苦</strong>。他难过了，就以为是命，以为是老天爷罚他，或者以为是隔壁的人害他。一辈子就这么过去了，下一辈子再来一遍。这就是“甚可怜愍”。</p>
+<p>“除此余劫皆空无佛，甚可怜愍。”这句话里头，有佛说话的神气。</p>
+<h3><span class="n">四</span>那么请问</h3>
+<div class="yuan"><p>若有十方佛，何以故言“余劫无佛，甚可怜愍”？</p></div>
+<div class="bai"><p>要是有十方佛，那为什么佛要说“其余的劫没有佛，非常可怜”呢？</p></div>
+<p>一问就收住了，收得很漂亮。</p>
+<p>我劝你读到这里，先别急着翻下一讲，<strong>自己站到这位先生那边去，替他把这口气提足</strong>。你是一个读了三十年《阿含经》的比丘，每一个字都是老师口传给你的，老师的老师，一直往上，传到当年听佛说话的人那里。现在来了一批人，拿着你从来没有听过的经，说东方有佛，西方有佛。你问，这是谁说的？他说，佛说的。你怎么办？你也会站起来，把你背得最熟的那几句，一句一句念给他听的。</p>
+<p>十方要是到处都有佛，这边没有，那边有，那边没有，还有别处，众生有什么可怜的？佛说可怜，可见是真的没有。佛总不会骗人吧？“佛言不虚”，他先就把这句话垫在前头了。</p>
+<p>现在，他手里有三样东西：</p>
+<p>一是故事，一佛的神力就能遍满十方，用不着第二位；</p>
+<p>二是佛的断语，世无二佛；</p>
+<p>三是佛的叹息，余劫皆空，甚可怜愍。</p>
+<p>三样都不是编的，经里都有。换作是你，你怎么答？</p>
+<p>说佛的话错了？不行。说这几部经是假的？那就成了，跟我合的是真经，跟我不合的是假经，谁也不用读书了。把它绕过去，只讲自己爱听的大乘经？人家也不服。</p>
+<p><strong>对着跟自己不合的经文，一个字也不删，一个字也不躲，还要把道理讲通。</strong>龙树要做的是这件事。他的头一步，不去争有几位佛，倒先坐下来，讲一讲佛经该怎么读。下一讲，要听的就是有名的“四依”。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“难值”，别听成佛有意躲着人。第二十一讲就要讲，难在哪一头。</p><p>也别看这位先生是来捣乱的，就急着叫他坐下。没有他这几条，后面龙树那些好话，一句也逼不出来。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>先生搬出佛的原话：世无二佛，佛难值遇，九十一劫只有三劫有佛。</li><li>过去七佛：第九十一劫一位，第三十一劫两位，贤劫到现在四位。</li><li>“女人不得作佛”是他引来的话，龙树在卷五十六说“女人可得作佛”。</li><li>经文互相打架的时候，不删，不躲，想法子讲通。</li></ul></div>
+<p class="q">停一下，想一想：你碰到过两句都信得过、却互相打架的话吗？你当时是怎么办的？</p>
+</section><section class="lec" id="l18"><header><p class="kicker brush">第十八讲</p><h2>手指和月亮</h2><div class="ask"><p class="q0">佛经有二义：有易了义，有深远难解义。</p><p class="q1">一句经文摆在面前，该怎么读，才不会读死？</p></div></header>
+<h3><span class="n">一</span>度不完，所以还有佛</h3>
+<div class="yuan"><p><b class="da">答曰</b>虽释迦文尼佛有无量神力，能变化作佛，在十方说法、放光明、度众生，亦不能尽度一切众生，堕有边故，则无未来世佛故。</p><p>然众生不尽，以是故应更有余佛。</p></div>
+<div class="bai"><p>答：虽然释迦牟尼佛有无量的神力，能变化作佛，在十方说法、放光明、度众生，可也不能把一切众生都度完，要是度得完，就落到“有边”里头，就没有未来世的佛了。可是众生没有完，因此应该还有别的佛。</p></div>
+<p>龙树先把人家说得对的，照单收下。“虽释迦文尼佛有无量神力，能变化作佛，在十方说法、放光明”，日出三昧那个故事，他一句也不驳。</p>
+<p>“堕有边故，则无未来世佛故”，这句写得紧，我替你展开。要是一尊佛就能把众生全度完，那么众生就是一个数目，减一个少一个，减到末了，是零。那弥勒佛来做什么呢？往后还有谁要成佛呢？可是你们的经里，也清清楚楚写着将来有弥勒佛。龙树用的，全是那位先生自己认的账，<strong>没有塞一样他不认得的东西进去</strong>。</p>
+<p>然后转过来，<strong>“亦不能尽度一切众生”</strong>。</p>
+<p>这句话，要是叫阿难听见，恐怕要难过一下。佛也有度不完的？可是你用第十三讲学过的那把尺子量一量。一位佛要是能把一切众生度光，那众生就是有数的，就是“有边”；度光了，往后也就没有佛了。可是佛自己说过，将来有弥勒佛，再往后还有佛。这就自己打自己了。</p>
+<p>所以度不完，不丢佛的脸。佛临走的时候，在《遗教经》里说过一段话，说得很平静：</p>
+<div class="yuan bi"><p>应可度者，若天上人间皆悉已度，其未度者，皆亦已作得度因缘。</p><span class="src">《佛遗教经》，罗什译</span></div>
+<p>该我度的，都度了；还没有度的，<strong>我也替他们把缘种下了</strong>。他没有说全度完了。剩下的人，留给后来的佛，也留给他的弟子们。</p>
+<p>“然众生不尽，以是故应更有余佛。”道理就这么简单，病人没有看完，就还会有大夫。</p>
+<h3><span class="n">二</span>你把那句话，读死了</h3>
+<div class="yuan"><p>复次，汝言：</p><p>佛自说：女人不得作五事；二转轮圣王不得同时出世，佛亦如是，同时一世亦无二佛。</p><p>汝不解此义！佛经有二义：有易了义，有深远难解义。</p></div>
+<div class="bai"><p>再说，你讲：“佛自己说的，女人不能做那五件事；两位转轮圣王不能同时出世，佛也是这样，同一个时候、同一世里，也没有两位佛。”你没有懂这个意思！佛经有两种义，有容易明白的，有深远难懂的。</p></div>
+<p>他把人家的话原样念了一遍，念完，说了一句很重的，<strong>“汝不解此义”</strong>。</p>
+<p>注意他说的是“不解此义”，没有说“汝引错了”。话是佛说的，一个字也没有错，你没有懂的是意思。佛经里有的话，听了就懂；有的话，藏得深，得会读。</p>
+<p>这句重话，也要听得出里头的好意。他没有说你心不好，没有说你故意歪曲。他说你“不解”，还没有解开，像一个绳结。结是能解开的。要是他说“汝谤佛法”，那就没有后面的话了，两个人各自拂袖子走开。<strong>一个是说绳子打了结，一个是说你这个人坏了，听着都难听，差得远。</strong></p>
+<p>怎么个读法？他请出佛临终前交代的四句话。</p>
+<h3><span class="n">三</span>四句临终的交代</h3>
+<div class="yuan"><p>如佛欲入涅槃时，语诸比丘：</p><p>从今日：</p><p>应依法不依人；</p><p>应依义不依语；</p><p>应依智不依识；</p><p>应依了义经不依未了义。</p></div>
+<div class="bai"><p>像佛快要入涅槃的时候，对比丘们说：从今天起，应当依靠法，不依靠人；依靠意思，不依靠话；依靠智慧，不依靠识；依靠了义的经，不依靠没有说透的经。</p></div>
+<p>你想想这是什么时候说的。老师要走了。往后你们再有疑问，没有人可以问了，靠什么？佛没有指定一个接班人，说你们都听他的。他留下了<strong>四把尺子</strong>。</p>
+<p>佛没有说，往后要是有疑问，就去问阿难，他记得最多；也没有说，就听大迦叶的，他修行最好。他知道人都是要死的，阿难会死，大迦叶也会死，再过几百年，见过佛的人一个也没有了。他留下的东西，得是没有见过佛的人也能用的。所以这四句，等于是<strong>写给咱们的</strong>，当时在场的人，反倒还用不大着。</p>
+<p>这就是佛教里头有名的“四依”。这四句，今天拿来读书、听人说话、看手机上的消息，都还是锋利的。咱们一把一把来看，末一把留到下一讲。</p>
+<h3><span class="n">四</span>依法不依人</h3>
+<div class="yuan"><p>“依法”者，法有十二部，应随此法，不应随人。</p></div>
+<div class="bai"><p>“依法”呢，法有十二部，应当跟着这个法走，不应当跟着人走。</p></div>
+<p>十二部，是佛经按体裁分的十二类，有散文，有偈颂，有故事，有问答，合起来就是佛的全部教法。</p>
+<p>不依人，不是叫你不要老师。没有老师，你连法在哪里都不知道。这一句防的是两种毛病。一种是，<strong>这话是某某大师说的，所以一定对</strong>。另一种是，这话是那个人说的，他人品不好，所以一定不对。两种都没有去看话本身。</p>
+<p>反过来说，一位好老师，教到后来，自己也盼着你不依他。他带着你走，走到你自己看得见路了，他就往旁边站一站。要是有哪位老师，越教你越离不开他，他说往东你不敢往西，他不点头你心里就发慌，这时候你把这五个字拿出来看看。</p>
+<p>有人跟着一位老师学了十年，有一天发现老师私下里做了不好的事，就连从前学的也一起扔了，觉得全是骗人。要是记得这一句，就能少摔一跤。他教你的那句话，要是对的，就还是对的。</p>
+<h3><span class="n">五</span>依义不依语</h3>
+<div class="yuan"><p>“依义”者，义中无诤好恶、罪福、虚实故，语以得义，义非语也。</p><p>如人以指指月以示惑者，惑者视指而不视月，人语之言：“我以指指月令汝知之，汝何看指而不视月？”</p><p>此亦如是，语为义指，语非义也。是以故不应依语。</p></div>
+<div class="bai"><p>“依义”呢，在意思那一层里头，没有什么好坏、罪福、虚实可以争的。话是用来得着意思的，意思不是话。好比有人拿手指指着月亮，给看不见的人看，那人盯着手指，不看月亮。指的人就说：“我拿手指指月亮，是要叫你知道月亮，你怎么看着手指，不看月亮呢？”这里也是这样，话是意思的手指，话不是意思。所以不应当靠在话上。</p></div>
+<p><strong>指月</strong>这个比方，后来在中国无人不知，《楞严经》里有，禅宗天天挂在嘴上，还有一部大书就叫《指月录》。在汉文经论里，龙树论里的这一处算是很早的。你看他说得多简单，就是两个人站在院子里。</p>
+<p>“义中无诤”，怎么讲？人吵架，十回有八回吵的是话。你说“空”，他说“有”，吵得脸红。真把两边的意思摊开，一个是说东西靠不住，一个是说因果不会没有，谁也没有跟谁过不去。<strong>吵的是手指长短，月亮在天上没有动过。</strong></p>
+<p>佛自己也打过一个差不多的比方。《中阿含》里说，他讲的法像一只木筏，有人要过一条大河，水又深又急，没有船也没有桥，他就扎了一只筏子，划过去了。到了岸上，他想，这筏子救了我的命，我得顶在头上，走到哪里带到哪里。佛问，这么做对吗？所以他说，他讲筏喻法，是“欲令弃舍，不欲令受”，叫你过了河放下，不是叫你扛着走。手指也好，筏子也好，<strong>没有用完的时候，千万别扔；用完了，也别供起来。</strong></p>
+<p>可是有一处要小心。手指不是月亮，这话人人会说，说完就把手指砍了，经也不读了，书也不看了，说这些都是文字相。你站在黑地里，不认得月亮在哪一边，没有那根手指，你往哪儿看？龙树说“语以得义”，得，是靠它才得着。看见月亮以前，手指要跟紧；看见了，自然就不看手指了。</p>
+<p>拿这一把尺子量那位先生的话，“世无二佛”，是手指。你只管盯着这四个字，“世”也不问是哪一个世，“无”也不问是怎么个无，那就是看着手指吵架了。</p>
+<h3><span class="n">六</span>依智不依识</h3>
+<div class="yuan"><p>“依智”者，智能筹量、分别善恶；识常求乐、不入正要。是故言“不应依识”。</p></div>
+<div class="bai"><p>“依智”呢，智能够掂量、分辨善和恶；识呢，老是要找舒服，不进到正经要紧的地方去。所以说，“不应当依识”。</p></div>
+<p>智和识，看着差不多，都是心里知道的那个。差在哪里？他一句话就点破了，<strong>“识常求乐”</strong>。</p>
+<p>识，是平常这颗心，看见什么就认什么，认完了，它要问一句，舒服不舒服？舒服的，它说对；不舒服的，它说不对。听人讲道理，正好讲到你爱听的，你连连点头；讲到你的毛病，你立刻觉得这个人水平不行。你以为你在判断对错，其实你在挑枕头。</p>
+<p>智呢，先掂一掂，“筹量”，再分一分，“分别善恶”，难听的话，它也肯放到秤上去。</p>
+<p>怎么分得出来，这会儿说话的是智还是识？有一个笨法子，看它着急不着急。识一上来，就急着下结论，急着站队，急着把手机拿起来回一句。智不着急，它肯说，我再想想，也肯说，这里我不知道。你心里要是有两个声音，一个嚷得很响，一个慢吞吞的，<strong>多半慢吞吞的那个是智</strong>。</p>
+<p>所以读经的时候，留意自己心里那一下。读到一句，心里咯噔一下，不想往下看，<strong>那一句多半是说你的</strong>。识要翻过去，智说，等一等，再看一遍。</p>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>众生度不完，所以一位佛之外，还应当有佛。佛说：没有度的，也替他们种下了缘。</li><li>依法不依人：话对不对，看话，别看是谁说的。</li><li>依义不依语：话是手指，意思是月亮。没有看见月亮以前，手指要跟紧。</li><li>依智不依识：识老是找舒服，智肯把难听的话放到秤上。</li></ul></div>
+<p class="q">停一下，想一想：最近有哪一句话，叫你心里“咯噔”了一下，你翻过去了？现在翻回来看看。</p>
+</section><section class="lec" id="l19"><header><p class="kicker brush">第十九讲</p><h2>哪一句可以照字面听</h2><div class="ask"><p class="q0">云何未了？</p><p class="q1">同样是佛说的话，为什么有的算“了义”，有的算“未了”？</p></div></header>
+<h3><span class="n">一</span>第四把尺子</h3>
+<div class="yuan"><p>“依了义经”者：</p><p>有一切智人佛第一；</p><p>一切诸经书中佛法第一；</p><p>一切众生中比丘僧第一；</p><p>布施得大富，持戒得生天。</p><p>如是等是了义经。</p></div>
+<div class="bai"><p>“依了义经”呢：有一切智慧的人里头，佛是第一；一切经书里头，佛法是第一；一切众生里头，比丘僧是第一；布施能得大富，持戒能生到天上。像这一类的，是了义经。</p></div>
+<p>四依里头，末一条争得最多。什么叫了义，什么叫不了义？后来的学派，常常把自己那一部经叫了义，把别人的叫不了义，变成了抢座位。</p>
+<p>你看龙树举的例子，会有点意外。他没有举“诸法皆空”那一类最高最深的话，他举的是，<strong>佛第一，法第一，僧第一，布施得富，持戒生天</strong>。都是最平常的，老太太也会说。</p>
+<p>咱们一条一条念，看它怎么个“说完了”。“一切智人佛第一”，有智慧的人里头，佛是头一个，不用补什么。“一切众生中比丘僧第一”，这里的僧，说的是照着佛的法去修、去证的那一群人。“布施得大富”，把东西给出去，心松开，来世富足。“持戒得生天”，不害人，不骗人，将来往上走。因是因，果是果，中间没有岔道。你讲给八十岁的外婆听，外婆点头；讲给八岁的孩子听，孩子也点头。<strong>没有一个人会听错，这就叫了义。</strong></p>
+<p>原来在这里，“了”就是了了分明，“义”就是意思。意思已经在话面上说完了，你照着字面听，就对了，不用再补一句，这叫了义。跟高深不高深没有关系。</p>
+<p>同样是讲四依，《涅槃经》的说法就不一样。那部经里说，声闻乘叫不了义，大乘才叫了义，是拿整部整部的教法来分的。两种说法各有各的用处。一个是说，这一套教法有没有把底交出来；一个是说，这一句话，照着字面听，会不会听错。咱们这一卷里，龙树说的是后面这一种。你往后在别的书上看见“了义”两个字，先看看他说的是哪一种，就不会跟人白吵一架了。</p>
+<h3><span class="n">二</span>说法的人，怎么也得大富</h3>
+<div class="yuan"><p>如说法师说法有五种利：</p><p>一者，大富；</p><p>二者，人所爱；</p><p>三者，端正；</p><p>四者，名声；</p><p>五者，后得涅槃。</p><p>是为未了义。</p></div>
+<div class="bai"><p>像经上说，说法的法师说法，有五种好处：一是大富，二是人家喜爱，三是长得端正，四是有名声，五是后来得涅槃。这就是没有说透的。</p></div>
+<p>这一段也是经里的话。说法的人，能得五样好处。人家喜爱他，有名声，还好懂；末了得涅槃，也说得过去。可是头一样，“大富”，你听着是不是有点奇怪？</p>
+<p>你看龙树挑例子，真会挑。他正在跟那位先生争“世无二佛”，偏偏不拿这句开刀，先拿一句不相干的，“说法得富”。这句话谁也不会急，大家可以心平气和地看一看，佛说的话里头，是不是真有要打开来听的。等你点了头，说对，是有这种话，他再回过头来讲那一句。<strong>争得脸红的时候，先找一件两边都不急的事来说。</strong>这也是做人的本事。</p>
+<p>说法，就是跟人讲佛法。讲话怎么会讲出一座金山来？要是照字面听，就要出事了。有人一听，好，原来讲经能发财，就去开个场子，收起门票来。</p>
+<div class="yuan"><p>云何“未了”？施得大富，是为了了可解；说法无财施而言“得富”。</p><p>“得富”者，说法人种种赞施，破人悭心，亦自除悭，以是因缘得富，是故言“未了”。</p></div>
+<div class="bai"><p>为什么叫“没有说透”呢？布施得大富，这是清清楚楚可以懂的；说法呢，并没有拿钱财出来施舍，却说“得富”。所谓“得富”，是说法的人，用种种的话赞叹布施，破掉了人家的吝啬心，也除掉了自己的吝啬心，因为这个缘故得富，所以说这句话“没有说透”。</p></div>
+<p>他把当中省掉的那几步，一步一步补上了。</p>
+<p>说法的人，要劝人布施，就得讲布施的好处。讲着讲着，听的人松了手，肯拿出来了，这叫“破人悭心”。悭，是小气，攥着不放。可是还有一头，他自己呢？<strong>天天劝人松手的人，自己的手也慢慢松了</strong>，“亦自除悭”。两边的手都松了，这才有了得富的因。</p>
+<p>“种种赞施”，他用各样的说法来夸布施这件事，今天说这个故事，明天说那个道理，说了一年，说了十年。你试试看，要是有一样东西，你天天跟别人说它的坏处，自己心里还能舍不得放下它吗？别人听没有听进去不敢说，说的这个人，自己天天听了一遍。所以教人的人，得的好处往往比学生还大。你要是想改一个毛病，<strong>不妨去教一个比你更小的孩子别犯它</strong>，你会发现，你自己先不好意思再犯了。</p>
+<p>所以“说法得富”，佛没有说错，可是中间折起来了一段。你把折起来的打开，它就通了；你不打开，硬照字面用，就成了笑话，还会害人。</p>
+<p>这个“富”字，也要跟着打开。前头说布施得大富，说的是钱财。说法的人除了悭心，得的富里头，当然也有这一份。可是你去看那些一辈子讲经、一辈子教书的人，家里未必有多少东西，跟他坐一会儿，觉得他什么都不缺。悭，是心里老觉得不够；悭心没有了，“不够”这两个字就没有了。<strong>没有“不够”，不就是富吗？</strong>这后半截是我替他往下说的，论里只说到得富的因缘为止。</p>
+<p>第一讲说“因缘大故果报亦大”，第十讲说“因欢喜故得大福德”，龙树讲因果，从来不跳步。哪里跳了一步，他就停下来补。</p>
+<table class="stack"><thead><tr><th></th><th>说的话</th><th>照字面听</th></tr></thead><tbody><tr><td data-l="">了义</td><td data-l="说的话">布施得大富</td><td data-l="照字面听">行，因跟果是挨着的</td></tr><tr><td data-l="">未了义</td><td data-l="说的话">说法得大富</td><td data-l="照字面听">不行，要补上“劝人松手，自己也松了手”</td></tr></tbody></table>
+<h3><span class="n">三</span>我们平日说的话，多半是未了义</h3>
+<p>“未了义”这三个字，听着像贬人，其实不是。佛也说未了义的话，说得很多。话要是句句说透，那就没有法子说话了。</p>
+<p>你跟孩子说，“别碰，烫”。其实要说透，是水开了以后有一百度，皮肤碰到会起泡。他等不到你说完，手已经伸过去了。所以“别碰，烫”，三个字，刚好。只是他长大了，要自己烧水泡茶了，不能还抱着“别碰”两个字，一辈子不进厨房。</p>
+<p>第八讲说净居天、梵天的时候，不也是这样吗？经文只写了头和尾两层天，没有写中间。龙树没有说经写漏了，他一条一条地讲，为什么不说中间。那也是在打开折起来的地方。你往回翻翻看，这一卷书从头到尾，他做的差不多就是这一件事，<strong>人家看见一个窟窿，他说，别急，这里是折起来的，我打开给你看。</strong></p>
+<p><strong>毛病不出在话没有说透，出在听的人把没有说透的话，当成说透了的。</strong></p>
+<p>读经的时候，有几个地方最容易上这个当。“念佛一声，罪灭河沙”，照字面一听，那我天天干坏事，晚上念一声就行了。“烦恼即菩提”，照字面一听，那我发脾气就是在开悟。这些话都有它的来路，中间都折起来了一段。你没有把那一段打开，先别拿出去用。</p>
+<p>也有倒过来的毛病。明明是说完了的话，他偏要去打开。“持戒得生天”，这么清楚一句话，他说，这里头有深意，其实说的是心里的天，所以守不守戒没有关系。这就叫把好好一件衣裳，非说它有夹层，拿剪刀铰开了。所以两头都要小心，<strong>没有说完的，别当成说完了；说完了的，也别硬说它没有说完。</strong>怎么分呢？往下看。</p>
+<p>那怎么知道一句话，是说透的，还是没有说透的？龙树给的办法就在上面，<strong>你照着字面走一遍，看它跟你已经明白的道理接不接得上</strong>。“布施得富”，照着走，因是给出去，果是得回来，接得上。“说法得富”，照着走，没有给出去钱，怎么会得回来钱，接不上。接不上，就不能再往前走了，停下来，问一句，中间是不是折了一段？</p>
+<h3><span class="n">四</span>四把尺子，一起用</h3>
+<p>四依讲完了，咱们把它们收在一处。</p>
+<p>你听见一句话，先看它说得对不对，别管是谁说的；再问它要说的是什么，别咬着那几个字；再看看点头的是哪一个，是我心里真明白了，还是我听着舒服；末了看它是不是说完了，要不要再打开一层。</p>
+<p>四把尺子，一把比一把往里头去。头一把，把人放下；第二把，把字放下；第三把，把自己的喜好放下；第四把，连“我已经懂了”也先放一放。</p>
+<p>现在，拿着它们，再回过头去看那位先生的话，“世无二佛”。这句话，佛说的，没有错；那是了义，还是未了义？要是未了义，<strong>当中折起来的那一段，是什么</strong>？</p>
+<p>下一讲，龙树把它打开给你看。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“了义”“未了义”，别听成真话和假话。未了义也是真话，只是省了几步。</p><p>也别拿着这两个词去给别人的经贴条子，我这部是了义，你那部是不了义。龙树举的例子，是一句一句地看，没有一部一部地判。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>了义：意思在话面上已经说完，照字面听就对。布施得富，持戒生天。</li><li>未了义：中间省了几步，要打开来听。说法得富，是因为劝人松手，自己也松了手。</li><li>照着字面走一遍，接不上的地方，就停下来问。</li></ul></div>
+<p class="q">停一下，想一想：你一直照着字面用的哪一句话，其实中间也许折起来了一段？</p>
+</section><section class="lec" id="l20"><header><p class="kicker brush">第二十讲</p><h2>一位佛，管多大一片</h2><div class="ask"><p class="q0">百亿须弥山，百亿日月，名为三千大千世界。</p><p class="q1">“世无二佛”，这个“世”到底有多大？</p></div></header>
+<h3><span class="n">一</span>那句话折起来的一段</h3>
+<div class="yuan"><p>是《多持经》方便说，非实义。</p><p>是经中佛虽言世无二佛俱出，不言一切十方世界。</p></div>
+<div class="bai"><p>这是《多持经》里方便的说法，没有把实在的意思说完。这部经里，佛虽然说世上没有两位佛一起出来，可没有说一切十方世界都是这样。</p></div>
+<p>上一讲末了我们问，“世无二佛”当中折起来的那一段是什么。答在这里，就是一个字，<strong>“世”</strong>。</p>
+<p>《多持经》，就是《中阿含》里的《多界经》，那位先生引的话，在里头找得着。佛说“世无二佛”，可没有说“一切十方世界无二佛”。你自己悄悄地替佛把话加长了，然后拿着加长的那一截来跟我辩。</p>
+<p>你翻到那部经去看，那几句话的前后，说的是“世中”，世间之中。佛在跟阿难讲，什么事是可能的，什么事是不可能的，一条一条往下列，轮王这一条，佛这一条，都排在里头。他在那里教阿难认清事理，没有在回答“宇宙里一共有几位佛”。<strong>一句话搬家了，搬到另一个问题底下，意思就跟着变了。</strong>咱们平时引别人的话，也常常这样，连人家当时在说什么都忘了，就记得那一句响亮的。</p>
+<p>“方便说”，是顺着听的人的情形，先这么说；“非实义”，是说这还没有到底，要打开了听。这就是“未了义”，刚学过，现在用上了。</p>
+<p>这种事，咱们天天在做。人家说，“你今天没有帮我”，你听成“你从来不帮我”。人家说，“这件事你做得不好”，你听成“你这个人不好”。<strong>话是人家说的，那个“从来”、那个“这个人”，是自己添上去的</strong>，添完了，还难过得一夜睡不着。</p>
+<h3><span class="n">二</span>两位国王的那一句，也这么看</h3>
+<div class="yuan"><p>虽言世无二转轮圣王，亦不言一切三千大千世界无，但言四天下世界中无二转轮圣王，作福清净故独王一世，无诸怨敌；若有二王不名清净。</p></div>
+<div class="bai"><p>虽然说世上没有两位转轮圣王，也没有说一切三千大千世界里都没有，只是说一个四天下的世界里，没有两位转轮圣王。因为他修的福清净，所以独自做一世的王，没有什么对头仇人；要是有两位王，就不叫清净了。</p></div>
+<p>他换一句经来做样子，拿转轮王来说。转轮王管的地方是四天下，就是一座须弥山，围着四大洲。这一个四天下里，只有一位轮王。可是隔壁那个四天下呢？人家也有人家的。佛说“世无二转轮圣王”，这个“世”，指的是<strong>他管的那一片</strong>。</p>
+<p>为什么一片地方只能有一位？“作福清净故”。这位王的福，修得干净，干净到没有对头。要是同时有两位，哪怕两位都好，底下的人也要分成两边，你说你的王好，我说我的王好，争就起来了。</p>
+<p>“无诸怨敌”，没有仇人。你想想这个王，他管四大洲，不靠刀，没有打过一仗，人家自己就来归顺了。能这样，是因为他从前世世修福，没有跟谁争过。没有争过的人，坐到那个位子上，也没有人来跟他争。<strong>怨敌不是外头来的，是从前自己种下的。</strong></p>
+<div class="yuan"><p>虽佛无嫉妒心，然以行业世世清净故，亦不一世界有二佛出。</p></div>
+<div class="bai"><p>虽然佛没有嫉妒的心，可是因为他的行业一世一世都清净，所以一个世界里，也不会有两位佛出世。</p></div>
+<p>“虽佛无嫉妒心”，这半句，龙树补得好细。人家听了国王的比方，心里会想，佛难道也怕别的佛抢他的地方？他先替佛说在前头，<strong>不是因为嫉妒</strong>。</p>
+<p>是因为什么？是他世世修来的业清净，得的果也就清净，一片世界，到他出来教的时候，人的心就往一处归，不分成两半。你想一间屋子里点灯，一盏够亮的灯，就够了。没有第二盏，不是头一盏不许。</p>
+<h3><span class="n">三</span>那么，“世”有多大</h3>
+<div class="yuan"><p>百亿须弥山，百亿日月，名为三千大千世界。如是十方恒河沙等三千大千世界，是名为一佛世界。是中更无余佛，实一释迦牟尼佛。</p></div>
+<div class="bai"><p>一百亿座须弥山，一百亿个太阳月亮，叫作三千大千世界。像这样的三千大千世界，十方有恒河沙那么多，合起来叫作一佛世界。在这当中，再没有别的佛，实实在在只有一位释迦牟尼佛。</p></div>
+<p>好了，现在把“世”字量给你看。咱们从小到大，排一排：</p>
+<table class="stack"><thead><tr><th>名目</th><th>有多大</th><th>谁管</th></tr></thead><tbody><tr><td data-l="名目">四天下</td><td data-l="有多大">一座须弥山，四大洲，一个太阳，一个月亮</td><td data-l="谁管">一位转轮圣王</td></tr><tr><td data-l="名目">小千世界</td><td data-l="有多大">一千个四天下</td><td data-l="谁管"></td></tr><tr><td data-l="名目">中千世界</td><td data-l="有多大">一千个小千世界</td><td data-l="谁管"></td></tr><tr><td data-l="名目">三千大千世界</td><td data-l="有多大">一千个中千世界，也就是这里说的“百亿须弥山，百亿日月”</td><td data-l="谁管"></td></tr><tr><td data-l="名目">一佛世界</td><td data-l="有多大">恒河沙那么多个三千大千世界</td><td data-l="谁管">一位佛</td></tr></tbody></table>
+<p>三千大千，听着像三千个，其实是一千乘一千再乘一千，乘了三回，所以叫“三千”，合十亿个小世界。这里说“百亿”，是古时候算“亿”的位数，跟今天不一样。</p>
+<p>今天的人听到这里，很自然会去想星系、想宇宙。你要是喜欢这么想，也无妨，夜里看看银河，能帮你把心撑开一点。可是别拿两边的数目去对，对上了也不能说明佛经对，对不上也不能说明佛经错。龙树在这里要你看见的，是一句话的边界有多大，没有在教天文。</p>
+<p>一条恒河，河里的沙子数得清吗？把每一粒沙子当成一个三千大千世界，所有的沙子加在一起，<strong>这才是释迦牟尼佛一位佛管的地方</strong>。</p>
+<p>那位先生听到这里，恐怕要愣一愣。他说“世无二佛”，本来是要把佛的世界说小，说来说去只有这一位。龙树接过来，<strong>一口认了</strong>，“是中更无余佛，实一释迦牟尼佛”，对，你说得对，这当中真的只有他一位，再没有第二位了。只是这个“当中”，比你想的，大了一条恒河沙那么多倍。</p>
+<p>这也是辩论里头最高的手段。你说一，我说二，那叫抬杠。你说一，我说，对，是一，来，咱们看看这个一有多大。看完了，他自己把他的“一”放进一个更大的地方去了，一个字也没有丢，脸也没有丢。你回家跟父母、跟孩子争什么事，不妨也想想这个样子，<strong>他说的那句话，我能不能先认下来，再陪着他把它看大一点？</strong></p>
+<div class="yuan"><p>是一佛世界中，常化作诸佛种种法门、种种身、种种因缘、种种方便以度众生。</p><p>以是故，《多持经》中一时一世界无二佛，不言十方无佛。</p></div>
+<div class="bai"><p>在这一佛世界里头，释迦牟尼佛常常变化成诸佛，用种种的法门、种种的身子、种种的因缘、种种的方便，来度众生。所以，《多持经》里说的是，同一个时候、同一个世界里没有两位佛，没有说十方没有佛。</p></div>
+<p>看见没有，<strong>日出三昧那个故事，他也给安放好了</strong>。那位先生不是说，莲花一层一层开出去，坐着无数的佛，都是释迦牟尼佛一个人变的吗？对，在这一佛世界里头，那些都是他变的。你的故事是真的，佛说的“世无二佛”也是真的，一样都没有扔掉。只有你那句“所以十方没有别的佛”，是从两句真话里长出来的一句多余的话。</p>
+<p>“种种法门、种种身、种种因缘、种种方便”，又是四个“种种”，跟第三讲说法性身的那一段，几乎一样。所以这一片大得没有办法想的地方，不是佛圈起来的领土，是<strong>他要去照顾的人住的地方</strong>。第十讲说，把佛当成“三千大千世界主”，“是语非实”，毛病就在那个“主”字。做主的人看地方大，心里高兴；去照顾人的人看地方大，心里想的是，还有那么多人等着呢。</p>
+<p>“一时一世界”，把两个边都划清楚了。一时，是同一个时候；一世界，是同一片一佛世界。<strong>过了这个时候，有弥勒佛；出了这片地方，有别的佛。</strong></p>
+<div class="box"><b>恒河沙外头，还有</b><p>这部论到了卷五十，又说起佛世界的大小，说法比这里还要大，恒河沙世界合成一片，这样的一片又有恒河沙那么多，再一层一层叠上去。这里只要记住一件，一位佛管的地方，比一个三千大千世界大得多。</p></div>
+<h3><span class="n">四</span>一字之差，差在哪里</h3>
+<p>这一讲龙树做的事，说穿了很简单。他没有搬出一部更大的经，去压人家那部经。他只是请人家<strong>回头再看一遍自己引的那句话，看看它说到哪里为止</strong>。</p>
+<p>两个人吵架，一方说，他说过的！另一方说，他没有说过！翻出来一看，他说过，可是只说到这儿。往后的，是你加的。</p>
+<p>你往后读经，读到一句斩钉截铁的话，先问三件事：<strong>这话是在什么时候说的，对着谁说的，说到哪一片地方为止。</strong>问完了，它往往就不跟别的经打架了。</p>
+<p>过日子也用得着。“我这个人就是没用”，这句话你是不是说过？说到哪里为止呢？是今天这一件事没有做成，还是这一个月都没有做成？你把“世”量一量，量完了，常常就剩下昨天下午的那一件事。</p>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>“世无二佛”，说的是一时、一佛世界，没有说十方无佛。</li><li>转轮王管一个四天下，佛管恒河沙个三千大千世界。</li><li>不能有两位，不是因为嫉妒，是因为世世清净。</li><li>斩钉截铁的话，先看它说到哪里为止。</li></ul></div>
+<p class="q">停一下，想一想：你常说自己的那句重话，量一量，它其实只说到哪里？</p>
+</section><section class="lec" id="l21"><header><p class="kicker brush">第二十一讲</p><h2>同住一座城，没有听说过佛</h2><div class="ask"><p class="q0">佛世难值，如优昙波罗树华。</p><p class="q1">佛在舍卫城住了二十五年，怎么还有三分之一的人不知道他？</p></div></header>
+<h3><span class="n">一</span>佛说难值，是说给谁听的</h3>
+<div class="yuan"><p>复次，如汝言：“佛言：‘一事难值，是佛世尊。’”又言：“九十一劫，三劫有佛，余劫皆空无佛，甚可怜愍。”</p><p>佛为此重罪不种见佛善根人，说言：“佛世难值，如优昙波罗树华，时时一有。”</p></div>
+<div class="bai"><p>再说，像你讲的：“佛说过，有一样东西难遇，就是佛世尊。”又说：“九十一劫里，三劫有佛，其余的劫都空着没有佛，非常可怜。”佛是为这些罪重、没有种下见佛善根的人，才说：“佛出世，难得遇上，像优昙波罗树的花，隔很久才有一回。”</p></div>
+<p>龙树把人家剩下的两条，一起拿过来答。先答“难值”。</p>
+<p>难，是难在哪一头？那位先生的意思，难在佛那一头，佛少，所以难碰到。龙树说，<strong>难在人这一头</strong>，“重罪不种见佛善根人”，是对着这样的人，佛才说难。</p>
+<p>《法华经》里两个孩子求父母让他们去见佛，也说过这句话，后面还多了一个比方：</p>
+<div class="yuan bi"><p>佛难得值，如优昙钵罗华，又如一眼之龟，值浮木孔。</p><span class="src">《法华经·妙庄严王本事品》</span></div>
+<p>大海里有一只瞎眼的老乌龟，只剩一只眼睛，海面上漂着一块木头，木头上有一个洞。它从海底浮上来，一伸头，正好套进那个洞里。海没有藏着木头，木头也没有躲着乌龟，就是这么难。那两个孩子说这句话，不是叹一口气就算了，<strong>他们说完，就动身去了</strong>。</p>
+<p>优昙波罗树，印度有的，是一种无花果一类的树。老话说它的花三千年才开一回，开了就是有圣人要出世。可是你去问种树的人，这种树不是不开花，<strong>它的花都开在果子里头，从外面看不见</strong>。人天天从树底下走，抬头一看，没有花啊，就说这花太难得了。</p>
+<p>龙树没有讲到这一层，是我拿树的样子来帮着想的。可你看他底下讲的几件事，恰恰就是这个样子。</p>
+<div class="yuan"><p>如是罪人轮转三恶道，或在人天中，佛出世时，其人不见。</p></div>
+<div class="bai"><p>像这样的有罪的人，在三恶道里转来转去，就算生在人间天上，佛出世的时候，他也看不见。</p></div>
+<h3><span class="n">二</span>一座城，三种人</h3>
+<div class="yuan"><p>如说：</p><p>舍卫城中九亿家：</p><p>三亿家眼见佛；</p><p>三亿家耳闻有佛而眼不见；</p><p>三亿家不闻不见。</p><p>佛在舍卫国二十五年，而此众生不闻不见，何况远者！</p></div>
+<div class="bai"><p>像经里说的：舍卫城里有九亿家，三亿家亲眼看见过佛，三亿家耳朵里听说过有佛，可是没有亲眼看见，三亿家没有听说过，也没有看见过。佛在舍卫国住了二十五年，这些众生还是不闻不见，何况是远处的人呢！</p></div>
+<p>亿，古时候也有拿十万当一亿的，那就是九十万家，数目不用计较，看那个分法，<strong>三份里头各占一份</strong>。</p>
+<p>你心里把它摆成一座城。佛每天早上从城外的园子走进来，拿着钵，一家一家讨饭，走了二十五年。有三分之一的人见过他。有三分之一的人，听街坊说过，城外住着一位了不起的，“哦，是吗，改天去看看”，改天改了二十五年。还有三分之一的人，你去问他，他说，佛？哪个佛？</p>
+<p>没有人瞒着他们。佛也没有躲起来。他们也没有做什么特别坏的事。<strong>就是没有碰上，也没有想到去问一声。</strong></p>
+<p>你要是去问那最后的三分之一，他们都在忙什么？开铺子，种地，嫁女儿，跟邻居为了一堵墙打官司，生病，熬药。都是正经事。没有一件是坏事，也没有一件是要紧到非得二十五年都做它不可的。经里说“重罪不种见佛善根人”，听着好像一定是什么大恶人。龙树接着举的这个例子，却是满城的平常人家。<strong>错过佛的，多半不是恶人，是忙人。</strong></p>
+<p>“何况远者！”这四个字一下子把那位先生的理由掀过来了。同在一座城，天天从一条街上走过的，还有三分之一不知道有佛。你在阎浮提坐着，没有看见东方恒河沙世界外头的佛，就说那里没有，这话说得早了一点吧？</p>
+<p>中间那三分之一，我读着觉得最像我们。听说过，也觉得好，也打算去。只是今天忙。</p>
+<h3><span class="n">三</span>路口的老太太</h3>
+<div class="yuan"><p>复次，佛与阿难入舍卫城乞食，是时有一贫老母立在道头。</p><p>阿难白佛：“此人可愍，佛应当度。”</p><p>佛语阿难：“是人无因缘。”</p><p>阿难言：“佛往近之，此人见佛相好光明，发欢喜心，为作因缘。”</p></div>
+<div class="bai"><p>再说，佛和阿难进舍卫城讨饭，那时候，有一个很穷的老太太，站在路口。阿难对佛说：“这个人可怜，佛应当度她。”佛对阿难说：“这个人没有因缘。”阿难说：“佛走到她近前去，她看见佛的相好光明，生出欢喜心，这就给她作下因缘了。”</p></div>
+<p>又是阿难。讨牛奶的是他，替佛发愁的是他，这会儿心疼路边老太太的，还是他。</p>
+<p>佛说，没有因缘。阿难不服气，他的主意听上去真不错，没有因缘，就给她作一个嘛。您往她跟前一站，三十二相，光明照着，谁看见了不高兴？一高兴，因缘不就有了吗？</p>
+<p>阿难的毛病，也是天下好心人的毛病。他觉得，东西这么好，只要送到他眼前去，他一定会要的。所以你看，我们给人推荐一本书，人家不看，我们不死心，又送到他桌子上；还不看，就念给他听；末了自己先生起气来了，这个人怎么这样。阿难没有生气，可是他也没有看见一件事，<strong>她要不要，不在东西好不好上面。</strong></p>
+<div class="yuan"><p>佛往近之，回身背佛；佛从四边往，便四向背佛，仰面上向；佛从上来，低头下向；佛从地出，两手覆眼不肯视佛。</p><p>佛语阿难：“复欲作何因缘？”</p></div>
+<div class="bai"><p>佛就走到她近前去，她转过身子，背对着佛；佛从四面走过去，她就向四面背过身去，仰起脸来朝着上头；佛从上头下来，她低下头朝着地；佛从地里出来，她两只手捂住眼睛，不肯看佛。佛对阿难说：“还要作什么因缘呢？”</p></div>
+<p>你看佛，他明知道不成，<strong>还是去了</strong>。没有跟阿难说，我讲了没有因缘，你怎么不听。他走过去，她转过去；再走过去，再转过去。前后左右四面都走到了，上头也来过，地底下也出来过。</p>
+<p>“佛从上来，低头下向；佛从地出，两手覆眼”，佛用了神通的，上天，入地。为了一个站在路口的穷老太太，把前后左右上下都走遍了，恰好也是十方。这一卷里头到处在说“十方诸佛”，十方恒河沙世界，说得那么远；这里也有一个十方，就在她一个人的身子周围，三步路的地方。<strong>十方都有佛站着，她一个也没有看见。</strong></p>
+<p>末了，老太太两只手把眼睛捂上了。</p>
+<p>这一段，头一回读，会笑出来。读第二回，就笑不出来了。她也不知道自己在躲什么，她又不恨佛，就是不想看。<strong>有时候，好东西走到跟前来，人就是要转过身去，自己也说不出为什么。</strong></p>
+<p>佛回过头来问阿难，“复欲作何因缘？”还能怎么作呢？没有怪她，也没有怪阿难。</p>
+<div class="yuan"><p>有如是人无度因缘，不得见佛。以是故佛言：“佛难得值，如优昙波罗树华。”</p><p>譬如水雨虽多，处处易得，饿鬼常渴，不能得饮。</p></div>
+<div class="bai"><p>有这样的人，没有得度的因缘，见不到佛。所以佛说：“佛难得遇上，像优昙波罗树的花。”好比雨水虽然很多，到处都容易得到，饿鬼却老是渴着，喝不上。</p></div>
+<p>水不少，是喝的那个喝不进去。印度人说的饿鬼，走到河边，看见的是脓血，是火，伸手一捧，水就没有了。河还是那条河，别人在上游洗菜淘米，好好的。</p>
+<p>所以龙树没有说雨下得太少。你要是哪一天觉得，怎么这些经我一句也读不进去，怎么别人听了都有用，到我这里就没有用，先别去怪雨。看看自己是不是心里头正烧着一把火，恨着谁，气着什么。火没有退，水到了嘴边也是烫的。先坐一坐，<strong>等渴的那个人安静下来，水就是水了</strong>。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“是人无因缘”，别听成佛给她判了死刑，她永远没有指望。说的是<strong>这会儿</strong>没有。《遗教经》里佛说过，没有度的，“亦已作得度因缘”，缘都替他种下了。佛四面走过去的那几步，她眼睛捂上了，心里未必一点影子也没有。</p><p>更不能拿这句话去说别人，“他呀，没有佛缘”。佛说这句话以前，先知道；说完以后，还肯走过去。我们两样都做不到，就先别说。</p></div>
+<h3><span class="n">四</span>那些空着的劫</h3>
+<div class="yuan"><p>汝言：“九十一劫，三劫有佛。”为一佛世界故，不为一切余诸世界。</p><p>“是处劫空无有佛出，甚可怜愍”者，亦是此间一佛世界，非为一切余诸世界也。以是故知有十方佛。</p></div>
+<div class="bai"><p>你说“九十一劫里，三劫有佛”，那是就这一个佛世界说的，不是就一切其他的世界说的。“这个地方的劫空着，没有佛出世，非常可怜”，也是说这里这一个佛世界，不是说一切其他的世界。由此可知，有十方佛。</p></div>
+<p>还是上一讲那把钥匙，<strong>问它说到哪里为止</strong>。九十一劫里头，六十劫没有佛，三十劫没有佛，这都是真的，是我们这一片地方的事。这一片空着的时候，别处没有空着。</p>
+<p>那位先生先前问，既然十方有佛，那佛为什么还要说“可怜愍”？现在可以回答他了。隔壁村子有大夫，我们村子没有，我们村子里的病人，可怜不可怜？照样可怜。<strong>别处有灯，照不亮闭着眼睛的人。</strong></p>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>佛说难值，是难在人这一头，没有种下见佛的善根。</li><li>舍卫城住着佛二十五年，三分之一的人不闻不见。</li><li>老太太四面转身，两手捂眼。佛知道不成，还是去了。</li><li>九十一劫三劫有佛，说的是我们这一片世界。</li></ul></div>
+<p class="q">停一下，想一想：有没有一样好东西，你听说过它，也打算去，可是改天改了好多年？</p>
+</section><section class="lec" id="l22"><header><p class="kicker brush">第二十二讲</p><h2>有病的地方，就该有医生</h2><div class="ask"><p class="q0">一切世界中皆有此苦，云何无佛？</p><p class="q1">小乘经里，其实早就说着十方佛了？</p></div></header>
+<h3><span class="n">一</span>你自己的经里就有</h3>
+<div class="yuan"><p>复次，声闻法中有十方佛，汝自不解。如《杂阿含经》中说：</p><p>譬如大雨连注，渧渧无间，不可知数。</p><p>诸世界亦如是，我见东方无量世界，有成、有住、有坏，其数甚多，不可分别；如是乃至十方。</p></div>
+<div class="bai"><p>再说，声闻法里头就有十方佛，你自己没有懂。像《杂阿含经》里说：好比大雨不停地下，一滴接一滴，没有空隙，数也数不清。那些世界也是这样，我看见东方有无量的世界，有的正在成，有的正住着，有的正在坏，数目多得很，分也分不清；像这样，一直到十方都是。</p></div>
+<p>前面几讲，龙树是在给人家引的话找着落。从这里起，他反过来了，“汝自不解”，<strong>你们自己的经里就有，你念过，没有念出来。</strong></p>
+<p>他拿的不是大乘经，拿大乘经人家不认。他拿的是《杂阿含》，那位先生从小念的书。</p>
+<p>佛打了个比方。你站在屋檐底下看下大雨，雨点一颗挨着一颗往下掉，你能说得出这是第几颗吗？佛说，<strong>世界就是这么多</strong>。这一颗正落下来，那一颗已经碎在地上了，另外一颗还在云里头。有的世界刚刚成，有的正住着人，有的正在散掉，全都同时在下。</p>
+<p>这个比方好就好在它是动的。你要是说世界多得像沙子，沙子是死的，躺在那里不动。雨点不一样，一颗一颗都在往下走，这一颗到了头，那一颗刚刚离开云。你脚底下的这个世界，也是其中的一颗，也正在往下走。经里别处讲，听了这话的人，应当生起厌离的心，勤勤恳恳地用功。龙树在这里不往那边讲，他只取一样，<strong>佛亲口说过，世界是数不清的。</strong></p>
+<p>渧，就是滴。</p>
+<h3><span class="n">二</span>三种苦，家家都有</h3>
+<div class="yuan"><p>是十方世界中，无量众生有：</p><p>三种身苦：老、病、死；</p><p>三种心苦：淫、瞋、痴；</p><p>三种后世苦：地狱、饿鬼、畜生。</p></div>
+<div class="bai"><p>这十方世界里，无量的众生有三样身上的苦，老、病、死；三样心里的苦，贪爱、瞋恨、愚痴；三样来世的苦，地狱、饿鬼、畜生。</p></div>
+<p>三三得九，把苦说全了。身上的，心里的，往后的。</p>
+<p>身上的苦，有大夫；心里的苦，平常没有人管。你跟人说我腰疼，人家马上告诉你去看哪个大夫；你跟人说我心里恨一个人，恨得吃不下饭，人家多半说，想开点。所以佛出世，要紧的是来看这第二种病的。第三种，后世的苦，是第二种没有治好，拖出来的。<strong>一件事恨到底，人还坐在屋里，心已经在地狱里了，用不着等到死。</strong></p>
+<p>你看“淫、瞋、痴”，他摆在苦里头，叫作<strong>心苦</strong>。平常我们说起贪、瞋、痴，都是当成过错讲，你这样不对。这里说的是，你这样很苦。一个人想要一样东西，想得睡不着，那个滋味是苦的；恨一个人，一边洗碗一边在心里跟他吵架，吵了三年，也是苦的。先看见它苦，比先骂它坏，要管用。</p>
+<p>世界有雨点那么多，每一颗雨点里头，都住着人，都有人在老，在病，在死，在夜里睡不着。</p>
+<div class="yuan"><p>一切世界皆有三种人：下、中、上。</p><p>下人着现世乐；</p><p>中人求后世乐；</p><p>上人求道，有慈悲心，怜愍众生。</p></div>
+<div class="bai"><p>一切世界里，都有三种人，下等的，中等的，上等的。下等的人，贪着眼前这一世的快乐；中等的人，求下一世的快乐；上等的人求道，有慈悲心，怜悯众生。</p></div>
+<p>三种人，用一个办法来分，<strong>看他眼睛望着哪儿</strong>。望着眼前的，望着来世的，望着别人的。</p>
+<p>第三种人，每个世界里都有。不多，可是都有。</p>
+<p>这三种人，也别拿去给别人分等级。你自己一天里头，三种都当过。早上睁开眼睛，想的是今天吃什么，那是下人；中午想起自己老了怎么办，要积点福，那是中人；晚上听见隔壁孩子哭，心里揪了一下，想着能不能过去看看，那一会儿，你就是上人。龙树说佛是上人发了愿做成的，<strong>那么佛的种子，就是晚上那一揪</strong>。</p>
+<h3><span class="n">三</span>有病，就该有人来治</h3>
+<div class="yuan"><p>有因缘云何无果报？佛言：</p><p>若无老、病、死，佛不出世。</p><p>是人见老、病、死苦恼众生，心中作愿：“我当作佛，以度脱之，拔其心病，济后世苦。”</p></div>
+<div class="bai"><p>有了因缘，怎么会没有果报？佛说过：要是没有老、病、死，佛就不出世。这上等的人，看见众生被老、病、死苦恼着，心里发了愿：“我要成佛，来度脱他们，拔掉他们心里的病，救他们来世的苦。”</p></div>
+<p>“若无老、病、死，佛不出世”，这句话也在《杂阿含》里，佛亲口说的，世间要是没有老、病、死这三样，如来就不到世间来了。</p>
+<p>你品一品这话。佛是为了什么来的？<strong>就为着这三样。</strong>他当初坐在车上出宫，看见的，也是一个老人，一个病人，一个死人。看完回去，饭吃不下，后来夜里就走了。</p>
+<p>反过来也说得通。要是我们没有老，没有病，没有死，心里也不烦，那佛来了也没有事做，讨一碗饭就走了。所以自己碰上老、病、死的时候，先别一个劲地觉得倒霉。那三样东西，<strong>是佛走进来的那扇门</strong>。门开着，风也会灌进来，冷是冷的，可是没有那扇门，他进不来。</p>
+<p>所以佛出世，需要两个因缘。一头，有人在苦；一头，有一个人看见了，心里过不去。这两头碰在一处，日子长了，就出一位佛。</p>
+<p>那好，现在龙树问你，十方世界里，这两头有没有？</p>
+<div class="yuan"><p>如是十方世界皆有佛出因缘，何以故独言“此间有佛，余处无”耶？譬如有人言“有木无火，有湿地而无水”，是不可信。</p></div>
+<div class="bai"><p>像这样，十方世界都有佛出世的因缘，为什么单说“这里有佛，别处没有”呢？好比有人说，“有木头，没有火；有湿地，没有水”，这是不能相信的。</p></div>
+<p>木头里头有火，钻一钻就出来了；地是湿的，往下挖就有水。你走到一个地方，看见地是潮的，草长得特别绿，你蹲下来摸一把泥，心里就知道，底下有水。<strong>你没有看见水，你看见的是湿。</strong></p>
+<p>这两句里头，还藏着另外一层意思。火没有出来的时候，你把木头劈开来找，一点火星也找不着。你不能因此说，木头里没有火。佛也是这样，你把一个满肚子烦恼的人劈开来看，找不着佛。可是他有苦，他有一天会受不了，会问一句，到底怎么才能不苦。<strong>那就是在钻木头了。</strong></p>
+<p>佛我们也没有看见。可是苦，你看见了吧？</p>
+<div class="yuan"><p>佛亦如是，众生身有老、病、死苦，心有淫、瞋、痴病，佛为断此三苦，令得三乘故出世。一切世界中皆有此苦，云何无佛？</p></div>
+<div class="bai"><p>佛也是这样，众生身上有老、病、死的苦，心里有贪、瞋、痴的病，佛为了断掉这三样苦，叫他们得到三乘的道，所以出世。一切世界里都有这个苦，怎么会没有佛呢？</p></div>
+<p>三乘，是声闻、缘觉、菩萨三条路，佛按着人的脚力，修了三条。</p>
+<p>“一切世界中皆有此苦，云何无佛？”这是全卷里我最想请你记住的一句问话。他没有从佛有多大的神通说起，<strong>他从人有多苦说起</strong>。哪里有苦，哪里就有佛要来的理由。</p>
+<div class="yuan"><p>复次，盲人无量而言唯须一医，此亦不然。以是故应更有十方佛。</p></div>
+<div class="bai"><p>再说，瞎了眼的人有无量那么多，却说只要一位医生就够了，这也说不过去。所以应该还有十方佛。</p></div>
+<p>第十六讲咱们说过，大夫医术再高，说明不了天底下没有第二位大夫。这里龙树自己也说到大夫，说得更直，<strong>病人没有数，大夫怎么会只有一个</strong>。</p>
+<h3><span class="n">四</span>鬼神王行的两回礼</h3>
+<div class="yuan"><p>复次，《长阿含》中有经言：有鬼神王守北方，与众多百千万鬼神后夜到佛所，头面礼佛足，一面住，放清净光，普照祇桓，皆令大明。合掌赞佛说此二偈：</p></div>
+<div class="bai"><p>再说，《长阿含》里有一部经说：有一位鬼神王，守着北方，带着成百成千万的鬼神，后半夜来到佛这里，拿头脸碰着佛的脚行礼，站在一边，放出清净的光，把祇园照得通亮。他合起掌来赞叹佛，说了这两首偈：</p></div>
+<p>守北方的鬼神王，就是<strong>毗沙门天王</strong>，中国庙里四大天王当中，手里拿伞的那一位。后夜，天快亮以前。佛的弟子们都睡下了，园子里忽然亮起来，黑压压站了一地的鬼神，安安静静。</p>
+<p>你再看他说的话，“诸天不解此慧事”，天人们都不懂得佛的这个智慧。他自己就是天王，他说我们不懂。这么一位手下管着百千万鬼神的，威风得很，半夜里走过来，跪下，把头碰在佛的脚上，说，我们不懂，您懂。第一讲问的人说，诸天也有大力，也有光明威德。<strong>你去问问诸天自己，他是怎么说的。</strong></p>
+<div class="yuan"><p class="v">大精进人我归命！佛二足中尊最上，<br>智慧眼人能知见，诸天不解此慧事。<br>过去未来今诸佛，一切我皆稽首礼！<br>如是我今归命佛，亦如恭敬三世尊。</p></div>
+<div class="bai"><p>大精进的人，我归命于您！佛在两只脚的众生里，最尊最上。有智慧眼的人，能知道能看见，天人们都不懂得这个智慧的事。过去、未来、现在的诸佛，一切我都低头行礼！像这样，我现在归命于佛，也就像恭敬三世的佛一样。</p></div>
+<p>二足，是两只脚走路的，人和天。</p>
+<div class="yuan"><p>如是偈中有十方佛。</p><p>鬼神王稽首三世佛，然后别归命释迦牟尼佛。</p><p>若无十方现在佛，当应但归命释迦文尼佛，不应言过去、未来、现在诸佛。是故知有十方佛。</p></div>
+<div class="bai"><p>这样的偈子里，就有十方佛。鬼神王先向三世的佛低头行礼，然后另外归命释迦牟尼佛。要是没有十方现在的佛，他应当只归命释迦牟尼佛就行了，不应当说过去、未来、现在诸佛。由此可知有十方佛。</p></div>
+<p>龙树读书，真是细。这首偈子，那位先生大概背过一百遍，没有听出毛病来。龙树说，你数一数，<strong>他行了两回礼</strong>。</p>
+<p>头一回，礼的是“过去未来今诸佛”。“今”是现在，“诸”是许多位，现在就有许多位佛。第二回，“如是我今归命佛”，礼的才是眼前坐着的这一位，释迦牟尼佛。要是现在只有眼前这一位，头一回说到过去和未来就够了，那个“今诸佛”的“今”字，从哪里来的？</p>
+<div class="yuan"><p>复次，过去世有无量佛，未来世亦有无量佛，以是故现在亦应有无量佛。</p></div>
+<div class="bai"><p>再说，过去世有无量的佛，未来世也有无量的佛，所以现在也应当有无量的佛。</p></div>
+<p>末了轻轻添一句。过去有无量佛，你认；未来有无量佛，你也认。单单到了现在，就只剩一位了？时间拉长了，有数不清的佛；世界铺开了，也该是一样。<strong>“现在”，又不比过去和未来短一截。</strong></p>
+<p>这一条，咱们自己也会犯。说起古时候的人，都是圣贤；说起将来，也总觉得会有高人出来。单单眼前这个年头，<strong>左看右看，一个像样的也没有</strong>。龙树问你，凭什么单把“现在”挖掉？也许不是没有，是你低着头走路。</p>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>《杂阿含》说世界多得像大雨的雨点，正成的，正住的，正坏的。</li><li>若无老、病、死，佛不出世。有苦的地方，就有佛要来的理由。</li><li>地是湿的，就知道有水；病人没有数，大夫不会只有一位。</li><li>鬼神王行了两回礼，先礼三世诸佛，再礼眼前这一位。</li></ul></div>
+<p class="q">停一下，想一想：贪、瞋、痴叫作“心苦”。今天心里的那一样，你先看见它坏，还是先看见它苦？</p>
+</section><section class="lec" id="l23"><header><p class="kicker brush">第二十三讲</p><h2>那佛为什么不早说</h2><div class="ask"><p class="q0">佛于声闻法中不言有十方佛，亦不言无。</p><p class="q1">真有十方佛，佛当初为什么不说明白？信和不信，差在哪里？</p></div></header>
+<h3><span class="n">一</span>鹿中了箭，才跳出来</h3>
+<div class="yuan"><p>复次，若佛于声闻法中言有十方无数无量佛，众生当言“佛易可遇”，不勤求脱；“若不值此佛，当遇彼佛”，如是懈怠，不勤求度。</p></div>
+<div class="bai"><p>再说，要是佛在声闻法里说，十方有无数无量的佛，众生就会说“佛容易遇上”，不肯努力去求解脱；会说“遇不上这一位，还会遇上那一位”，这样就懈怠下来，不努力去求得度。</p></div>
+<p>那位先生这会儿一定要问，既然真有，佛当初怎么不干干脆脆说出来，害我们误会了这么久？</p>
+<p>龙树说，<strong>你想想，说了会怎么样。</strong></p>
+<p>话说得一点也不高深。“这一位遇不上，还有下一位。”咱们谁没有这么想过？店门口写着“天天有货”，你就不急着买；写着“只剩今天”，排队的人就绕过街角了。人就是这样，<strong>多了，就等明天。</strong></p>
+<p>《法华经》里，佛自己把这一层说得更明白。他说，要是我一直住在世上不走，福薄的人就不肯种善根了：</p>
+<div class="yuan bi"><p>若见如来常在不灭，便起憍恣而怀厌怠，不能生难遭之想、恭敬之心。是故如来以方便说：“比丘当知！诸佛出世，难可值遇。”</p><span class="src">《法华经·如来寿量品》</span></div>
+<p>看见佛天天都在，就骄纵起来，就腻了，就不觉得难得了。你看，“诸佛出世，难可值遇”，正是那位先生搬出来的那句话。佛在《法华经》里自己告诉你，我说那句话，是个方便，是为了叫你别腻。龙树这一段，跟它一个鼻孔出气。</p>
+<div class="yuan"><p>譬如鹿未被箭时不知怖畏，既被箭已，踔围而出。人亦如是，有老、病、死苦，闻唯有一佛，甚难可遇，心便怖畏，勤行精进，疾得度苦。以是故佛于声闻法中不言有十方佛，亦不言无。</p></div>
+<div class="bai"><p>好比鹿没有中箭的时候，不知道害怕；中了箭以后，就一下子跳出包围圈去。人也是这样，有老、病、死的苦，听说只有一位佛，很难遇上，心里就怕了，努力精进，很快就能离苦。所以佛在声闻法里，不说有十方佛，也不说没有。</p></div>
+<p>踔，是跳过去。打猎的人把鹿围在当中，鹿还在低头吃草，东看看西看看，没有当回事。等到一支箭射中了，它痛得一惊，这才拼命一跳，从人头顶上跳过去了。那个圈子，它本来一直都跳得过去的，<strong>就差这一惊</strong>。</p>
+<p>“唯有一佛，甚难可遇”，这句话，就是那支箭。</p>
+<p>还是《法华经》那一品，有个大夫的故事。大夫出门去了，家里一群孩子误喝了毒药，在地上打滚。他回来，配好了药，颜色也好，气味也香。有的孩子吃下去就好了，有的中毒太深，心都迷了，看着药，就是不肯吃。大夫就说，我老了，快要死了，药我放在这里，你们自己拿去吃。说完出门走了，再派一个人回来报信，“汝父已死”。孩子们一听，再也没有人可以靠了，哭着哭着，心忽然醒过来，这才想起那碗药，<strong>端起来喝了，病就好了</strong>。然后父亲就回来了。佛问，这个大夫，算不算说谎骗人？大家说，不算。</p>
+<p>爹在的时候，药放在桌上，明天再喝。咱们身边的老人，也是这样的一碗药。</p>
+<p>你再看他末了这句，分寸拿得多好，<strong>“不言有十方佛，亦不言无”</strong>。佛没有骗人。他没有说过“没有”。他是那一回没有提，你要是问，“是不是没有”，经里找不着这句话。为了人好，可以有一段先不说；可是假话，一句也没有说。</p>
+<p>跟法华那个故事摆在一起，你就看出龙树的细来了。大夫救孩子，说了一句“死了”，那是急得没有法子的时候。龙树讲声闻经，只肯说到“不言”，没有说，也没有否认。所以那位先生读了三十年《阿含》，怎么读也读不到一句“十方没有佛”，他读到的都是“难遇”“一世没有两位”，<strong>那个“没有”，是他自己接上去的</strong>。</p>
+<p>咱们跟人说话，往往就在这上头打滑。孩子问，奶奶的病会好吗？你怕他难过，一口就说，会好的，过两天就好。这是说了一句假话。你也可以说，奶奶病得很重，大夫在想办法，咱们今天去看看她。这里头也有没有说出来的，可是没有一句是假的。</p>
+<h3><span class="n">二</span>信有，信无，差多少</h3>
+<div class="yuan"><p>若有十方佛，汝言无，得无限罪；若无十方佛，而我言有，生无量佛想，得恭敬福。所以者何？善心因缘福德力大故。</p></div>
+<div class="bai"><p>要是真有十方佛，你说没有，得的罪没有限量；要是没有十方佛，我说有，生起无量佛的念头，也能得到恭敬的福。为什么呢？因为善心的因缘，福德的力量大。</p></div>
+<p>道理讲到这里，经也引了，理也说了，那位先生要是还半信半疑，怎么办？龙树替他算了一笔账。你错了，亏多少；我错了，亏多少。</p>
+<table class="stack"><thead><tr><th></th><th>真有十方佛</th><th>真没有十方佛</th></tr></thead><tbody><tr><td data-l="">心里说有</td><td data-l="真有十方佛">福，很大</td><td data-l="真没有十方佛">也得恭敬的福</td></tr><tr><td data-l="">心里说无</td><td data-l="真有十方佛">罪，没有限量</td><td data-l="真没有十方佛">什么也没有得着</td></tr></tbody></table>
+<p>你要是读过一点西洋的书，会想起法国的帕斯卡，十七世纪的人，也有这么一个打赌的说法，信有上帝，赢了赢得多，输了没有什么可输的。龙树早了他一千多年。</p>
+<p>可是两个人的心思不大一样。只看见押哪一边划算，那还是做买卖。龙树说的重点在这一句，<strong>“善心因缘福德力大故”</strong>。你心里想着十方有无量的佛，这个念头，这会儿就在你心里，它是恭敬的，是开阔的。它对你做的事，用不着等到将来开了奖才算。</p>
+<div class="yuan"><p>譬如慈心三昧力观一切众生皆见受乐，虽无实益，以慈观故，是人得无量福。十方佛想亦复如是。</p></div>
+<div class="bai"><p>好比修慈心三昧的力量，观想一切众生，看见他们都在享受快乐，虽然对那些众生没有实在的好处，可是因为这个慈心的观想，这个人得到无量的福。想着十方佛，也是这样。</p></div>
+<p>他怕你不信，念头真有这么大的用处？就举了一样大家都修的功课。</p>
+<p>第七讲讲妙眼师的时候，说过慈心怎么一圈一圈宽出去。这里要看的是另外一头，<strong>这样想，到底是不是自己骗自己？</strong></p>
+<p><strong>慈心三昧</strong>，怎么修呢？静静坐下来，先想一个你喜欢的人，想他快快活活的样子，吃得饱，睡得香，脸上带笑。想得清楚了，再想一个跟你没有什么来往的人，也是这么快活。再后来，想到你讨厌的那个人，他也这么快活。一步一步铺开去，十方的众生，个个都快活。</p>
+<p>你坐在那里想，那些人真的就快活了吗？没有。“虽无实益”，龙树老老实实承认，他们该头痛的还在头痛。<strong>可是你变了。</strong>你坐了半个时辰，出门碰见那个讨厌的人，你会发现，你的脸没有那么硬了。</p>
+<p>有人会说，既然对人家没有用，那不是白想？你要是带过孩子就明白。孩子还没有生下来，做娘的摸着肚子，跟他说话，盼着他平平安安的。这时候孩子一句也听不见。可是这几个月里头，她走路慢了，说话轻了，脾气也改了。等孩子落了地，抱他的，已经是另外一双手了。<strong>念头没有先到孩子那里，它先到了抱孩子的手上。</strong></p>
+<p>想着十方佛，也是同一个道理。你夜里走到院子里，抬头一看，要是想，那上头空空荡荡，什么也没有，就我一个人站在这里。或者想，十方无量的世界，每一处都有一位觉悟的人，这会儿正在教人。站的是同一个院子，回屋睡下的，可不是同一颗心。</p>
+<div class="yuan"><p>若实有十方佛而言无，得破十方佛无量重罪。何以故？破实事故。</p></div>
+<div class="bai"><p>要是实在有十方佛，却说没有，就得到破坏十方佛的无量重罪。为什么呢？因为破坏了真实的事。</p></div>
+<p>“破实事故”。为什么罪重？不是佛听了生气，佛早就不生气了。真有的东西，你说没有，<strong>别人听了你的，就不去找了</strong>。村口本来有一口井，你跟过路的人说，这一带没有水。井不会恨你。</p>
+<p>反过来再看“其福无量”，也是这个道理。你跟过路的人说，前头有水，我没有去过，可是老人们都这么说，你往那边走走看。他心里有了指望，脚下就有力气了，走着走着，也许真的就看见井了。所以这个福，也不是谁记在本子上赏给你的，<strong>它就在那个人的脚步里头</strong>。</p>
+<div class="yuan"><p>肉眼人虽俱不知，但心信言有，其福无量；若实有而意谓无，其罪甚重。</p><p>人自用心尚应信有，何况佛自说摩诃衍中言实有十方佛而不信耶？</p></div>
+<div class="bai"><p>肉眼的人，虽然两边都不知道，只要心里信，说是有，福就无量；要是真有，心里却认为没有，罪就很重。人自己拿心想一想，尚且应当信有，何况佛自己在大乘经里说，实在有十方佛，还能不信吗？</p></div>
+<p>“肉眼人虽俱不知”，这一句很公道。你没有看见，我也没有看见，<strong>咱们两个都是肉眼</strong>。他没有摆出一副“我看见了，你没看见”的样子来压人。既然都没有看见，那就各自拿心想一想，再听一听佛怎么说。</p>
+<p>摩诃衍，就是大乘。到这一句，龙树才头一回把大乘经端出来，压在最后。前头整整五讲，他用的是道理，是比方，是人家自己的《阿含》。<strong>先让你自己走到门口，才说，门里头本来就这么写着。</strong></p>
+<div class="box wai"><b>这里最容易读歪</b><p>这里说的“罪”，别拿去吓唬人。你身边有人不信佛，你跟他说，你不信就有无量重罪，他只会转过身去，像第二十一讲那位老太太。龙树这句话，是跟一个熟读佛经、天天拜佛的人说的，叫他说“没有”以前，手轻一点。</p><p>“生无量佛想，得恭敬福”，也别听成编一个好听的来骗自己。龙树是一条一条讲完了为什么有，才说这笔账的。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>佛在声闻法里不说有十方佛，也不说没有。先不说，是为人好；假话没有说过。</li><li>鹿中了箭才跳出圈子，“唯有一佛，甚难可遇”就是那支箭。</li><li>慈心三昧，众生没有得着实益，修的人心先变了。</li><li>都是肉眼，都没有看见，说“没有”以前，手轻一点。</li></ul></div>
+<p class="q">停一下，想一想：今晚抬头看一眼天，你心里想的，是空空荡荡，还是处处有人？</p>
+</section><div class="rdiv" id="r6"><span class="brush">第六段　有佛，怎么不来</span><p>问到这里，问的已经不是道理，是一肚子委屈了。</p></div><section class="lec" id="l24"><header><p class="kicker brush">第二十四讲</p><h2>太阳出来了，有人看不见</h2><div class="ask"><p class="q0">若有十方无量诸佛及诸菩萨，何以不来？</p><p class="q1">众生这么苦，那么多佛菩萨都到哪里去了？</p></div></header>
+<h3><span class="n">一</span>那他们怎么不来</h3>
+<div class="yuan"><p><b class="wen">问曰</b>若有十方无量诸佛及诸菩萨，今此众生多堕三恶道中，何以不来？</p></div>
+<div class="bai"><p>问：要是有十方无量的佛和菩萨，如今这里的众生，大多掉在三恶道里头，他们为什么不来？</p></div>
+<p>这一问，跟前面的不一样。</p>
+<p>前面问的人，心里是不服，有没有十方佛，咱们把经翻出来看。到这里，他信了，好，有，十方都有，无量无边。<strong>那他们在哪儿呢？</strong></p>
+<p>有，比没有，还叫人难过。没有，那是命苦；有，却不来，那是什么意思？家里孩子病着，你听说隔壁镇上全是好大夫，一个也没有上门。</p>
+<p>这句话，一千多年来，多少人在夜里问过。你要是也问过，别觉得这么问不恭敬。龙树没有责备他，老老实实答了十几条。咱们要听三讲。</p>
+<h3><span class="n">二</span>来了，没有看见</h3>
+<div class="yuan"><p><b class="da">答曰</b>众生罪重故，诸佛菩萨虽来不见。又法身佛常放光明、常说法，而以罪故不见、不闻。</p></div>
+<div class="bai"><p>答：因为众生的罪重，诸佛菩萨虽然来了，也看不见。再说，法身佛常常放光明，常常说法，只是因为罪，看不见，听不着。</p></div>
+<p>头一句就把他的问题翻了过来。你问为什么不来，<strong>“虽来不见”，来了。</strong></p>
+<p>法身佛，第三讲讲过两个身子，父母生的那一个，会背痛，会讨不着饭；法身，满十方虚空，没有一处不在。这个身子，不用“来”，它没有离开过。它也不是哪天高兴了才放一放光，讲一讲法，“常放光明，常说法”，两个“常”字，一刻也没有停。</p>
+<p>那为什么我一点也不知道呢？</p>
+<div class="yuan"><p>譬如日出，盲者不见；雷霆振地，聋者不闻。如是法身常放光明、常说法，众生有无量劫罪垢厚重不见、不闻。</p></div>
+<div class="bai"><p>好比太阳出来了，瞎子看不见；雷声把地都震动了，聋子听不见。像这样，法身常放光明，常说法，众生有无量劫积下来的罪垢，又厚又重，所以看不见，听不着。</p></div>
+<p>他挑的是天底下最亮的和最响的，太阳和打雷。这两样，谁也不能说它们藏着掖着。</p>
+<p>“常说法”，我们最容易不信的就是这个“常”字。佛两千多年前就入灭了，谁在说法？你想想第三讲说的，法身是事情本来的样子。叶子黄了，掉下来，它在说；杯子打碎了，粘不回去，它在说；你头天晚上发誓再也不理那个人，第二天早上看见他，气又消了一半，这也在说。说的都是同一句，<strong>没有一样东西停在那里不变</strong>。它一天到晚地说，说得比打雷还响。</p>
+<p>《维摩诘经》里，舍利弗心里嘀咕，佛的国土怎么坑坑洼洼的？佛就问他，太阳月亮不干净吗，瞎子怎么看不见？舍利弗说，<strong>“是盲者过，非日月咎”</strong>，是瞎子的缘故，怪不着日月。跟这里是一个比方。</p>
+<p>不过这个“罪”字，咱们要听得细一点。龙树说的是“罪垢”，<strong>垢，是脏东西积在上头</strong>，像厨房窗玻璃上的油。他没有说你这个人坏，说的是玻璃上那一层，日子久了，厚了。油是可以擦的。下面一个比方，就是说这个。</p>
+<div class="yuan"><p>如明镜净水，照面则见；垢翳不净，则无所见。如是众生心清净则见佛；若心不净则不见佛。</p><p>今虽实有十方佛及诸菩萨来度众生，而不得见。</p></div>
+<div class="bai"><p>像明亮的镜子、干净的水，拿脸去照，就看得见；有了灰垢遮着，不干净，就什么也看不见。像这样，众生的心清净，就看见佛；心不净，就看不见佛。如今虽然实在有十方的佛和菩萨来度众生，可是看不见。</p></div>
+<p>前头说瞎子聋子，听着像没有指望了。换到镜子，就有事可做了。镜子不亮，擦一擦；水浑了，<strong>放在那儿，别去搅它</strong>，自己就清了。</p>
+<p>你打坐，坐下来头二十分钟，心里乱成一锅粥，别着急，那就是一盆刚端回来的水。你越想叫它清，越伸手去搅。坐着，看着它，泥一点一点往下沉。沉到底了，水面上忽然有了个月亮。月亮是刚刚才来的吗？</p>
+<p>第十一讲说过，散华的人看得见佛在自己面前，坐得那么近。当时佛在每一个人的面前，那一会儿，大家的水都是清的。</p>
+<h3><span class="n">三</span>佛在这里的时候，也没有走遍</h3>
+<div class="yuan"><p>复次，如释迦牟尼佛在阎浮提中生，在迦毗罗国，多游行东天竺六大城。</p><p>有时飞到南天竺亿耳居士舍受供养。</p><p>有时暂来北天竺月氏国降阿波罗龙王。</p></div>
+<div class="bai"><p>再说，像释迦牟尼佛生在阎浮提，在迦毗罗国，多半在东天竺的六座大城里来往。有时候飞到南天竺，在亿耳居士家里受供养。有时候暂时来到北天竺的月氏国，降伏阿波罗龙王。</p></div>
+<p>换一条路来讲。前头讲的是法身，太大了，你抓不住。那就讲生身，讲那位真在地上走过路的佛。</p>
+<p>他一辈子多半在哪里？东边那六座大城，王舍城、舍卫城这些，来来去去，四十多年。南边去过一趟，在一位叫亿耳的居士家吃过一顿饭。北边去过一趟，收伏了一条龙。</p>
+<p>这位阿波罗龙，后来西行的人都提到它，在今天巴基斯坦北边的斯瓦特河谷，山里头一眼泉水，是河的源头，它一发脾气，就发大水，把底下的庄稼全冲了。玄奘后来听当地人说，佛去劝它，它答应不闹了，又苦着脸说，我就靠收人家的田过日子，不闹，我吃什么呢？求您准我十二年收一回。佛可怜它，点了头。</p>
+<div class="yuan"><p>又至月氏国西，降女罗刹；佛在彼石窟中一宿，于今佛影犹在，有人就内看之则不见，出孔遥观光相如佛。</p></div>
+<div class="bai"><p>又到了月氏国的西边，降伏女罗刹；佛在那里的一个石窟里住了一夜，直到今天，佛的影子还在。有人走到里面去看，就看不见；退出洞口，远远地看，那光明相貌就像佛一样。</p></div>
+<p>女罗刹，是吃人的女鬼。佛把她收伏了，在石洞里住了一宿，走了，墙上留下了一个影子。</p>
+<p>这个石窟，在今天阿富汗东边的贾拉拉巴德一带。<strong>法显去看过。</strong>他从长安动身往西走，走到那里，进过那个洞，写下来是这么说的：</p>
+<div class="yuan bi"><p>去十余步观之如佛真形，金色相好光明炳著，转近转微，髣髴如有。</p><span class="src">《法显传》</span></div>
+<p>离开十几步看，像佛真的样子，金色的，亮亮的；<strong>你越往前走，它越淡</strong>，走到跟前，好像有，又好像没有了。法显走到那里的那几年，罗什在长安译的，正是咱们手上这部《大智度论》。一个在洞里头看，一个在灯底下译，谁也不知道谁，写的是同一面墙。</p>
+<p>“就内看之则不见，出孔遥观光相如佛”，我读到这一句，想到的是别的事。见佛这件事，好像也有点这个样子。你挤到跟前去，瞪大了眼睛，非要看清楚不可，它就没有了；你退出来，静一静，它又在那里。这是我读出来的，论里没有这个意思，你当茶点听。</p>
+<div class="yuan"><p>有时暂飞至罽宾隶跋陀仙人山上，住虚空中，降此仙人；仙人言：“我乐住此中，愿佛与我佛发、佛爪，起塔供养。”塔于今现存。</p><p>此山下有离越寺；离越，应云隶跋陀。</p></div>
+<div class="bai"><p>有时候暂时飞到罽宾国，隶跋陀仙人的山上，停在虚空里，降伏这位仙人。仙人说：“我喜欢住在这里，愿佛给我佛的头发、佛的指甲，我造塔来供养。”这座塔到今天还在。（这山下有一座离越寺；离越，应当读作隶跋陀。）</p></div>
+<p>罽宾，是今天克什米尔一带。这位仙人很有意思，他服了佛，可是没有跟着走。他说，我喜欢这里。你给我留一点头发，留一点指甲，我就在山上守着。佛给了他。</p>
+<p>也有这样的学生。</p>
+<div class="yuan"><p>人与佛同国而生犹不遍见，何况异处！以是故，不可以不见十方佛故而言无也。</p></div>
+<div class="bai"><p>人跟佛生在同一个国家里，还不能个个都看见佛，何况是别的地方呢！所以，不可以因为没有看见十方佛，就说没有。</p></div>
+<p>前头那几句游记，是为了这一句。佛的脚走过的地方，掰着手指数得出来，东边六座城，别处都是“有时”“暂来”。那么没有走到的地方，那么多人，一辈子没有见过佛。能说没有佛吗？</p>
+<p><strong>“我没有看见”，跟“没有”，是两句话。</strong>这两句，我们一天到晚混着用。没有人关心我，真的是没有，还是你没有看见？</p>
+<h3><span class="n">四</span>住得近的那一位，也没有来</h3>
+<div class="yuan"><p>复次，弥勒菩萨有大慈悲而在天宫不来此间，可以不来故便谓无弥勒耶？弥勒近而不来不以为怪，十方佛远，何足怪也？</p></div>
+<div class="bai"><p>再说，弥勒菩萨有大慈悲，却住在天宫，不到这里来，能因为他不来，就说没有弥勒吗？弥勒离得近，不来，你不觉得奇怪；十方佛离得远，有什么好奇怪的？</p></div>
+<p>这一手，我看了要笑。弥勒菩萨，那位熟读声闻经的先生是信的，《阿含经》里佛亲口说过，将来在这个世界成佛。他现在就在兜率天上，欲界的第四层天，按佛教的地图，那算是楼上。</p>
+<p>“弥勒近而不来不以为怪，十方佛远，何足怪也？”这一句，也要记着拿来问自己。咱们怪起人来，常常就是这么没有准头的。住在一起的那个人三天没有问你一声，你说他忙；从前帮过你的那个朋友，三个月没有来电话，你心里就凉了，说人走茶凉。都是没有来，<strong>你给了这个人一个“忙”字，给了那个人一个“凉”字</strong>。</p>
+<p>楼上那位，慈悲不慈悲？慈悲，他的名字就是慈的意思。他下来了没有？没有下来。你怎么不问他为什么不来呢？你想，他有他的时候，时候到了他自然会来。<strong>你对住在楼上的，这么体谅；对住在远处的，怎么就不体谅了？</strong></p>
+<div class="yuan"><p>复次，十方佛不来者，以众生罪垢深重不种见佛功德，是故不来。</p></div>
+<div class="bai"><p>再说，十方佛不来，是因为众生的罪垢深重，没有种下见佛的功德，所以不来。</p></div>
+<p>绕了一圈，又回到开头。头一句说“虽来不见”，这一句说“是故不来”，看着像打架。其实是一件事，从两头说。从佛那一头说，光一直照着；从我们这一头说，窗子没有擦，就跟没有来一样。</p>
+<p>可是人家又要问了，那我什么时候才擦得干净？佛就在那里干等着？下一讲，看佛是怎么看时候的。</p>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>“何以不来”，头一个答案是“虽来不见”。</li><li>太阳出来，瞎子看不见；镜子蒙了灰，擦一擦；水浑了，别搅它。</li><li>佛在世走过的地方也数得出来。没有看见，跟没有，是两句话。</li><li>弥勒菩萨住得近，也还没有来，不能就说没有弥勒。</li></ul></div>
+<p class="q">停一下，想一想：“没有人懂我”，这句话是真的没有，还是还没有看见？</p>
+</section><section class="lec" id="l25"><header><p class="kicker brush">第二十五讲</p><h2>佛看的是时候</h2><div class="ask"><p class="q0">佛知一切众生善根熟、结使薄然后来度。</p><p class="q1">明知道人在受苦，为什么还要等？</p></div></header>
+<h3><span class="n">一</span>善根熟了，才来</h3>
+<div class="yuan"><p>复次，佛知一切众生善根熟、结使薄然后来度。如说：</p></div>
+<div class="bai"><p>再说，佛知道众生的善根熟了，结使薄了，然后才来度他。像偈子里说的：</p></div>
+<p>一句话里头两个词。<strong>善根熟</strong>，像果子，青的时候你去摘，摘下来也是酸的，还把枝子扯坏了。<strong>结使薄</strong>，结使就是烦恼，结，是打成疙瘩，使，是差使你、支使你去做这做那。薄了，不是没有了。佛没有要你先把烦恼弄干净，他才肯来，<strong>薄一点，透得进光，就行。</strong></p>
+<p>所以他不是不来，他在看时候。</p>
+<p>这里头还藏着一句叫人安心的话。“佛知一切众生善根熟”，一切众生，一个也没有漏，你也在里头。你自己觉得什么动静也没有，像地里埋着的一颗种子，黑漆漆的，四面都是土，以为没有人知道你在这里。<strong>种地的人记得他种在哪里。</strong></p>
+<p>有人听了会不服气，等我善根熟了，我还用得着他来吗？你想想种地的人，种子下去了，他天天到田里看，一天也没有歇着。松土，浇水，看天。看着看着，有一天他拿着镰刀来了。你只看见他拿镰刀的那一天，就说他前头都没有来。</p>
+<h3><span class="n">二</span>十二句偈，讲佛怎么看人</h3>
+<div class="yuan"><p class="v">诸佛先观知有人，一切方便不可度，<br>或有难度或易化，或复有迟或有疾，</p></div>
+<div class="bai"><p>诸佛先看清楚，知道有的人，用一切方便都度不了，有的难度，有的容易教化，有的慢，有的快。</p></div>
+<p>“诸佛先观”，头一件事，是<strong>先看</strong>。没有看清楚，先不动手。</p>
+<p>看出来的有五种人。头一种，“一切方便不可度”，什么法子都用上了，也不成。第二十一讲路口那位老太太，四面走过去，四面转身，这会儿就是这样。佛也有这会儿度不了的人，他心里明白，不勉强。剩下的，有难的，有容易的，有慢的，有快的。</p>
+<p>“或复有迟或有疾”，迟，就是慢。慢没有什么不好的，佛把它跟快的并排放着，没有给它打分。《增一阿含经》里有一位最慢的弟子，朱利槃特，哥哥嫌他什么也记不住，叫他还俗回家去。他站在祇园门外头哭。佛走出来，跟他说，别怕，我得道，又不是靠你哥哥得的。牵着他的手进了屋，给他一把扫帚，教他念两个字，“扫帚”。他念得出“扫”，就忘了“帚”，念得出“帚”，又忘了“扫”，就这么念了好些天。念着念着，他想，扫帚是除灰土的，佛为什么拿这个来教我？<strong>我身上不是也有灰土吗？</strong>就这么悟了，成了阿罗汉。他用了很久，可是他到了。</p>
+<p>你要是教过孩子，就知道这两行多要紧。一个班里坐着四十个人，难的，易的，快的，慢的，全在里头。老师着急，多半是把慢的当成了快的来教。</p>
+<div class="yuan"><p class="v">或以光明或神足，种种因缘度众生：</p></div>
+<div class="bai"><p>有的用光明，有的用神通，用种种的因缘来度众生。</p></div>
+<div class="yuan"><p class="v">有欲作逆佛愍除，或欲作逆佛不遮；</p></div>
+<div class="bai"><p>有人想要做大逆的事，佛怜悯他，替他把这件事除掉；也有人想要做大逆的事，佛不去拦他。</p></div>
+<p>逆，是大逆不道的事，像杀父亲、杀母亲、伤佛的身体。这一行最难懂，前半句好懂，后半句叫人心里一沉。</p>
+<p>前半句有个有名的人，<strong>鸯掘魔罗</strong>。他受了邪师的骗，要杀满一千个人，拿手指头串成花环挂在脖子上，路上的人都不敢走。佛偏往那条路上走。《杂阿含经》里写，他提着刀在后头追，佛在前面慢慢地走，他拼命跑，就是追不上，累得不行，喊，停下来！停下来！佛说：</p>
+<div class="yuan bi"><p>我常住耳，汝自不住！</p><span class="src">《杂阿含经》第一〇七七经</span></div>
+<p><strong>我一直停着，是你自己没有停。</strong>他就在那条路上，把刀放下了。</p>
+<p>后半句呢？提婆达多，佛的堂弟，要害佛，推石头，放醉象，佛没有叫人把他关起来。第二讲说过那块石头。佛知道拦不住他，拦了，他心里的那个东西也还在。有的事，拦得住手，拦不住心，只好等他自己走到头。这一句里头，没有轻松的意思。佛不是不管，是看明白了，这会儿伸手，帮不上他。</p>
+<p>做父母的，做到后来，都要学这半句，“或欲作逆佛不遮”。孩子大了，有一条路你明知道不通，说也说了，他还是要走。你站在门口，<strong>灯给他留着</strong>。</p>
+<div class="yuan"><p class="v">刚强难化用粗言，心柔易度用软言；</p></div>
+<div class="bai"><p>性子刚强、难教化的，用粗重的话；心柔软、容易度的，用柔和的话。</p></div>
+<p>佛也说重话？说的。经里头佛骂过人，“痴人”，开口就是这一句。上一卷里一路放光动地、和和气气的佛，碰上那种把好话当耳旁风的，也会重重地敲一下。</p>
+<p>可是要看清楚，用粗言，用软言，是<strong>看着他用</strong>，不是看自己高兴不高兴。我们用起来，刚好是反的。自己心情好，对谁都软；自己烦了，对谁都硬。回到家，对最心软的那个人，说最重的话。</p>
+<p>怎么知道他是刚强，还是心柔？有时候外表是反的。嗓门大、拍桌子的那一个，里头也许一碰就碎；低着头、说什么都“好好好”的那一个，里头也许一块石头也似的，谁也搬不动。所以前头那个“先观”，就格外要紧。<strong>佛是看着里头说话的，我们常常是看着外头那张脸，就把话丢过去了。</strong></p>
+<div class="yuan"><p class="v">虽有慈悲平等心，知时智慧用方便。</p></div>
+<div class="bai"><p>虽然有慈悲、平等的心，还要用知道时候的智慧，来用方便。</p></div>
+<p>十二句的钥匙，在末两句。慈悲平等，佛对人人都是一样的；可是光有慈悲不够，还得有<strong>“知时智慧”</strong>。</p>
+<p>一片好心，时候不对，会伤人。人家正哭着，你把道理讲得很圆满。人家刚想自己试一试，你把事情全替他做完了。都是慈悲，都不知时。</p>
+<div class="yuan"><p>以是故，十方佛虽不来，不应言无。</p></div>
+<div class="bai"><p>所以，十方佛虽然不来，不应该说没有。</p></div>
+<p>把十二句收一收，结论就一句。他有慈悲，还要看时候；他要看时候，你就不能拿“这会儿没有看见”来说“没有”。春天树上没有果子，你不能说这是一棵不结果子的树。</p>
+<h3><span class="n">三</span>舍利弗也看不出来</h3>
+<div class="yuan"><p>复次，佛智慧力、方便、神通，舍利弗等大阿罗汉、大菩萨弥勒等尚不能知，何况凡人！</p></div>
+<div class="bai"><p>再说，佛的智慧力、方便、神通，舍利弗这样的大阿罗汉，弥勒这样的大菩萨，尚且不能知道，何况是凡人呢！</p></div>
+<p>舍利弗，是佛弟子里头智慧第一的。《法华经》里佛说，满世间的人都像舍利弗那么聪明，大家坐在一起想，也测不出佛的智慧来。</p>
+<p>这话光听着，像是客气话。《涅槃经》里有一件事，看了你就知道差在哪儿。</p>
+<p>舍利弗带着两个徒弟，教他们用功。一个教他看白骨，就是观想身子是一副骨头，对治贪爱；一个教他数呼吸，从一数到十。两个人练了好些年，一点动静也没有，慢慢地心里就起了邪念头，说大概根本没有什么涅槃，要有，我早该得着了，我的戒守得这么好。佛把舍利弗叫来，问他，这两个人从前是做什么的？</p>
+<div class="yuan bi"><p>汝二弟子其性各异，一主浣衣，一是金师。金师之子应教数息，浣衣之人应教骨观。以汝错教，令是二人生于恶邪。</p><span class="src">《大般涅槃经》，昙无谶译</span></div>
+<p>一个是洗衣服的，一个是打金子的。打金子的人，天天拉风箱，呼，吸，呼，吸，你教他数息，他一坐下来就会；洗衣服的人，天天在河边把脏东西洗成白的，你教他看白骨，白的，他一看就熟。<strong>舍利弗刚好教反了。</strong>换过来，两个人很快就成了阿罗汉。</p>
+<p>（这件事《大庄严论经》里也有，教错的说成目连，看出来的是舍利弗。两部经说的人不一样，意思是一个。）</p>
+<p>教的东西错了吗？都没有错，数息是好法子，白骨观也是好法子。慈悲不够吗？师父天天盯着他们。差的就是一样，<strong>没有看见这个人的手，从前是拉风箱的，还是洗衣服的。</strong></p>
+<p>你要是自己用功好些年，总觉得不对路，这件事也可以拿来想一想。也许不是你笨，也不是法门不好，是你一个打金子的，一直在那里看白骨。换一个试试。你这双手，这一辈子最熟的是什么，是写字，是揉面，是走路，是听人说话？<strong>从最熟的地方坐进去，往往比从最高的地方爬上去，要快。</strong></p>
+<p>所以龙树说，你说佛怎么不来，你怎么知道他没有来，怎么知道现在不是时候？舍利弗跟徒弟住在一个院子里，都会看走眼。我们坐在这里，替十方佛排日程，就差得更远了。</p>
+<h3><span class="n">四</span>有人躲着佛，佛追了三条巷子</h3>
+<p>只看“等善根熟”，还是会觉得佛有点冷。那我再讲一件事，是《大庄严论经》里的，那一段开头八个字，跟这里用的正是同一个词，“善根熟者，虽复逃避”。</p>
+<p>舍卫城里有一个掏粪的人，叫尼提，头发又长又乱，衣服是破的，背着一只粪桶。有一天他在路上，远远看见佛带着弟子们走过来，他心里欢喜得不得了，可是低头一看自己这一身，臭的，怎么好见佛？他转身就走，拐进另外一条巷子。</p>
+<p>一抬头，佛站在巷子那头。</p>
+<p>他吓坏了，又换一条巷子。佛又在前面了。再换一条，佛先到了那里站着。他慌了，往后退，粪桶撞在墙上，碎了，淋了自己一身。没有地方躲，他合起掌来说，求您让开一点点地方，容我这个身子过去。佛走到他跟前，叫他的名字，他回头四下里看，心想是不是还有别人也叫尼提。佛对他说：</p>
+<div class="yuan bi"><p>汝有善根缘，故我至汝所，我今既来至，汝何故逃避？</p><span class="src">《大庄严论经》，鸠摩罗什译</span></div>
+<p>你有善根的缘，所以我到你这里来。<strong>我已经来了，你为什么还要躲？</strong>后来他出了家。</p>
+<p>你把他跟第二十一讲的老太太摆在一起看。两个人都住在舍卫城，两个人都在路上碰见佛，两个人都转过身去。老太太转身，是不想看；尼提转身，是<strong>觉得自己不配</strong>。</p>
+<p>佛对这两种转身，分得清清楚楚。</p>
+<p>要是有一天你也觉得，自己这个样子，乱七八糟的，还有什么脸来读经、来打坐。先别拐进另一条巷子。</p>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>善根熟、结使薄，佛然后来度。薄了就行，没有说非得干净。</li><li>佛先观人：有难有易，有快有慢；用粗言用软言，看着他用。</li><li>慈悲平等，还要知时。舍利弗教徒弟，也教反过。</li><li>尼提觉得自己不配，躲了三条巷子，佛在每一条巷子里等着。</li></ul></div>
+<p class="q">停一下，想一想：你身边有没有一件事，心是好的，只是时候没有到？</p>
+</section><section class="lec" id="l26"><header><p class="kicker brush">第二十六讲</p><h2>来过的那几回</h2><div class="ask"><p class="q0">一心念，或时来度之。</p><p class="q1">真有人见过菩萨来吗？</p></div></header>
+<h3><span class="n">一</span>十方的菩萨，也会应声来</h3>
+<div class="yuan"><p>复次，诸佛大菩萨，有时众生恐惧急难，一心念，或时来度之。</p></div>
+<div class="bai"><p>再说，诸佛和大菩萨，有时候众生碰到恐惧和急难，一心地念他们，有时也会来度他。</p></div>
+<p>前面两讲说的，都是为什么没有来。到这里，龙树口气一转，<strong>也有来的时候。</strong></p>
+<p>他说得很节制，你数一数，“有时”“或时”，用了两回。没有说一念就到，没有打包票。什么时候来呢？三样碰在一起，“恐惧急难”，人到了没有别的路的时候；“一心念”，心里只剩这一个念头了；然后才是，“或时来度之”。</p>
+<p>平常我们念佛，一边念一边想中午吃什么。到了真正急难的时候，不用人教，心自己就收成了一个。所以急难这个时候，苦是最苦的，<strong>心也是最齐的。</strong></p>
+<p>下面他一口气讲了三件事，都不是天上的事，是月氏国那一带，人家指得出地方的事。</p>
+<h3><span class="n">二</span>一个害病的人，走到像跟前</h3>
+<div class="yuan"><p>如大月氏西佛肉髻住处国，一佛图中，有人癞风病，来至遍吉菩萨像边，一心自归念遍吉菩萨功德，愿除此病。是时遍吉菩萨像即以右手宝?光明摩其身，病即除愈。</p></div>
+<div class="bai"><p>像在大月氏国的西边，供着佛肉髻的那个国家，一座佛寺里，有个人得了癞风病，来到遍吉菩萨的像旁边，一心归依，念着遍吉菩萨的功德，愿除掉这个病。这时候，遍吉菩萨的像就用右手宝环的光明摩他的身子，病马上就好了。</p></div>
+<p>佛肉髻，是佛头顶上隆起来的那一块，那个国家供着佛的顶骨，法显也去拜过。佛图，就是佛寺、佛塔。</p>
+<div class="box"><b>“宝?”少了一个字</b><p>你给我的本子，这里印着一个问号，是电脑打不出那个字。查了大正藏，是一个玉字旁、右边一个“渠”的字，跟“璖”是一个字，一种玉环一类的饰物。所以我把这句说成“右手宝环的光明”，这个“环”字，是照字形猜的，八九不离十，不敢说死。</p></div>
+<p>癞风，是麻风一类的病。得了这种病的人，脸会烂，手指会掉，在古时候，<strong>没有人肯碰他</strong>。走到街上，人家拿石头扔他；家里人把他送到村子外头去。</p>
+<p>他走进寺里，也没有别处可去了，走到遍吉菩萨的像旁边。</p>
+<p>那尊像伸出右手，摩了摩他的身子。</p>
+<p>你留意那个字，“<strong>摩</strong>其身”。病好了，当然是大事。可是对他来说，也许好些年了，这是头一回有一只手，伸过来，碰了他。</p>
+<p>第十六讲说过化佛到地狱里去，寒冰里的给暖气，火热的给凉风。到了这个人这里，给的是一只手。看着他缺什么，就给什么。</p>
+<p>这样的事，佛在世的时候自己也做过。《增一阿含经》里记着，有个比丘病得躺在自己的脏东西里头，起不来，没有人去看他，因为他从前也没有看过别人的病。佛走进去，拿起扫帚把地扫了，把他的衣服洗了，扶他坐起来，给他擦洗身子，然后<strong>亲手喂他吃饭</strong>。帝释天、毗沙门天王赶来说，让我们来吧，佛不用自己动手。佛说，我从前修菩萨行，为了一只鸽子，连命都舍过，如今成了佛，倒能扔下这个比丘吗？</p>
+<p>你看，早先是佛的手，后来是一尊像的手。像是木头的、石头的，那只手的来历，在这里。</p>
+<h3><span class="n">三</span>国王拿头发给他垫脚</h3>
+<div class="yuan"><p>复一国中，有一阿兰若比丘大读摩诃衍，其国王常布发令蹈上而过。</p><p>有一比丘语王言：“此人摩诃罗，不多读经，何以大供养如是？”</p></div>
+<div class="bai"><p>又有一个国家，有一位住在静处的比丘，常常读大乘经，那个国王常常把头发铺在地上，叫他踩着走过去。有一位比丘对国王说：“这个人是个老糊涂，没有读过多少经，为什么这样大大地供养他？”</p></div>
+<p>阿兰若，是没有人声的静处，山里，林子里。这位比丘一个人住着。</p>
+<p>国王把头发解开，铺在泥地上，请他踩过去。这个画面，你该想起第十四讲说的那件事，释迦牟尼佛从前做菩萨的时候，<strong>把头发铺在泥里，请燃灯佛走过去</strong>。那是对佛行的礼，这位国王，拿来对一个不起眼的老比丘。</p>
+<p>旁边的比丘看不下去了。摩诃罗，意思是又老又没有学问，今天话就是“老糊涂”。他的话也不全是坏心眼，那么多大法师，读的经论堆成山，您不供养，您供养他？<strong>他才读几部经！</strong></p>
+<p>国王这样敬他，也不怕失了身份。一国之君，头发是金冠底下的东西，平常谁敢碰一碰。他把冠摘了，头发铺在泥里。“常布发”，还不是一回，是常常这样。旁边那位比丘的难受，咱们也替他想一想，他也许正是那个读得最多、讲得最好的人，国王见了他，客客气气点个头。<strong>他心里那一下，不大是为了佛法，是为了那个点头。</strong></p>
+<p>第十八讲刚学过四依，依法不依人。这位比丘心里头，有一把尺子，量的是读了多少。</p>
+<div class="yuan"><p>王言：</p><p>我一日夜半欲见此比丘，即往到其住处。</p><p>见此比丘在窟中读《法华经》，见一金色光明人骑白象、合手供养，我转近便灭。</p></div>
+<div class="bai"><p>国王说：我有一天半夜，想见这位比丘，就去了他的住处。看见这位比丘在石窟里读《法华经》，看见一个金色光明的人，骑着白象，合着手在供养他。我越走近，那人就不见了。</p></div>
+<p>国王没有跟他争，他只讲那天夜里看见的。</p>
+<p>半夜，山里全黑了，只有一个石洞里有亮光。走近一看，那个老比丘坐在里头，一句一句地读经，他自己不知道外头有人。他旁边，有一个金色的人，骑在白象上，合着掌。<strong>合着掌的，是菩萨；坐着读经的，是老比丘。</strong></p>
+<p>“我转近便灭”，你看，又是这样，跟那个留着佛影的洞一样，越往近处走，越没有了。</p>
+<div class="yuan"><p>我即问大德：“以我来故，金色光明人灭？”</p><p>比丘言：“此即遍吉菩萨。遍吉菩萨自言：‘若有人诵读《法华经》者，我当乘白象来教导之。’我诵《法华经》故遍吉自来。”</p><p>（遍吉，《法华经》名为普贤。）</p></div>
+<div class="bai"><p>我就问这位大德：“是因为我来了，那位金色光明的人才不见的吗？”比丘说：“那就是遍吉菩萨。遍吉菩萨自己说过：‘要是有人诵读《法华经》，我就骑着白象来教导他。’我诵《法华经》，所以遍吉自己来了。”（遍吉，在《法华经》里名叫普贤。）</p></div>
+<p>你听这位老比丘的口气，平平淡淡的，哦，那是遍吉菩萨。他说过要来的，我读了，他就来了。<strong>好像在说隔壁邻居。</strong>他没有觉得自己了不起，也没有嘱咐国王别往外说。</p>
+<p>遍吉，就是普贤菩萨，译法不同。《法华经》末了一品，普贤菩萨亲口许下的话，译的也是罗什：</p>
+<div class="yuan bi"><p>是人若行、若立读诵此经，我尔时乘六牙白象王，与大菩萨众俱诣其所，而自现身……其人若于法华经有所忘失一句一偈，我当教之，与共读诵，还令通利。</p><span class="src">《法华经·普贤菩萨劝发品》</span></div>
+<p>我最喜欢后头那一句，你要是忘了哪一句，哪一偈，我来教你，<strong>陪着你一起读</strong>，读到你重新顺当了为止。他没有说，读得好的人我才来。忘了词儿的人，他也来。</p>
+<p>国王供养的，不是读得多，是这个人读的那一部，他真的在读。</p>
+<h3><span class="n">四</span>灰里的舌头</h3>
+<div class="yuan"><p>复有一国，有一比丘诵《阿弥陀佛经》及《摩诃般若波罗蜜》，是人欲死时语弟子言：“阿弥陀佛与彼大众俱来。”</p><p>即时动身自归，须臾命终。</p><p>命终之后，弟子积薪烧之。明日，灰中见舌不烧。</p></div>
+<div class="bai"><p>又有一个国家，有一位比丘，诵《阿弥陀佛经》和《摩诃般若波罗蜜经》。这个人快死的时候，对弟子说：“阿弥陀佛和他的大众一起来了。”马上动了动身子，归依过去，一会儿就去世了。去世以后，弟子堆起柴火来烧他。第二天，在灰里看见，他的舌头没有烧掉。</p></div>
+<p>“动身自归”，四个字，像看见认识的人进了门，身子往前欠了欠，想起来迎他。</p>
+<p>《阿弥陀经》里说，一个人一心念着阿弥陀佛，一天，两天，到七天，“一心不乱”，到他命终的时候，“阿弥陀佛与诸圣众，现在其前”。跟这位比丘说的那句话，几乎一个字一个字对得上。</p>
+<div class="yuan"><p>诵《阿弥陀佛经》故，见佛自来；诵《般若波罗蜜》故，舌不可烧。</p><p>此皆今世现事。如经中说：诸佛菩萨来者甚多。如是处处，有人罪垢结薄、一心念佛、信净不疑，必得见佛，终不虚也。</p><p>以是诸因缘故知实有十方佛。</p></div>
+<div class="bai"><p>因为诵《阿弥陀佛经》，所以看见佛自己来；因为诵《般若波罗蜜经》，所以舌头烧不掉。这些都是今世眼前的事。像经里说的，诸佛菩萨来的很多很多。像这样，到处都有人，罪垢和结使薄了，一心念佛，信得干净、没有疑惑，就一定能见到佛，终究不会落空。因为这种种的因缘，所以知道实在有十方佛。</p></div>
+<p>有一件事，我不能不在这里告诉你。</p>
+<p>译这一段话的人，是鸠摩罗什。他把“灰中见舌不烧”这几个字，一个一个从梵文里译过来，坐在长安的逍遥园里。过了几年，他自己病重了，把大家叫来，说了一番话。他说，我糊里糊涂，也充数做了翻译，译出来的经论三百多卷，今天当着大家发一个愿：</p>
+<div class="yuan bi"><p>若所传无谬者，当使焚身之后，舌不燋烂。</p><span class="src">《高僧传》卷二</span></div>
+<p>要是我译的没有错，就叫我火化以后，舌头不烂。后来就在逍遥园里，依着外国的办法火化，《高僧传》记了八个字，<strong>“薪灭形碎，唯舌不灰”</strong>。</p>
+<p>他发愿的时候，心里有没有想起自己译过的这一行？没有人知道。</p>
+<p>舌头，是念经的那个东西。一个人一辈子做得最多的一件事，会留在他身上。这两位，一个天天诵，一个天天译，都是拿舌头过了一辈子的。</p>
+<h3><span class="n">五</span>这场辩论，到这里收住</h3>
+<p>从第十五讲那句“唯有释迦牟尼一佛，无十方佛”，到这里的“实有十方佛”，一共走了十二讲。龙树前后答的，咱们收一收：</p>
+<table class="stack"><thead><tr><th>那位先生说</th><th>龙树说</th></tr></thead><tbody><tr><td data-l="那位先生说">一佛神力就够了</td><td data-l="龙树说">众生度不完，所以应当还有佛</td></tr><tr><td data-l="那位先生说">佛说世无二佛</td><td data-l="龙树说">说的是一时一佛世界</td></tr><tr><td data-l="那位先生说">佛说难值，余劫皆空</td><td data-l="龙树说">难在人这一头；空的是这一片</td></tr><tr><td data-l="那位先生说">声闻经里没有</td><td data-l="龙树说">有，你自己没有懂</td></tr><tr><td data-l="那位先生说">有，怎么不来</td><td data-l="龙树说">来了，没有看见；时候没有到；有的真看见过</td></tr></tbody></table>
+<p>末尾这一段讲见佛的条件，还是那三样，“罪垢结薄，一心念佛，信净不疑”。跟第二十四讲擦镜子，第二十五讲等果子熟，说的是一件事。</p>
+<p>他没有拿那三个故事来逼你，说你看，有人见过，你非信不可。讲完了，只说了一句，像这样的人，处处都有。</p>
+<div class="box wai"><b>这里最容易读歪</b><p>“一心念，或时来度之”，这个“或时”别漏掉。家里人病了，念了佛，病没有好，不要因此怪他念得不诚心。龙树说的是“有时来”，没有说不来就是你错了。病了，该看大夫还是看大夫。</p><p>见光见佛，也别当成用功的目标去等。那位老比丘没有等，他在读经。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>急难的时候，苦是最苦的，心也是最齐的。</li><li>害病的人得着的，是一只伸过来的手。</li><li>国王敬的那位老比丘，读得不多，可是真的在读。</li><li>三个条件：罪垢结薄，一心念佛，信净不疑。</li><li>译“舌不烧”的人，自己后来也留下了舌头。</li></ul></div>
+<p class="q">停一下，想一想：你做得最多的那件事，将来会在你身上留下什么？</p>
+</section><section class="lec" id="l27"><header><p class="kicker brush">第二十七讲</p><h2>知道，还是要问一声</h2><div class="ask"><p class="q0">是普明菩萨最尊第一，应自知因缘，何以问佛？</p><p class="q1">本事这么大的菩萨，看见一道光，怎么还要去问佛？</p></div></header>
+<h3><span class="n">一</span>多宝世界里，有一位菩萨抬起头来</h3>
+<div class="yuan"><p><b class="jing">经</b></p><p>尔时，彼世界有菩萨，名曰普明。</p><p><b class="lun">论</b></p><p>“菩萨”义，如〈赞菩萨品〉中已说。</p><p><b class="wen">问曰</b>云何名“普明”？</p><p><b class="da">答曰</b>其明常照一切世界，是故名“普明”。</p></div>
+<div class="bai"><p>【经】那时候，那个世界里有一位菩萨，名叫普明。【论】“菩萨”的意思，像〈赞菩萨品〉里已经说过的。问：为什么名叫“普明”？答：他的光明常常照着一切世界，所以名叫“普明”。</p></div>
+<p>十方佛的事辩完了，经文接着往下走。</p>
+<p>咱们把镜头挪回来。释迦牟尼佛在王舍城的山上放光，光往东方走，走过恒河沙数的世界，到了最边上那一个，名叫多宝，那里的佛叫宝积佛。这是第十三讲、第十四讲说到的地方。现在，<strong>那边有人看见这道光了</strong>。</p>
+<p>他叫普明，名字的意思就是普照的光明。一个自己常放光、照着一切世界的人，忽然看见一道不是他自己的光，从西边极远极远的地方照过来。</p>
+<p>〈赞菩萨品〉，指前头讲菩萨的那几品，在卷四、卷五一带，“菩萨”两个字讲了很长，你在别的窗口读到那里就会碰上。</p>
+<div class="yuan"><p><b class="jing">经</b></p><p>见此大光，见地大动，又见佛身。到宝积佛所，白佛言：“世尊！今何因缘有此光明照于世间，地大震动，又见佛身？”</p><p><b class="lun">论</b></p><p>地动、佛身、光明如先说。</p></div>
+<div class="bai"><p>【经】他看见这大光明，看见大地震动，又看见佛的身子。就到宝积佛那里，对佛说：“世尊！今天是什么因缘，有这样的光明照着世间，大地震动，又看见佛的身子？”【论】地动、佛身、光明，都像前面说过的。</p></div>
+<p>他看见了三样，光，地动，佛身。这三样，我们跟着看了整整一卷，还加上卷八，龙树一样一样都讲过了，所以这里只说一句“如先说”。</p>
+<p>可是你想想，你是在释迦牟尼佛这一边看的，看着光从他身上出去。普明菩萨是<strong>在那一头</strong>，看着光到了自己脚下。同一道光，两头都有人抬起头来。</p>
+<p>看见了，他做了一件事，<strong>去问老师。</strong></p>
+<h3><span class="n">二</span>这么大的本事，还要问</h3>
+<div class="yuan"><p><b class="wen">问曰</b>是普明菩萨于诸菩萨中最尊第一，应自知因缘，何以问佛？</p></div>
+<div class="bai"><p>问：这位普明菩萨，在众菩萨当中是最尊贵、第一的，应该自己知道这是什么因缘，为什么还要去问佛？</p></div>
+<p>问的人这一问，有点替普明菩萨着急。您是第一名啊，去问老师，“这光是哪里来的”，不怕人家笑话？</p>
+<p>我们心里头也有这么一条。小的时候什么都问，天为什么是蓝的，人为什么要睡觉。后来当了哥哥姐姐，当了师兄，当了父母，当了领导，<strong>问的话就越来越少了</strong>，一问，就露了底。</p>
+<p>龙树答了好几层，咱们一层一层看。</p>
+<div class="yuan"><p><b class="da">答曰</b>是普明菩萨虽大，不能知诸佛智慧、神力；譬如月光虽大，日出则灭。以是故问佛。</p></div>
+<div class="bai"><p>答：这位普明菩萨虽然大，也不能知道诸佛的智慧和神力；好比月亮的光虽然大，太阳出来，就看不见了。所以要问佛。</p></div>
+<p>第一层，他真的不知道。月亮在夜里，够亮了，照得见路，照得见树影子。太阳一出来，月亮还在天上，你找都找不着它。</p>
+<p>你留意他说的不是“月光小”，是“月光虽大”。普明菩萨的本事，龙树一点没有往低里说，“常照一切世界”，那是真的。大，可是有更大的。第一讲说众星，日出就隐没了；全卷末尾说月光，日出也隐没了。<strong>这一卷书，从星星和太阳开头，到月亮和太阳收尾。</strong>星星在那里替问话的人说话，月亮在这里替自己说话，它自己走到太阳那边去，问了一声。</p>
+<p>他是第一名，在菩萨里头是第一名。旁边还有佛。<strong>知道自己是月亮，这也是本事。</strong></p>
+<div class="yuan"><p>复次，菩萨常欲见佛，心无厌足；无因缘尚欲见佛，何况有大因缘！</p></div>
+<div class="bai"><p>再说，菩萨常常想见佛，心里没有够的时候；没有什么事，还想去见佛，何况有这么大的因缘！</p></div>
+<p>第二层，就算没有事，他也想去。</p>
+<p>“心无厌足”，没有够的时候。你心里要是有那么一个人，路过他家门口，没有事也要进去坐一坐，喝口水，说两句话就走。这回好不容易有件大事，那还不赶快去？</p>
+<p>这个“没有够”，连佛自己也有。这部论第二十六卷里有一件小事，一位老比丘，眼睛花了，自己缝衣服，线从针眼里掉出来，穿不回去，就对旁边的人说，谁想修福，来替我穿一穿针？佛走过来，说：</p>
+<div class="yuan bi"><p>我是乐欲福德无厌足人，持汝针来。</p><span class="src">《大智度论》卷二十六</span></div>
+<p>我就是那个想修福没有个够的人，把你的针拿来。老比丘听出是佛的声音，慌了，说，您的功德已经是大海了，都到了底了，怎么还没有够？佛说，功德的好处深得很，没有人像我这么知道它的恩。<strong>修到顶的人，还在替人穿针；走到最前头的菩萨，还想去听课。</strong>咱们才走了几步，就说够了。</p>
+<div class="yuan"><p>复次，是事不应疑。譬如犊子随母，未足怪也！又如小王朝宗大王，法应尔故。</p></div>
+<div class="bai"><p>再说，这件事不用疑惑。好比小牛跟着母牛，没有什么好奇怪的！又好比小国的王去朝见大国的王，按规矩就应该这样。</p></div>
+<p>第三层，更不讲道理了。小牛跟着老牛走，你去问它，你为什么跟着？它抬头看看你，又跟上去了。</p>
+<p>这个比方，龙树是笑着说的吧。前头跟那位先生辩了那么久，左一个证据，右一个证据，累了。到这里，人家问，菩萨为什么要去见佛？他说，你看见小牛跟着娘走，会去问它为什么吗？<strong>有的事情，讲到末了，就是愿意。</strong>你问一个天天早上起来读经的老人，读了一辈子了，还读什么？他多半也说不出道理，他就是愿意。</p>
+<div class="yuan"><p>诸大菩萨亦如是，得利大故常欲随佛。是菩萨见是事，心即觉知是必大事，见无数无量世界皆得相见，以是故问。</p></div>
+<div class="bai"><p>众位大菩萨也是这样，因为得的利益大，所以常常想跟着佛。这位菩萨看见这件事，心里就觉出来，这一定是一件大事，看见无数无量的世界都能互相看见，所以去问。</p></div>
+<p>“得利大故常欲随佛”，<strong>越是得着过好处的，越想跟着</strong>。刚入门的人，听了三回课，觉得差不多了，不来了；学了三十年的，还坐在头一排。</p>
+<p>他也不是什么都没有看出来。“心即觉知是必大事”，他心里有数，这不是小事。知道是大事，才更要去问。</p>
+<h3><span class="n">三</span>替不敢开口的人问一声</h3>
+<div class="yuan"><p>复次，有人言：是菩萨自有神力能知，亦是释迦牟尼佛力令知；但为诸小菩萨不知故问佛。</p><p>诸小菩萨怖难未除，不能问佛，是故为之发问。是普明菩萨发其世界，与诸小男子、小女人俱，以是故知不能问佛。</p></div>
+<div class="bai"><p>再说，有人说：这位菩萨自己有神力能够知道，也是释迦牟尼佛的力量叫他知道的；只是因为众位小菩萨不知道，所以才去问佛。众位小菩萨心里的害怕还没有除掉，不敢去问佛，所以替他们发问。这位普明菩萨从他的世界动身的时候，是跟许多小男子、小女人一起的，由此知道他们不敢问佛。</p></div>
+<p>末一层，把前面都翻过来了。<strong>也许他早就知道。</strong></p>
+<p>他旁边站着一群小的，小男孩，小女孩，刚刚发心学菩萨道的。忽然一道光照过来，地又摇起来，他们吓坏了，脸都白了，你看看我，我看看你。想问老师，不敢。老师那么大，坐得那么高。</p>
+<p>“诸小菩萨怖难未除，不能问佛”，心里的怕还没有除掉。龙树没有责备他们，说你们既然发了菩萨心，怎么还怕这个怕那个。小，就是会怕。发心是真的，怕也是真的，两样可以在一个人身上。你要是刚开始学，见了老师不敢说话，走进大殿不知道该先迈哪只脚，这部论里早就有你的位子了，<strong>名字叫“小菩萨”，也是菩萨。</strong></p>
+<p>普明菩萨看见了。他走上前去，朗朗地开了口，世尊，今天是什么因缘，有这样的光明？</p>
+<p><strong>他是替他们问的。</strong>他把自己放低了，像一个不懂的人。</p>
+<p>你想想从前上学的时候，讲台上老师讲了一段，底下没有一个人听懂，也没有一个人敢举手。这时候，坐在前排那个功课最好的，举起手来说，老师，这里我没有听懂，您再讲一遍好吗？底下悄悄地松了一口气。</p>
+<div class="yuan"><p>譬如大象能劈大树，令诸小象得食枝叶。</p><p>是故问佛：“大德！何因何缘有此大光明、地大震动，又见佛身？”</p><p>大智度论卷第九</p></div>
+<div class="bai"><p>好比大象能劈开大树，叫小象们吃得着枝叶。所以他问佛：“大德！是什么因、什么缘，有这样的大光明、大地震动，又看见佛的身子？”</p></div>
+<p>大象自己够得着，它的鼻子一伸，要吃哪一枝就是哪一枝。可是小象在底下，够不着，仰着头，急得转圈。大象就把整棵树劈下来，横在地上。<strong>它劈这棵树，不是因为自己够不着。</strong></p>
+<p>一卷书，停在一头大象身上，停在一句问话上。</p>
+<p>宝积佛怎么回答？普明菩萨怎么带着这群小的，捧着千叶金色莲花，走过恒河沙数的世界，到我们这一边来？那是卷十的事了。</p>
+<p>不过有一件事，可以先漏一点给你。第十二讲问过，转轮王飞起来，马也跟着飞。下一卷里，这群小孩子是怎么过那么远的路的？龙树答的话里头，又用上了这个比方，说力气薄的那些，是靠着普明菩萨的力过来的。大象劈树，在这里；<strong>带着小象过河，在那里。</strong></p>
+<div class="box wai"><b>这里最容易读歪</b><p>“菩萨早就知道，是替小菩萨问的”，这只是龙树举的一种说法，“有人言”。前头几层，他说的是真的不知道。两种都留着，不用二选一。真不知道的时候，去问，不丢人；自己知道，旁边有人不敢问，替他问一声。</p></div>
+<div class="box take"><b>这一讲，你带走什么</b><ul><li>普明，光明常照一切世界。他看见别处来的光，头一件事是去问佛。</li><li>他是月亮，月亮知道有太阳。</li><li>没有事都想去，小牛跟着老牛，不用讲理由。</li><li>也许他知道，是替不敢开口的小菩萨问的。大象劈树，小象吃叶。</li></ul></div>
+<p class="q">停一下，想一想：你身边有没有一个人，心里有话，不敢开口？你能不能替他问一声？</p>
+</section>
+<section class="lec" id="close"><header><p class="kicker brush">合书</p><h2>把他问过的，从头再过一遍</h2></header>
+<p>茶凉了，咱们把书合上。合上以前，把他问过的，照着次序再过一遍。你看着问句，先自己答一答，答不上来的，点进去再看。</p>
+<p>头一个问的，抓住“其德特尊”四个字。佛凭什么最尊？龙树说，<a href="#l1">因缘大，果报亦大</a>。那人马上搬出<a href="#l2">九桩难堪的事</a>，被人赖，被石头砸，讨饭讨不着，这也叫尊？龙树说，佛有<a href="#l3">两个身子</a>，挨饿的是父母生的那一个，那是给你看的；法身没有伤过。那为什么要给你看？<a href="#l4">空着的那只钵</a>，是替后来讨不着饭的比丘空的。佛说身上不舒服，叫阿难<a href="#l5">去讨牛奶</a>，也是这样。</p>
+<p>接着佛把<a href="#l6">平常的身子</a>露了出来，叫大家认得，光是从这个人身上来的。天人们也来了，<a href="#l7">天上也分高低</a>，那是因为心里头的那点差别；经上<a href="#l8">只说头一个和末一个</a>，当中的，你自己接得上。人人手里捧着花，天上的，水里的，路边的，<a href="#l9">凡是好花都叫天花</a>。</p>
+<p>花散上去，<a href="#l10">变成一座台</a>。佛不用自己的神力另造一座，用的是你手里的那一捧。然后每个人都觉得，<a href="#l11">佛独为我说法</a>。光里头，<a href="#l12">两边的人互相看见了</a>。</p>
+<p>问的人又抓住一个“边”字。<a href="#l13">有边不对，无边也不对</a>，龙树说，那是话说到什么地方，就停在什么地方。最边上那个世界的佛<a href="#l14">叫作宝积</a>，人人有宝，这个名字给了他。</p>
+<p>后来就是那一场长的。有位先生站起来说，只有一位佛。他讲了<a href="#l15">脐中开出莲花的故事</a>，讲得那么好，花上有佛，佛上有花，那些佛<a href="#l16">冷的给暖，热的给风</a>。他又<a href="#l17">搬出佛的原话</a>，世无二佛。龙树没有跟他争经的真假，先教他怎么读书，<a href="#l18">手指和月亮</a>，<a href="#l19">哪一句可以照字面听</a>。然后陪他把那句话重看一遍，“世”字，<a href="#l20">说到哪里为止</a>。佛难遇，难在人这一头，<a href="#l21">同一座城里</a>，三家就有一家没有听说过。你自己的经里，<a href="#l22">早就说着十方佛</a>。那佛为什么不明说？<a href="#l23">怕你等明天</a>。</p>
+<p>他信了，又委屈起来，有佛，怎么不来？<a href="#l24">太阳出来了，有人看不见</a>。<a href="#l25">佛看的是时候</a>。也有<a href="#l26">来过的那几回</a>，一只手，一头白象，一条烧不掉的舌头。末了，光照到了最东边，那里有一位本事很大的菩萨，抬头看了看，<a href="#l27">去问他的老师</a>。</p>
+<h3><span class="n">一</span>这一卷，说来说去是一件事</h3>
+<p>你把二十七讲连起来看，问的人换了好几位，问的话，其实是一个意思。</p>
+<p>佛要是真那么尊贵，<strong>怎么跟我看见的不一样？</strong></p>
+<p>他怎么会挨饿？他怎么只有一位？他怎么不来？都是拿着自己看见的那一点，去量佛。龙树一条一条答下来，也没有哪一回说，你别问了，你信就是。他每回都是把你看见的那一点拿过来，说，你看见的没有错，<strong>只是它说到这里为止，外头还有</strong>。</p>
+<p>挨饿是真的，外头还有一个不挨饿的。世无二佛是真的，外头还有别的世界。没有看见也是真的，外头还有光照着。</p>
+<p>往后你自己过日子，心里冒出一句“从来都是这样”“再也不会好了”“没有一个人懂我”，你可以学他的样子，不急着反驳，先问一句，<strong>这话，说到哪里为止？</strong></p>
+<h3><span class="n">二</span>要是只记三样</h3>
+<p>一样是那只<strong>空钵</strong>。自己受委屈的时候，想一想，这件事也许能替后头的人挡一挡。</p>
+<p>一样是那根<strong>手指</strong>。读到再好的话，也顺着它往上看一眼月亮。</p>
+<p>一样是那头<strong>大象</strong>。自己够得着的，替够不着的人劈下来，横在地上。</p>
+<p>我讲的，里头也有我自己的意思，跟原文不是一回事。哪里听着不对，就回到方框里那几行字去，那才是书。</p>
+<p>下一卷，普明菩萨要动身了。宝积佛给了他一捧千叶的金色莲花，叫他带着那群小的，往这边来。他们走到的时候，见了释迦牟尼佛，头一句话，是替宝积佛问安，“少恼、少患、兴居轻利，气力安乐不？”你少烦恼吧，少生病吧，起来坐下都轻便吧，力气还好吧？一尊佛隔着恒河沙数的世界，托人问另一尊佛的，就是这么几句家常话。</p>
+<p>喝茶吧。</p>
+</section>
+</main>
+<section class="band words" id="words">
+<h2 class="brush">随手查</h2>
+<h3>第一讲　因缘大，果报亦大</h3><dl class="gloss"><div><dt>师子座</dt><dd>佛的坐处。佛好比人中的狮子，坐在床上、地上，都叫师子座。</dd></div><div><dt>三千大千世界</dt><dd>一千个小世界为小千，一千个小千为中千，一千个中千为大千，合十亿个小世界。</dd></div><div><dt>须弥山</dt><dd>每个小世界正中的大山。</dd></div><div><dt>转轮圣王</dt><dd>以德行统领四大洲的理想帝王。</dd></div><div><dt>阿僧祇劫</dt><dd>数不清的漫长年代。阿僧祇，意思是无数；劫，极长的时间。</dd></div><div><dt>六波罗蜜</dt><dd>布施、持戒、忍辱、精进、禅定、智慧。波罗蜜，意思是到彼岸，也译作“度”。</dd></div></dl><h3>第二讲　九桩难堪的事</h3><dl class="gloss"><div><dt>九罪报</dt><dd>佛一生遇到的九件苦事，问的人把它们看作从前的罪来还。</dd></div><div><dt>梵志</dt><dd>婆罗门一路的出家修行人，也泛指外道。</dd></div><div><dt>提婆达</dt><dd>即提婆达多，佛的堂弟，曾为弟子，后来害佛。</dd></div><div><dt>毗楼璃王</dt><dd>即琉璃王，舍卫国王，领兵灭了释迦族。</dd></div><div><dt>马麦</dt><dd>喂马的麦子。佛和五百比丘曾吃了三个月。</dd></div><div><dt>三衣</dt><dd>比丘的三件衣，因冬至前后寒夜而定。</dd></div><div><dt>四维</dt><dd>东南、西南、东北、西北四个角。</dd></div></dl><h3>第三讲　两个身子</h3><dl class="gloss"><div><dt>那由他</dt><dd>印度的极大数目，有说千亿，有说更多。</dd></div><div><dt>法性身</dt><dd>又叫法身。法性是一切事物本来的样子，佛与它不隔，遍一切处。</dd></div><div><dt>父母生身</dt><dd>又叫生身，由父母所生、在人间活了八十年的佛身。</dd></div><div><dt>相好</dt><dd>佛身上种种端正的特征，通常说三十二相、八十种好。</dd></div><div><dt>世谛</dt><dd>世间通行的道理，跟究竟的第一义谛相对。</dd></div><div><dt>无咎</dt><dd>没有过失，说得通。</dd></div></dl><h3>第四讲　空着的那只钵</h3><dl class="gloss"><div><dt>方便</dt><dd>为了帮人而用的巧法子，也译作善巧。</dd></div><div><dt>阿泥卢豆</dt><dd>也译阿那律，佛的堂弟，弟子中天眼第一。</dd></div><div><dt>辟支佛</dt><dd>没有遇到佛、靠自己观察而悟道的人，又称独觉、缘觉。</dd></div><div><dt>五众</dt><dd>出家的五种人：比丘、比丘尼、式叉摩那、沙弥、沙弥尼。</dd></div><div><dt>白衣</dt><dd>在家人。印度在家人多穿白衣，故名。</dd></div><div><dt>四种供养</dt><dd>饮食、衣服、卧具、汤药。</dd></div><div><dt>毕罪</dt><dd>把旧业了结。</dd></div></dl><h3>第五讲　阿难去讨牛奶</h3><dl class="gloss"><div><dt>毗摩罗诘</dt><dd>即维摩诘，意译净名，毗耶离城的在家菩萨。</dd></div><div><dt>毗耶离</dt><dd>也译毗舍离，古印度离车族的城。</dd></div><div><dt>热风气发</dt><dd>古印度医学说的身内燥热之病。</dd></div><div><dt>五恶之世</dt><dd>即五浊恶世，世道、见解、烦恼、众生、寿命都浑浊的时代。</dd></div><div><dt>草芥</dt><dd>小草，比喻轻微脆弱。</dd></div><div><dt>异学</dt><dd>学别的学说的人，跟“外道”意思相近。</dd></div></dl><h3>第六讲　照平常的样子坐着</h3><dl class="gloss"><div><dt>常身</dt><dd>佛平常的身子，相对前面放光时的“最胜身”。</dd></div><div><dt>三昧王三昧</dt><dd>一切禅定中的王，其他禅定都收在里头。</dd></div><div><dt>相轮、肉髻</dt><dd>佛脚底的轮形纹路，头顶的隆起，都在三十二相里。</dd></div><div><dt>阿耨多罗三藐三菩提</dt><dd>无上正等正觉，即成佛的觉悟。</dd></div><div><dt>常光</dt><dd>佛身四周平日就有的光，各一丈。</dd></div><div><dt>师子游戏三昧</dt><dd>好比狮子戏耍一般自在的禅定，佛入此定，大地震动。</dd></div><div><dt>非人</dt><dd>夜叉、龙、鬼神等不是人的众生。</dd></div></dl><h3>第七讲　天上也分高低</h3><dl class="gloss"><div><dt>三界</dt><dd>欲界、色界、无色界，众生轮回所在的三层世界。</dd></div><div><dt>净居天</dt><dd>梵语首陀会，第四禅中圣者所住的五处天。</dd></div><div><dt>阿那含</dt><dd>小乘第三果，意译“不还”，不再生到欲界。</dd></div><div><dt>十住菩萨</dt><dd>菩萨修行到第十个阶位的，接近成佛。</dd></div><div><dt>梵世天</dt><dd>初禅三天的总称：梵众天、梵辅天、大梵天。</dd></div><div><dt>中间禅</dt><dd>初禅与二禅之间的定，粗的觉已停，细的观还在。</dd></div><div><dt>妙眼师</dt><dd>古代教人修慈心的老师，《中阿含经》译作善眼大师，说是佛的前身。</dd></div></dl><h3>第八讲　只说头一个和末一个</h3><dl class="gloss"><div><dt>四禅</dt><dd>由浅到深的四层禅定，也指与之相应的四层天。</dd></div><div><dt>离欲</dt><dd>放下对色声香味触的贪求，是进初禅的门槛。</dd></div><div><dt>摄</dt><dd>包含、收在里面。</dd></div><div><dt>劝请</dt><dd>恭恭敬敬地请佛说法、住世。</dd></div><div><dt>展转唱告</dt><dd>一个传一个，喊着报信。</dd></div><div><dt>放逸</dt><dd>心松懈散漫，不再用功。</dd></div></dl><h3>第九讲　几层天，一捧花</h3><dl class="gloss"><div><dt>他化自在天</dt><dd>欲界最高天，享用别人变化出来的东西。</dd></div><div><dt>化自乐天</dt><dd>欲界第五天，自己变化出五尘来享用。</dd></div><div><dt>兜率天</dt><dd>欲界第四天，意译“知足”，弥勒菩萨现住此处。</dd></div><div><dt>夜摩天</dt><dd>欲界第三天，意译“善分”，善分时节。</dd></div><div><dt>三十三天</dt><dd>即忉利天，在须弥山顶，帝释天为主。</dd></div><div><dt>由旬</dt><dd>印度的里程，约合十几公里，说法不一。</dd></div><div><dt>须漫提</dt><dd>又作苏曼那，茉莉一类的香花。</dd></div><div><dt>阎浮那陀金</dt><dd>传说中最好的金子，也译阎浮檀金。</dd></div><div><dt>璎珞</dt><dd>珠玉串成的饰物。</dd></div></dl><h3>第十讲　一捧花，一座台</h3><dl class="gloss"><div><dt>福田</dt><dd>供养、布施能生福，好比种田，故称受供的人为福田。佛是第一等福田。</dd></div><div><dt>化成大台</dt><dd>所散的花在空中变成的宝台。</dd></div><div><dt>华盖</dt><dd>伞一样的宝盖，用花装饰。</dd></div><div><dt>严饰</dt><dd>装点、装饰，使它庄严。</dd></div><div><dt>四世界主</dt><dd>管四大洲的主人，指转轮圣王。</dd></div></dl><h3>第十一讲　佛独为我说法</h3><dl class="gloss"><div><dt>各各自念</dt><dd>每一个人都在自己心里想。</dd></div><div><dt>影现众水</dt><dd>太阳的影子同时现在一切水中，比喻佛身应现。</dd></div><div><dt>净信</dt><dd>清净的信心，不带疑惑和算计。</dd></div><div><dt>信乐</dt><dd>相信并且喜爱。</dd></div><div><dt>不共法</dt><dd>唯有佛才有、不跟别人共有的功德。</dd></div></dl><h3>第十二讲　两边的人，互相看见了</h3><dl class="gloss"><div><dt>熙怡</dt><dd>和悦、舒展的样子。</dd></div><div><dt>天眼</dt><dd>由禅定修得的眼力，不受远近、障碍限制。</dd></div><div><dt>暂观、谛观</dt><dd>暂观是随便一看，谛观是定心细看。</dd></div><div><dt>二千世界</dt><dd>一千个小千世界，即中千世界，合一百万个小世界。</dd></div><div><dt>般舟三昧</dt><dd>意译“佛立三昧”，专念佛，见十方佛如在眼前。</dd></div><div><dt>劫尽烧时</dt><dd>世界将毁时的大火，烧到初禅天为止。</dd></div><div><dt>营从</dt><dd>随从的军队和侍卫。</dd></div></dl><h3>第十三讲　有边不对，无边也不对</h3><dl class="gloss"><div><dt>菩萨摩诃萨</dt><dd>大菩萨。摩诃萨，意译大士。</dd></div><div><dt>无余涅槃</dt><dd>烦恼和这个身子都了结，不再受生的涅槃。</dd></div><div><dt>十四难</dt><dd>外道用来诘难的十四个问题，如世界有常无常、有边无边等，佛一概不答。</dd></div><div><dt>神</dt><dd>这里指“神我”，常住不变的我，不是天神。</dd></div><div><dt>一切智</dt><dd>佛无所不知的智慧。</dd></div><div><dt>阎浮提</dt><dd>须弥山南面的大洲，即我们所住的人间。</dd></div><div><dt>咎</dt><dd>过失、毛病。</dd></div><div><dt>函大盖亦大</dt><dd>匣子大，盖子也大，比喻佛智与所知的世界正相称。</dd></div></dl><h3>第十四讲　这个名字是怎么来的</h3><dl class="gloss"><div><dt>法宝</dt><dd>佛法如宝，指教法和修行的功德。</dd></div><div><dt>照法性宝</dt><dd>大菩萨宝冠上的宝，照见诸佛，通达一切法的本性。</dd></div><div><dt>无漏</dt><dd>没有烦恼渗漏。漏，指烦恼。</dd></div><div><dt>根、力、觉、道</dt><dd>五根、五力、七觉支、八正道，三十七道品里的四组。</dd></div><div><dt>慈氏</dt><dd>弥勒的意译。</dd></div><div><dt>燃灯佛</dt><dd>又译定光佛，曾为释迦佛的前生授记成佛。</dd></div><div><dt>丹注</dt><dd>用朱笔写的注。</dd></div></dl><h3>第十五讲　阿难替佛发愁</h3><dl class="gloss"><div><dt>释迦文尼</dt><dd>即释迦牟尼，译音不同。</dd></div><div><dt>声闻</dt><dd>听佛说法而修行、求自身解脱的弟子，后用来指小乘。</dd></div><div><dt>将无</dt><dd>莫非，恐怕。</dd></div><div><dt>日出三昧</dt><dd>佛在日出时所入的定，身光如日初出，层层化佛。</dd></div><div><dt>展转</dt><dd>一个接一个，层层相传。</dd></div><div><dt>叶</dt><dd>这里指莲花的花瓣。</dd></div><div><dt>太山</dt><dd>极大的山，译者借中国的山名来说。</dd></div></dl><h3>第十六讲　冷的给暖，热的给风</h3><dl class="gloss"><div><dt>化佛</dt><dd>佛以神力变化出来的佛身。</dd></div><div><dt>经行</dt><dd>在一处来回慢走用功，调剂久坐。</dd></div><div><dt>三恶趣</dt><dd>地狱、饿鬼、畜生三条苦的去处。</dd></div><div><dt>寒冰、黑暗、火地狱</dt><dd>地狱受苦的几种样子。</dd></div><div><dt>法乐</dt><dd>得到佛法的快乐，与世间享乐相对。</dd></div><div><dt>唯然</dt><dd>恭敬的答应，“是的”。</dd></div></dl><h3>第十七讲　他搬出了佛的原话</h3><dl class="gloss"><div><dt>十力</dt><dd>佛特有的十种智力，因此佛又称十力世尊。</dd></div><div><dt>女人五事、五碍</dt><dd>小乘经说女人此身不能作轮王、帝释、魔王、梵王、佛。论卷五十六说只就一世之身而言。</dd></div><div><dt>难值</dt><dd>很难遇上。</dd></div><div><dt>劫</dt><dd>世界成坏一周的极长时间。</dd></div><div><dt>贤劫</dt><dd>现在这一劫，因多有贤圣出世而得名。</dd></div><div><dt>过去七佛</dt><dd>鞞婆尸至释迦牟尼七位佛。</dd></div><div><dt>秦言</dt><dd>秦地的话，即汉语。鸠摩罗什在姚秦长安译经，故称。</dd></div></dl><h3>第十八讲　手指和月亮</h3><dl class="gloss"><div><dt>四依</dt><dd>依法不依人，依义不依语，依智不依识，依了义经不依未了义经。</dd></div><div><dt>十二部</dt><dd>佛经按体裁、内容分的十二类。</dd></div><div><dt>诤</dt><dd>争执。</dd></div><div><dt>指月</dt><dd>拿手指指月亮。话好比手指，意思好比月亮。</dd></div><div><dt>智、识</dt><dd>智能掂量善恶是非；识是平常分别了知的心，总向着舒服的一边。</dd></div><div><dt>遗教经</dt><dd>佛入灭前最后的教诲，鸠摩罗什译。</dd></div></dl><h3>第十九讲　哪一句可以照字面听</h3><dl class="gloss"><div><dt>了义</dt><dd>意思说得明明白白，可以照字面听。</dd></div><div><dt>未了义</dt><dd>话里省略了条件或步骤，需要再解释的。</dd></div><div><dt>说法师</dt><dd>讲说佛法的人。</dd></div><div><dt>悭心</dt><dd>吝啬、舍不得的心。</dd></div><div><dt>财施、法施</dt><dd>拿钱物布施叫财施，讲佛法给人听叫法施。</dd></div></dl><h3>第二十讲　一位佛，管多大一片</h3><dl class="gloss"><div><dt>多持经</dt><dd>即《中阿含·多界经》一类的经，说一世界中无二佛、无二轮王。</dd></div><div><dt>方便说</dt><dd>顺着听者的情形先这样说，还要进一步解释。</dd></div><div><dt>俱出</dt><dd>一起出世。</dd></div><div><dt>行业</dt><dd>所行的事、所造的业。</dd></div><div><dt>三千大千世界</dt><dd>一千的三次方，合十亿个小世界。</dd></div><div><dt>恒河沙</dt><dd>恒河里的沙子，比喻数不清。</dd></div><div><dt>一佛世界</dt><dd>一位佛教化的范围。本卷说是恒河沙数的三千大千世界。</dd></div></dl><h3>第二十一讲　同住一座城，没有听说过佛</h3><dl class="gloss"><div><dt>优昙波罗树</dt><dd>即优昙钵，无花果一类的树。传说它的花很久才开一回，比喻难遇。</dd></div><div><dt>舍卫城</dt><dd>拘萨罗国都城，佛常住的地方，城外有祇园精舍。</dd></div><div><dt>亿</dt><dd>古时数目大小不一，有以十万为亿的，有以千万为亿的。</dd></div><div><dt>因缘</dt><dd>这里指得度的条件和机会。</dd></div><div><dt>道头</dt><dd>路口。</dd></div><div><dt>饿鬼</dt><dd>六道之一，常受饥渴。</dd></div></dl><h3>第二十二讲　有病的地方，就该有医生</h3><dl class="gloss"><div><dt>渧</dt><dd>同“滴”，水点。</dd></div><div><dt>成、住、坏</dt><dd>世界从形成、安住到毁坏的过程。</dd></div><div><dt>身苦、心苦、后世苦</dt><dd>老病死；淫瞋痴；地狱饿鬼畜生。</dd></div><div><dt>三乘</dt><dd>声闻、缘觉、菩萨三种修行的道路。</dd></div><div><dt>鬼神王守北方</dt><dd>即毗沙门天王，四大天王之一。</dd></div><div><dt>后夜</dt><dd>夜分三段，后夜是天亮以前的一段。</dd></div><div><dt>祇桓</dt><dd>即祇园，舍卫城外佛的住处。</dd></div><div><dt>二足尊</dt><dd>两足众生（人、天）中最尊贵的，佛的称号。</dd></div><div><dt>稽首</dt><dd>头碰地行礼。</dd></div></dl><h3>第二十三讲　那佛为什么不早说</h3><dl class="gloss"><div><dt>踔</dt><dd>跳跃，跳过去。</dd></div><div><dt>怖畏</dt><dd>害怕。</dd></div><div><dt>慈心三昧</dt><dd>观想众生都得到快乐的禅定。</dd></div><div><dt>破实事</dt><dd>把真实有的说成没有。</dd></div><div><dt>肉眼</dt><dd>父母所生的眼睛，只看得见近处、粗显的东西。</dd></div><div><dt>摩诃衍</dt><dd>即大乘。</dd></div></dl><h3>第二十四讲　太阳出来了，有人看不见</h3><dl class="gloss"><div><dt>罪垢</dt><dd>罪业像污垢，积在心上遮住光明。</dd></div><div><dt>翳</dt><dd>遮蔽，也指眼睛里的障膜。</dd></div><div><dt>六大城</dt><dd>佛常游化的东天竺六座大城，如王舍城、舍卫城。</dd></div><div><dt>月氏国</dt><dd>古国名，约在今巴基斯坦北部、阿富汗东部一带。</dd></div><div><dt>罗刹</dt><dd>吃人的鬼。</dd></div><div><dt>佛影</dt><dd>佛在石窟壁上留下的影像，法显、玄奘都有记载。</dd></div><div><dt>罽宾</dt><dd>古国名，约在今克什米尔一带。</dd></div><div><dt>弥勒</dt><dd>意为“慈”，现居兜率天，将来在此世界成佛。</dd></div></dl><h3>第二十五讲　佛看的是时候</h3><dl class="gloss"><div><dt>善根熟</dt><dd>善的根底长成了，像果子熟了。</dd></div><div><dt>结使</dt><dd>烦恼。结，捆住；使，驱使。</dd></div><div><dt>逆</dt><dd>五逆一类的大罪，如杀父、杀母、出佛身血。</dd></div><div><dt>鸯掘魔罗</dt><dd>曾杀多人、以指为鬘的强盗，遇佛出家。</dd></div><div><dt>粗言、软言</dt><dd>重的话，柔和的话。</dd></div><div><dt>知时</dt><dd>看得准时机。</dd></div><div><dt>数息、骨观</dt><dd>数呼吸；观想白骨。两种入门的禅修功夫。</dd></div></dl><h3>第二十六讲　来过的那几回</h3><dl class="gloss"><div><dt>佛肉髻</dt><dd>佛头顶隆起的骨肉，三十二相之一。此处指供奉佛顶骨的国家。</dd></div><div><dt>佛图</dt><dd>佛寺、佛塔。</dd></div><div><dt>癞风病</dt><dd>麻风一类的恶疾。</dd></div><div><dt>遍吉菩萨</dt><dd>即普贤菩萨，译名不同。</dd></div><div><dt>阿兰若</dt><dd>远离人声的静处。</dd></div><div><dt>布发</dt><dd>把头发铺在地上让人踩过，最恭敬的礼。</dd></div><div><dt>摩诃罗</dt><dd>年老而没有学问的人。</dd></div><div><dt>阿弥陀佛</dt><dd>西方极乐世界的佛，意为无量光、无量寿。</dd></div></dl><h3>第二十七讲　知道，还是要问一声</h3><dl class="gloss"><div><dt>普明菩萨</dt><dd>东方多宝世界的上首菩萨，光明常照一切世界。</dd></div><div><dt>赞菩萨品</dt><dd>《大智度论》前面解释“菩萨”二字的一段。</dd></div><div><dt>厌足</dt><dd>满足，够了。</dd></div><div><dt>犊子</dt><dd>小牛。</dd></div><div><dt>朝宗</dt><dd>诸侯朝见天子，小国朝见大国。</dd></div><div><dt>怖难</dt><dd>惧怕、畏难。</dd></div><div><dt>大德</dt><dd>对佛或高僧的尊称。</dd></div></dl>
+</section>
+<footer>大智度论卷第九 · 茶边细读 · <a href="#top">回到开头</a></footer>
+<script>
+(function(){
+  var s=document.getElementById('lt'),r=document.getElementById('lv'),o=document.getElementById('ls');
+  if(!s||!r)return;
+  var N='http://www.w3.org/2000/svg';
+  function el(t,a,p){var e=document.createElementNS(N,t);for(var k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e}
+  var words=['日出时，佛入日出三昧。花还没有开。',
+   '第一层：从佛的脐中出来四枝花，四朵花上，四尊佛。',
+   '第二层：四尊佛的脐中又各自开花，十六朵花，十六尊佛。',
+   '第三层：六十四朵花，六十四尊佛。',
+   '第四层：二百五十六朵。再往上，画面已经分不清了。',
+   '第五层：一千零二十四朵。论里说，这样一层一层，一直开到净居天。'];
+  function flower(x,y,k,gh,gf){
+    var t='translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+k.toFixed(3)+')';
+    if(k<.14){el('circle',{r:14,transform:t,class:'lt-dot'},gf);return}
+    el('circle',{cy:-20,r:25,transform:t,class:'lt-halo'},gh);
+    var g=el('g',{transform:t},gf);
+    el('circle',{cy:-31,r:5.6,class:'lt-bud'},g);
+    el('path',{d:'M-15 -3C-15 -9 -10 -10 -9 -16Q-8 -24 0 -24Q8 -24 9 -16C10 -10 15 -9 15 -3Z',class:'lt-bud'},g);
+    [[-15,-58],[15,58],[-10,-32],[10,32],[0,0]].forEach(function(a){el('path',{d:'M0 11Q-7 4 0 -8Q7 4 0 11Z',transform:'translate('+a[0]+' '+(2-Math.abs(a[0])*.16)+') rotate('+a[1]+')',class:'lt-petal'},g)});
+  }
+  function draw(n){
+    while(s.firstChild)s.removeChild(s.firstChild);
+    var base=404,ys=[base,290,204,136,82,40],ks=[2.1,1.25,.62,.27,.1,.05];
+    var df=el('defs',{}),rg=el('radialGradient',{id:'ltg'},df);
+    [[0,'.5'],[.5,'.2'],[1,'0']].forEach(function(z){el('stop',{offset:z[0],'stop-opacity':z[1],class:'lt-stop'},rg)});
+    var R=150+n*48;
+    el('ellipse',{cx:400,cy:base-46,rx:R*1.35,ry:R,fill:'url(#ltg)'});
+    var gh=el('g',{}),gf=el('g',{}),gs=el('g',{}),pts=[[400,0,800,base,2.1]];
+    flower(400,base,ks[0],gh,gf);
+    for(var l=1;l<=n;l++){
+      var nx=[];
+      pts.forEach(function(p){for(var j=0;j<4;j++){
+        var w=p[2]/4,x=p[1]+w*(j+.5),y=ys[l]+(l<3?Math.abs(j-1.5)*(12/l):0),k=ks[l];
+        var y0=p[3]-(p[4]>.14?11*p[4]:0),y1=y+(k>.14?11*k:0),d=y0-y1,x0=p[0];
+        el('path',{d:'M'+x0.toFixed(1)+' '+y0.toFixed(1)+'C'+x0.toFixed(1)+' '+(y0-d*.62).toFixed(1)+' '+x.toFixed(1)+' '+(y1+d*.5).toFixed(1)+' '+x.toFixed(1)+' '+y1.toFixed(1),class:'lt-stem','stroke-width':[0,2.6,1.6,.8,.35,.15][l]},gs);
+        flower(x,y,k,gh,gf);nx.push([x,p[1]+w*j,w,y,k]);
+      }});
+      pts=nx;
+    }
+    o.textContent=words[n];
+  }
+  r.addEventListener('input',function(){draw(+r.value)});
+  draw(+r.value);
+})();
+</script>
+</body>
+</html>

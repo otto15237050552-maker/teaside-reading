@@ -380,7 +380,7 @@ footer.dk a{color:#FFFEF2;border-bottom-color:#555}
  <ol class="steps">
   <li><b>选底本</b><span>原文取自 CBETA 电子佛典。比如《圆觉经直解》用的是《卍新纂续藏经》第 10 册 No. 258，只把异体字改成通行简体、补漏掉的标记、给经文和解编号；有疑问的字不改，进存疑表。</span></li>
   <li><b>定读法</b><span>每部书先写一份导读标准：怎么分讲、打哪些标签、哪些做哪些不做。所用的提示词、模型、生成时间和消耗的 token，都附在每篇文章末尾；常用的几段收在<a href="prompts.html">提示词</a>页。</span></li>
-  <li><b>AI 生成</b><span>用 Claude（Opus 5.5、Fable 5.2，最高推理档）按导读标准逐讲生成。</span></li>
+  <li><b>AI 生成</b><span>用 Claude（Opus 5.5、Opus 5.6、Fable 5.2，最高推理档）按导读标准逐讲生成。</span></li>
   <li><b>核对原文</b><span>讲义里引的原文，生成时用脚本对底本逐字核对；凭记忆写的出处标“未核”。每篇分清三种来源：原文、讲义的读法、未核。</span></li>
   <li><b>我来读</b><span>读过、修正、提出问题，再更新这一篇的状态标签。读时冒出的问题和 AI 的解答整理成问题集，也放在文章末尾。</span></li>
  </ol>
