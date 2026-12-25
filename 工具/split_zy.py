@@ -126,12 +126,11 @@ def _pager(prev, nxt):
 
 
 LEC = {a: i for a, _, i, _ in ZR.REN}
-TAG = {i: (n, h) for n, (i, h) in ZR.CHU.items()}  # 第几讲 → 从这里出场的人
 
 
 def _tag(i):
     """人名标签：某位祖师从这一讲出场，点进去是他的入口页"""
-    return f'<!--nav--><a class="x-ren" href="{TAG[i][1]}.html">{E(TAG[i][0])} · 从这里出场</a><!--/nav-->' if i in TAG else ''
+    return ''.join(f'<!--nav--><a class="x-ren" href="{h}.html">{E(n)} · 从这里出场</a><!--/nav-->' for n, (k, h) in ZR.CHU.items() if k == i)
 
 
 def _yl(n):

@@ -44,6 +44,11 @@ def inject(hub, extra, nd):
     s = open(p, encoding="utf-8").read()
     if "data-zu" in s:
         return 0
+    if 'class="pairs"' in s:  # 讲义、原文一篇一格的入口页（达磨）：build.py HUB 的 pairs 里已经写全，这里只查有没有漏
+        for w in extra:
+            if f'href="{rel(w[1])}"' not in s:
+                print(f"{hub} 漏了 {w[0]}：{w[1]}，加到 build.py HUB 的 pairs 里")
+        return 0
     def sub(m):
         n = len(re.findall(r"<a ", m.group(4))) + len(extra)
         return f'{m.group(1)}{min(n, 3)}{m.group(3)}{m.group(4)}{"".join(card(w, nd) for w in extra)}{m.group(5)}'

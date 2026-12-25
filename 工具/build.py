@@ -20,6 +20,7 @@ import split_cha as SPC
 import split_gen as SPG
 import split_zy as SPZ
 import side as SD
+import zhiyue_ren as ZR
 import juan as JU
 from media import externalize
 
@@ -669,6 +670,23 @@ HUB.update({
             '实话先说在前头：能比较放心地算到达摩名下的，只有二种入（四行观）一篇。破相论就是神秀的《观心论》；观门、无心论是唐代的东西；'
             '血脉论、悟性论还要晚。',
             '所以讲义不按书里的门次走，按成书先后排成八站，最后一合，看每一副达摩的面孔是谁画的、治的是什么病。八站一合，三十五讲。',
+        ],
+        # 用户 12-25 定：讲义、原文两种颜色，一篇一格，原文放在对应讲义的正下方；讲义是同一份，各格进到讲这一篇的第一讲。
+        # (篇名, 一句话, 讲义页, [(原文名, 原文页)])，按讲义的先后排
+        first=('shaoshi-jiang.html', '从头读：先看课程地图与开场闲话 →'),
+        chips0=['讲义 35 讲', '原文 9 篇'],
+        pairs=[
+            ('二种入 · 四行观', '少室第三门。附昙琳的序和托名梁武帝的碑颂。', 'shaoshi-01.html',
+             [('二种入', 'shaoshi-yw-03.html'), ('四行观 · 昙琳序本', '../r/zm-sixing.html')]),
+            ('安心法门', '少室第四门。人逐法，法逐人；阿谁修道。', 'shaoshi-04.html', [('安心法门', 'shaoshi-yw-03.html#x3-第四门-安心法门')]),
+            ('破相论', '少室第二门，就是神秀的《观心论》。观心一法，总摄诸行。', 'shaoshi-06.html', [('破相论', 'shaoshi-yw-02.html')]),
+            ('达摩禅师观门', '敦煌本，不在六门里。七种观门，大声念佛。', 'shaoshi-13.html', [('达摩禅师观门', '../r/zm-guanmen.html')]),
+            ('无心论', '敦煌本，不在六门里。无心而能见闻觉知。', 'shaoshi-14.html', [('无心论', '../r/zm-wuxin.html')]),
+            ('悟性论', '少室第五门。寂灭为体，离相为宗；附五更夜坐偈。', 'shaoshi-17.html', [('悟性论', 'shaoshi-yw-04.html')]),
+            ('血脉论', '少室第六门。以心传心，不立文字；若欲觅佛，须是见性。', 'shaoshi-24.html', [('血脉论', 'shaoshi-yw-05.html')]),
+            ('心经颂', '少室第一门。《心经》一句一句拆开，三十七首颂。', 'shaoshi-32.html', [('心经颂', 'shaoshi-yw-01.html')]),
+            ('指月录 · 菩提达磨', '《指月录》茶边细读里讲达磨的那一讲，从这里读起。', f'{ZR.lec(ZR.first("初祖菩提达磨"))}.html',
+             [('指月录原文', ZR.yuan(ZR.BY['初祖菩提达磨'][0]))]),
         ]),
     'caoshan': dict(
         kick='宗门 · 曹山本寂', sub='枯木里龙吟',
@@ -778,6 +796,25 @@ HUBCSS = r'''
 .hub .go{margin-top:auto;font-size:13px;color:var(--c)}
 .rd .intro p{margin:0 0 1.1em}
 @media (max-width:720px){.hub{grid-template-columns:1fr}}
+.pairs{--y:#4a6b58;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px;margin:18px 0 2.6em}
+.pr{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.pr a{display:flex;flex-direction:column;gap:8px;border:0;padding:16px 18px 14px;color:var(--ink);text-decoration:none}
+.pr .jy{border-top:4px solid var(--c);background:#fbf0e8}
+.pr .yw{border-top:4px solid var(--y);background:#e9f0e9;gap:4px}
+.pr .ys{display:flex;flex-direction:column;background:#e9f0e9}
+.pr .yw+.yw{border-top:1px solid #c9d6ca}
+.pr i,.key i{align-self:flex-start;font-style:normal;font-size:12px;line-height:1.6;letter-spacing:.08em;padding:0 9px;border-radius:3px;background:var(--c);color:#FFFEF2}
+.pr .yw i,.key .y{background:var(--y,#4a6b58)}
+.key i{align-self:center}
+.pr b{font-family:var(--serif);font-weight:500;font-size:19px;color:var(--head);line-height:1.45}
+.pr .yw b{font-size:16.5px}
+.pr small{font-size:13.5px;line-height:1.7;color:var(--soft)}
+.pr .go{margin-top:auto;font-size:13px;color:var(--c)}
+.pr .yw .go{margin-top:0;color:var(--y)}
+.pr a:hover b,.pr a:focus-visible b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 0;font-size:14px;color:var(--soft)}
+.key a{margin-left:auto;color:var(--c)}
+@media (max-width:720px){.pairs{grid-template-columns:1fr;gap:20px}.key a{margin-left:0;flex-basis:100%}}
 '''
 
 
@@ -832,12 +869,27 @@ def cnum(n):
     return (d[t] if t > 1 else '') + '十' + (d[u] if u else '')
 
 
+def pairs_html(h):
+    """讲义、原文分两色：一篇一格，上面讲义，下面对应的原文。没生成的原文页（样站）不列。"""
+    def yw(t, u):
+        return f'<a class="yw" href="{E(u)}"><i>原文</i><b>{E(t)}</b><span class="go">读原文 →</span></a>'
+    out = ''
+    for t, d, u, ys in h['pairs']:
+        ys = [x for x in ys if not x[1].startswith('../r/') or os.path.exists(os.path.join(sys.argv[3], x[1][3:]))]
+        out += (f'<section class="pr"><a class="jy" href="{E(u)}"><i>讲义</i><b>{E(t)}</b><small>{E(d)}</small><span class="go">读讲义 →</span></a>'
+                f'<div class="ys">{"".join(yw(*x) for x in ys)}</div></section>')
+    return (f'<p class="key"><i>讲义</i>在上，<i class="y">原文</i>在下，一篇一格。<a href="{E(h["first"][0])}">{E(h["first"][1])}</a></p>'
+            f'<div class="pairs">{out}</div>')
+
+
 def hub_page(slug, title, g, parts, go=None, chips=None):
     h = dict(HUB[slug])
     if go:
         h['go'] = go
     if chips:
         h['chips'] = chips
+    if h.get('chips0'):
+        h['chips'] = h['chips0']
     c = COLOR[g]
     book = title.split(' · ')[0]
     cards = ''.join(f'<a href="{E(u)}"><i>{E(tag)}</i><b>{E(t)}</b><small>{E(d)}</small><span class="go">进去 →</span></a>'
@@ -860,7 +912,7 @@ def hub_page(slug, title, g, parts, go=None, chips=None):
 <h2 class="sh">简介</h2>
 <div class="intro">{intro}</div>
 <h2 class="sh">从这里进去</h2>
-<div class="hub" style="--n:{min(len(h['go']), 3)}">{cards}</div>
+{pairs_html(h) if h.get('pairs') else f'<div class="hub" style="--n:{min(len(h["go"]), 3)}">{cards}</div>'}
 {f'<p class="also"><a href="{E(h["also"][0])}">{E(h["also"][1])}</a></p>' if h.get('also') else ''}
 </main>
 <footer class="ft"><p>讲义由 AI 生成，是 AI 初稿，未经逐字校订。引文以 CBETA 为准。茶边读经（暂名）· 个人读书笔记，不是讲经说法。</p></footer>

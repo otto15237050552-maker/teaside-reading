@@ -1,4 +1,4 @@
-import html, sys, os
+import html, sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from catalog import *
 import zhiyue_ren as ZR
@@ -159,7 +159,7 @@ def _tree():
 
 def _hub(h):
     p = os.path.join(OUT, h) if h else ""
-    return bool(h) and h.startswith("a/") and os.path.isfile(p) and 'class="hub"' in open(p, encoding="utf-8").read()
+    return bool(h) and h.startswith("a/") and os.path.isfile(p) and re.search('class="(hub|pairs)"', open(p, encoding="utf-8").read()) is not None
 
 def _yw():
     """讲义自带原文的原典 → 讲义的原文页（样站讲义没拆页时不动）。"""
