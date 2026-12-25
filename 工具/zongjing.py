@@ -216,7 +216,7 @@ html{scroll-padding-top:70px}
 .yy h2{margin-bottom:clamp(28px,3.4vw,48px)}
 .yy section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 clamp(28px,5vw,80px)}
 .yy section+section{margin-top:clamp(52px,6vw,88px)}
-.yy h3,.lv{word-break:keep-all;overflow-wrap:anywhere}
+.yy h3,.lv,.rw .q,.pt .q{word-break:keep-all;overflow-wrap:anywhere}
 .yy h3{font-size:clamp(23px,2.3vw,29px);line-height:1.5;letter-spacing:.06em;text-wrap:balance}
 @media(min-width:1000px){.yy h3{position:sticky;top:88px;align-self:start}}
 .tx{max-width:700px}
@@ -301,7 +301,7 @@ html{scroll-padding-top:70px}
 .pt>i{font-style:normal;position:relative;z-index:1;align-self:start;width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:var(--w2);color:#FFFEF2;font-family:var(--serif);font-size:20px}
 .pt h4{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(23px,2.3vw,28px);line-height:1.5;letter-spacing:.06em;color:var(--head)}
 .pt h4 small{font:14px/1.6 var(--sans);letter-spacing:.03em;color:var(--soft);margin-left:14px;white-space:nowrap}
-.rw .q,.pt .q,.lv{text-wrap:balance}
+.rw .q,.pt .q,.lv,.lb a{text-wrap:balance}
 .pt .q{font-family:var(--serif);font-size:19px;line-height:1.7;color:var(--c);margin:4px 0 18px}
 .pt .bd{max-width:640px}
 .pt .bd p:not(.q)+p{margin-top:1.1em}
