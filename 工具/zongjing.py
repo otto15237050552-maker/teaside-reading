@@ -283,25 +283,24 @@ html{scroll-padding-top:70px}
 .pt h4 small{font:14px/1.6 var(--sans);letter-spacing:.03em;color:var(--soft);margin-left:14px;white-space:nowrap}
 .rw .q,.pt .q,.lv,.lb a{text-wrap:balance}
 .pt .q{font-family:var(--serif);font-size:19px;line-height:1.7;color:var(--c);margin:4px 0 18px}
-.pt .bd{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 clamp(28px,4vw,60px)}
-.pt .tx{max-width:660px;padding-top:6px}
+.pt .mn{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(32px,4.4vw,64px);align-items:start}
+.pt .tx{max-width:640px}
 .pt .tx a{border-bottom:1px solid rgba(176,86,47,.45)}.pt .tx a:hover{color:var(--c)}
-.pt details{margin-top:clamp(26px,3vw,38px)}
-.pt summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:14px;font-family:var(--serif);font-size:18px;letter-spacing:.08em;color:var(--head);padding:0 0 12px;border-bottom:2px solid var(--w2)}
+/* 每卷一句话：右手边竖排。外粗内细两道框、四角内凹，照旧书的版框；一卷一行，卷次和句子之间一道细栏线 */
+.pt details{border:16px solid transparent;border-image:FRAME 24 fill/24px}
+.pt summary{list-style:none;pointer-events:none;text-align:center;font-family:var(--serif);font-size:18px;line-height:1.5;letter-spacing:.3em;text-indent:.3em;color:var(--head);padding:12px 0 14px;margin:0 8px;border-bottom:1px solid #cdb787}
 .pt summary::-webkit-details-marker{display:none}
-.pt summary small{font:14px/1.6 var(--sans);letter-spacing:.02em;color:var(--soft)}
-.pt summary::after{content:"收起";margin-left:auto;font:14px/1.6 var(--sans);letter-spacing:.02em;color:var(--soft)}
-.pt details:not([open]) summary::after{content:"展开"}
-.pt summary:hover::after{color:var(--c)}
-.pv{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--n),auto);gap:0 clamp(24px,3.4vw,48px)}
-.pv li{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:0 10px;border-bottom:1px solid var(--line)}
+.pt summary small{display:block;font:13px/1.6 var(--sans);letter-spacing:.06em;text-indent:0;color:var(--y)}
+.pv{list-style:none;margin:0 8px;padding:0 0 6px}
+.pv li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;border-bottom:1px solid #ebe1c8}
+.pv li:last-child{border-bottom:0}
 .pv a{border:0}
-.pv .l{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:0 16px;padding:11px 0;min-height:64px;color:var(--head);font-family:var(--serif);font-size:17px;line-height:1.55;letter-spacing:.03em}
-.pv .l b{width:42px;height:42px;display:grid;place-items:center;background:var(--c);color:#FFFEF2;font:400 16px/1 var(--sans);letter-spacing:0;font-variant-numeric:tabular-nums}
-.pv .l span{text-wrap:pretty}
-.pv .l:hover,.pv .l:focus-visible{color:var(--c)}.pv .l:hover b,.pv .l:focus-visible b{background:var(--head)}
-.pv .y{height:28px;display:grid;place-items:center;background:var(--yb);color:var(--y);font-size:13px;letter-spacing:.06em}
-.pv .y:hover,.pv .y:focus-visible{background:var(--y);color:#FFFEF2}
+.pv .l{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:center;font-size:15px;line-height:1.6;color:var(--ink,#333)}
+.pv .l b{align-self:stretch;padding-left:3px;display:flex;align-items:center;font-family:var(--serif);font-weight:500;font-size:16px;letter-spacing:.06em;white-space:nowrap;color:var(--c);border-right:1px solid #ebe1c8}
+.pv .l span{padding:10px 4px 10px 15px;word-break:keep-all;overflow-wrap:anywhere}
+.pv .y{display:flex;align-items:center;padding:0 2px 0 10px;font-size:13px;letter-spacing:.08em;color:var(--y)}
+.pv li:hover,.pv li:focus-within{background:linear-gradient(90deg,rgba(226,199,139,0),rgba(226,199,139,.24) 12%,rgba(226,199,139,.24) 88%,rgba(226,199,139,0))}
+.pv .l:hover span,.pv .l:focus-visible span{color:var(--c)}.pv .y:hover,.pv .y:focus-visible{color:var(--c);text-decoration:underline;text-underline-offset:4px}
 .lv{grid-column:2/-1;margin-top:clamp(26px,3vw,40px);position:relative;font-family:var(--serif);font-size:clamp(19px,1.9vw,23px);line-height:1.75;color:var(--w1);max-width:34em}
 .lv::before{content:"";position:absolute;left:-73px;top:.7em;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--w2)}
 .lv small{display:block;font:14px/1.7 var(--sans);color:var(--soft)}
@@ -311,7 +310,7 @@ html{scroll-padding-top:70px}
 .rw{grid-template-columns:48px minmax(0,1fr);gap:0 14px}.rw .rt{grid-column:2;margin-top:16px}.rw>b{font-size:32px}
 .pt{grid-template-columns:52px minmax(0,1fr);gap:0 14px}.lv{grid-column:2}.lv::before{left:-50px}
 }
-@media(max-width:1000px){.pt .bd{grid-template-columns:minmax(0,1fr)}.pt .tx{padding:0}.lb a{font-size:0;padding:4px 0 0 6px}.lb a b{font-size:18px}}
+@media(max-width:1000px){.pt .mn{grid-template-columns:minmax(0,1fr)}.pt details{margin-top:28px}.lb a{font-size:0;padding:4px 0 0 6px}.lb a b{font-size:18px}}
 @media(max-width:760px){
 .hero{--h:auto;--r:min(41vw,190px)}
 .hero .in{padding:22px 0 26px}.hero .kick,.vq,.go,.mj{position:relative;inset:auto;transform:none;margin:0}
@@ -329,10 +328,17 @@ html{scroll-padding-top:70px}
 .rw{grid-template-columns:38px minmax(0,1fr);gap:0 8px}.rw .rt{grid-column:1/-1}.rw>b{font-size:28px}
 .bx{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
 .pt{grid-template-columns:34px minmax(0,1fr);gap:0 12px}.pt>i{width:34px;height:34px;font-size:16px}.pt::before{left:16px}.lv::before{left:-35px}
-.pt h4 small{display:block;margin:0}.pt details{grid-column:1/-1;position:relative;background:var(--bg)}
-.pv{display:block}.pv .l{font-size:16px;gap:0 13px}
+.pt h4 small{display:block;margin:0}.pt details{position:relative;margin-left:-46px}.pt details:not([open]) summary{border:0}
+.pt summary{pointer-events:auto;cursor:pointer;margin:0}.pt summary small{display:none}.pt summary::after{content:"收起";display:block;font:13px/1.6 var(--sans);letter-spacing:.06em;text-indent:0;color:var(--y)}.pt details:not([open]) summary::after{content:"展开"}
+.pv{margin:0}.pv .l{grid-template-columns:4.9em minmax(0,1fr)}.pv .l span{padding-left:12px;word-break:normal;text-wrap:pretty}
 }
 '''
+
+# 旧书版框（文武边）：外粗内细两道线，四角内凹。border-image 按 24px 切九块
+FRAME = ('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">'
+         '<path d="M11 1.5H85A9.5 9.5 0 0 0 94.5 11V85A9.5 9.5 0 0 0 85 94.5H11A9.5 9.5 0 0 0 1.5 85V11A9.5 9.5 0 0 0 11 1.5Z" fill="#fffdf4" stroke="#b9995a" stroke-width="1.5"/>'
+         '<path d="M15.5 6.5H80.5A10 10 0 0 0 89.5 15.5V80.5A10 10 0 0 0 80.5 89.5H15.5A10 10 0 0 0 6.5 80.5V15.5A10 10 0 0 0 15.5 6.5Z" fill="none" stroke="#dcc892"/></svg>')
+CSS = CSS.replace('FRAME', 'url("data:image/svg+xml,' + FRAME.replace('"', "'").replace('#', '%23') + '")', 1)
 
 JS = r'''
 {const h=document.querySelector('.hero'),c=h.querySelector('canvas'),x=c.getContext('2d'),mj=h.querySelector('.mj'),N=100,S=26;
@@ -415,10 +421,10 @@ def page():
     for i, (c, say, rng, pp) in enumerate(chaps, 1):
         det += f'<div class="cb" id="z{i}"><h3>{E(c)}</h3><p>{E(say)}　{E(rng)}</p></div>'
         for p in pp:
-            vs = ''.join(f'<li><a class="l" href="{lect(v)}" aria-label="卷{cn(v)}讲义：{E(t)}"><b>{v}</b><span>{E(t)}</span></a><a class="y" href="{yuan(v)}" aria-label="卷{cn(v)}原文">原文</a></li>' for v, t in p['vols'].items())
-            det += (f'<section class="pt{"" if p["left"] else " end"}" id="p{p["k"]}"><i>{cn(p["k"])}</i><div class="mn"><div class="bd"><div><h4>{E(p["nm"])}<small>{E(p["rng"])}</small></h4>'
-                    f'<p class="q">{E(p["q"])}</p></div><div class="tx">{link(blocks(p["body"]))}</div></div>'
-                    f'<details open><summary>每卷一句话<small>点哪一行，就读那一卷</small></summary><ol class="pv" style="--n:{(len(p["vols"]) + 1) // 2}">{vs}</ol></details></div>'
+            vs = ''.join(f'<li><a class="l" href="{lect(v)}" aria-label="卷{cn(v)}讲义：{E(t)}"><b>卷{cn(v)}</b><span>{E(t)}</span></a><a class="y" href="{yuan(v)}" aria-label="卷{cn(v)}原文">原文</a></li>' for v, t in p['vols'].items())
+            det += (f'<section class="pt{"" if p["left"] else " end"}" id="p{p["k"]}"><i>{cn(p["k"])}</i><div class="mn"><div class="bd"><h4>{E(p["nm"])}<small>{E(p["rng"])}</small></h4>'
+                    f'<p class="q">{E(p["q"])}</p><div class="tx">{link(blocks(p["body"]))}</div></div>'
+                    f'<details open><summary>每卷一句话<small>点一行，读那一卷</small></summary><ol class="pv">{vs}</ol></details></div>'
                     + (f'<p class="lv"><small>留下的疑问</small>{E(p["left"])}</p>' if p['left'] else '') + '</section>')
     lb = ''.join(f'<a href="#p{p["k"]}" title="{E(p["nm"])}，{E(p["rng"])}"><b>{cn(p["k"])}</b>{E(p["nm"])}</a>' for p in ps)
     cp = ''.join(f'<span>{E(c[0]) if i < 2 else "引证"}</span>' for i, c in enumerate(chaps))
