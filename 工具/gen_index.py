@@ -73,6 +73,9 @@ h1{font-size:clamp(38px,6vw,52px);line-height:1.15;margin:0;letter-spacing:.14em
 .st::before{content:"";position:absolute;left:-26px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--sand);border:2px solid var(--c)}
 .st.on::before{background:var(--c)}
 .st b,.st>a{font-family:var(--serif);font-weight:500;font-size:17px;color:var(--head)}
+/* 《宗镜录》的字号跟谱系里的达摩一样（用户 12-26 定） */
+.zg .st>a[href*=zongjing]{font-size:19px}
+@media(max-width:760px){.zg .st>a[href*=zongjing]{font-size:18px}}
 .st small{display:block;font-size:13.5px;color:var(--soft);margin-top:3px;letter-spacing:.02em}
 .now,.star,.ext{font-style:normal;font-size:12px;border-radius:99px;padding:0 8px;margin-left:8px;vertical-align:2px;white-space:nowrap;letter-spacing:.04em}
 .now{background:var(--head);color:var(--bg)}

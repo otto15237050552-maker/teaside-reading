@@ -728,6 +728,9 @@ def hub_page(slug, title, g, parts, go=None, chips=None):
 
 
 def set_page(k, rows):
+    if k == 'zongjing':  # 引言、全书地图、十部小方块，单独一个文件
+        import zongjing
+        return zongjing.page()
     book, _, g, desc = SETS[k]
     c = COLOR[g]
     lessons = [r for r in rows if r['sort'][0] == 1]
