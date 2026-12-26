@@ -62,6 +62,103 @@ SUBCSS = r'''
 @media(max-width:760px){.works>li{grid-template-columns:minmax(0,1fr)}}
 '''
 
+ZCSS = r'''/* 祖师目录地图（12-25 重排）：一条线从上往下，七佛 → 西天 → 东土 → 南岳、青原两棵树 + 六祖会下；应化圣贤单放一块 */
+.z-bar{display:flex;flex-wrap:wrap;gap:3px}
+.z-bar a{flex:1 1 112px;border:0;background:var(--c);color:#FFFEF2;padding:10px 12px 11px;line-height:1.5}
+.z-bar a:nth-child(2){background:#a04c29}
+.z-bar a:nth-child(3){background:#8b4124}
+.z-bar a:nth-child(6){background:#7d6a4d}
+.z-bar a:nth-child(7){background:#5f6a4c}
+.z-bar b{display:block;font-family:var(--serif);font-weight:500;font-size:16px}
+.z-bar span{font-size:13px}
+.z-bar small{display:block;font-size:12.5px;opacity:.9}
+.z-bar a:hover b{text-decoration:underline;text-underline-offset:4px}
+.z-outs{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:16px 0 48px;line-height:1.7}
+.z-outs a{font-family:var(--serif);font-weight:500;font-size:17px;color:var(--head);border-bottom-color:var(--line)}
+.z-outs span,.z-outs .all{font-family:inherit;font-weight:400;font-size:14px;color:var(--soft)}
+.z-outs a:hover{color:var(--c)}
+.z-sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 14px;font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:.06em;color:var(--head);scroll-margin-top:20px}
+.z-sec small{font:13.5px/1.7 var(--sans);color:var(--soft);letter-spacing:.02em}
+.z-sec small a{color:var(--head);border-bottom-color:var(--line)}
+.z-row{display:grid;position:relative}
+.r7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.r6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.z-p{position:relative;display:block;padding:32px 12px 12px 0;line-height:1.5;border:0;color:var(--head)}
+.z-p::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--c)}
+.z-p::after{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.z-p i{position:absolute;left:0;top:3px;z-index:1;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--sand);border:1.5px solid var(--c);color:var(--c);font:12px/21px var(--sans);text-align:center;letter-spacing:0}
+.z-p:has(i)::after{display:none}
+.z-p b{display:block;font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.03em}
+.z-p.b b{font-size:21px;font-weight:600}
+.z-p.b i{background:var(--c);color:#FFFEF2}
+/* 用户 12-25：“宗镜录”跟达磨一样大 */
+.zg .st>a[href*="zongjing"]{font-size:21px;font-weight:600;letter-spacing:.03em}
+a.z-p:hover b{color:var(--c);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+span.z-p b{color:#8a867b}
+.z-turn{height:12px;border-right:2px solid var(--c);border-bottom:2px solid var(--c)}
+.z-turn+.z-row{margin-top:24px}
+.z-turn+.z-row::before{content:"";position:absolute;left:0;top:-24px;width:2px;height:39px;background:var(--c)}
+.z-row:has(+.z-turn)::after,.z-x4 .z-row:last-child::after,.r6::after{content:"";position:absolute;right:0;top:14px;bottom:0;width:2px;background:var(--c)}
+.z-sec.on{position:relative;margin:0;padding:12px 0 10px 18px}
+.z-sec.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--c)}
+.z-sec.on+.z-row::before,.z-sec.on+.z-x4>.z-row:first-child::before{content:"";position:absolute;left:0;top:0;width:2px;height:15px;background:var(--c)}
+.z-side{margin:0;padding:4px 0 4px 12px;border-left:2px solid #d9b9a6;font-size:13px;color:var(--soft)}
+.z-side a{font-family:var(--serif);font-size:15px;color:var(--head);border-bottom-color:var(--line)}
+.z-up{display:block;height:26px;border-right:2px solid var(--c)}
+.z-fork{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.62fr);gap:0 36px;border-top:2px solid var(--c)}
+.z-fork>div{scroll-margin-top:20px}
+.z-fork h3{margin:0;padding:12px 0 2px 16px;font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:.04em;border-left:2px solid var(--c)}
+.z-fork h3::before{display:none}
+.z-fork h3 small{font:13px var(--sans);color:var(--soft);margin-left:8px;letter-spacing:.02em}
+.z-hx{list-style:none;margin:0;padding:6px 0 0 16px;border-left:2px solid #cdb79a}
+.z-hx li{padding:3px 0;line-height:1.6}
+.z-hx a{font-family:var(--serif);font-weight:500;font-size:16px;color:var(--head)}
+.z-fork .tree a,.z-hx a{border-bottom-color:var(--line)}
+.z-fork .tree a:hover,.z-hx a:hover,.z-side a:hover{color:var(--c)}
+.z-nt{font-size:13px;line-height:1.7;color:var(--soft);margin:18px 0 0}
+.z-yh{margin-top:clamp(36px,5vw,60px);padding-top:26px;border-top:1px dashed #bdb9a8;scroll-margin-top:0}
+.z-gs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.55fr);gap:20px 36px}
+.z-g h4{margin:0 0 6px;padding-bottom:6px;font-family:var(--serif);font-weight:500;font-size:16px;color:#5f6a4c;border-bottom:1px solid var(--line)}
+.z-g h4 small{font:13px var(--sans);color:var(--soft);margin-left:8px}
+.z-gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px 12px}
+.z-gg .z-p{padding:6px 0}
+.z-gg .z-p::before,.z-gg .z-p::after{display:none}
+.z-gg .z-p b{font-size:16px}
+@media(max-width:1000px){
+ .z-p b{font-size:15.5px;letter-spacing:0;white-space:nowrap}
+ .z-p.b b,.zg .st>a[href*="zongjing"]{font-size:17px}
+ .z-fork{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .z-fork>div:nth-child(3){grid-column:1/-1;margin-top:18px}
+ .z-hx{columns:2}
+ .z-gs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .z-bar a{flex:1 1 40%}
+ .z-gs,.z-fork{grid-template-columns:minmax(0,1fr)}
+ .z-fork{border-top:0;margin-left:6px}
+ .z-p b{font-size:17px}
+ .z-p.b b,.zg .st>a[href*="zongjing"]{font-size:20px}
+ .z-fork>div+div{margin-top:20px}
+ .z-row{border-left:2px solid var(--c);margin-left:6px}
+ .r7{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+ .r6{grid-template-columns:minmax(0,1fr)}
+ .z-p{padding:6px 0 6px 22px}
+ .z-p::before{display:none}
+ .z-p::after{left:-7px;top:13px}
+ .r7 .z-p:nth-child(even)::after{left:0;width:7px;height:7px;top:16px}
+ .z-p i{position:static;display:inline-block;margin:0 6px 0 0;vertical-align:2px}
+ .z-p:has(i) b{display:inline}
+ .z-x4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;border-left:2px solid var(--c);margin-left:6px}
+ .z-x4 .z-row{display:contents}
+ .z-turn{height:0;border:0}
+ .z-x4 .z-turn{display:none}
+ .z-turn+.z-row{margin-top:0}
+ .z-row::before,.z-row::after{display:none!important}
+ .z-up{height:18px;margin-left:6px;width:2px;border:0;background:var(--c)}
+ .z-sec.on{padding-left:24px;margin-left:6px}
+ .z-side{margin-left:22px}
+ .z-hx{columns:1}}
+'''
+
 def auto_vols(it):
     """按卷数推出的分卷（只用来数页头的“卷册”）。一卷或一篇给一块。超过十卷、或看不出卷数的不推。"""
     if it["vols"]:
@@ -184,7 +281,7 @@ def build(fn, nm, kick, color, img, quote, src, desc, groups, miss=None, door="�
 <title>{E(nm)}目录 · 茶边读经</title>
 <meta name="claude:search" content="茶边读经网站的{E(nm)}目录：{E(sub or nm)}所收的典籍，每部列出作者、卷数和可读的链接。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONT}
-<link rel="stylesheet" href="site.css"><style>{SUBCSS}</style></head>
+<link rel="stylesheet" href="site.css"><style>{SUBCSS}{ZCSS if door == "宗门" else ""}</style></head>
 <body style="--c:{color}">
 <div class="promo">个人读书笔记，不是讲经说法 · 引文以 CBETA 为准</div>
 {topnav(door)}
@@ -242,6 +339,6 @@ print(build("pang.html", "旁通", kick("旁通"), "#8a6744", "pang-hero.png", "
             [(l["nm"], l["d"], l["items"], l["id"], True) for l in PANG], door="旁通", sub="旁通"))
 _zw = zen_works()
 print(build("zong.html", "宗门", kick("宗门 · 禅宗谱系"), ZC, "zong-hero.png", "直指人心<br>见性成佛", "禅门相传",
-            "按师承一代代排：主干从释迦到六祖，六祖门下分南岳、青原两支，再到五家。<br>点祖师的名字，进去看讲义和原典；后附《宗镜录》等总论。",
+            "一条线从上往下：七佛、西天二十七祖、东土六祖，六祖门下分南岳、青原两支，再到五家。<br>点祖师的名字，进去看讲义和原典；后附《宗镜录》等总论。",
             [], door="宗门", body=zen_block(), sub="宗门",
-            nums=[(len(_zw) + len(ZONG), "部"), (sum(1 for _, h, _ in _zw if h) + stats(ZONG)[1], "部可读"), ("五家", "到杨岐、黄龙")]))
+            nums=[(zen_people(), "位祖师"), (sum(1 for _, h, _ in _zw if h) + stats(ZONG)[1], "部可读"), ("五家", "到杨岐、黄龙")]))

@@ -3,7 +3,8 @@
 #   zhiyue-juanN        本册首页：题图、课程地图（每回下面列出本回各讲）、卷首的话
 #   zhiyue-juanN-words  随手查（字词）
 #   zhiyue-juanN-end    合卷
-#   zhiyue-juanN-yw     本卷原文（讲义自带全文，一页放完，左侧目录列各位祖师，锚点 #oN-M 供谱系直达）
+#   zhiyue-juanN-yw     本卷原文（讲义自带全文，一页放完，左侧目录列各位祖师，锚点 #oN-M；每位名字后面有“讲义 →”，
+#                       各讲末尾也有一行跳回原文，对应关系在 zhiyue_ren.py）
 # 五册的总入口 a/zhiyue.html 由 build.py 的 hub_page 出。
 # 版式：<header class="hero" id="top">、<section class="band map" id="map">、<nav class="nav">、
 #   <main> 里依次是 <div class="rdiv" id="rN">（回目）和 <section class="lec" id="openN|lNNN">，
@@ -11,6 +12,7 @@
 import re
 
 import side as SD
+import zhiyue_ren as ZR
 from split import E, _txt, _div_end, _relink
 from split_cha import CENTER, _mark, _rlabel
 
@@ -41,8 +43,16 @@ CSS = '''<style id="x-zy">
 .map .x-more{display:flex;flex-wrap:wrap;gap:10px 12px;margin:26px 0 0}
 .map .x-more a{color:var(--ink);text-decoration:none;border:1px solid var(--gold);border-radius:99px;padding:5px 16px;font-size:14.5px;line-height:1.6;background:var(--bg)}
 .map .x-more a:hover,.map .x-more a:focus-visible{color:var(--zhu);border-color:var(--zhu)}
+.rdiv .x-ren,.leg li .x-ls a.x-ren{display:inline-block;align-self:center;margin:0;padding:3px 13px;border:1px solid var(--zhu);border-radius:99px;font-size:14px;line-height:1.6;color:var(--zhu);text-decoration:none;white-space:nowrap}
+.leg li .x-ls a.x-ren{display:block;width:fit-content;margin:6px 0 2px;padding:1px 11px;font-size:13px}
+.rdiv .x-ren:hover,.leg li .x-ls a.x-ren:hover,.x-ren:focus-visible{background:var(--zhu);color:var(--bg)}
 .orig .x-one{border-top:1px solid var(--rule);padding:14px 0 6px}
 .orig .x-one>h3{margin:.4em 0 .2em;font-size:20px;line-height:1.5}
+.orig .x-one>h3 .x-lk{margin-left:14px;font-weight:400;font-size:14px;letter-spacing:0;color:var(--qing);white-space:nowrap}
+.x-yl{margin:48px 0 0;font-size:15px;line-height:1.8;color:var(--ink2)}
+.x-yl a{margin-left:.8em;color:var(--qing);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.x-yl a:hover,.x-one .x-lk:hover{color:var(--zhu)}
+.x-yl+.x-pg{margin-top:28px}
 @media (max-width:1240px){.vols{grid-template-columns:repeat(auto-fit,minmax(13em,1fr))}}
 </style>'''
 
@@ -115,6 +125,22 @@ def _pager(prev, nxt):
     return f'<!--nav--><nav class="x-pg" aria-label="翻页">{a}{b}</nav><!--/nav-->'
 
 
+LEC = {a: i for a, _, i, _ in ZR.REN}
+
+
+def _tag(i):
+    """人名标签：某位祖师从这一讲出场，点进去是他的入口页"""
+    return ''.join(f'<!--nav--><a class="x-ren" href="{h}.html">{E(n)} · 从这里出场</a><!--/nav-->' for n, (k, h) in ZR.CHU.items() if k == i)
+
+
+def _yl(n):
+    """第 n 讲讲到的几位（几部经）→ 讲末一行，跳回他们在本卷原文里的位置"""
+    who = [(a, t) for a, t, i, j in ZR.REN if i <= n <= j]
+    if not who:
+        return ''
+    return '<!--nav--><p class="x-yl">这一讲的原文' + ''.join(f'<a href="{ZR.yuan(a)}">{E(t)}</a>' for a, t in who) + '</p><!--/nav-->'
+
+
 def _yuan(sec):
     """原文一节：折叠的 details 摊开成小节，组名和各篇按先后排 → (html, [(锚点, 标题, 层级)])"""
     heads = []
@@ -125,7 +151,8 @@ def _yuan(sec):
             heads.append((i, _txt(x['grp']), 0))
             return f'<h3 class="grp" id="{i}">{x["grp"]}</h3>'
         heads.append((x['id'], _txt(x['name']), 1))
-        return f'<div class="x-one" id="{x["id"]}"><h3>{x["name"]}</h3>{x["body"]}</div>'
+        lk = f'<!--nav--><a class="x-lk" href="{ZR.lec(LEC[x["id"]])}.html">讲义 →</a><!--/nav-->' if x['id'] in LEC else ''
+        return f'<div class="x-one" id="{x["id"]}"><h3>{x["name"]}{lk}</h3>{x["body"]}</div>'
     pat = (r'<h3 class="grp">(?P<grp>.*?)</h3>'
            r'|<details id="(?P<id>[^"]+)"[^>]*><summary>(?P<name>.*?)</summary>(?P<body>.*?)</details>')
     return re.sub(pat, sub, sec, flags=re.S), heads
@@ -150,7 +177,7 @@ def split(s, P, book):
     # 课程地图：每一回底下列出本回各讲；地图下面加原文、随手查、合卷的入口
     for rd, ls in rounds:
         pat = re.compile(rf'(<li\b[^>]*><a href="#{rd[1]}">.*?</a>)(</li>)', re.S)
-        links = ''.join(f'<a href="#{i}">{E(lab[i])}</a>' for _, i, _ in ls)
+        links = ''.join(f'<a href="#{i}">{E(lab[i])}</a>' for _, i, _ in ls) + ''.join(_tag(int(i[1:])) for _, i, _ in ls)
         band, n = pat.subn(lambda x: f'{x.group(1)}<!--nav--><p class="x-ls">{links}</p><!--/nav-->{x.group(2)}', band, count=1)
         if not n:
             print(f'  {P}: 课程地图里找不到 {rd[1]}')
@@ -191,8 +218,9 @@ def split(s, P, book):
         elif u:
             rd, lec, first = u
             top = _relink(_mark(rd[2], {lec[1]}), m, pg).replace('class="rdiv"', 'class="rdiv x-top"', 1)
+            top = top.replace('</b>', '</b>' + _tag(int(lec[1][1:])), 1)
             top = top if first else f'<!--nav-->{top}<!--/nav-->'  # 本回第二讲起，页顶重复的回目不计字数
-            body = side + f'<main>\n{top}\n{_relink(lec[2], m, pg)}\n<div class="x-pgw">{pager}</div>\n</main>\n'
+            body = side + f'<main>\n{top}\n{_relink(lec[2], m, pg)}\n<div class="x-pgw">{_yl(int(lec[1][1:]))}{pager}</div>\n</main>\n'
         else:
             sec = _part(s, 'words' if pg.endswith('-words') else 'next')
             body = side + _relink(sec, m, pg) + f'\n<div class="x-endpg"><div class="x-pgw">{pager}</div></div>\n'
