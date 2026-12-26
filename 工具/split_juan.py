@@ -1,11 +1,12 @@
-# 一卷一份的讲义（《宗镜录》一百卷）拆成一讲一页。用户 12-26 定：一卷三四十讲放在一个网页上太卡，
+# 一卷一份的讲义（《宗镜录》一百卷，《大智度论》卷一到五十和一百）拆成一讲一页。用户 12-26 定：一卷三四十讲放在一个网页上太卡，
 # 点进一卷先是这一卷的目录，左边的目录固定、可以隐藏（side.py），一次只加载一讲。
+# （下面以宗镜录为例，大智度论是 dazhidu-NNN…）
 #   zongjing-NNN        本卷首页：题图、路线图（总目）、开场
 #   zongjing-NNN-LL     一讲一页，LL 是讲次
 #   zongjing-NNN-end    收尾（合卷），-words 随手查，-next 接下去读什么，-yw 讲义自带的原文，-fu 附记（哪一卷有就出哪一页）
-# 讲义一百卷各有各的样子，骨架只有两种：
+# 讲义每卷各有各的样子，骨架只有两种：
 #   长卷：<header id="top">、<section id="map">、<nav>，<main> 里依次是 #open、回目 <div id="rN">、各讲 <section class="lec" id="lN">、#close，
-#         main 外还有 #words 之类；没有 #map 的就是下面这种
+#         main 外还有 #words 之类；大智度论卷三十一到五十把 <main> 和原稿自己的左侧目录一起套在一个分栏的 <div> 里，拆法一样（_unwrap）
 #   册页：一讲一个 <article>（或 <section class="lec">）#jN / #lN，各有自己的题图和翻页，头一个（#mu、#j00、#l00、#j0）是总目
 # 每页都带上本卷原稿的样式和脚本（脚本里管整卷目录的那几样藏起来，换成左侧目录）；题图、图片、字体照旧只在用到的那一页。
 import re
@@ -13,7 +14,7 @@ import re
 import side as SD
 from split import E, _txt
 
-SETS = {'zongjing'}  # 哪几套这样拆。大智度论讲义是同样两种骨架，要拆时加进来
+SETS = {'zongjing', 'dazhidu'}  # 哪几套这样拆
 
 VOID = set('area base br col embed hr img input link meta source track wbr '
            'p li dt dd tr td th thead tbody option rt rp'.split())  # 后一行收尾标签可省，不当层级
@@ -90,8 +91,11 @@ class Juan:
         e = s.rindex('</body>')
         self.head, self.body = s[:b.start()], b.group(0)
         self.top = [(t, tag, s[x:y]) for t, tag, x, y in _children(s, b.end(), e)]
-        self.long = any(_id(tag) == 'map' for _, tag, _ in self.top)
-        self.home, self.lecs, self.extra, self.chrome = [], [], [], []  # 首页的块；[(讲次, 组名, 回目, html)]；[(id, html)]；每页都带的零件
+        self.wrap, self.shell, self.dir, self.menu = ('', ''), '', '', []  # 正文外面套的分栏；原稿目录的空壳；分栏里的原稿目录、它的 id（开关它的按钮要藏起来）
+        b = re.search(r'<a id="back"[^>]*>.*?</a>|<p class="jie"[^>]*>.*?</p>', s, re.S)
+        self.back = re.sub(r'href="[^"]*"', 'href="#"', b.group(0)) if b else ''  # 『接着上次』的链接
+        self.long = any(_id(tag) == 'map' for _, tag, _ in self.top) or any(t == 'div' and '<main' in h for t, _, h in self.top)
+        self.home, self.lecs, self.extra, self.chrome = [], [], [], []  # 首页的块；[(讲次, 组名, 回目, html)]；[(id, html)]；每页都带的零件 [(标签, 开头标签, html, 是不是排在正文后面（页尾的山水之类）)]
         (self._long if self.long else self._ce)(s)
         self.groups = []  # 左侧目录的分组：[(组名, [讲次…])]
         for k, g, _, _ in self.lecs:
@@ -102,8 +106,8 @@ class Juan:
 
     # ---- 长卷 ----
     def _long(self, s):
-        self.foot = self.shell = ''
-        for t, tag, h in self.top:
+        self.foot, self.inner = '', set()  # inner：本来写在正文（分栏或 main）里面的附录
+        for t, tag, h in self._unwrap(self.top):
             i = _id(tag)
             if t == 'main':
                 inner = h[h.index('>') + 1:h.rindex('</main>')]
@@ -111,13 +115,18 @@ class Juan:
                 rd = None
                 for t2, tag2, x, y in _children(inner, 0, len(inner)):
                     i2, h2 = _id(tag2), inner[x:y]
-                    if t2 == 'div' and re.fullmatch(r'[rh]\d+', i2):
-                        rd = (i2, h2)
+                    if t2 == 'div' and (re.fullmatch(r'[rh]\d+', i2) or 'class="cheng"' in tag2):
+                        rd = (i2 or f'r-{len(self.lecs)}', h2)
                     elif re.fullmatch(r'l\d+', i2):
                         self.lecs.append((int(i2[1:]), rd[0], rd[1], h2))
-                    elif i2 in ('open', 'bai') or not self.lecs and t2 == 'a':
+                    elif i2 in ('words', 'cha'):
+                        self._more('words', h2)
+                        self.inner.add('words')
+                    elif t2 == 'footer':
+                        self.foot = h2
+                    elif i2 in ('open', 'bai') or not self.lecs and (t2 == 'a' or 'class="kai"' in tag2):
                         self.home.append(('main', h2))
-                    elif i2 in ('close', 'review'):  # 卷四十二收尾有一行回目 #close，正文在 #review
+                    elif i2 in ('close', 'review', 'he'):  # 卷四十二收尾有一行回目 #close，正文在 #review
                         self._more('close', h2)
                     else:
                         raise ValueError(f'{self.P}: 不认识的段落 {tag2[:80]}')
@@ -127,10 +136,10 @@ class Juan:
                 self.shell = re.sub(r'<(a|b)\b[^>]*>.*?</\1>', '', h, flags=re.S).replace('<nav', '<nav hidden style="display:none"', 1)
             elif t == 'footer':
                 self.foot = h
-            elif i in ('top', 'map'):
-                self.home.append((i, h))
+            elif i in ('top', 'map') or tag.startswith('<div class="hero"'):
+                self.home.append((i or 'top', h))
             else:
-                self.chrome.append((t, tag, h))
+                self.chrome.append((t, tag, h, bool(self.lecs)))
         self.first = {}
         for k, r, _, _ in self.lecs:
             self.first.setdefault(r, k)
@@ -138,6 +147,28 @@ class Juan:
         self.title = {}
         for k, _, _, h in self.lecs:
             self.title[k] = _t(re.search(r'<h2\b[^>]*>(.*?)</h2>', h, re.S).group(1))
+
+    def _unwrap(self, top):
+        """分栏的 <div>（原稿目录 + main）拆开：目录留空壳，外面的 <div> 记下来，每页照样套上，只是改成一栏"""
+        k = next((k for k, x in enumerate(top) if x[0] == 'div' and '<main' in x[2]), None)
+        if k is None:
+            return top
+        tag, h = top[k][1:]
+        kids = [(t, g, h[x:y]) for t, g, x, y in _children(h, len(tag), h.rindex('</div'))]
+        out = []
+        for t, g, x in kids:
+            if t in ('nav', 'aside', 'div') and '<main' not in x and len(LINK.findall(x)) >= 5:
+                self.menu = re.findall(r'\sid="([^"]+)"', x)
+                self.dir = x
+            else:
+                out.append((t, g, x))
+                if _id(g) == 'words':
+                    self.inner.add('words')
+        cls = re.search(r'class="([\w-]+)', tag)
+        col = re.findall(rf'\.{cls.group(1)}\s*\{{[^}}]*grid-template-columns:([^;}}]+)', self.head) if cls else []
+        col = col[-1].split(' ')[-1] if col else 'minmax(0,1fr)'
+        self.wrap = (tag[:-1] + f' style="grid-template-columns:{col}">' + self.wrap[0], self.wrap[1] + '</div>')
+        return self._unwrap([*top[:k], *out, *top[k + 1:]])
 
     def _more(self, i, h):
         for k, x in enumerate(self.extra):
@@ -149,6 +180,9 @@ class Juan:
     @staticmethod
     def _gname(h):
         """回目：『第一段』+ 题目，写法各卷不同"""
+        m = re.search(r'<p>([^<]+)<small>(第.{1,3}程)，[^<]*</small></p>', h)  # 大智度论卷四十三
+        if m:
+            return f'{m.group(2)} · {m.group(1)}'
         h = re.sub(r'<small>(.*?)</small>', r'\1 · ', _clean(h))
         got = []
         for m in re.finditer(r'<i>(.*?)</i>|<(\w+)[^>]*class="(?:brush|kai|pq)"[^>]*>(.*?)</\2>|<h[23][^>]*>(.*?)</h[23]>|<b>(.*?)</b>', h, re.S):
@@ -168,11 +202,11 @@ class Juan:
             elif t == 'footer':
                 self.foot = h
             else:
-                self.chrome.append((t, tag, h))
+                self.chrome.append((t, tag, h, bool(units)))
         home = units[0][2]
         self.home = [('mu', home)]
         # 分段和各讲的题目：原稿有整卷目录面板的看面板，没有的看总目页上的路线图
-        panel = next((h for t, _, h in self.chrome if t in ('nav', 'dialog', 'div') and len(LINK.findall(h)) >= 5), None)
+        panel = next((h for t, _, h, _ in self.chrome if t in ('nav', 'dialog', 'div') and len(LINK.findall(h)) >= 5), None)
         where, titles = self._outline(panel or home)
         self.title = {}
         for i, tag, h in units[1:]:
@@ -233,6 +267,24 @@ class Juan:
             got |= set(_ids(todo))
         return f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{"".join(add)}</defs></svg>\n' if add else ''
 
+    def hide(self, page):
+        """原稿脚本要找、这一页又没有的零件，藏在页尾：原稿的横排目录留空壳；分栏里的目录只留指到这一页的链接（脚本认得『读到哪一讲』）"""
+        out = self.shell
+        if self.dir:
+            ids = _ids(page)
+            here = set(ids)
+            d = re.sub(r'<a\b[^>]*href="#([^"]+)"[^>]*>.*?</a>', lambda x: x.group(0) if x.group(1) in here else '', self.dir, flags=re.S)
+            if '<a' not in d:  # 随手查这种不在原稿目录里的页，给它一条
+                a = re.search(r'<a\b[^>]*href="#[^"]+"[^>]*>.*?</a>', self.dir, re.S).group(0)
+                k = self.dir.index(a)
+                first = next(i for i in ids if i in ('words', 'cha') or re.match(r'[a-z]+\d*$', i))
+                d = re.sub(r'<a\b[^>]*href="#[^"]+"[^>]*>.*?</a>', '', self.dir[:k], flags=re.S) + re.sub(r'href="#[^"]+"', f'href="#{first}"', a) + re.sub(
+                    r'<a\b[^>]*href="#[^"]+"[^>]*>.*?</a>', '', self.dir[k + len(a):], flags=re.S)
+            d = re.sub(r'<li\b[^>]*>\s*</li>', '', d)
+            back = self.back if 'id="back"' not in page and '<p class="jie"' not in page else ''
+            out += f'<div hidden style="display:none!important">{d}{back}</div>'
+        return f'<!--nav-->{out}<!--/nav-->' if out else ''
+
     def page(self, k):
         return f'{self.P}-{k:02d}'
 
@@ -269,7 +321,7 @@ def _idmap(j):
 
 
 CSS = '''<style id="x-jn2">
-#mb,#mub,.b-mu,a.hui,.gong>a,a.hop,.home0,#jie,#go,.jie,.again,nav.ti{display:none!important}
+button#mb,button#mub,.b-mu,a.hui,.gong>a,a.hop,.home0,a#jie,#go,p.jie,p.again,nav.ti{display:none!important}
 .x-pg{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;max-width:46em;margin:56px auto 8px;padding-top:18px;border-top:1px solid;border-color:color-mix(in srgb,currentColor 22%,transparent);font-size:16px;line-height:1.6}
 .x-pg a{color:inherit;text-decoration:none;border:0;white-space:normal;min-width:0}
 .x-pg a:hover,.x-pg a:focus-visible{text-decoration:underline;text-underline-offset:5px}
@@ -302,24 +354,29 @@ else{var v=(localStorage.getItem(K)||"").split("|");if(v[1])document.addEventLis
 if(p){p.firstChild.href=v[0]+".html";p.firstChild.textContent="上回读到"+v[1]+"，接着读\u00a0→";p.hidden=false}})}}catch(e){}})()</script>'''
 
 
-def _go(j, m):
-    """以前一卷一页时的老链接（zongjing-024.html#j05）：开在本卷首页时，转到那一讲"""
+def _go(j, m, s):
+    """以前一卷一页时的老链接（zongjing-024.html#j05）：开在本卷首页时，转到那一讲。讲次按数字算；原稿里链接指到的别的地方（回目、收尾、随手查、讲里的一条）列一张表"""
     pre = _ids(j.lecs[0][3])[0]
-    a, w = pre[0], len(pre) - 1
-    ex = ','.join(f'{x}:"{m[x][0][len(j.P) + 1:]}"' for x in ('close', 'words', 'next', 'orig', 'fu') if x in m)
+    a = pre[0]
+    at = [x for x in dict.fromkeys(['close', 'words', 'next', 'orig', 'fu', *re.findall(r'href="#([^"]+)"', s)])
+          if x in m and m[x][0] != j.P and not re.match(rf'{a}\d+(?:-|$)', x)]
+    ex = ','.join(f'"{x}":"{m[x][0][len(j.P) + 1:]}.html{"" if m[x][1] else "#" + x}"' for x in at)
     return (f'<script>(function(){{var h=location.hash.slice(1),m=/^{a}(\\d+)(?:-|$)/.exec(h),e={{{ex}}}[h];'
             f'if(m&&+m[1]>0&&+m[1]<={j.lecs[-1][0]})location.replace("{j.P}-"+("0"+(+m[1])).slice(-2)+".html"+(/-/.test(h)?"#"+h:""));'
-            f'else if(e)location.replace("{j.P}-"+e+".html")}})()</script>')
+            f'else if(e)location.replace("{j.P}-"+e)}})()</script>')
 
 
 def _strip(j):
     """每页都带的零件：原稿的目录面板清空（换成左侧目录，留个空壳免得脚本找不到），按钮、脚本照旧"""
     out = []
-    for t, tag, h in j.chrome:
+    for t, tag, h, _ in j.chrome:
         if t in ('nav', 'dialog', 'div') and len(LINK.findall(h)) >= 5:
             h = re.sub(r'<(ol|ul|h3|b|i|a)\b[^>]*>(?:(?!<\1\b).)*?</\1>', '', re.sub(r'<ul\b.*?</ul>', '', h, flags=re.S), flags=re.S)
             for _ in range(3):
                 h = re.sub(r'<(ol|li|a|h3)\b[^>]*>(?:(?!<\1\b).)*?</\1>', '', h, flags=re.S)
+        if j.menu and t != 'script':
+            h = re.sub(r'<button\b[^>]*(?:aria-controls="([^"]+)"|aria-label="(?:收起|合上)目录")[^>]*>',
+                       lambda x: x.group(0)[:-1] + ' style="display:none!important">' if x.group(1) in (None, *j.menu) else x.group(0), h)
         out.append(h)
     return out
 
@@ -393,7 +450,17 @@ def _uses(js, ids, classes):
     return want, {x for x in lit if x[0] == '.' and x[1:].split('.')[0] in classes}
 
 
-def _scripts(j, chrome, docs):
+# 原稿脚本里拆页以后要改一笔的地方
+FIX = [
+    # 宗镜录卷六十：一个循环管两张小图，两张分在两讲里，没有的那张跳过去
+    ("  const g = document.getElementById(id);\n", "  const g = document.getElementById(id);\n  if (!g) continue;\n"),
+    # 大智度论卷三十七、三十八、四十三：『随手查』的输入框只在随手查那一页
+    (";$('.words input').oninput=", ";($('.words input')||{}).oninput="), (";\nq.oninput=function(){var v=q.value.trim(),n=0", ";\n(q||{}).oninput=function(){var v=q.value.trim(),n=0"),
+    (";I.oninput=", ";(I||{}).oninput="),
+]
+
+
+def _scripts(j, m, chrome, docs):
     """原稿的脚本拆成一块一块，每页只带用得着的：点名要找的元素都不在这一页的不带（别讲的小图、题图里的动画）。
     各块分开放，一块出错不连累别的。只有一页用的加个 data-one，留在页面里，不放成公用文件。"""
     every = set(x for d in docs for x in _ids(d))
@@ -408,8 +475,9 @@ def _scripts(j, chrome, docs):
             for o in out:
                 o.append(h)
             continue
-        # 卷六十：一个循环管两张小图，两张分在两讲里，没有的那张跳过去
-        js = js.replace("  const g = document.getElementById(id);\n", "  const g = document.getElementById(id);\n  if (!g) continue;\n")
+        js = _relink(js, m, '')  # 脚本里现写出来的链接（<a href="#l15">）
+        for a, b in FIX:
+            js = js.replace(a, b)
         cs = [c for c in _stmts(js) if re.sub(r'/\*.*?\*/|//[^\n]*', '', c, flags=re.S).strip(' \n;')]
         for c in cs:
             want, pub = _uses(c, every, classes)
@@ -432,8 +500,8 @@ def _relink(h, m, here):
     return re.sub(r'(<a\b[^>]*?\s)href="#([^"]+)"', sub, h)
 
 
-def split(s, P, n, yw):
-    """s：改好外链的一卷讲义；n：卷次；yw：原文对照页的链接
+def split(s, P, n, yw, book='宗镜录', vols=range(1, 101)):
+    """s：改好外链的一卷讲义；n：卷次；yw：原文对照页的链接；book、vols：书名、站上有讲义的各卷
     → [(slug, 标题, 页面 html, 要不要卷尾的前后卷)]，第一页是本卷首页。"""
     j = Juan(s, P, n)
     m = _idmap(j)
@@ -449,19 +517,20 @@ def split(s, P, n, yw):
         t = re.search(r'<h[12]\b[^>]*>(.*?)</h[12]>', h, re.S)
         if i in ('close', 'fu', 'next') and t:
             names[i] = _t(t.group(1))
-    groups = [dict(t=f'宗镜录 · {juan}', href=f'{P}.html', items=[dict(href=f'{P}.html', k='', t='本卷目录 · 开场' if j.long else '本卷总目')])]
+    groups = [dict(t=f'{book} · {juan}', href=f'{P}.html', items=[dict(href=f'{P}.html', k='', t='本卷目录 · 开场' if j.long else '本卷总目')])]
     for g, ks in j.groups:
         groups.append(dict(t=j.gname[g], items=[dict(href=f'{j.page(k)}.html', k=j.label(k), t=j.title[k]) for k in ks]))
     more = [dict(href=f'{P}-{SUF[i][0]}.html', k='', t=names[i]) for i, _ in j.extra]
     groups.append(dict(t='附录', items=more + [dict(href=yw, k='原文', t=f'{juan} · 原文白话对照')]))
-    vols = [dict(href=f'{base}-{x:03d}.html', k=w, t=f'卷{cnum(x)}') for x, w in ((n - 1, '上一卷'), (n + 1, '下一卷')) if 1 <= x <= 100]
-    groups.append(dict(t='全书', href=f'{base}.html', items=vols))
+    near = [x for x in (max((v for v in vols if v < n), default=0), min((v for v in vols if v > n), default=0)) if x]
+    near = [dict(href=f'{base}-{x:03d}.html', k={n - 1: '上一卷', n + 1: '下一卷'}.get(x, '往前' if x < n else '往后'), t=f'卷{cnum(x)}') for x in near]
+    groups.append(dict(t='全书', href=f'{base}.html', items=near))
 
     seq = [(P, f'{juan}目录', None)] + [(j.page(k), f'{j.label(k)} · {j.title[k]}', (k, r, rh, h)) for k, r, rh, h in j.lecs]
     seq += [(f'{P}-{SUF[i][0]}', names[i], (i, h)) for i, h in j.extra]
     counted = ' '.join(f'{x[0]}.html' for x in seq[1:] if not x[0].endswith('-yw'))
     chrome = _strip(j)
-    parts = [_relink(h, m, '') for h, c in zip(chrome, j.chrome) if c[0] != 'script']
+    front, back = ('\n'.join(_relink(h, m, '') for h, c in zip(chrome, j.chrome) if c[0] != 'script' and c[3] == late) + '\n' for late in (False, True))
 
     def pager(k):
         def one(x, c, arrow):
@@ -481,19 +550,20 @@ def split(s, P, n, yw):
                 cur = [dict(g, items=[dict(it, sub=sub[1]) if it['href'] == f'{pg}.html' else it for it in g['items']]) for g in groups]
         meta = f'<meta name="x-jiang" content="{P}|{pg if u and isinstance(u[0], int) else ""}|{E(t) if u else ""}">'
         if not u:
-            meta += f'<meta name="x-parts" content="{counted}">' + _go(j, m)
+            meta += f'<meta name="x-parts" content="{counted}">' + _go(j, m, s)
         if j.long:
+            wa, wb = j.wrap
             if not u:
                 pre = [_relink(h, m, pg) for i, h in j.home if i != 'main']
                 pre.insert(1, '<p class="x-last" hidden><a href="#"></a></p>')  # 接着读：题图底下、路线图前面
-                body = ('\n'.join(pre) + f'\n{j.main}\n'
-                        + '\n'.join(_relink(h, m, pg) for i, h in j.home if i == 'main') + f'\n{pager(k)}\n</main>\n')
+                body = ('\n'.join(pre) + f'\n{wa}{j.main}\n'
+                        + '\n'.join(_relink(h, m, pg) for i, h in j.home if i == 'main') + f'\n{pager(k)}\n</main>{wb}\n')
             elif isinstance(u[0], int):
                 rd = _relink(u[2], m, pg)
                 rd = rd if j.first[u[1]] == u[0] else f'<!--nav-->{re.sub(r" id=.r[0-9]+.", "", rd, count=1)}<!--/nav-->'  # 本回第二讲起，页顶重复的回目不计字数
-                body = f'{j.main}\n{rd}\n{_relink(u[3], m, pg)}\n{pager(k)}\n</main>\n'
-            elif u[0] == 'close':
-                body = f'{j.main}\n{_relink(u[1], m, pg)}\n{pager(k)}\n</main>\n'
+                body = f'{wa}{j.main}\n{rd}\n{_relink(u[3], m, pg)}\n{pager(k)}\n</main>{wb}\n'
+            elif u[0] == 'close' or u[0] in j.inner:
+                body = f'{wa}{j.main}\n{_relink(u[1], m, pg)}\n{pager(k)}\n</main>{wb}\n'
             else:
                 body = f'{_relink(u[1], m, pg)}\n<div class="x-pgo">{pager(k)}</div>\n'
         else:
@@ -506,11 +576,12 @@ def split(s, P, n, yw):
                 h = re.sub(r'(<main\b[^>]*>|<div class="(?:main|wen)">)', lambda x: x.group(0) + last, h, count=1)
             body = h + (f'\n<div class="x-pgo">{end}</div>\n' if end else '\n')
         foot = _relink(j.foot, m, pg) if not u else f'<!--nav-->{_relink(j.foot, m, pg)}<!--/nav-->' if j.foot else ''
-        doc = '\n'.join(parts) + '\n' + body + foot + '\n' + j.shell + '\n'
+        doc = front + body + back + foot + '\n'
+        doc += j.hide(doc) + '\n'
         doc = (head.replace('</head>', meta + '</head>', 1) + j.body + f'\n<!--nav-->{SD.render(cur, pg)}{JS}<!--/nav-->\n'
                + j.need(doc) + doc)
         out.append((pg, t, doc, not u or k == len(seq) - 1 or not isinstance(u[0], int) or k == len(j.lecs)))
-    js = _scripts(j, chrome, [x[2] for x in out])
+    js = _scripts(j, m, chrome, [x[2] for x in out])
     return [(pg, t, doc + '\n'.join(x) + '\n</body>\n</html>\n', last) for (pg, t, doc, last), x in zip(out, js)]
 
 

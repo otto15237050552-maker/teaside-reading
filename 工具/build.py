@@ -70,6 +70,9 @@ DZ_OF = {'zongjing': 'zm-zongjing-{:03d}', 'dazhidu': 'br-zhidu-{:03d}'}
 KEEP = set(DZ_OF)
 # 个别页面自带的顶栏固定在最上面，会盖住站内顶栏，改成往下滚了才贴顶
 TWEAK = {'dazhidu-043': '<style>body>.gong{position:sticky;margin-bottom:-52px}</style>'}
+# 日夜按钮在右上角的几卷，也让站内顶栏盖住一半，挪到右下角；卷三十五宽屏的日夜按钮原来在自带的目录里，目录换掉以后用窄屏那一个；手机上左下角留给“目录”
+TWEAK |= {f'dazhidu-{n:03d}': '<style>body>.bar,body>.dock{left:auto!important}@media(min-width:1000px){body>.bar,body>.dock,body>.ye{top:auto!important;bottom:16px!important}}</style>' for n in (31, 39, 40, 41, 45, 50)}
+TWEAK['dazhidu-035'] = '<style>body>.bar{display:flex!important;position:fixed!important;z-index:9;inset:auto 18px 16px auto!important;padding:0!important;background:none!important;backdrop-filter:none!important;border:0!important}</style>'
 # 暂不上站的套（讲义照样配对，但不生成页面）。cantongqi：用户 12-15 定，内容仍要商榷，目录地图里只留条目
 HOLD = {'cantongqi'}
 
@@ -867,11 +870,11 @@ def main():
                 open(os.path.join(OUT, 'a', pg + '.html'), 'w', encoding='utf-8').write(d)
                 if pg == slug:
                     out = d
-        elif k in SPJ.SETS and slug in SPLIT_MAP:  # 宗镜录一百卷：一讲一页，本卷首页就是 slug.html
+        elif k in SPJ.SETS and slug in SPLIT_MAP:  # 宗镜录、大智度论：一讲一页，本卷首页就是 slug.html
             juan = title.split(' · ')[0]
-            for pg, t, doc, last in SPJ.split(s, slug, sort[1], f'../r/{DZ_OF[k].format(sort[1])}.html'):
+            for pg, t, doc, last in SPJ.split(s, slug, sort[1], f'../r/{DZ_OF[k].format(sort[1])}.html', book, [x[0] for x in same]):
                 b = bar if pg == slug else bar.replace(f' / {E(title)}</span>', f' / <a href="{slug}.html">{E(juan)}</a> / {E(t)}</span>', 1)
-                d = wrap(doc, full if pg == slug else f'{book}{juan} · {t}', b, tail if last else '', True)
+                d = wrap(doc, full if pg == slug else f'{book}{juan} · {t}', b, TWEAK.get(slug, '') + (tail if last else ''), True)
                 d = share(externalize(d, os.path.join(OUT, 'a')), os.path.join(OUT, 'a'))
                 open(os.path.join(OUT, 'a', pg + '.html'), 'w', encoding='utf-8').write(d)
                 if pg == slug:
