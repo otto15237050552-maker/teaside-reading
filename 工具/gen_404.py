@@ -31,4 +31,8 @@ MOVED = {  # 12-25：怀让、行思、马祖、石头四篇指月录公案并�
 with open(os.path.join(OUT, '_redirects'), 'w', encoding='utf-8') as f:
     for a, b in MOVED.items():
         f.write(f'{a} {b} 301\n{a}.html {b} 301\n')
+
+# a/m/ 里的样式、脚本、图片、字体按内容取名，内容一变名字就变，可以让浏览器长期存着：翻到下一讲时不用再问一遍。别的照 Cloudflare 默认。
+with open(os.path.join(OUT, '_headers'), 'w', encoding='utf-8') as f:
+    f.write('/a/m/*\n  Cache-Control: public, max-age=31536000, immutable\n')
 print('ok')

@@ -2,6 +2,7 @@
 #   讲义各页照永嘉集的目录：左边竖排，“第几回”作组名，下面一讲一行（小字讲次 + 小标题），当前一讲标红；
 #   原文页左边也有目录（各篇 + 本页小标题），目录固定在左边、不随页面滚动，带“隐藏”按钮。
 # 宽屏（≥1000px）目录常驻、正文右移，隐藏与否记在本机（localStorage）；窄屏默认收起，左下角“目录”按钮拉出来。
+# 翻到同一本书的下一页时，目录停在原来的位置，不跳（滚动位置记在 sessionStorage）；当前一讲不在视野里才挪过去。
 # 没拆页的一整页讲义：目录项直接是页内锚点（href="#…"），读到哪一节标到哪一节。
 # 用法：页头加 HEAD，正文前放 render(groups, here)；groups = [dict(t=组名或 None, href=组名链接或 None, items=[
 #   dict(href=链接, k=小字（讲次/篇次）, t=标题, sub=[(锚点链接, 文字, 层级 0/1)])])]
@@ -62,7 +63,9 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!w.matches)
 function fit(){var on=w.matches;try{if(localStorage.getItem("x-side")==="0")on=false}catch(e){}set(on)}
 if(w.addEventListener)w.addEventListener("change",fit);else if(w.addListener)w.addListener(fit);
 s.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&!w.matches&&(a.getAttribute("href")||"").charAt(0)==="#")set(false)});
-var on=s.querySelector("a.on");if(on)s.scrollTop=Math.max(0,on.offsetTop-s.clientHeight/3);
+var on=s.querySelector("a.on"),K="x-sc:"+(s.querySelector("a")||s).getAttribute("href"),y=null;try{y=sessionStorage.getItem(K)}catch(e){}
+if(y!==null)s.scrollTop=+y;if(on&&(y===null||on.offsetTop<s.scrollTop+50||on.offsetTop+on.offsetHeight>s.scrollTop+s.clientHeight-50))s.scrollTop=Math.max(0,on.offsetTop-s.clientHeight/3);
+addEventListener("pagehide",function(){try{sessionStorage.setItem(K,s.scrollTop)}catch(e){}});
 var as=[].slice.call(s.querySelectorAll('a[href^="#"]'));if(!as.length)return;
 var hs=null;function find(){hs=as.map(function(a){try{return document.getElementById(decodeURIComponent(a.hash.slice(1)))}catch(e){return null}})}
 var cur=null,tk=0;function spy(){tk=0;if(!hs)find();var k=-1;for(var i=0;i<hs.length;i++){if(!hs[i])continue;if(hs[i].getBoundingClientRect().top<140)k=i;else break}
