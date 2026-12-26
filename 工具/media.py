@@ -34,3 +34,28 @@ def externalize(s, folder, sub='m'):
                 f.write(raw)
         return f'{sub}/{fn}'
     return PAT.sub(one, s)
+
+
+def share(s, folder, sub='m', least=600):
+    """拆成很多页的讲义，每页的样式、脚本都一样：把页面里成段的 <style>、<script> 也放成单独文件，浏览器只下载一次，翻页就快。
+    先跑 externalize（样式里的图片、字体链接已经是 m/xxx，放进 m/ 里的样式文件后去掉这一截）。"""
+    os.makedirs(os.path.join(folder, sub), exist_ok=True)
+
+    def put(text, ext):
+        fn = f'{hashlib.md5(text.encode()).hexdigest()[:12]}.{ext}'
+        p = os.path.join(folder, sub, fn)
+        if not os.path.exists(p):
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(text)
+        return f'{sub}/{fn}'
+
+    def css(m):
+        if len(m.group(1)) < least:
+            return m.group(0)
+        t = re.sub(rf'url\((["\']?){sub}/', r'url(\1', m.group(1))
+        return f'<link rel="stylesheet" href="{put(t, "css")}">'
+
+    def js(m):
+        return m.group(0) if len(m.group(1)) < least else f'<script src="{put(m.group(1), "js")}"></script>'
+    s = re.sub(r'<style(?:\s+id="[^"]*")?>(.*?)</style>', css, s, flags=re.S)
+    return re.sub(r'<script>(.*?)</script>', js, s, flags=re.S)

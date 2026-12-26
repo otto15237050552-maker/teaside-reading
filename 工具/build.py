@@ -19,10 +19,11 @@ import split as SP
 import split_cha as SPC
 import split_gen as SPG
 import split_zy as SPZ
+import split_juan as SPJ
 import side as SD
 import ruko as RK
 import juan as JU
-from media import externalize
+from media import externalize, share
 
 # 拆成多页的讲义：总入口（简介）、讲义首页（地图）、每讲一页、原文目录和原文各篇。用户 12-15 定，先做永嘉集（split.py）；
 # 12-16 定现有的宗门讲义都这样拆，先做茶边细读十份（split_cha.py）；南师讲法专题先不动
@@ -548,7 +549,7 @@ img{max-width:100%;height:auto}
 BAR_KEEP = re.sub(r'(?m)^(?:html:root|html|body|img)\{.*\n', '', BAR_CSS)
 BAR_KEEP += """<style id="x-jn-css">.x-jn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin:0;padding:20px max(5vw,20px);background:#FFFEF2;border-top:1px solid #DCDAD0;
  font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;letter-spacing:.03em;position:static}
-.x-foot{max-width:none!important;width:auto!important;margin:0!important;border-radius:0!important}.x-foot p{max-width:none!important;text-align:left!important}
+.x-foot{position:static!important;max-width:none!important;width:auto!important;margin:0!important;border-radius:0!important}.x-foot p{max-width:none!important;text-align:left!important}
 body{overflow-x:clip}
 .x-jn a{color:#252525;text-decoration:none;border-bottom:1px solid #DCDAD0}.x-jn a:hover{border-bottom-color:#1A1A1A}</style>"""
 
@@ -806,6 +807,9 @@ def main():
                 SPLIT.discard(slugs[rel])
                 continue
             SPLIT_MAP[slugs[rel]] = splitter(slugs[rel], raw).idmap(raw, slugs[rel])
+        elif metas[rel][1] in SPJ.SETS and not SAMPLE_WHOLE:
+            raw = open(os.path.join(H, rel), encoding='utf-8').read()
+            SPLIT_MAP[slugs[rel]] = SPJ.idmap(raw, slugs[rel], metas[rel][4][-1])
     rows = []
     for rel in rels:
         slug, k, title, g, sort = metas[rel]
@@ -860,6 +864,15 @@ def main():
                 b = ('<div id="x-bar"><a class="nm" href="../index.html">茶边读经</a>'
                      f'<span class="bc">{cr}</span><span class="st">AI 初稿</span></div>')
                 d = wrap(doc, f'指月录 · {t}', b, '')
+                open(os.path.join(OUT, 'a', pg + '.html'), 'w', encoding='utf-8').write(d)
+                if pg == slug:
+                    out = d
+        elif k in SPJ.SETS and slug in SPLIT_MAP:  # 宗镜录一百卷：一讲一页，本卷首页就是 slug.html
+            juan = title.split(' · ')[0]
+            for pg, t, doc, last in SPJ.split(s, slug, sort[1], f'../r/{DZ_OF[k].format(sort[1])}.html'):
+                b = bar if pg == slug else bar.replace(f' / {E(title)}</span>', f' / <a href="{slug}.html">{E(juan)}</a> / {E(t)}</span>', 1)
+                d = wrap(doc, full if pg == slug else f'{book}{juan} · {t}', b, tail if last else '', True)
+                d = share(externalize(d, os.path.join(OUT, 'a')), os.path.join(OUT, 'a'))
                 open(os.path.join(OUT, 'a', pg + '.html'), 'w', encoding='utf-8').write(d)
                 if pg == slug:
                     out = d
