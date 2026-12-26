@@ -298,10 +298,11 @@ footer.dk a{color:#FFFEF2;border-bottom-color:#555}
 .upd-l li{grid-template-columns:minmax(0,1fr) auto}.upd-l .wa{grid-column:1/-1}.upd-l .wn{grid-row:1;grid-column:2}
 .ul-t .hm{display:none}.ul-t .om{display:block}.ul-t{font-size:14.5px}}
 </style>
+__TJHEAD__
 </head>
 <body>
 <div class="promo">个人读书笔记，不是讲经说法 · 引文以 CBETA 为准</div>
-<div class="navw"><nav class="nav in"><a class="nm" href="#">茶边读经</a><a href="#map">目录地图</a><a href="#jing">经</a><a href="lun.html">论</a><a href="zong.html">宗门</a><a href="pang.html">旁通</a><a href="#preface">写在前面</a><a href="#tech">技术说明</a><a href="prompts.html">提示词</a><a href="#new">本周更新</a><a href="#log">更新记录</a><a href="#contact">联系</a></nav></div>
+<div class="navw"><nav class="nav in"><a class="nm" href="#">茶边读经</a><a href="#map">目录地图</a><a href="#tuijian">作者推荐</a><a href="#jing">经</a><a href="lun.html">论</a><a href="zong.html">宗门</a><a href="pang.html">旁通</a><a href="#preface">写在前面</a><a href="#tech">技术说明</a><a href="prompts.html">提示词</a><a href="#new">本周更新</a><a href="#log">更新记录</a><a href="#contact">联系</a></nav></div>
 
 <section class="hero">
  <div class="ht">
@@ -323,6 +324,8 @@ footer.dk a{color:#FFFEF2;border-bottom-color:#555}
  <div class="maph"><h2>目录地图</h2><p>经、论、宗门、旁通四门，各有一页目录。</p></div>
  __MAP__
 </div></section>
+
+__TUIJIAN__
 
 <section id="preface" class="duo">
  <div class="si cf2"><p class="pq">观点可以灵活<br>出处不能错</p></div>
@@ -378,6 +381,8 @@ if os.path.exists(_BK):  # 正式网站：全部原文都有阅读页，数实�
 else:  # 样站：只放了示范页
     PAGE = PAGE.replace("__KICK__", "样稿 · 站名暂定").replace("__NX__", "3100 余").replace("__NXL__", "份现代阅读稿")
     PAGE = PAGE.replace("__NR__", str(len(_ON)))
+import tuijian  # 目录地图下面的“作者推荐”（用户 12-26 定），字和图都在那个文件
+PAGE = PAGE.replace("__TJHEAD__", tuijian.head()).replace("__TUIJIAN__", tuijian.section(OUT))
 PAGE = PAGE.replace("__TILES__", TL).replace("__MAP__", MAP).replace("__NW__", f"{NWORK//10*10} 余").replace("__NJ__", str(_NJ))
 open(f"{OUT}/site.css","w",encoding="utf-8").write(PAGE[PAGE.index("<style>")+7:PAGE.index("</style>")])
 open(f"{OUT}/index.html","w",encoding="utf-8").write(PAGE)
